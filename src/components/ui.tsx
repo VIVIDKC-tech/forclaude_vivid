@@ -60,7 +60,7 @@ export function MachineCard({
       <div className="relative overflow-hidden rounded-2xl border border-line">
         <MachinePhoto src={image} alt={name} category={category} className="aspect-[4/3] w-full transition-transform duration-500 group-hover:scale-[1.03]" />
         {typeof score === "number" && (
-          <span className="absolute right-3 top-3 rounded-full bg-[#0b0b0c]/85 px-2.5 py-1 text-[12px] font-semibold text-[#d1ae78] backdrop-blur" title="MOTLY AI rating">
+          <span className="absolute right-3 top-3 rounded-full bg-[#0b0b0c]/85 px-2.5 py-1 text-[12px] font-semibold text-[#d2ae6c] backdrop-blur" title="MOTLY AI rating">
             {score}
           </span>
         )}

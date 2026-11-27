@@ -13,6 +13,43 @@ function applyTheme(t: Theme) {
   document.cookie = `motly_theme=${t}; path=/; max-age=31536000; samesite=lax`;
 }
 
+/**
+ * MOTLY's theme switch: the new theme spreads out in a circle from the
+ * button, edged by an expanding gold ring. Uses the View Transitions API and
+ * falls back to an instant switch (older browsers, reduced motion).
+ */
+function transitionTheme(t: Theme, origin?: { x: number; y: number }) {
+  const willBeDark = t === "dark" || (t === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> } };
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!doc.startViewTransition || reduce || willBeDark === document.documentElement.classList.contains("dark")) {
+    applyTheme(t);
+    return;
+  }
+  const x = origin?.x ?? window.innerWidth - 40;
+  const y = origin?.y ?? 32;
+  const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+  const ring = document.createElement("div");
+  ring.className = "theme-ring";
+  Object.assign(ring.style, { left: `${x}px`, top: `${y}px`, width: "0px", height: "0px" });
+  document.body.appendChild(ring);
+
+  const vt = doc.startViewTransition(() => {
+    applyTheme(t);
+    Object.assign(ring.style, { left: `${x - r}px`, top: `${y - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+  });
+  vt.ready
+    .then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 800, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" },
+      );
+    })
+    .catch(() => {});
+  vt.finished.finally(() => ring.remove());
+}
+
 export function ThemeToggle({ initial, compact = false }: { initial: Theme; compact?: boolean }) {
   const [theme, setTheme] = useState<Theme>(initial);
   useEffect(() => {
@@ -23,9 +60,10 @@ export function ThemeToggle({ initial, compact = false }: { initial: Theme; comp
     return () => mq.removeEventListener("change", on);
   }, [theme]);
 
-  const choose = (t: Theme) => {
+  const choose = (t: Theme, e?: React.MouseEvent) => {
     setTheme(t);
-    applyTheme(t);
+    const rect = (e?.currentTarget as HTMLElement | undefined)?.getBoundingClientRect();
+    transitionTheme(t, rect ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : undefined);
     void setThemeAction(t);
   };
 
@@ -33,7 +71,7 @@ export function ThemeToggle({ initial, compact = false }: { initial: Theme; comp
     return (
       <button
         type="button"
-        onClick={() => choose(document.documentElement.classList.contains("dark") ? "light" : "dark")}
+        onClick={(e) => choose(document.documentElement.classList.contains("dark") ? "light" : "dark", e)}
         className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-ink"
         aria-label="Toggle dark mode"
         title="Toggle dark mode"
@@ -53,7 +91,7 @@ export function ThemeToggle({ initial, compact = false }: { initial: Theme; comp
             type="button"
             role="radio"
             aria-checked={theme === t}
-            onClick={() => choose(t)}
+            onClick={(e) => choose(t, e)}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] capitalize transition-colors ${
               theme === t ? "bg-ink text-bg" : "text-muted hover:text-ink"
             }`}

@@ -10,7 +10,8 @@ import { newsFor } from "@/lib/sources/news";
 import { favoriteSlugs, popularSearches, recentlyViewed, searchHistory, trendingSlugs } from "@/lib/user-data";
 import { shortDate } from "@/lib/format";
 import { SearchBox } from "@/components/SearchBar";
-import { CategoryIcon, MachineCard, SectionHeader } from "@/components/ui";
+import { MachineCard, SectionHeader } from "@/components/ui";
+import { CategoryGlyph } from "@/components/CategoryGlyph";
 import { isCategoryId } from "@/lib/categories";
 
 export const metadata = { title: "Home" };
@@ -81,8 +82,8 @@ export default async function HomePage() {
         <SectionHeader eyebrow="Browse" title="Categories" action={<Link href="/categories" className="text-[14px] text-muted hover:text-ink">All categories</Link>} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {CATEGORIES.map((c) => (
-            <Link key={c.id} href={`/categories/${c.id}`} className="card group flex flex-col gap-6 p-4 transition-colors hover:border-gold">
-              <CategoryIcon id={c.id} size={24} className="text-ink-2 transition-colors group-hover:text-gold" />
+            <Link key={c.id} href={`/categories/${c.id}`} data-autoplay className="card group sweep lift flex flex-col gap-6 overflow-hidden p-4">
+              <CategoryGlyph id={c.id} size={24} className="text-ink-2 transition-colors duration-300 group-hover:text-gold-ink" />
               <span className="text-[14px] font-medium">{c.label}</span>
             </Link>
           ))}

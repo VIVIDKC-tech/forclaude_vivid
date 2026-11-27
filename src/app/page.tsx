@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BadgeCheck, MapPin, Sparkles } from "lucide-react";
+import { ArrowRight, BadgeCheck, MapPin, Sparkles } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth/session";
 import { CATEGORIES } from "@/lib/categories";
 import { categoryCovers } from "@/lib/covers";
 import { LogoMark, Wordmark } from "@/components/Logo";
-import { CategoryIcon, MachinePhoto } from "@/components/ui";
+import { CategoryCard } from "@/components/CategoryCard";
+import { AutoPlay } from "@/components/AutoPlay";
 
 export default async function Welcome() {
   const [user, covers] = await Promise.all([getCurrentUser(), categoryCovers()]);
@@ -20,7 +21,7 @@ export default async function Welcome() {
       <div className="intro-overlay fixed inset-0 z-[100] grid place-items-center bg-bg" aria-hidden="true">
         <div className="flex flex-col items-center">
           <LogoMark size={72} animated />
-          <Wordmark className="intro-word mt-6 text-[22px]" />
+          <span className="intro-word mt-6 text-[22px] font-semibold tracking-[0.32em]">MOTLY</span>
           <span className="intro-line mt-4 block h-px w-28 bg-gold" />
         </div>
       </div>
@@ -57,7 +58,7 @@ export default async function Welcome() {
             <h1 className="mt-5 text-[42px] font-semibold leading-[1.04] tracking-[-0.03em] sm:text-[64px]">
               Every machine.
               <br />
-              <span className="text-muted">Understood.</span>
+              <span className="sheen sheen-muted">Understood.</span>
             </h1>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-ink-2">
               Search any car, motorcycle, truck, private jet or yacht. MOTLY assembles specifications, production countries, prices and where to buy — with the
@@ -85,35 +86,14 @@ export default async function Welcome() {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {CATEGORIES.map((c, i) => (
-              <Link
+              <CategoryCard
                 key={c.id}
-                href={`/categories/${c.id}`}
-                className="rise group relative overflow-hidden rounded-3xl border border-line"
+                category={c}
+                image={covers[c.id]?.url}
+                eager={i < 3}
+                className="rise"
                 style={{ animationDelay: `${2.2 + i * 0.06}s` }}
-              >
-                <MachinePhoto
-                  src={covers[c.id]?.url}
-                  alt={c.label}
-                  category={c.id}
-                  tone="dark"
-                  eager={i < 3}
-                  className="aspect-[16/11] w-full transition-transform duration-700 group-hover:scale-[1.04]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white">
-                  <div>
-                    <span className="mb-3 block h-[2px] w-8 bg-[#d1ae78] transition-all duration-300 group-hover:w-14" />
-                    <p className="flex items-center gap-2 text-[19px] font-medium">
-                      <CategoryIcon id={c.id} size={18} className="text-white/80" />
-                      {c.label}
-                    </p>
-                    <p className="mt-1 text-[13px] text-white/70">{c.tagline}</p>
-                  </div>
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/30 transition-colors group-hover:border-[#d1ae78] group-hover:bg-[#d1ae78] group-hover:text-black">
-                    <ArrowUpRight size={16} />
-                  </span>
-                </div>
-              </Link>
+              />
             ))}
           </div>
         </section>
@@ -135,6 +115,7 @@ export default async function Welcome() {
         </section>
       </main>
 
+      <AutoPlay />
       <footer className="container-x flex flex-col items-start justify-between gap-2 py-8 text-[12px] text-muted sm:flex-row">
         <span>© {new Date().getFullYear()} MOTLY</span>
         <span>MOTLY AI ratings are independent assessments, not manufacturer ratings.</span>

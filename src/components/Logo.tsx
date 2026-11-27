@@ -25,7 +25,7 @@ export function LogoMark({ size = 28, className = "", animated = false }: { size
 }
 
 export function Wordmark({ className = "" }: { className?: string }) {
-  return <span className={`font-semibold tracking-[0.32em] ${className}`}>MOTLY</span>;
+  return <span className={`sheen font-semibold tracking-[0.32em] ${className}`}>MOTLY</span>;
 }
 
 export function Logo({ href = "/home", size = 28 }: { href?: string; size?: number }) {

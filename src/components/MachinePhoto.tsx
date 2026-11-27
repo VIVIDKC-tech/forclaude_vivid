@@ -36,7 +36,7 @@ export function MachinePhoto({
     const Icon = ICONS[category];
     const dark = tone === "dark";
     return (
-      <div className={`relative grid place-items-center overflow-hidden ${dark ? "bg-[#111113]" : "bg-surface"} ${className}`} role="img" aria-label={alt}>
+      <div className={`${/\b(absolute|fixed)\b/.test(className) ? "" : "relative"} grid place-items-center overflow-hidden ${dark ? "bg-[#111113]" : "bg-surface"} ${className}`} role="img" aria-label={alt}>
         <div
           className="absolute inset-0"
           style={{
@@ -45,8 +45,8 @@ export function MachinePhoto({
             opacity: dark ? 1 : 0.5,
           }}
         />
-        {dark && <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#d1ae78]/10 blur-3xl" />}
-        <Icon size={dark ? 56 : 44} strokeWidth={1} className={`relative ${dark ? "text-[#d1ae78]/70" : "text-line-strong"}`} />
+        {dark && <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#d2ae6c]/10 blur-3xl" />}
+        <Icon size={dark ? 56 : 44} strokeWidth={1} className={`relative ${dark ? "text-[#d2ae6c]/70" : "text-line-strong"}`} />
       </div>
     );
   }

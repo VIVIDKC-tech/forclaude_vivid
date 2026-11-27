@@ -2,7 +2,7 @@
 
 MOTLY is a premium, AI-powered discovery platform for **cars, electric cars, motorcycles, trucks, private jets and boats & yachts**. Search anything — by name, year or a plain-English description — and get a sourced profile: specifications, production countries, prices, an evidence-based **MOTLY AI rating**, and where to buy near any ZIP code, postal code or city.
 
-White, black and a touch of gold. Light and dark mode. Mobile, tablet and desktop.
+Cream, black and gold — a cream light theme and a black dark theme, with a circular gold-ring reveal when you switch between them, a gold sheen on the wordmark, and a signature motion for every category (the car drives off, the EV charges, the bike wheelies, the truck rumbles, the jet takes off, the yacht rides a wave). Mobile, tablet and desktop; all motion respects “reduce motion”.
 
 ---
 

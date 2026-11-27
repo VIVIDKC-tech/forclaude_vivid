@@ -14,10 +14,10 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           MOTLY shows sources and dates for every fact. AI ratings are MOTLY assessments, not manufacturer ratings.
         </p>
       </div>
-      <aside className="relative hidden overflow-hidden bg-[#0b0b0c] text-white lg:block">
+      <aside className="relative hidden overflow-hidden bg-[#0b0b0c] text-[#f3eadb] lg:block">
         <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)", backgroundSize: "28px 28px" }} />
         <div className="relative flex h-full flex-col justify-end p-14">
-          <div className="mb-8 h-px w-24 bg-[#b8925a]" />
+          <div className="mb-8 h-px w-24 bg-[#b08a4a]" />
           <p className="max-w-md text-[34px] font-medium leading-[1.15] tracking-tight">
             Every machine.
             <br />
@@ -30,7 +30,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <div className="mt-12 flex gap-8 text-[12px] uppercase tracking-[0.22em] text-white/40">
             <span>Sourced</span>
             <span>Dated</span>
-            <span className="text-[#d1ae78]">AI-rated</span>
+            <span className="text-[#d2ae6c]">AI-rated</span>
           </div>
         </div>
       </aside>

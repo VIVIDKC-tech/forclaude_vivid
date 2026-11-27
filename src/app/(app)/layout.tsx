@@ -9,6 +9,7 @@ import { Logo } from "@/components/Logo";
 import { BottomNav, TopNavLinks } from "@/components/Nav";
 import { CurrencySelect, ThemeToggle } from "@/components/Preferences";
 import { HeaderSearch } from "@/components/SearchBar";
+import { AutoPlay } from "@/components/AutoPlay";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
@@ -68,6 +69,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </div>
       </footer>
       <BottomNav compareCount={compareCount} />
+      <AutoPlay />
     </div>
   );
 }

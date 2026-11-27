@@ -35,7 +35,7 @@ export default function DealerMap({ center, points, dark, selected, onSelect }: 
   return (
     <MapContainer center={center} zoom={11} scrollWheelZoom={false} className="h-full w-full" attributionControl>
       <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} className={process.env.NEXT_PUBLIC_MAP_TILE_URL ? "" : "motly-mono-tiles"} />
-      <CircleMarker center={center} radius={7} pathOptions={{ color: dark ? "#f4f4f2" : "#0b0b0c", weight: 3, fillColor: "#ffffff", fillOpacity: 1 }}>
+      <CircleMarker center={center} radius={7} pathOptions={{ color: dark ? "#f4f4f2" : "#0b0b0c", weight: 3, fillColor: "#f4ede0", fillOpacity: 1 }}>
         <Popup>Your search location</Popup>
       </CircleMarker>
       {points.map((p) => (
@@ -44,7 +44,7 @@ export default function DealerMap({ center, points, dark, selected, onSelect }: 
           center={[p.lat, p.lon]}
           radius={selected === p.id ? 10 : 7}
           eventHandlers={{ click: () => onSelect?.(p.id) }}
-          pathOptions={{ color: "#87672c", weight: selected === p.id ? 3 : 1.5, fillColor: p.highlight ? "#b8925a" : dark ? "#9b9b9f" : "#38383b", fillOpacity: 0.9 }}
+          pathOptions={{ color: "#7a5a1e", weight: selected === p.id ? 3 : 1.5, fillColor: p.highlight ? "#b08a4a" : dark ? "#9b9b9f" : "#38383b", fillOpacity: 0.9 }}
         >
           <Popup>
             <strong>{p.title}</strong>

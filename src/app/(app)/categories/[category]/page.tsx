@@ -5,6 +5,7 @@ import { CATEGORY_MAP, isCategoryId } from "@/lib/categories";
 import { cardsFor } from "@/lib/cards";
 import { categoryCovers } from "@/lib/covers";
 import { MachineCard, MachinePhoto, SectionHeader } from "@/components/ui";
+import { CategoryGlyph } from "@/components/CategoryGlyph";
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
@@ -25,13 +26,17 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
       <section className="relative overflow-hidden border-b border-line">
         <MachinePhoto src={cover?.url} alt={c.label} category={category} eager tone="dark" className="absolute inset-0 h-full w-full" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/10" />
-        <div className="container-x relative py-20 text-white sm:py-28">
-          <span className="mb-4 block h-[2px] w-10 bg-[#d1ae78]" />
+        <div className="container-x relative py-20 text-[#f3eadb] sm:py-28">
+          <div className="pointer-events-none absolute right-8 top-1/2 hidden -translate-y-1/2 lg:block">
+            <CategoryGlyph id={category} size={64} loop badge className="!text-[#d2ae6c]" />
+            <span className="intro-line mx-auto mt-6 block h-px w-40 bg-gradient-to-r from-transparent via-[#d2ae6c] to-transparent" />
+          </div>
+          <span className="intro-line mb-4 block h-[2px] w-10 bg-[#d2ae6c]" />
           <h1 className="text-[38px] font-semibold tracking-tight sm:text-[52px]">{c.label}</h1>
           <p className="mt-2 max-w-lg text-white/75">{c.tagline}</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {c.examples.map((e) => (
-              <Link key={e} href={`/explore?q=${encodeURIComponent(e)}&cat=${category}`} className="rounded-full border border-white/30 px-3 py-1 text-[12px] text-white/85 hover:border-[#d1ae78]">
+              <Link key={e} href={`/explore?q=${encodeURIComponent(e)}&cat=${category}`} className="rounded-full border border-white/30 px-3 py-1 text-[12px] text-white/85 hover:border-[#d2ae6c]">
                 {e}
               </Link>
             ))}
