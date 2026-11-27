@@ -89,3 +89,13 @@ npm run build      # production build
 npm start          # serve the production build
 npm run typecheck  # TypeScript check
 ```
+
+## Tests
+
+```bash
+npm run test:ai       # MOTLY AI pipeline with a mocked Claude client (no key, no network)
+npm run test:e2e      # full browser walk-through; needs the app running and Playwright installed
+npm run test:visual   # screenshots of theme + category animations mid-motion
+```
+
+Browser tests use Playwright (`npm i -D playwright && npx playwright install chromium` on your machine). For the password-reset step, start the server with `MAIL_LOG=1`, write its output to a file, and pass it as `MOTLY_SERVER_LOG=<file>`.
