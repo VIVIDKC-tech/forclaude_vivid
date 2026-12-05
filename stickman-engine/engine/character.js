@@ -142,6 +142,14 @@ function drawHair(ctx, cx, cy, rx, ry, kind, col) {
     ctx.quadraticCurveTo(cx + rx * 0.5, cy - ry * 0.62, cx + rx * 0.05, cy - ry * 0.55);
     ctx.quadraticCurveTo(cx - rx * 0.45, cy - ry * 0.5, cx - rx * 0.92, cy - ry * 0.25);
     ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (kind === 'bob') {
+    // bangs over the forehead (the long back part is drawn behind the head)
+    ctx.beginPath();
+    ctx.ellipse(cx, cy - ry * 0.12, rx * 1.04, ry * 1.0, 0, Math.PI * 1.0, Math.PI * 2.0);
+    ctx.quadraticCurveTo(cx + rx * 0.7, cy - ry * 0.35, cx + rx * 0.35, cy - ry * 0.45);
+    ctx.quadraticCurveTo(cx + rx * 0.1, cy - ry * 0.3, cx - rx * 0.15, cy - ry * 0.5);
+    ctx.quadraticCurveTo(cx - rx * 0.5, cy - ry * 0.32, cx - rx * 1.04, cy - ry * 0.12);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
   } else if (kind === 'side-part') {
     ctx.beginPath();
     ctx.ellipse(cx, cy - ry * 0.1, rx * 1.02, ry * 1.0, 0, Math.PI * 1.02, Math.PI * 1.98);
@@ -264,6 +272,11 @@ export class Character {
     ctx.strokeStyle = INK; ctx.lineWidth = 12; ctx.stroke();
     if (st.rim) { ctx.save(); ctx.strokeStyle = st.rim; ctx.lineWidth = 5; ctx.globalAlpha = 0.9; ctx.translate(Math.sign(L) * 4, 0); bean(ctx, cx, bodyTop, bw - 14, bh - 6); ctx.restore(); }
 
+    if (ex.includes('scarf')) {
+      ctx.fillStyle = '#d9342b'; ctx.strokeStyle = INK; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.roundRect(cx - bw * 0.42, bodyTop - 6, bw * 0.84, 34, 16); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(cx + bw * 0.12, bodyTop + 14, 30, 74, 8); ctx.fill(); ctx.stroke();
+    }
     // Arms
     const armY = bodyTop + bh * 0.3;
     for (const [side, sgn] of [['R', 1], ['L', -1]]) {
@@ -279,9 +292,12 @@ export class Character {
         ctx.fillStyle = '#fffdf4'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
         ctx.beginPath(); ctx.roundRect(-52, -40, 104, 74, 6); ctx.fill(); ctx.stroke();
         ctx.fillStyle = INK; ctx.font = '800 15px Poppins'; ctx.textAlign = 'center';
-        ctx.fillText('DELAY SLIP', 0, -18); ctx.font = '700 22px Poppins'; ctx.fillText('+7 MIN', 0, 8);
-        ctx.strokeStyle = '#d9342b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(30, 18, 14, 0, 7); ctx.stroke();
-        ctx.fillStyle = '#d9342b'; ctx.font = '800 10px Poppins'; ctx.fillText('OK', 30, 22);
+        const sl = st.slip || {};
+        ctx.fillText(sl.title ?? 'DELAY SLIP', 0, -18); ctx.font = '700 22px Poppins'; ctx.fillStyle = sl.color || INK; ctx.fillText(sl.big ?? '+7 MIN', 0, 8);
+        if (sl.stamp !== '') {
+          ctx.strokeStyle = sl.stampColor || '#d9342b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(30, 18, 14, 0, 7); ctx.stroke();
+          ctx.fillStyle = sl.stampColor || '#d9342b'; ctx.font = '800 10px Poppins'; ctx.fillText(sl.stamp ?? 'OK', 30, 22);
+        }
         ctx.restore();
         dot(ctx, e[0], e[1], 12);
       }
@@ -300,6 +316,10 @@ export class Character {
     ctx.translate(cx, headCy);
     ctx.rotate(((P.headTilt || 0) + (st.headTilt || 0)) * Math.PI / 180);
     ctx.translate(-cx, -headCy);
+    if (s.hair === 'bob') {
+      ctx.fillStyle = s.hairColor || '#1e1b22'; ctx.strokeStyle = INK; ctx.lineWidth = 9;
+      ctx.beginPath(); ctx.roundRect(cx - rx * 1.12, headCy - ry * 0.7, rx * 2.24, ry * 1.75, [rx, rx, 26, 26]); ctx.fill(); ctx.stroke();
+    }
     ctx.beginPath(); ctx.ellipse(cx, headCy, rx, ry, 0, 0, 7);
     const hg = ctx.createRadialGradient(cx + L * 46, headCy - 30, 10, cx + L * 30, headCy - 10, rx * 1.25);
     hg.addColorStop(0, '#ffffff'); hg.addColorStop(0.6, HEAD); hg.addColorStop(1, '#cfd2de');

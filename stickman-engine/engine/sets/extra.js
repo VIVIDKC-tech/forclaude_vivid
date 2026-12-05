@@ -17,7 +17,7 @@ function sign(w, h, o, emissive = 0) {
   return plane(w, h, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6, emissive: emissive ? 0xffffff : 0, emissiveMap: emissive ? tex : null, emissiveIntensity: emissive }));
 }
 
-export function buildOffice(scene, X = 200) {
+export function buildOffice(scene, X = 200, opts = {}) {
   const g = new THREE.Group(); g.position.x = X; scene.add(g);
   const rnd = mulberry32(5);
   const floor = plane(14, 10, paintedMat({ base: '#a8743f', pattern: 'planks', cells: [8], rep: [3, 3], seed: 41 }, { roughness: 0.5 }));
@@ -42,7 +42,7 @@ export function buildOffice(scene, X = 200) {
   const desk = rbox(2.8, 0.12, 1.2, wood, 0.04); at(desk, 0, 0.82, -0.4); g.add(desk); inkOutline(desk, 1.01, 0.8);
   for (const [x, z] of [[-1.3, -0.9], [1.3, -0.9], [-1.3, 0.1], [1.3, 0.1]]) { const l = rbox(0.1, 0.8, 0.1, wood, 0.02); at(l, x, 0.4, z); g.add(l); }
   const mon = rbox(0.9, 0.55, 0.06, paintedMat({ base: '#20242c', dabs: 50, seed: 47 }), 0.03); at(mon, -0.6, 1.25, -0.75); g.add(mon);
-  const scr = sign(0.8, 0.45, { w: 512, h: 288, bg: '#1d2b4a', lines: [{ text: 'ATTENDANCE', size: 46, y: 70 }, { text: 'Pip: LATE?', size: 60, y: 170, color: '#ffb347' }] }, 0.9);
+  const scr = sign(0.8, 0.45, { w: 512, h: 288, bg: '#1d2b4a', lines: opts.monitor || [{ text: 'ATTENDANCE', size: 46, y: 70 }, { text: 'Pip: LATE?', size: 60, y: 170, color: '#ffb347' }] }, 0.9);
   at(scr, -0.6, 1.25, -0.715); g.add(scr);
   const paperMat = paintedMat({ base: '#fbf8f0', dabs: 40, seed: 48 });
   for (let i = 0; i < 5; i++) { const p = plane(0.3, 0.4, paperMat); p.rotation.x = -Math.PI / 2; p.rotation.z = rnd() - 0.5; at(p, 0.3 + rnd() * 0.6, 0.885 + i * 0.002, -0.5 + rnd() * 0.3); g.add(p); }

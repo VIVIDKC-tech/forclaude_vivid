@@ -1,0 +1,2278 @@
+{
+ "slug": "one-girl",
+ "title": "The Station That Stayed Open for One Girl",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 38.8,
+ "set": "station",
+ "extraSets": [
+  "office",
+  "rural"
+ ],
+ "words": [
+  {
+   "w": "In",
+   "t0": 0.0,
+   "t1": 0.18
+  },
+  {
+   "w": "Japan,",
+   "t0": 0.18,
+   "t1": 0.53
+  },
+  {
+   "w": "a",
+   "t0": 0.53,
+   "t1": 0.71
+  },
+  {
+   "w": "train",
+   "t0": 0.71,
+   "t1": 0.88
+  },
+  {
+   "w": "stopped",
+   "t0": 0.88,
+   "t1": 1.06
+  },
+  {
+   "w": "at",
+   "t0": 1.06,
+   "t1": 1.24
+  },
+  {
+   "w": "one",
+   "t0": 1.24,
+   "t1": 1.41
+  },
+  {
+   "w": "tiny",
+   "t0": 1.41,
+   "t1": 1.77
+  },
+  {
+   "w": "station",
+   "t0": 1.77,
+   "t1": 2.12
+  },
+  {
+   "w": "twice",
+   "t0": 2.12,
+   "t1": 2.3
+  },
+  {
+   "w": "a",
+   "t0": 2.3,
+   "t1": 2.47
+  },
+  {
+   "w": "day.",
+   "t0": 2.47,
+   "t1": 2.65
+  },
+  {
+   "w": "For",
+   "t0": 2.87,
+   "t1": 3.17
+  },
+  {
+   "w": "years.",
+   "t0": 3.17,
+   "t1": 3.41
+  },
+  {
+   "w": "For",
+   "t0": 3.75,
+   "t1": 3.88
+  },
+  {
+   "w": "one",
+   "t0": 3.88,
+   "t1": 4.01
+  },
+  {
+   "w": "passenger.",
+   "t0": 4.01,
+   "t1": 4.41,
+   "emph": true
+  },
+  {
+   "w": "Her",
+   "t0": 4.92,
+   "t1": 5.14
+  },
+  {
+   "w": "name",
+   "t0": 5.14,
+   "t1": 5.35
+  },
+  {
+   "w": "was",
+   "t0": 5.35,
+   "t1": 5.57
+  },
+  {
+   "w": "Kana,",
+   "t0": 5.57,
+   "t1": 6.0
+  },
+  {
+   "w": "and",
+   "t0": 6.52,
+   "t1": 6.75
+  },
+  {
+   "w": "she",
+   "t0": 6.75,
+   "t1": 6.97
+  },
+  {
+   "w": "was",
+   "t0": 6.97,
+   "t1": 7.2
+  },
+  {
+   "w": "a",
+   "t0": 7.2,
+   "t1": 7.43
+  },
+  {
+   "w": "high",
+   "t0": 7.63,
+   "t1": 7.88
+  },
+  {
+   "w": "school",
+   "t0": 7.88,
+   "t1": 8.1
+  },
+  {
+   "w": "student.",
+   "t0": 8.1,
+   "t1": 8.7
+  },
+  {
+   "w": "The",
+   "t0": 9.35,
+   "t1": 9.47
+  },
+  {
+   "w": "station",
+   "t0": 9.47,
+   "t1": 9.9
+  },
+  {
+   "w": "was",
+   "t0": 9.9,
+   "t1": 10.1
+  },
+  {
+   "w": "in",
+   "t0": 10.1,
+   "t1": 10.31
+  },
+  {
+   "w": "the",
+   "t0": 10.31,
+   "t1": 10.44
+  },
+  {
+   "w": "middle",
+   "t0": 10.44,
+   "t1": 10.72
+  },
+  {
+   "w": "of",
+   "t0": 10.72,
+   "t1": 11.06
+  },
+  {
+   "w": "nowhere,",
+   "t0": 11.06,
+   "t1": 11.3
+  },
+  {
+   "w": "deep",
+   "t0": 11.3,
+   "t1": 11.53
+  },
+  {
+   "w": "in",
+   "t0": 11.53,
+   "t1": 11.76
+  },
+  {
+   "w": "snowy",
+   "t0": 11.76,
+   "t1": 12.14
+  },
+  {
+   "w": "Hokkaido.",
+   "t0": 12.14,
+   "t1": 12.63
+  },
+  {
+   "w": "Almost",
+   "t0": 13.0,
+   "t1": 13.3
+  },
+  {
+   "w": "nobody",
+   "t0": 13.3,
+   "t1": 13.76
+  },
+  {
+   "w": "used",
+   "t0": 13.76,
+   "t1": 13.91
+  },
+  {
+   "w": "it,",
+   "t0": 13.91,
+   "t1": 14.06
+  },
+  {
+   "w": "so",
+   "t0": 14.4,
+   "t1": 14.56
+  },
+  {
+   "w": "the",
+   "t0": 14.56,
+   "t1": 14.72
+  },
+  {
+   "w": "rail",
+   "t0": 14.72,
+   "t1": 14.88
+  },
+  {
+   "w": "company",
+   "t0": 14.88,
+   "t1": 15.36
+  },
+  {
+   "w": "planned",
+   "t0": 15.36,
+   "t1": 15.52
+  },
+  {
+   "w": "to",
+   "t0": 15.52,
+   "t1": 15.68
+  },
+  {
+   "w": "shut",
+   "t0": 15.68,
+   "t1": 15.84
+  },
+  {
+   "w": "it",
+   "t0": 15.84,
+   "t1": 16.0
+  },
+  {
+   "w": "down.",
+   "t0": 16.0,
+   "t1": 16.16
+  },
+  {
+   "w": "But",
+   "t0": 16.71,
+   "t1": 16.89
+  },
+  {
+   "w": "they",
+   "t0": 16.89,
+   "t1": 17.08
+  },
+  {
+   "w": "found",
+   "t0": 17.08,
+   "t1": 17.26
+  },
+  {
+   "w": "out",
+   "t0": 17.26,
+   "t1": 17.44
+  },
+  {
+   "w": "one",
+   "t0": 17.44,
+   "t1": 17.63
+  },
+  {
+   "w": "girl",
+   "t0": 17.63,
+   "t1": 17.81
+  },
+  {
+   "w": "still",
+   "t0": 17.81,
+   "t1": 17.99
+  },
+  {
+   "w": "rode",
+   "t0": 17.99,
+   "t1": 18.18
+  },
+  {
+   "w": "it",
+   "t0": 18.18,
+   "t1": 18.36
+  },
+  {
+   "w": "to",
+   "t0": 18.36,
+   "t1": 18.55
+  },
+  {
+   "w": "school",
+   "t0": 18.55,
+   "t1": 18.73
+  },
+  {
+   "w": "every",
+   "t0": 18.73,
+   "t1": 19.28
+  },
+  {
+   "w": "single",
+   "t0": 19.28,
+   "t1": 19.65
+  },
+  {
+   "w": "day.",
+   "t0": 19.65,
+   "t1": 19.83
+  },
+  {
+   "w": "So",
+   "t0": 19.83,
+   "t1": 20.01
+  },
+  {
+   "w": "they",
+   "t0": 20.01,
+   "t1": 20.2
+  },
+  {
+   "w": "made",
+   "t0": 20.2,
+   "t1": 20.38
+  },
+  {
+   "w": "a",
+   "t0": 21.05,
+   "t1": 21.19
+  },
+  {
+   "w": "decision.",
+   "t0": 21.19,
+   "t1": 21.82
+  },
+  {
+   "w": "The",
+   "t0": 22.23,
+   "t1": 22.36
+  },
+  {
+   "w": "station",
+   "t0": 22.36,
+   "t1": 22.82
+  },
+  {
+   "w": "would",
+   "t0": 22.82,
+   "t1": 22.94
+  },
+  {
+   "w": "stay",
+   "t0": 22.94,
+   "t1": 23.11
+  },
+  {
+   "w": "open",
+   "t0": 23.11,
+   "t1": 23.55
+  },
+  {
+   "w": "until",
+   "t0": 23.55,
+   "t1": 23.85
+  },
+  {
+   "w": "she",
+   "t0": 23.85,
+   "t1": 23.96
+  },
+  {
+   "w": "graduated.",
+   "t0": 23.96,
+   "t1": 24.58
+  },
+  {
+   "w": "Morning",
+   "t0": 25.02,
+   "t1": 25.37
+  },
+  {
+   "w": "train",
+   "t0": 25.37,
+   "t1": 25.55
+  },
+  {
+   "w": "to",
+   "t0": 25.55,
+   "t1": 25.72
+  },
+  {
+   "w": "school.",
+   "t0": 25.72,
+   "t1": 25.9
+  },
+  {
+   "w": "Afternoon",
+   "t0": 26.09,
+   "t1": 26.61
+  },
+  {
+   "w": "train",
+   "t0": 26.61,
+   "t1": 26.83
+  },
+  {
+   "w": "home.",
+   "t0": 26.83,
+   "t1": 26.97
+  },
+  {
+   "w": "Timed",
+   "t0": 27.24,
+   "t1": 27.42
+  },
+  {
+   "w": "to",
+   "t0": 27.42,
+   "t1": 27.61
+  },
+  {
+   "w": "her",
+   "t0": 27.61,
+   "t1": 27.79
+  },
+  {
+   "w": "class",
+   "t0": 27.79,
+   "t1": 27.98
+  },
+  {
+   "w": "schedule.",
+   "t0": 27.98,
+   "t1": 28.53
+  },
+  {
+   "w": "Three",
+   "t0": 29.07,
+   "t1": 29.21
+  },
+  {
+   "w": "years",
+   "t0": 29.21,
+   "t1": 29.43
+  },
+  {
+   "w": "later,",
+   "t0": 29.43,
+   "t1": 29.8
+  },
+  {
+   "w": "she",
+   "t0": 29.99,
+   "t1": 30.16
+  },
+  {
+   "w": "graduated.",
+   "t0": 30.16,
+   "t1": 30.68,
+   "emph": true
+  },
+  {
+   "w": "And",
+   "t0": 31.06,
+   "t1": 31.23
+  },
+  {
+   "w": "the",
+   "t0": 31.23,
+   "t1": 31.41
+  },
+  {
+   "w": "station",
+   "t0": 31.41,
+   "t1": 31.76
+  },
+  {
+   "w": "closed",
+   "t0": 31.76,
+   "t1": 31.93
+  },
+  {
+   "w": "the",
+   "t0": 31.93,
+   "t1": 32.1
+  },
+  {
+   "w": "very",
+   "t0": 32.1,
+   "t1": 32.45
+  },
+  {
+   "w": "same",
+   "t0": 32.45,
+   "t1": 32.63
+  },
+  {
+   "w": "month.",
+   "t0": 32.63,
+   "t1": 32.8
+  },
+  {
+   "w": "Not",
+   "t0": 33.38,
+   "t1": 33.51
+  },
+  {
+   "w": "because",
+   "t0": 33.51,
+   "t1": 33.78
+  },
+  {
+   "w": "it",
+   "t0": 33.78,
+   "t1": 33.92
+  },
+  {
+   "w": "made",
+   "t0": 33.92,
+   "t1": 34.05
+  },
+  {
+   "w": "money.",
+   "t0": 34.05,
+   "t1": 34.32
+  },
+  {
+   "w": "Because",
+   "t0": 34.8,
+   "t1": 35.17
+  },
+  {
+   "w": "someone",
+   "t0": 35.17,
+   "t1": 35.54
+  },
+  {
+   "w": "still",
+   "t0": 35.54,
+   "t1": 35.73
+  },
+  {
+   "w": "needed",
+   "t0": 35.73,
+   "t1": 36.09
+  },
+  {
+   "w": "it.",
+   "t0": 36.09,
+   "t1": 36.28
+  },
+  {
+   "w": "That's",
+   "t0": 36.81,
+   "t1": 37.12
+  },
+  {
+   "w": "a",
+   "t0": 37.12,
+   "t1": 37.27
+  },
+  {
+   "w": "promise",
+   "t0": 37.27,
+   "t1": 37.72
+  },
+  {
+   "w": "kept.",
+   "t0": 37.72,
+   "t1": 38.05,
+   "emph": true
+  }
+ ],
+ "cast": {
+  "kana": {
+   "name": "Kana",
+   "bodyW": 0.82,
+   "bodyH": 0.92,
+   "legH": 0.95,
+   "color": "#2b3a67",
+   "hair": "bob",
+   "hairColor": "#2a1d17",
+   "extras": [
+    "scarf"
+   ]
+  },
+  "ono": {
+   "name": "Ono",
+   "bodyW": 0.9,
+   "bodyH": 1.08,
+   "color": "#2f5fd0",
+   "hair": "cap",
+   "capColor": "#1f3566",
+   "mustache": true,
+   "extras": [
+    "collar",
+    "tie",
+    "buttons"
+   ]
+  },
+  "boss": {
+   "name": "Boss",
+   "bodyW": 1.05,
+   "bodyH": 1.05,
+   "color": "#6b4a2e",
+   "hair": "side-part",
+   "hairColor": "#2a2a2a",
+   "mustache": true,
+   "extras": [
+    "collar",
+    "tie"
+   ]
+  }
+ },
+ "officeMonitor": [
+  {
+   "text": "RIDERS / DAY",
+   "size": 46,
+   "y": 70
+  },
+  {
+   "text": "~1",
+   "size": 90,
+   "y": 180,
+   "color": "#ff5a4f"
+  }
+ ],
+ "train": {
+  "x0": 0,
+  "v": 0,
+  "a": 0
+ },
+ "ruralTrain": [
+  {
+   "from": 0,
+   "mode": "arrive",
+   "at": 2.4,
+   "a": 3,
+   "xs": 0
+  },
+  {
+   "from": 2.87,
+   "mode": "park",
+   "xs": 0
+  },
+  {
+   "from": 9.35,
+   "mode": "gone"
+  },
+  {
+   "from": 16.71,
+   "mode": "park",
+   "xs": 0
+  },
+  {
+   "from": 19.83,
+   "mode": "gone"
+  },
+  {
+   "from": 25.02,
+   "mode": "arrive",
+   "at": 25.95,
+   "a": 20,
+   "xs": 0
+  },
+  {
+   "from": 26.09,
+   "mode": "depart",
+   "at": 26.35,
+   "a": 5,
+   "xs": 0
+  },
+  {
+   "from": 27.24,
+   "mode": "gone"
+  },
+  {
+   "from": 31.06,
+   "mode": "pass",
+   "at": 32.4,
+   "v": 16,
+   "xs": 0
+  },
+  {
+   "from": 33.38,
+   "mode": "gone"
+  },
+  {
+   "from": 34.8,
+   "mode": "arrive",
+   "at": 36.5,
+   "a": 6,
+   "xs": 0
+  },
+  {
+   "from": 36.81,
+   "mode": "depart",
+   "at": 37.1,
+   "a": 3,
+   "xs": 0
+  }
+ ],
+ "screens": {
+  "notice": [
+   {
+    "at": 0,
+    "spec": {
+     "lines": [
+      {
+       "text": "TRAINS PER DAY",
+       "size": 72,
+       "y": 260,
+       "weight": 600
+      },
+      {
+       "text": "2",
+       "size": 300,
+       "y": 480,
+       "color": "#2f5fd0"
+      }
+     ],
+     "title": "TIMETABLE"
+    }
+   },
+   {
+    "at": 2.87,
+    "spec": {
+     "lines": [
+      {
+       "text": "2013",
+       "size": 300,
+       "y": 440
+      }
+     ],
+     "title": "YEAR"
+    }
+   },
+   {
+    "at": 3.12,
+    "spec": {
+     "lines": [
+      {
+       "text": "2014",
+       "size": 300,
+       "y": 440
+      }
+     ],
+     "title": "YEAR"
+    }
+   },
+   {
+    "at": 3.37,
+    "spec": {
+     "lines": [
+      {
+       "text": "2015",
+       "size": 300,
+       "y": 440
+      }
+     ],
+     "title": "YEAR"
+    }
+   },
+   {
+    "at": 3.75,
+    "spec": {
+     "lines": [
+      {
+       "text": "TRAINS PER DAY",
+       "size": 72,
+       "y": 260,
+       "weight": 600
+      },
+      {
+       "text": "2",
+       "size": 300,
+       "y": 480,
+       "color": "#2f5fd0"
+      }
+     ],
+     "title": "TIMETABLE"
+    }
+   },
+   {
+    "at": 18.6,
+    "spec": {
+     "lines": [
+      {
+       "text": "MON",
+       "size": 280,
+       "y": 440
+      }
+     ],
+     "title": "EVERY DAY"
+    }
+   },
+   {
+    "at": 18.82,
+    "spec": {
+     "lines": [
+      {
+       "text": "TUE",
+       "size": 280,
+       "y": 440
+      }
+     ],
+     "title": "EVERY DAY"
+    }
+   },
+   {
+    "at": 19.04,
+    "spec": {
+     "lines": [
+      {
+       "text": "WED",
+       "size": 280,
+       "y": 440
+      }
+     ],
+     "title": "EVERY DAY"
+    }
+   },
+   {
+    "at": 19.26,
+    "spec": {
+     "lines": [
+      {
+       "text": "THU",
+       "size": 280,
+       "y": 440
+      }
+     ],
+     "title": "EVERY DAY"
+    }
+   },
+   {
+    "at": 19.48,
+    "spec": {
+     "lines": [
+      {
+       "text": "FRI",
+       "size": 280,
+       "y": 440
+      }
+     ],
+     "title": "EVERY DAY"
+    }
+   },
+   {
+    "at": 22.23,
+    "spec": {
+     "lines": [
+      {
+       "text": "THIS STATION",
+       "size": 90,
+       "y": 270
+      },
+      {
+       "text": "STAYS OPEN",
+       "size": 120,
+       "y": 400,
+       "color": "#2e9e4f"
+      },
+      {
+       "text": "until she graduates",
+       "size": 64,
+       "y": 540,
+       "weight": 600
+      }
+     ],
+     "title": "NOTICE"
+    }
+   },
+   {
+    "at": 25.02,
+    "spec": {
+     "lines": [
+      {
+       "text": "TRAINS PER DAY",
+       "size": 72,
+       "y": 260,
+       "weight": 600
+      },
+      {
+       "text": "2",
+       "size": 300,
+       "y": 480,
+       "color": "#2f5fd0"
+      }
+     ],
+     "title": "TIMETABLE"
+    }
+   },
+   {
+    "at": 27.24,
+    "spec": {
+     "lines": [
+      {
+       "text": "MORNING: to school",
+       "size": 74,
+       "y": 280
+      },
+      {
+       "text": "AFTERNOON: home",
+       "size": 74,
+       "y": 410
+      },
+      {
+       "text": "= her class times",
+       "size": 64,
+       "y": 560,
+       "color": "#2f5fd0",
+       "weight": 600
+      }
+     ],
+     "title": "TIMETABLE"
+    }
+   },
+   {
+    "at": 27.98,
+    "spec": {
+     "lines": [
+      {
+       "text": "MORNING: to school",
+       "size": 74,
+       "y": 280
+      },
+      {
+       "text": "AFTERNOON: home",
+       "size": 74,
+       "y": 410
+      },
+      {
+       "text": "= her class times",
+       "size": 64,
+       "y": 560,
+       "color": "#d9342b"
+      }
+     ],
+     "title": "TIMETABLE"
+    }
+   },
+   {
+    "at": 29.1,
+    "spec": {
+     "lines": [
+      {
+       "text": "2013",
+       "size": 300,
+       "y": 440
+      }
+     ],
+     "title": "YEAR"
+    }
+   },
+   {
+    "at": 29.32,
+    "spec": {
+     "lines": [
+      {
+       "text": "2014",
+       "size": 300,
+       "y": 440
+      }
+     ],
+     "title": "YEAR"
+    }
+   },
+   {
+    "at": 29.54,
+    "spec": {
+     "lines": [
+      {
+       "text": "2015",
+       "size": 300,
+       "y": 440
+      }
+     ],
+     "title": "YEAR"
+    }
+   },
+   {
+    "at": 29.76,
+    "spec": {
+     "lines": [
+      {
+       "text": "2016",
+       "size": 300,
+       "y": 440
+      }
+     ],
+     "title": "YEAR"
+    }
+   },
+   {
+    "at": 31.06,
+    "spec": {
+     "lines": [
+      {
+       "text": "THIS STATION",
+       "size": 90,
+       "y": 280
+      }
+     ],
+     "titleBg": "#d9342b",
+     "title": "NOTICE"
+    }
+   },
+   {
+    "at": 31.76,
+    "spec": {
+     "lines": [
+      {
+       "text": "THIS STATION",
+       "size": 90,
+       "y": 260
+      },
+      {
+       "text": "HAS CLOSED",
+       "size": 120,
+       "y": 380,
+       "color": "#d9342b"
+      },
+      {
+       "text": "MARCH 2016",
+       "size": 70,
+       "y": 490
+      },
+      {
+       "text": "thank you for riding",
+       "size": 56,
+       "y": 600,
+       "weight": 600
+      }
+     ],
+     "titleBg": "#d9342b",
+     "title": "NOTICE"
+    }
+   },
+   {
+    "at": 34.8,
+    "spec": {
+     "lines": [
+      {
+       "text": "TRAINS PER DAY",
+       "size": 72,
+       "y": 260,
+       "weight": 600
+      },
+      {
+       "text": "2",
+       "size": 300,
+       "y": 480,
+       "color": "#2f5fd0"
+      }
+     ],
+     "title": "TIMETABLE"
+    }
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "r01-tiny-station",
+   "t0": 0.0,
+   "t1": 2.87,
+   "grade": "snow-warm",
+   "light": "snow-morning",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     607.5,
+     3.4,
+     11.0
+    ],
+    "to": [
+     606.4,
+     3.0,
+     9.6
+    ],
+    "lookAt": [
+     600.0,
+     0.8,
+     -1.5
+    ],
+    "lens": 24,
+    "shake": 0.1
+   },
+   "actors": [
+    {
+     "id": "kana",
+     "pos": [
+      601.1,
+      0,
+      0.7
+     ],
+     "tint": "#f4f1ee",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smile"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r02-for-years",
+   "t0": 2.87,
+   "t1": 3.75,
+   "grade": "snow",
+   "light": "snow-day",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "snapZoom",
+    "from": [
+     599.65,
+     1.6,
+     7.0
+    ],
+    "to": [
+     599.65,
+     1.48,
+     4.5
+    ],
+    "lookAt": [
+     599.65,
+     1.45,
+     1.36
+    ],
+    "lens": 35,
+    "shake": 0.15
+   },
+   "actors": []
+  },
+  {
+   "id": "r03-one-passenger",
+   "t0": 3.75,
+   "t1": 4.92,
+   "grade": "snow-warm",
+   "light": "snow-morning",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     604.0,
+     1.3,
+     3.8
+    ],
+    "to": [
+     603.6,
+     1.3,
+     3.3
+    ],
+    "lookAt": [
+     601.0,
+     1.1,
+     0.4
+    ],
+    "lens": 28,
+    "shake": 0.12
+   },
+   "actors": [
+    {
+     "id": "kana",
+     "pos": [
+      601.0,
+      0,
+      0.6
+     ],
+     "tint": "#f4f1ee",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "at": 0.26,
+       "eyes": "happy",
+       "mouth": "smile",
+       "pop": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r04-kana",
+   "t0": 4.92,
+   "t1": 6.52,
+   "grade": "snow",
+   "light": "snow-day",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     601.15,
+     1.28,
+     3.1
+    ],
+    "to": [
+     601.1,
+     1.26,
+     2.7
+    ],
+    "lookAt": [
+     601.0,
+     1.0,
+     0.6
+    ],
+    "lens": 45,
+    "shake": 0.08
+   },
+   "actors": [
+    {
+     "id": "kana",
+     "pos": [
+      601.0,
+      0,
+      0.6
+     ],
+     "tint": "#f4f1ee",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "smile"
+      },
+      {
+       "at": 0.65,
+       "eyes": "happy",
+       "mouth": "grin-teeth",
+       "extras": [
+        "blush"
+       ],
+       "pop": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r05-student",
+   "t0": 6.52,
+   "t1": 9.35,
+   "grade": "snow",
+   "light": "snow-day",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "arc",
+    "from": [
+     602.6,
+     1.25,
+     3.3
+    ],
+    "to": [
+     601.4,
+     1.22,
+     3.1
+    ],
+    "lookAt": [
+     601.0,
+     0.98,
+     0.6
+    ],
+    "lens": 40,
+    "shake": 0.08
+   },
+   "actors": [
+    {
+     "id": "kana",
+     "pos": [
+      601.0,
+      0,
+      0.6
+     ],
+     "tint": "#f4f1ee",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "eyes": "dot",
+       "mouth": "smile"
+      },
+      {
+       "at": 1.11,
+       "pose": "show-slip",
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smile",
+       "slip": {
+        "title": "HIGH SCHOOL",
+        "big": "ID",
+        "stamp": ""
+       },
+       "pop": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r06-nowhere",
+   "t0": 9.35,
+   "t1": 13.0,
+   "grade": "snow",
+   "light": "snow-day",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "pullOut",
+    "from": [
+     601.6,
+     1.9,
+     3.0
+    ],
+    "to": [
+     608.0,
+     13.0,
+     24.0
+    ],
+    "lookAt": [
+     601.6,
+     1.95,
+     0.55
+    ],
+    "lens": 28,
+    "shake": 0.06,
+    "lookAtTo": [
+     600.0,
+     0.0,
+     -4.0
+    ]
+   },
+   "actors": [
+    {
+     "id": "kana",
+     "pos": [
+      601.0,
+      0,
+      0.9
+     ],
+     "tint": "#f4f1ee",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smile"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r07-nobody",
+   "t0": 13.0,
+   "t1": 14.4,
+   "grade": "snow",
+   "light": "snow-day",
+   "transitionIn": "flash",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     603.6,
+     0.6,
+     3.8
+    ],
+    "to": [
+     603.2,
+     0.65,
+     3.2
+    ],
+    "lookAt": [
+     599.0,
+     1.0,
+     0.0
+    ],
+    "lens": 24,
+    "shake": 0.1
+   },
+   "actors": []
+  },
+  {
+   "id": "r08-shut-down",
+   "t0": 14.4,
+   "t1": 16.71,
+   "grade": "office",
+   "light": "office",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     200.5,
+     1.35,
+     3.6
+    ],
+    "to": [
+     200.55,
+     1.33,
+     3.1
+    ],
+    "lookAt": [
+     200.6,
+     1.05,
+     0.5
+    ],
+    "lens": 32,
+    "shake": 0.1
+   },
+   "actors": [
+    {
+     "id": "boss",
+     "pos": [
+      200.6,
+      0,
+      0.5
+     ],
+     "tint": "#f4f1ee",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "hand-on-hip",
+       "eyes": "squint",
+       "brows": "angry",
+       "mouth": "frown"
+      },
+      {
+       "at": 1.28,
+       "pose": "show-slip",
+       "eyes": "squint",
+       "brows": "angry",
+       "mouth": "line",
+       "slip": {
+        "title": "STATION PLAN",
+        "big": "CLOSE",
+        "stamp": "OK"
+       },
+       "pop": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r09-one-girl",
+   "t0": 16.71,
+   "t1": 18.55,
+   "grade": "snow-warm",
+   "light": "snow-morning",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     602.2,
+     1.3,
+     4.6
+    ],
+    "to": [
+     602.1,
+     1.3,
+     4.1
+    ],
+    "lookAt": [
+     601.85,
+     1.1,
+     0.4
+    ],
+    "lens": 30,
+    "shake": 0.12
+   },
+   "actors": [
+    {
+     "id": "ono",
+     "pos": [
+      602.7,
+      0,
+      0.6
+     ],
+     "tint": "#f4f1ee",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "at": 0.92,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o",
+       "pop": true
+      }
+     ]
+    },
+    {
+     "id": "kana",
+     "pos": [
+      600.8,
+      0,
+      0.3
+     ],
+     "tint": "#f4f1ee",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "hold-phone",
+       "eyes": "dot",
+       "mouth": "smile"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r10-every-day",
+   "t0": 18.55,
+   "t1": 19.83,
+   "grade": "snow",
+   "light": "snow-day",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "snapZoom",
+    "from": [
+     599.65,
+     1.6,
+     7.0
+    ],
+    "to": [
+     599.65,
+     1.48,
+     4.5
+    ],
+    "lookAt": [
+     599.65,
+     1.45,
+     1.36
+    ],
+    "lens": 35,
+    "shake": 0.15
+   },
+   "actors": []
+  },
+  {
+   "id": "r11-decision",
+   "t0": 19.83,
+   "t1": 22.23,
+   "grade": "office",
+   "light": "office",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     201.5,
+     1.35,
+     3.4
+    ],
+    "to": [
+     201.3,
+     1.33,
+     3.0
+    ],
+    "lookAt": [
+     200.6,
+     1.05,
+     0.5
+    ],
+    "lens": 35,
+    "shake": 0.1
+   },
+   "actors": [
+    {
+     "id": "boss",
+     "pos": [
+      200.6,
+      0,
+      0.5
+     ],
+     "tint": "#f4f1ee",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "hand-on-hip",
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "line"
+      },
+      {
+       "at": 1.36,
+       "pose": "show-slip",
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smile",
+       "slip": {
+        "title": "STATION PLAN",
+        "big": "OPEN",
+        "stamp": "OK",
+        "stampColor": "#2e9e4f"
+       },
+       "pop": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r12-stay-open",
+   "t0": 22.23,
+   "t1": 25.02,
+   "grade": "snow",
+   "light": "snow-day",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     600.1,
+     1.4,
+     5.6
+    ],
+    "to": [
+     600.2,
+     1.38,
+     4.8
+    ],
+    "lookAt": [
+     600.25,
+     1.25,
+     1.36
+    ],
+    "lens": 30,
+    "shake": 0.08
+   },
+   "actors": [
+    {
+     "id": "kana",
+     "pos": [
+      600.95,
+      0,
+      1.9
+     ],
+     "tint": "#f4f1ee",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o"
+      },
+      {
+       "at": 1.73,
+       "pose": "cheer",
+       "eyes": "happy",
+       "mouth": "grin-teeth",
+       "pop": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r13-morning",
+   "t0": 25.02,
+   "t1": 26.09,
+   "grade": "snow-warm",
+   "light": "snow-morning",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     604.6,
+     1.2,
+     2.5
+    ],
+    "to": [
+     604.3,
+     1.2,
+     2.2
+    ],
+    "lookAt": [
+     598.0,
+     1.2,
+     -1.8
+    ],
+    "lens": 28,
+    "shake": 0.1
+   },
+   "actors": [
+    {
+     "id": "kana",
+     "pos": [
+      601.6,
+      0,
+      -0.3
+     ],
+     "tint": "#f4f1ee",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "point",
+       "eyes": "happy",
+       "mouth": "smile"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r14-afternoon",
+   "t0": 26.09,
+   "t1": 27.24,
+   "grade": "snow-warm",
+   "light": "snow-evening",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     603.6,
+     2.1,
+     4.6
+    ],
+    "to": [
+     603.3,
+     2.0,
+     4.1
+    ],
+    "lookAt": [
+     600.8,
+     1.0,
+     -0.8
+    ],
+    "lens": 28,
+    "shake": 0.1
+   },
+   "actors": [
+    {
+     "id": "kana",
+     "pos": [
+      601.6,
+      0,
+      0.2
+     ],
+     "tint": "#f4f1ee",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "point",
+       "eyes": "happy",
+       "mouth": "smile"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r15-schedule",
+   "t0": 27.24,
+   "t1": 29.07,
+   "grade": "snow",
+   "light": "snow-day",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "snapZoom",
+    "from": [
+     599.65,
+     1.6,
+     7.0
+    ],
+    "to": [
+     599.65,
+     1.48,
+     4.5
+    ],
+    "lookAt": [
+     599.65,
+     1.45,
+     1.36
+    ],
+    "lens": 35,
+    "shake": 0.15
+   },
+   "actors": []
+  },
+  {
+   "id": "r16-three-years",
+   "t0": 29.07,
+   "t1": 29.99,
+   "grade": "snow",
+   "light": "snow-day",
+   "transitionIn": "flash",
+   "camera": {
+    "move": "snapZoom",
+    "from": [
+     599.65,
+     1.6,
+     7.0
+    ],
+    "to": [
+     599.65,
+     1.48,
+     4.5
+    ],
+    "lookAt": [
+     599.65,
+     1.45,
+     1.36
+    ],
+    "lens": 35,
+    "shake": 0.15
+   },
+   "actors": []
+  },
+  {
+   "id": "r17-graduated",
+   "t0": 29.99,
+   "t1": 31.06,
+   "grade": "snow",
+   "light": "snow-day",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     601.15,
+     1.3,
+     3.1
+    ],
+    "to": [
+     601.1,
+     1.28,
+     2.75
+    ],
+    "lookAt": [
+     601.0,
+     1.02,
+     0.6
+    ],
+    "lens": 40,
+    "shake": 0.08
+   },
+   "actors": [
+    {
+     "id": "kana",
+     "pos": [
+      601.0,
+      0,
+      0.6
+     ],
+     "tint": "#f4f1ee",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "show-slip",
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smile",
+       "slip": {
+        "title": "DIPLOMA",
+        "big": "2016",
+        "stamp": ""
+       }
+      },
+      {
+       "at": 0.17,
+       "mouth": "grin-teeth",
+       "extras": [
+        "blush"
+       ],
+       "pop": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r18-closed",
+   "t0": 31.06,
+   "t1": 33.38,
+   "grade": "snow-warm",
+   "light": "snow-evening",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     601.2,
+     1.5,
+     4.9
+    ],
+    "to": [
+     600.9,
+     1.45,
+     4.2
+    ],
+    "lookAt": [
+     599.7,
+     1.35,
+     1.0
+    ],
+    "lens": 30,
+    "shake": 0.08
+   },
+   "actors": []
+  },
+  {
+   "id": "r19-money",
+   "t0": 33.38,
+   "t1": 34.8,
+   "grade": "office",
+   "light": "office",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     200.5,
+     1.35,
+     3.6
+    ],
+    "to": [
+     200.55,
+     1.33,
+     3.15
+    ],
+    "lookAt": [
+     200.6,
+     1.05,
+     0.5
+    ],
+    "lens": 32,
+    "shake": 0.1
+   },
+   "actors": [
+    {
+     "id": "boss",
+     "pos": [
+      200.6,
+      0,
+      0.5
+     ],
+     "tint": "#f4f1ee",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "shrug",
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "line"
+      },
+      {
+       "at": 0.67,
+       "pose": "show-slip",
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk",
+       "slip": {
+        "title": "PROFIT",
+        "big": "\u00a50",
+        "color": "#d9342b",
+        "stamp": ""
+       },
+       "pop": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r20-needed",
+   "t0": 34.8,
+   "t1": 36.81,
+   "grade": "snow-warm",
+   "light": "snow-morning",
+   "transitionIn": "flash",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     603.0,
+     1.1,
+     4.6
+    ],
+    "to": [
+     602.4,
+     1.15,
+     3.7
+    ],
+    "lookAt": [
+     600.8,
+     1.25,
+     -0.4
+    ],
+    "lens": 30,
+    "shake": 0.06
+   },
+   "actors": [
+    {
+     "id": "kana",
+     "pos": [
+      601.1,
+      0,
+      0.5
+     ],
+     "tint": "#f4f1ee",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "eyes": "happy",
+       "brows": "flat",
+       "mouth": "smile",
+       "extras": [
+        "blush"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r21-promise",
+   "t0": 36.81,
+   "t1": 38.8,
+   "grade": "snow-warm",
+   "light": "snow-evening",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     601.6,
+     1.25,
+     3.8
+    ],
+    "to": [
+     601.8,
+     1.28,
+     3.2
+    ],
+    "lookAt": [
+     602.0,
+     1.05,
+     0.3
+    ],
+    "lens": 35,
+    "shake": 0.06
+   },
+   "actors": [
+    {
+     "id": "ono",
+     "pos": [
+      602.0,
+      0,
+      0.3
+     ],
+     "tint": "#f4f1ee",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smile"
+      },
+      {
+       "at": 0.46,
+       "pose": "bow",
+       "eyes": "sleep",
+       "brows": "flat",
+       "mouth": "smile",
+       "pop": true
+      }
+     ]
+    }
+   ],
+   "iris": {
+    "t0": 37.95,
+    "t1": 38.45,
+    "target": "ono",
+    "targetY": 0.9
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0.0,
+   "type": "rumble",
+   "dur": 2.8
+  },
+  {
+   "at": 2.3,
+   "type": "chime"
+  },
+  {
+   "at": 2.85,
+   "type": "whoosh"
+  },
+  {
+   "at": 2.87,
+   "type": "pop"
+  },
+  {
+   "at": 3.12,
+   "type": "pop"
+  },
+  {
+   "at": 3.37,
+   "type": "pop"
+  },
+  {
+   "at": 4.01,
+   "type": "pop"
+  },
+  {
+   "at": 5.57,
+   "type": "pop"
+  },
+  {
+   "at": 7.63,
+   "type": "pop"
+  },
+  {
+   "at": 9.33,
+   "type": "whoosh"
+  },
+  {
+   "at": 12.98,
+   "type": "whooshDown"
+  },
+  {
+   "at": 15.68,
+   "type": "stamp"
+  },
+  {
+   "at": 17.63,
+   "type": "pop"
+  },
+  {
+   "at": 18.6,
+   "type": "pop"
+  },
+  {
+   "at": 18.82,
+   "type": "pop"
+  },
+  {
+   "at": 19.04,
+   "type": "pop"
+  },
+  {
+   "at": 19.26,
+   "type": "pop"
+  },
+  {
+   "at": 19.48,
+   "type": "pop"
+  },
+  {
+   "at": 21.19,
+   "type": "stamp"
+  },
+  {
+   "at": 23.96,
+   "type": "pop"
+  },
+  {
+   "at": 25.0,
+   "type": "rumble",
+   "dur": 2.2
+  },
+  {
+   "at": 27.22,
+   "type": "whoosh"
+  },
+  {
+   "at": 29.1,
+   "type": "pop"
+  },
+  {
+   "at": 29.32,
+   "type": "pop"
+  },
+  {
+   "at": 29.54,
+   "type": "pop"
+  },
+  {
+   "at": 29.76,
+   "type": "pop"
+  },
+  {
+   "at": 30.16,
+   "type": "chime"
+  },
+  {
+   "at": 31.0,
+   "type": "rumble",
+   "dur": 2.4
+  },
+  {
+   "at": 31.76,
+   "type": "thud"
+  },
+  {
+   "at": 34.05,
+   "type": "pop"
+  },
+  {
+   "at": 34.78,
+   "type": "whoosh"
+  },
+  {
+   "at": 35.6,
+   "type": "rumble",
+   "dur": 2.6
+  },
+  {
+   "at": 37.27,
+   "type": "thud"
+  },
+  {
+   "at": 37.95,
+   "type": "whooshDown"
+  },
+  {
+   "at": 38.45,
+   "type": "stamp"
+  }
+ ],
+ "vo": "vo.wav",
+ "musicSwellAt": 34.8,
+ "musicEndAt": 38.45
+}

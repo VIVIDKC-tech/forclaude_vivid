@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { buildStation } from './sets/station.js';
 import { buildOffice, buildCab } from './sets/extra.js';
+import { buildRural } from './sets/rural.js';
 import { makeCast } from './character.js';
 import { makePost, GRADES } from './post.js';
 import { Overlay } from './overlay.js';
@@ -56,14 +57,18 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
 
   const set = SETS[film.set](scene);
   const extra = {};
-  if ((film.extraSets || []).includes('office')) extra.office = buildOffice(scene, 200);
+  if ((film.extraSets || []).includes('office')) extra.office = buildOffice(scene, 200, { monitor: film.officeMonitor });
   if ((film.extraSets || []).includes('cab')) extra.cab = buildCab(scene, 400);
+  if ((film.extraSets || []).includes('rural')) { extra.rural = buildRural(scene, 600); Object.assign(set.skies, extra.rural.skies); }
 
   // Lighting presets: sun follows the active set (shadow camera re-centred per shot).
   const LIGHTS = {
     'morning-platform': { origin: [0, 0, 0], sun: '#ffe9c4', sunI: 2.6, dir: [9, 11, 5], sky: 'morning', hemi: ['#cfe0ff', '#6a5040', 0.85], under: 2.5, exposure: 0.95, fog: '#e9dcc8' },
     'evening-platform': { origin: [0, 0, 0], sun: '#ffa060', sunI: 2.4, dir: [-12, 5, 6], sky: 'evening', hemi: ['#b9a0d8', '#5a3a40', 0.7], under: 4, exposure: 0.95, fog: '#d9a088' },
     'office': { origin: [200, 0, 0], sun: '#fff1dc', sunI: 1.6, dir: [3, 6, 8], sky: 'day', hemi: ['#e8eefc', '#7a5a40', 0.9], under: 0, exposure: 1.0, fog: '#e9dcc8' },
+    'snow-day': { origin: [600, 0, 0], sun: '#f2f5ff', sunI: 1.5, dir: [6, 12, 8], sky: 'snow-day', hemi: ['#dfe8f5', '#9aa8b8', 1.3], under: 0, exposure: 0.92, fog: '#dfe6ee', fogNear: 14, fogFar: 70, lamp: 0 },
+    'snow-morning': { origin: [600, 0, 0], sun: '#ffd9b0', sunI: 1.8, dir: [-10, 5, 8], sky: 'snow-morning', hemi: ['#a9bfdc', '#6a7a9a', 1.0], under: 0, exposure: 0.95, fog: '#c9d3e6', fogNear: 14, fogFar: 70, lamp: 6 },
+    'snow-evening': { origin: [600, 0, 0], sun: '#ff9a60', sunI: 1.8, dir: [12, 4, 6], sky: 'snow-evening', hemi: ['#8a7ab8', '#4a4060', 0.85], under: 0, exposure: 0.95, fog: '#c8a0a8', fogNear: 14, fogFar: 70, lamp: 10 },
     'cab-day': { origin: [400, 0, -4], sun: '#fff1dc', sunI: 3.0, dir: [6, 10, -4], sky: 'day', hemi: ['#cfe0ff', '#5a6a40', 1.0], under: 0, exposure: 0.95, fog: '#cfe0f0' },
   };
   const cast = makeCast(film.cast);
@@ -117,7 +122,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     let popAt = null, talk = null;
     for (const k of actor.keys) {
       if (k.at > local) break;
-      for (const f of ['pose', 'eyes', 'brows', 'mouth', 'extras']) if (k[f] !== undefined) st[f] = k[f];
+      for (const f of ['pose', 'eyes', 'brows', 'mouth', 'extras', 'slip']) if (k[f] !== undefined) st[f] = k[f];
       if (k.pop) popAt = k.at;
       if (k.talk) talk = k.talk;
     }
@@ -163,7 +168,8 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     underFill.intensity = L.under;
     renderer.toneMappingExposure = L.exposure;
     scene.background = set.skies ? set.skies[L.sky] : scene.background;
-    scene.fog.color.set(L.fog);
+    scene.fog.color.set(L.fog); scene.fog.near = L.fogNear ?? 22; scene.fog.far = L.fogFar ?? 60;
+    if (extra.rural) { extra.rural.lamp.intensity = L.lamp ?? 0; extra.rural.update(t); }
     const lightSide = clamp(sunDir.dot(camRight) * 1.6, -1, 1);
 
     // Train(s): each entry {from, depart}; the latest one whose 'from' has passed drives the train.
@@ -172,6 +178,19 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     for (const e of film.trains || [{ from: 0, depart: 0 }]) if (t >= e.from) dep = e.depart;
     const tt = Math.max(0, t - dep);
     set.train.position.x = tr.x0 + tr.v * tt + 0.5 * tr.a * tt * tt;
+
+    // Rural train: latest entry whose 'from' has passed: {from, mode: park|arrive|depart|pass|gone, at, xs}
+    if (extra.rural && film.ruralTrain) {
+      let e = film.ruralTrain[0];
+      for (const k of film.ruralTrain) if (t >= k.from) e = k;
+      const xs = e.xs ?? 0, a = e.a ?? 1.4;
+      let x = xs;
+      if (e.mode === 'arrive') x = xs - 0.5 * a * Math.max(0, e.at - t) ** 2;
+      else if (e.mode === 'depart') x = xs + 0.5 * a * Math.max(0, t - e.at) ** 2;
+      else if (e.mode === 'pass') x = xs + (e.v ?? 14) * (t - e.at);
+      else if (e.mode === 'gone') x = 400;
+      extra.rural.train.position.x = x;
+    }
 
     // Screens: time-keyed specs (absolute time). Legacy films fall back to the demo behaviour.
     let alarmOn = false;
@@ -192,6 +211,8 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
         alarmOn = !!bk.alarm;
         set.drawBoard(sp);
       }
+      const nk = pick(film.screens.notice);
+      if (nk && extra.rural) extra.rural.drawNotice(nk.spec);
       const pk = pick(film.screens.phone);
       if (pk) { const sp = { ...pk.spec }; if (pk.pinsFrom != null) sp.pins = +clamp((t - pk.pinsFrom) / (pk.pinsDur || 1.5), 0, 1).toFixed(2); set.drawPhone(sp); }
     }
