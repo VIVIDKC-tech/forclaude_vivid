@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>avatar</title>
+<style>
+@font-face { font-family: 'Poppins'; src: url('assets/fonts/Poppins-ExtraBold.ttf') format('truetype'); font-weight: 600 900; }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+</head><body>
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { Character } from './engine/character.js';
+import { makePost } from './engine/post.js';
+import { paintedMat } from './engine/painted.js';
+
+const q = new URLSearchParams(location.search);
+const S = +(q.get('size') || 2048);
+const V = q.get('v') || 'ono';
+await document.fonts.load('800 40px Poppins');
+
+// Variants: who, pose, face, colours
+const VARIANTS = {
+  ono: { spec: { bodyW: 0.9, bodyH: 1.08, color: '#2f5fd0', hair: 'cap', capColor: '#1f3566', mustache: true, extras: ['collar', 'tie', 'buttons'] },
+         st: { pose: 'point-up', eyes: 'smug', brows: 'oneup', mouth: 'smirk' }, bg: ['#ffd84a', '#f28a2e'], ring: '#ffffff', key: '#fff1dc' },
+  pip: { spec: { bodyW: 1.0, bodyH: 0.9, color: '#f5c518', hair: 'tuft', hairColor: '#6b4126', extras: ['collar'] },
+         st: { pose: 'shrug', eyes: 'smug', brows: 'oneup', mouth: 'smirk' }, bg: ['#5ee0d0', '#1f8f9a'], ring: '#ffd84a', key: '#ffffff' },
+  kana: { spec: { bodyW: 0.82, bodyH: 0.92, legH: 0.95, color: '#2b3a67', hair: 'bob', hairColor: '#2a1d17', extras: ['scarf'] },
+          st: { pose: 'point', eyes: 'happy', brows: 'raised', mouth: 'grin-teeth', extras: ['blush'] }, bg: ['#ff9ab8', '#c84a7a'], ring: '#ffffff', key: '#fff4ec' },
+};
+const v = VARIANTS[V];
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(S, S, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(21, 1, 0.1, 50);
+camera.position.set(0.18, 1.2, 3.4); camera.lookAt(0.05, 1.12, 0);
+
+// Painted backdrop with a radial glow, receives the character's shadow
+const bc = document.createElement('canvas'); bc.width = bc.height = 1024;
+{ const c = bc.getContext('2d'); const g = c.createRadialGradient(560, 430, 40, 512, 512, 700); g.addColorStop(0, v.bg[0]); g.addColorStop(1, v.bg[1]); c.fillStyle = g; c.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 1400; i++) { c.globalAlpha = 0.05; c.fillStyle = Math.random() > 0.5 ? '#ffffff' : '#000000'; c.beginPath(); c.ellipse(Math.random() * 1024, Math.random() * 1024, 10 + Math.random() * 40, 4 + Math.random() * 12, Math.random() * 3, 0, 7); c.fill(); } }
+const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace;
+const back = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshStandardMaterial({ map: bt, roughness: 0.9, emissive: 0xffffff, emissiveMap: bt, emissiveIntensity: 0.3 }));
+back.position.set(0, 1.2, -0.7); back.receiveShadow = true; scene.add(back);
+
+// Halo ring behind the head (catches bloom), with an ink outline ring
+const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.035, 24, 128), new THREE.MeshStandardMaterial({ color: v.ring, emissive: v.ring, emissiveIntensity: 0.9, roughness: 0.4 }));
+ring.position.set(0.02, 1.27, -0.35); ring.castShadow = true; scene.add(ring);
+const ringInk = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.05, 24, 128), new THREE.MeshBasicMaterial({ color: '#231a17' }));
+ringInk.position.set(0.02, 1.27, -0.37); scene.add(ringInk);
+
+// Floating painted confetti chips for depth
+const chipMat = (c) => paintedMat({ base: c, dabs: 30, seed: Math.floor(Math.random() * 99) }, { roughness: 0.5 });
+const chips = ['#ffffff', v.ring, '#231a17', '#ffffff'];
+for (let i = 0; i < 14; i++) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.015), chipMat(chips[i % 4]));
+  const a = (i / 14) * Math.PI * 2;
+  m.position.set(Math.cos(a) * (0.7 + (i % 3) * 0.12), 1.22 + Math.sin(a) * (0.62 + (i % 2) * 0.1), -0.45 + (i % 3) * 0.05);
+  m.rotation.set(i, i * 2, i * 3); m.castShadow = true; scene.add(m);
+}
+
+// Lights: soft key from upper right casts a drop shadow on the backdrop
+scene.add(new THREE.HemisphereLight('#ffffff', '#806050', 0.9));
+const key = new THREE.DirectionalLight(v.key, 2.2); key.position.set(2.5, 3.5, 4); key.target.position.set(0, 1.1, -0.7);
+key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 6;
+Object.assign(key.shadow.camera, { left: -2, right: 2, top: 2.5, bottom: -0.5, near: 0.5, far: 12 }); key.shadow.bias = -0.0005;
+scene.add(key, key.target);
+
+// Character at 4x canvas resolution for a crisp 2048 render
+const ch = new Character(V, v.spec);
+const K = 4, draw0 = ch.draw.bind(ch);
+ch.canvas.width *= K; ch.canvas.height *= K;
+ch.draw = (st) => { ch.ctx.setTransform(K, 0, 0, K, 0, 0); draw0(st); };
+ch.tex.anisotropy = 16; ch.tex.generateMipmaps = true; ch.tex.minFilter = THREE.LinearMipmapLinearFilter;
+ch.group.position.set(0, 0, 0); scene.add(ch.group);
+ch.face(camera, '#ffffff');
+ch.draw({ ...v.st, squash: 1, lightSide: 0.6, rim: v.ring });
+
+const post = makePost(renderer, scene, camera, S, S);
+const u = post.grade.uniforms;
+u.uLift.value.set(0.0, 0.0, 0.01); u.uGain.value.set(1.02, 1.0, 0.98); u.uSat.value = 1.22;
+u.uShadowTint.value.set(0, 0.0, 0.02); u.uHighTint.value.set(0.02, 0.01, 0); u.uVignette.value = 0.18; u.uSeed.value = 3;
+post.bloom.strength = 0.14;
+post.composer.render();
+window.done = true;
+</script></body></html>
