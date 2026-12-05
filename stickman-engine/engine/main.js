@@ -14,7 +14,7 @@ function lensToFov(mm) {
 }
 const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 
-export async function boot({ filmUrl, glCanvas, overlayCanvas }) {
+export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }) {
   const film = await (await fetch(filmUrl)).json();
   const { width: W, height: H, fps } = film;
   await document.fonts.load('800 74px Poppins');
@@ -199,7 +199,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas }) {
       fx.iris = { x, y, r: lerp(r0, 0, easeInOutSine(k) ** 1.2) };
       if (k >= 1) fx.iris.r = 0;
     }
-    overlay.draw(t, film, fx);
+    overlay.draw(t, captions ? film : { ...film, words: [] }, fx);
     return { t, shot: shot.id };
   }
 

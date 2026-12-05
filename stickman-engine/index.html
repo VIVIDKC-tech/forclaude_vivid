@@ -30,7 +30,7 @@
   const slug = q.get('film') || 'train-sorry';
   const exportMode = q.has('export');
   if (!exportMode) document.body.classList.add('preview');
-  const eng = await boot({ filmUrl: `films/${slug}/film.json`, glCanvas: document.getElementById('gl'), overlayCanvas: document.getElementById('ov') });
+  const eng = await boot({ filmUrl: `films/${slug}/film.json`, glCanvas: document.getElementById('gl'), overlayCanvas: document.getElementById('ov'), captions: !q.has('nocaps') });
   window.renderFrame = (i) => eng.renderFrame(i);
   window.totalFrames = eng.totalFrames;
   window.engineReady = true;

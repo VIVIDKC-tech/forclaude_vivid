@@ -11,6 +11,7 @@ const root = path.dirname(new URL(import.meta.url).pathname);
 const slug = process.argv[2] || 'train-sorry';
 const stillsArg = process.argv.indexOf('--stills');
 const stills = stillsArg > 0 ? process.argv[stillsArg + 1].split(',').map(Number) : null;
+const nocaps = process.argv.includes('--nocaps');
 const outDir = path.join(root, 'out', slug);
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -28,7 +29,7 @@ const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--ena
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.type(), m.text()); });
 page.on('pageerror', (e) => console.log('[pageerror]', e.message));
-await page.goto(`http://127.0.0.1:${port}/index.html?film=${slug}&export=1`);
+await page.goto(`http://127.0.0.1:${port}/index.html?film=${slug}&export=1${nocaps ? '&nocaps=1' : ''}`);
 await page.waitForFunction('window.engineReady === true', null, { timeout: 120000 });
 const total = await page.evaluate('window.totalFrames');
 const stage = await page.$('#stage');
@@ -41,7 +42,7 @@ if (stills) {
   }
 } else {
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'png', '-i', '-',
-    '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'medium', '-r', '30', path.join(outDir, 'silent.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'medium', '-r', '30', path.join(outDir, nocaps ? 'silent_nocaps.mp4' : 'silent.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
   const t0 = performance.now();
   for (let i = 0; i < total; i++) {
     await page.evaluate((f) => window.renderFrame(f), i);
