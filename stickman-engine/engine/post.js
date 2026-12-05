@@ -60,4 +60,10 @@ export const GRADES = {
   'snow': { lift: [0.02, 0.025, 0.04], gain: [0.98, 1.0, 1.03], sat: 1.02, shadowTint: [0, 0.01, 0.045], highTint: [0.0, 0.01, 0.02], vignette: 0.26, bloom: 0.28 },
   'snow-warm': { lift: [0.02, 0.015, 0.04], gain: [1.03, 0.99, 0.96], sat: 1.1, shadowTint: [0.01, 0.0, 0.05], highTint: [0.04, 0.02, 0], vignette: 0.32, bloom: 0.36 },
   'board-alarm': { lift: [0.01, 0.0, 0.02], gain: [1.02, 0.98, 0.97], sat: 1.1, shadowTint: [0.01, 0, 0.03], highTint: [0.03, 0.0, 0], vignette: 0.36, bloom: 0.35 },
+  'sub': { lift: [0.01, 0.01, 0.02], gain: [1.03, 1.0, 0.95], sat: 1.12, shadowTint: [0.0, 0.01, 0.04], highTint: [0.04, 0.02, 0], vignette: 0.36, bloom: 0.3 },
+  'sub-red': { lift: [0.02, 0.0, 0.0], gain: [1.05, 0.96, 0.95], sat: 1.15, shadowTint: [0.03, 0, 0.02], highTint: [0.04, 0.0, 0], vignette: 0.42, bloom: 0.4 },
+  'sub-gas': { lift: [0.0, 0.02, 0.0], gain: [0.98, 1.04, 0.95], sat: 1.12, shadowTint: [0, 0.03, 0.02], highTint: [0.02, 0.04, 0], vignette: 0.42, bloom: 0.38 },
+  'ocean': { lift: [0.0, 0.015, 0.04], gain: [0.95, 1.0, 1.05], sat: 1.12, shadowTint: [0, 0.01, 0.05], highTint: [0.0, 0.02, 0.03], vignette: 0.38, bloom: 0.35 },
+  'surface': { lift: [0.01, 0.015, 0.03], gain: [1.0, 1.0, 1.02], sat: 1.05, shadowTint: [0, 0.01, 0.04], highTint: [0.02, 0.02, 0.01], vignette: 0.3, bloom: 0.28 },
+  'dusk': { lift: [0.02, 0.0, 0.03], gain: [1.05, 0.97, 0.92], sat: 1.15, shadowTint: [0.02, 0, 0.05], highTint: [0.06, 0.02, 0], vignette: 0.38, bloom: 0.38 },
 };

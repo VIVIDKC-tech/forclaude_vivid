@@ -58,7 +58,7 @@ async function renderRange(a, b, file, tag) {
 if (stills) {
   const { browser, page, stage } = await openPage();
   for (const f of stills) {
-    await page.evaluate((i) => window.renderFrame(i), f);
+    await page.evaluate((i) => { try { window.renderFrame(i); } catch (e) { throw new Error(e.stack); } }, f);
     await stage.screenshot({ path: path.join(outDir, `still_${String(f).padStart(4, '0')}.png`) });
     console.log('still', f);
   }

@@ -12,6 +12,9 @@ export class Overlay {
     const { ctx, c } = this;
     const W = c.width, H = c.height;
     ctx.clearRect(0, 0, W, H);
+    // Composited layers (motion-blur accumulation, dissolve-out of the previous shot)
+    for (const u of fx.under || []) { ctx.globalAlpha = u.alpha; ctx.drawImage(u.img, 0, 0, W, H); }
+    ctx.globalAlpha = 1;
 
     // Flash frames (cut accents)
     if (fx.flash > 0) {

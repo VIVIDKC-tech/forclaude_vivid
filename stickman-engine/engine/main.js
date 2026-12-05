@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { buildStation } from './sets/station.js';
 import { buildOffice, buildCab } from './sets/extra.js';
 import { buildRural } from './sets/rural.js';
+import { buildSub } from './sets/sub.js';
 import { makeCast } from './character.js';
 import { makePost, GRADES } from './post.js';
 import { Overlay } from './overlay.js';
@@ -59,6 +60,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
   const extra = {};
   if ((film.extraSets || []).includes('office')) extra.office = buildOffice(scene, 200, { monitor: film.officeMonitor });
   if ((film.extraSets || []).includes('cab')) extra.cab = buildCab(scene, 400);
+  if ((film.extraSets || []).includes('sub')) { extra.sub = buildSub(scene, 800); Object.assign(set.skies, extra.sub.skies); }
   if ((film.extraSets || []).includes('rural')) { extra.rural = buildRural(scene, 600); Object.assign(set.skies, extra.rural.skies); }
 
   // Lighting presets: sun follows the active set (shadow camera re-centred per shot).
@@ -69,6 +71,13 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     'snow-day': { origin: [600, 0, 0], sun: '#f2f5ff', sunI: 1.5, dir: [6, 12, 8], sky: 'snow-day', hemi: ['#dfe8f5', '#9aa8b8', 1.3], under: 0, exposure: 0.92, fog: '#dfe6ee', fogNear: 14, fogFar: 70, lamp: 0 },
     'snow-morning': { origin: [600, 0, 0], sun: '#ffd9b0', sunI: 1.8, dir: [-10, 5, 8], sky: 'snow-morning', hemi: ['#a9bfdc', '#6a7a9a', 1.0], under: 0, exposure: 0.95, fog: '#c9d3e6', fogNear: 14, fogFar: 70, lamp: 6 },
     'snow-evening': { origin: [600, 0, 0], sun: '#ff9a60', sunI: 1.8, dir: [12, 4, 6], sky: 'snow-evening', hemi: ['#8a7ab8', '#4a4060', 0.85], under: 0, exposure: 0.95, fog: '#c8a0a8', fogNear: 14, fogFar: 70, lamp: 10 },
+    'sub-in': { origin: [808, 0, 0], sun: '#9ab8d8', sunI: 0.0, dir: [0, 10, 2], sky: 'deep', hemi: ['#ffe2b8', '#3a3a48', 0.9], under: 0, exposure: 1.0, fog: '#1a2230', fogNear: 30, fogFar: 90, sub: 'warm' },
+    'sub-red': { origin: [808, 0, 0], sun: '#ff3030', sunI: 0.0, dir: [0, 10, 2], sky: 'deep', hemi: ['#ff6a50', '#300808', 0.55], under: 0, exposure: 1.05, fog: '#200606', fogNear: 30, fogFar: 90, sub: 'red', flicker: true },
+    'sub-gas': { origin: [808, 0, 0], sun: '#80ff60', sunI: 0.0, dir: [0, 10, 2], sky: 'deep', hemi: ['#9cff7a', '#102008', 0.6], under: 0, exposure: 1.05, fog: '#1c3a14', fogNear: 3, fogFar: 22, sub: 'gas' },
+    'ocean': { origin: [800, 0, 0], sun: '#9fd8ff', sunI: 2.2, dir: [2, 14, 3], sky: 'deep', hemi: ['#5fb4e8', '#06121e', 1.0], under: 0, exposure: 1.0, fog: '#0b3550', fogNear: 4, fogFar: 46, sub: 'ocean' },
+    'pipe': { origin: [800, 0, 0], sun: '#ffffff', sunI: 0.0, dir: [0, 10, 0], sky: 'black', hemi: ['#9fb0c0', '#101010', 0.5], under: 0, exposure: 1.0, fog: '#05070a', fogNear: 3, fogFar: 26, sub: 'pipe' },
+    'surface': { origin: [1100, 0, 0], sun: '#fff1dc', sunI: 2.4, dir: [8, 12, 6], sky: 'storm', hemi: ['#c8d4e0', '#304050', 1.0], under: 0, exposure: 0.95, fog: '#9aa8b8', fogNear: 30, fogFar: 160, sub: 'surface' },
+    'surface-dusk': { origin: [1100, 0, 0], sun: '#ff8a50', sunI: 2.0, dir: [-12, 4, 6], sky: 'dusk', hemi: ['#7a6a98', '#20202c', 0.8], under: 0, exposure: 0.95, fog: '#6a5a78', fogNear: 30, fogFar: 160, sub: 'surface' },
     'cab-day': { origin: [400, 0, -4], sun: '#fff1dc', sunI: 3.0, dir: [6, 10, -4], sky: 'day', hemi: ['#cfe0ff', '#5a6a40', 1.0], under: 0, exposure: 0.95, fog: '#cfe0f0' },
   };
   const cast = makeCast(film.cast);
@@ -95,9 +104,24 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     let e;
     if (c.move === 'snapZoom') e = 0.82 * easeOutExpo(Math.min(u / 0.12, 1)) + 0.18 * easeInOutSine(u);
     else e = easeInOutSine(u);
+    let pos;
+    if (c.move === 'path') {
+      // Catmull-Rom fly-through; optional absolute window [c.t0, c.t1] for the motion itself
+      if (!c._curve) { c._curve = new THREE.CatmullRomCurve3(c.path.map(v3), false, 'centripetal'); c._look = new THREE.CatmullRomCurve3((c.looks || [c.lookAt, c.lookAt]).map(v3), false, 'centripetal'); }
+      const a = c.t0 ?? shot.t0, b = c.t1 ?? shot.t1;
+      const w = clamp((t - a) / (b - a), 0, 1);
+      const ee = c.ease === 'in' ? w ** 2.2 : c.ease === 'out' ? 1 - (1 - w) ** 2.2 : c.ease === 'linear' ? w : w * w * w * (w * (w * 6 - 15) + 10);
+      pos = c._curve.getPoint(ee);
+      camera.position.copy(pos);
+      camera.fov = lensToFov(c.lens || 40); camera.updateProjectionMatrix();
+      camera.lookAt(c._look.getPoint(ee));
+      const shp = (c.shake ?? 0.1) * (Math.PI / 180);
+      camera.rotateX(noise1(t * 1.3, 3) * shp); camera.rotateY(noise1(t * 1.1, 7) * shp);
+      if (c.roll) camera.rotateZ(lerp(c.roll[0], c.roll[1], ee) * Math.PI / 180);
+      return;
+    }
     const from = v3(c.from), to = v3(c.to);
     const look = c.lookAtTo ? v3(c.lookAt).lerp(v3(c.lookAtTo), e) : v3(c.lookAt);
-    let pos;
     if (c.move === 'arc') {
       // orbit around the look target, interpolating angle and radius
       const a0 = Math.atan2(from.x - look.x, from.z - look.z), a1 = Math.atan2(to.x - look.x, to.z - look.z);
@@ -150,9 +174,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     return st;
   }
 
-  function renderFrame(i) {
-    const t = i / fps;
-    const shot = shotAt(t);
+  function renderScene(shot, t, i) {
     const local = t - shot.t0;
     placeCamera(shot, t);
     camera.updateMatrixWorld();
@@ -170,6 +192,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     scene.background = set.skies ? set.skies[L.sky] : scene.background;
     scene.fog.color.set(L.fog); scene.fog.near = L.fogNear ?? 22; scene.fog.far = L.fogFar ?? 60;
     if (extra.rural) { extra.rural.lamp.intensity = L.lamp ?? 0; extra.rural.update(t); }
+    if (extra.sub) extra.sub.update(t, film, L, shot);
     const lightSide = clamp(sunDir.dot(camRight) * 1.6, -1, 1);
 
     // Train(s): each entry {from, depart}; the latest one whose 'from' has passed drives the train.
@@ -246,17 +269,53 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     for (const [id, ch] of Object.entries(cast)) ch.group.visible = visible.has(id);
 
     post.composer.render();
+  }
+
+  // Offscreen 2D canvases for dissolves and motion-blur accumulation
+  const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+  const bufPrev = mk(), bufAcc = mk();
+  const ctxPrev = bufPrev.getContext('2d'), ctxAcc = bufAcc.getContext('2d');
+
+  function renderFrame(i) {
+    const t = i / fps;
+    const shot = shotAt(t);
+    const local = t - shot.t0;
+    const under = [];
+    // Dissolve: render the previous shot (time keeps running) and fade it out over the new one
+    const D = shot.dissolve ?? 0.3;
+    const si = film.shots.indexOf(shot);
+    if (shot.transitionIn === 'dissolve' && si > 0 && local < D) {
+      renderScene(film.shots[si - 1], t, i);
+      ctxPrev.clearRect(0, 0, W, H); ctxPrev.drawImage(glCanvas, 0, 0, W, H);
+    }
+    // Motion blur: average several sub-frames across the shutter inside blur windows
+    const bw = (shot.blur || []).find((b) => t >= b[0] && t <= b[1]);
+    if (bw) {
+      const S = bw[2] || 8, shutter = (bw[3] ?? 1) / fps;
+      for (let j = 0; j < S; j++) {
+        const tj = clamp(t + (j / (S - 1) - 0.5) * shutter, shot.t0, shot.t1 - 1e-4);
+        renderScene(shot, tj, i);
+        ctxAcc.globalAlpha = 1 / (j + 1); ctxAcc.drawImage(glCanvas, 0, 0, W, H);
+      }
+      ctxAcc.globalAlpha = 1;
+      under.push({ img: bufAcc, alpha: 1 });
+    } else renderScene(shot, t, i);
+    if (shot.transitionIn === 'dissolve' && si > 0 && local < D) {
+      const k = clamp(local / D, 0, 1);
+      under.push({ img: bufPrev, alpha: 1 - easeInOutSine(k) });
+    }
 
     // Overlay FX
-    const fx = { flash: 0, iris: null };
+    const fx = { flash: 0, iris: null, under };
     if (shot.transitionIn === 'flash') {
       const f = local * fps;
       if (f < 2) fx.flash = 0.9; else if (f < 4) fx.flash = 0.35;
     }
     const iris = shot.iris;
     if (iris && t >= iris.t0) {
-      const target = cast[iris.target].group.position.clone();
-      target.y += iris.targetY || 1;
+      let target;
+      if (iris.point) target = new THREE.Vector3(...iris.point);
+      else { target = cast[iris.target].group.position.clone(); target.y += iris.targetY || 1; }
       const p = target.project(camera);
       const x = (p.x * 0.5 + 0.5) * W, y = (-p.y * 0.5 + 0.5) * H;
       const k = clamp((t - iris.t0) / (iris.t1 - iris.t0), 0, 1);
