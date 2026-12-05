@@ -84,7 +84,8 @@ while tt < film['duration'] - 0.6:
     tt += beat / 2; k += 1
 # swell on the button, then cut to the stamp
 tm = np.arange(N) / SR
-mus *= np.where(tm > 8.2, 1.25, 1.0) * np.clip((9.8 - tm) / 0.3, 0, 1)
+sw, me = film.get('musicSwellAt', 8.2), film.get('musicEndAt', 9.8)
+mus *= np.where(tm > sw, 1.25, 1.0) * np.clip((me - tm) / 0.3, 0, 1)
 # duck 4 dB under words
 duck = np.ones(N)
 for w in film['words']:

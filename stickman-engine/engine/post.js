@@ -54,5 +54,8 @@ export function makePost(renderer, scene, camera, W, H) {
 
 export const GRADES = {
   'morning-platform': { lift: [0.01, 0.01, 0.03], gain: [1.02, 1.0, 0.97], sat: 1.1, shadowTint: [0, 0.005, 0.03], highTint: [0.03, 0.015, 0], vignette: 0.3, bloom: 0.3 },
+  'evening-platform': { lift: [0.02, 0.0, 0.03], gain: [1.04, 0.97, 0.92], sat: 1.12, shadowTint: [0.02, 0, 0.04], highTint: [0.05, 0.02, 0], vignette: 0.34, bloom: 0.35 },
+  'office': { lift: [0.01, 0.01, 0.02], gain: [1.0, 1.0, 0.98], sat: 1.05, shadowTint: [0, 0.01, 0.03], highTint: [0.02, 0.015, 0], vignette: 0.28, bloom: 0.25 },
+  'cab': { lift: [0.0, 0.01, 0.02], gain: [1.0, 1.01, 0.99], sat: 1.12, shadowTint: [0, 0.01, 0.03], highTint: [0.02, 0.02, 0], vignette: 0.3, bloom: 0.3 },
   'board-alarm': { lift: [0.01, 0.0, 0.02], gain: [1.02, 0.98, 0.97], sat: 1.1, shadowTint: [0.01, 0, 0.03], highTint: [0.03, 0.0, 0], vignette: 0.36, bloom: 0.35 },
 };

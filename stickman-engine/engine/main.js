@@ -1,6 +1,7 @@
 // Engine core: the whole film is a pure function renderFrame(i).
 import * as THREE from 'three';
 import { buildStation } from './sets/station.js';
+import { buildOffice, buildCab } from './sets/extra.js';
 import { makeCast } from './character.js';
 import { makePost, GRADES } from './post.js';
 import { Overlay } from './overlay.js';
@@ -54,6 +55,17 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
   scene.add(underFill);
 
   const set = SETS[film.set](scene);
+  const extra = {};
+  if ((film.extraSets || []).includes('office')) extra.office = buildOffice(scene, 200);
+  if ((film.extraSets || []).includes('cab')) extra.cab = buildCab(scene, 400);
+
+  // Lighting presets: sun follows the active set (shadow camera re-centred per shot).
+  const LIGHTS = {
+    'morning-platform': { origin: [0, 0, 0], sun: '#ffe9c4', sunI: 2.6, dir: [9, 11, 5], sky: 'morning', hemi: ['#cfe0ff', '#6a5040', 0.85], under: 2.5, exposure: 0.95, fog: '#e9dcc8' },
+    'evening-platform': { origin: [0, 0, 0], sun: '#ffa060', sunI: 2.4, dir: [-12, 5, 6], sky: 'evening', hemi: ['#b9a0d8', '#5a3a40', 0.7], under: 4, exposure: 0.95, fog: '#d9a088' },
+    'office': { origin: [200, 0, 0], sun: '#fff1dc', sunI: 1.6, dir: [3, 6, 8], sky: 'day', hemi: ['#e8eefc', '#7a5a40', 0.9], under: 0, exposure: 1.0, fog: '#e9dcc8' },
+    'cab-day': { origin: [400, 0, -4], sun: '#fff1dc', sunI: 3.0, dir: [6, 10, -4], sky: 'day', hemi: ['#cfe0ff', '#5a6a40', 1.0], under: 0, exposure: 0.95, fog: '#cfe0f0' },
+  };
   const cast = makeCast(film.cast);
   for (const c of Object.values(cast)) scene.add(c.group);
 
@@ -119,7 +131,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     let squash = 1 + Math.sin(t * 2 * Math.PI * 0.4 + seed) * 0.015;
     const r = mulberry32(seed);
     let blink = false;
-    for (let bt = 0.8 + r() * 1.5; bt < 12; bt += 2.5 + r() * 1.5) if (t >= bt && t < bt + 2 / fps) blink = true;
+    for (let bt = 0.8 + r() * 1.5; bt < film.duration; bt += 2.5 + r() * 1.5) if (t >= bt && t < bt + 2 / fps) blink = true;
     if (st.eyes === 'sleep' || st.eyes === 'happy') blink = false;
     // pop: squash 0.82 for 2 frames then overshoot 1.08, settle by frame 6
     if (popAt !== null) {
@@ -140,20 +152,51 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     placeCamera(shot, t);
     camera.updateMatrixWorld();
     camRight.setFromMatrixColumn(camera.matrixWorld, 0);
+    // Lighting preset for this shot
+    const L = LIGHTS[shot.light || 'morning-platform'];
+    const o = new THREE.Vector3(...L.origin);
+    sun.target.position.copy(o).add(new THREE.Vector3(0, 0, -1));
+    sun.position.copy(sun.target.position).add(new THREE.Vector3(...L.dir));
+    sun.color.set(L.sun); sun.intensity = L.sunI;
+    sunDir.subVectors(sun.position, sun.target.position).normalize();
+    hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2];
+    underFill.intensity = L.under;
+    renderer.toneMappingExposure = L.exposure;
+    scene.background = set.skies ? set.skies[L.sky] : scene.background;
+    scene.fog.color.set(L.fog);
     const lightSide = clamp(sunDir.dot(camRight) * 1.6, -1, 1);
 
-    // Train: departs with constant acceleration
+    // Train(s): each entry {from, depart}; the latest one whose 'from' has passed drives the train.
     const tr = film.train;
-    set.train.position.x = tr.x0 + tr.v * t + 0.5 * tr.a * t * t;
+    let dep = 0;
+    for (const e of film.trains || [{ from: 0, depart: 0 }]) if (t >= e.from) dep = e.depart;
+    const tt = Math.max(0, t - dep);
+    set.train.position.x = tr.x0 + tr.v * tt + 0.5 * tr.a * tt * tt;
 
-    // Clock + board state
-    const blinkOn = shot.id.startsWith('s02') && local > 0.4 && Math.floor((local - 0.4) / 0.22) % 2 === 0;
-    set.drawClock('c', blinkOn ? 1 : 0);
-    const apology = t >= (film.boardApologyAt ?? 6.15);
-    const aT = film.boardApologyAt ?? 6.15;
-    const flashOn = apology && t < aT + 0.65 && Math.floor((t - aT) / 0.16) % 2 === 0;
-    set.drawBoard(apology ? 'apology' : 'normal', flashOn ? 1 : 0);
-    alarm.intensity = apology ? 5 + (flashOn ? 4 : 0) : 0;
+    // Screens: time-keyed specs (absolute time). Legacy films fall back to the demo behaviour.
+    let alarmOn = false;
+    if (film.screens) {
+      const pick = (arr) => { let k = null; for (const e of arr || []) if (t >= e.at) k = e; return k; };
+      const ck = pick(film.screens.clock);
+      if (ck) {
+        const sp = { ...ck.spec };
+        if (ck.blink) sp.tailRed = Math.floor((t - ck.at) / 0.22) % 2 === 0;
+        if (ck.crackAt != null) sp.crack = +clamp((t - ck.crackAt) / 0.2, 0, 1).toFixed(2);
+        if (ck.live) { const sec = Math.floor(ck.live.base + (t - ck.at)); const hh = Math.floor(sec / 3600), mm = Math.floor(sec / 60) % 60, ss = sec % 60; sp.big = `${hh}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`; }
+        delete sp.crackAt; set.drawClock(sp);
+      }
+      const bk = pick(film.screens.board);
+      if (bk) {
+        const sp = { ...bk.spec };
+        sp.flash = bk.flashFor ? t < bk.at + bk.flashFor && Math.floor((t - bk.at) / 0.16) % 2 === 0 : false;
+        alarmOn = !!bk.alarm;
+        set.drawBoard(sp);
+      }
+      const pk = pick(film.screens.phone);
+      if (pk) { const sp = { ...pk.spec }; if (pk.pinsFrom != null) sp.pins = +clamp((t - pk.pinsFrom) / (pk.pinsDur || 1.5), 0, 1).toFixed(2); set.drawPhone(sp); }
+    }
+    const apology = alarmOn;
+    alarm.intensity = alarmOn ? 5 : 0;
 
     // Grade per shot
     const g = GRADES[shot.grade] || GRADES['morning-platform'];
@@ -161,7 +204,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     u.uLift.value.set(...g.lift); u.uGain.value.set(...g.gain); u.uSat.value = g.sat;
     u.uShadowTint.value.set(...g.shadowTint); u.uHighTint.value.set(...g.highTint);
     u.uVignette.value = g.vignette; u.uSeed.value = (i * 7.31) % 100;
-    post.bloom.strength = g.bloom;
+    post.bloom.strength = shot.bloom ?? g.bloom;
 
     // Atmosphere
     set.rayMat.uniforms.uTime.value = t;

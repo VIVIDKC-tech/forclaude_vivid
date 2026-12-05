@@ -18,6 +18,11 @@ const POSES = {
   point:      { R: { c: [0.38, -0.02], e: [0.78, -0.18] }, L: { c: [0.10, 0.38], e: [0.16, 0.74] } },
   'hold-phone': { R: { c: [0.30, 0.42], e: [-0.06, 0.26] }, L: { c: [0.10, 0.38], e: [0.16, 0.74] }, phone: true },
   'arms-up':  { R: { c: [0.30, -0.25], e: [0.42, -0.62] }, L: { c: [0.30, -0.25], e: [0.42, -0.62] } },
+  'hold-slip': { R: { c: [0.34, 0.40], e: [0.02, 0.16] }, L: { c: [0.10, 0.38], e: [0.16, 0.74] }, slip: true },
+  'show-slip': { R: { c: [0.40, 0.05], e: [0.55, -0.35] }, L: { c: [0.10, 0.38], e: [0.16, 0.74] }, slip: true, headTilt: 4 },
+  'point-up': { R: { c: [0.30, -0.20], e: [0.64, -0.60] }, L: { c: [0.10, 0.38], e: [0.16, 0.74] } },
+  'run':      { R: { c: [0.36, -0.12], e: [0.52, -0.50] }, L: { c: [0.30, 0.20], e: [0.56, 0.06] }, legs: { R: [0.46, -0.06], L: [-0.42, 0] }, tilt: -8 },
+  'cheer':    { R: { c: [0.30, -0.25], e: [0.42, -0.62] }, L: { c: [0.30, -0.25], e: [0.42, -0.62] }, legs: { R: [0.3, 0], L: [-0.3, 0] } },
 };
 
 function bean(ctx, cx, top, bw, bh) {
@@ -208,7 +213,8 @@ export class Character {
     // Legs (not tilted, not squashed)
     for (const sgn of [-1, 1]) {
       const root = [cx + sgn * bw * 0.17, hipY - 4];
-      const foot = [cx + sgn * U * 0.2, FEET_Y - 10];
+      const lg = P.legs ? P.legs[sgn > 0 ? 'R' : 'L'] : null;
+      const foot = lg ? [cx + lg[0] * U, FEET_Y - 10 + lg[1] * U] : [cx + sgn * U * 0.2, FEET_Y - 10];
       limb(ctx, root, [root[0] + sgn * 6, (root[1] + foot[1]) / 2], foot);
       ctx.fillStyle = INK;
       ctx.beginPath(); ctx.ellipse(foot[0] + sgn * 14, FEET_Y - 8, 24, 11, 0, 0, 7); ctx.fill();
@@ -268,6 +274,17 @@ export class Character {
       limb(ctx, root, c, e, 12);
       dot(ctx, e[0], e[1], 12);
       dot(ctx, e[0] - 3, e[1] - 4, 2.2, '#ffffff'); // house touch: highlight spark
+      if (P.slip && side === 'R') {
+        ctx.save(); ctx.translate(e[0] - 4, e[1] - 40); ctx.rotate(-0.12);
+        ctx.fillStyle = '#fffdf4'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.roundRect(-52, -40, 104, 74, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = INK; ctx.font = '800 15px Poppins'; ctx.textAlign = 'center';
+        ctx.fillText('DELAY SLIP', 0, -18); ctx.font = '700 22px Poppins'; ctx.fillText('+7 MIN', 0, 8);
+        ctx.strokeStyle = '#d9342b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(30, 18, 14, 0, 7); ctx.stroke();
+        ctx.fillStyle = '#d9342b'; ctx.font = '800 10px Poppins'; ctx.fillText('OK', 30, 22);
+        ctx.restore();
+        dot(ctx, e[0], e[1], 12);
+      }
       if (P.phone && side === 'R') {
         ctx.save(); ctx.translate(e[0] - 6, e[1] - 26); ctx.rotate(-0.15);
         ctx.fillStyle = '#20242c'; ctx.strokeStyle = INK; ctx.lineWidth = 5;

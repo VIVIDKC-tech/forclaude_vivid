@@ -167,20 +167,32 @@ export function buildStation(scene) {
   for (const x of [-0.6, 0.6]) { const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.9, 8), steelMat); at(rod, x, 0.9, 0); clock.add(rod); }
   at(clock, 1.7, 3.5, 0.55); root.add(clock);
   api.clock = clock;
-  api.drawClock = (mode, blink) => clockScreen.draw(mode + blink, (ctx, w, h) => {
+  // spec: { top:[label,value], bottom:[label,valueMain,valueTail], tailRed, crack (0..1) }
+  api.drawClock = (spec) => clockScreen.draw(JSON.stringify(spec), (ctx, w, h) => {
     ctx.fillStyle = '#0b0d12'; ctx.fillRect(0, 0, w, h);
     ctx.textBaseline = 'middle';
-    ctx.font = '700 64px Poppins'; ctx.fillStyle = '#7f8796'; ctx.textAlign = 'left';
-    ctx.fillText('SCHEDULED', 40, 95);
-    ctx.fillText('DEPARTED', 40, 330);
-    ctx.textAlign = 'right'; ctx.font = '800 120px Poppins';
-    ctx.shadowBlur = 6;
-    ctx.shadowColor = '#ffb347'; ctx.fillStyle = '#ffb347'; ctx.fillText('9:44:40', w - 40, 110);
-    ctx.fillStyle = '#ffb347'; ctx.fillText('9:44:', w - 210, 345);
-    ctx.shadowColor = ctx.fillStyle = blink ? '#ff3b30' : '#ffb347';
-    ctx.fillText('20', w - 40, 345);
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = '#2a2f3a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(30, 225); ctx.lineTo(w - 30, 225); ctx.stroke();
+    const row = (label, main, tail, y, red) => {
+      ctx.font = '700 64px Poppins'; ctx.fillStyle = '#7f8796'; ctx.textAlign = 'left'; ctx.fillText(label, 40, y);
+      ctx.textAlign = 'right'; ctx.font = '800 120px Poppins'; ctx.shadowBlur = 6;
+      const tw = tail ? ctx.measureText(tail).width : 0;
+      ctx.shadowColor = ctx.fillStyle = '#ffb347'; ctx.fillText(main, w - 40 - tw, y + 12);
+      if (tail) { ctx.shadowColor = ctx.fillStyle = red ? '#ff3b30' : '#ffb347'; ctx.fillText(tail, w - 40, y + 12); }
+      ctx.shadowBlur = 0;
+    };
+    if (spec.top) row(spec.top[0], spec.top[1], spec.top[2], 100, spec.topRed);
+    if (spec.bottom) row(spec.bottom[0], spec.bottom[1], spec.bottom[2], 335, spec.tailRed);
+    if (spec.big) { ctx.textAlign = 'center'; ctx.font = '800 210px Poppins'; ctx.shadowBlur = 8; ctx.shadowColor = ctx.fillStyle = spec.bigColor || '#ffb347'; ctx.fillText(spec.big, w / 2, h / 2 + 14); ctx.shadowBlur = 0; }
+    if (spec.top && spec.bottom) { ctx.strokeStyle = '#2a2f3a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(30, 225); ctx.lineTo(w - 30, 225); ctx.stroke(); }
+    if (spec.crack) {
+      const r = mulberry32(77); ctx.strokeStyle = 'rgba(235,240,255,0.9)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      const cx = w * 0.62, cy = h * 0.55, n = Math.round(9 * spec.crack);
+      for (let i = 0; i < n; i++) {
+        let x = cx, y = cy, ang = (i / 9) * Math.PI * 2 + r();
+        ctx.beginPath(); ctx.moveTo(x, y);
+        for (let k = 0; k < 5; k++) { ang += (r() - 0.5) * 0.8; const L = 40 + r() * 70; x += Math.cos(ang) * L; y += Math.sin(ang) * L; ctx.lineTo(x, y); }
+        ctx.stroke();
+      }
+    }
   });
 
   // ---------- Hero: departure board ----------
@@ -193,27 +205,54 @@ export function buildStation(scene) {
   for (const x of [-1.1, 1.1]) { const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.6, 8), steelMat); at(rod, x, 1.05, 0); board.add(rod); }
   at(board, -2.6, 3.55, 0.55); root.add(board);
   api.board = board;
-  api.drawBoard = (mode, flash) => bScreen.draw(mode + flash, (ctx, w, h) => {
-    if (mode === 'apology') {
-      ctx.fillStyle = flash ? '#ff3b30' : '#c2231b'; ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = '800 92px Poppins'; ctx.fillText('WE SINCERELY', w / 2, 150);
-      ctx.fillText('APOLOGIZE', w / 2, 262);
-      ctx.font = '600 50px Poppins'; ctx.fillStyle = '#ffe1de';
-      ctx.fillText('Train left 20 sec early.', w / 2, 390);
-      ctx.fillText('This must never happen.', w / 2, 460);
-    } else {
-      ctx.fillStyle = '#0b1530'; ctx.fillRect(0, 0, w, h);
-      ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-      ctx.font = '800 70px Poppins'; ctx.fillStyle = '#6fd3ff'; ctx.fillText('LINE 7', 50, 90);
-      ctx.fillStyle = '#ffffff'; ctx.fillText('HARBOR', 330, 90);
-      ctx.textAlign = 'right'; ctx.fillStyle = '#ffb347'; ctx.fillText('09:44:40', w - 50, 90);
-      ctx.textAlign = 'left'; ctx.font = '700 56px Poppins'; ctx.fillStyle = '#8fa0c4';
-      ctx.fillText('LINE 3   NORTHGATE', 50, 250); ctx.textAlign = 'right'; ctx.fillText('09:51', w - 50, 250);
-      ctx.textAlign = 'left'; ctx.fillText('LINE 7   HARBOR', 50, 360); ctx.textAlign = 'right'; ctx.fillText('09:58', w - 50, 360);
-      ctx.textAlign = 'center'; ctx.fillStyle = '#4caf50'; ctx.font = '800 60px Poppins'; ctx.fillText('● ON TIME', w / 2, 490);
+  // spec: { bg, lines:[{text,size,y,color,align,x,weight}], flash }
+  api.drawBoard = (spec) => bScreen.draw(JSON.stringify(spec), (ctx, w, h) => {
+    ctx.fillStyle = spec.flash ? (spec.flashBg || '#ff3b30') : (spec.bg || '#0b1530'); ctx.fillRect(0, 0, w, h);
+    ctx.textBaseline = 'middle';
+    for (const L of spec.lines || []) {
+      ctx.textAlign = L.align || 'center';
+      ctx.font = `${L.weight || 800} ${L.size || 70}px Poppins`;
+      ctx.fillStyle = L.color || '#ffffff';
+      ctx.fillText(L.text, L.x ?? (L.align === 'left' ? 50 : L.align === 'right' ? w - 50 : w / 2), L.y);
     }
   });
+
+  // ---------- POV phone (stick arms holding a phone), placed at x = -14 on the platform ----------
+  const pov = document.createElement('canvas'); pov.width = 1024; pov.height = 1536;
+  const povTex = new THREE.CanvasTexture(pov); povTex.colorSpace = THREE.SRGBColorSpace; povTex.anisotropy = 8;
+  const povMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.5), new THREE.MeshBasicMaterial({ map: povTex, transparent: true, alphaTest: 0.02, toneMapped: false }));
+  povMesh.position.set(-14, 1.2, 2.0); povMesh.renderOrder = 3; root.add(povMesh);
+  api.pov = povMesh;
+  let povKey = '';
+  api.drawPhone = (spec) => {
+    const k = JSON.stringify(spec); if (k === povKey) return; povKey = k;
+    const ctx = pov.getContext('2d'); ctx.clearRect(0, 0, 1024, 1536);
+    // stick arms from the bottom edge
+    ctx.strokeStyle = '#231a17'; ctx.lineWidth = 26; ctx.lineCap = 'round';
+    for (const sg of [-1, 1]) { ctx.beginPath(); ctx.moveTo(512 + sg * 420, 1540); ctx.quadraticCurveTo(512 + sg * 380, 1250, 512 + sg * 300, 1080); ctx.stroke(); }
+    // phone body
+    ctx.fillStyle = '#20242c'; ctx.beginPath(); ctx.roundRect(232, 120, 560, 1020, 60); ctx.fill();
+    ctx.lineWidth = 12; ctx.strokeStyle = '#231a17'; ctx.stroke();
+    // screen
+    ctx.fillStyle = '#f7f7fb'; ctx.beginPath(); ctx.roundRect(258, 150, 508, 960, 40); ctx.fill();
+    ctx.fillStyle = '#d9342b'; ctx.fillRect(258, 200, 508, 90);
+    ctx.fillStyle = '#fff'; ctx.font = '800 50px Poppins'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('BREAKING', 512, 247);
+    ctx.fillStyle = '#231a17'; ctx.font = '800 54px Poppins';
+    (spec.headline || []).forEach((t, i) => ctx.fillText(t, 512, 380 + i * 66));
+    // world map card with pins
+    ctx.fillStyle = '#cfe6f5'; ctx.beginPath(); ctx.roundRect(290, 640, 444, 260, 24); ctx.fill();
+    ctx.fillStyle = '#9fd08a';
+    for (const [x, y, rx, ry] of [[380, 730, 70, 45], [470, 800, 40, 60], [580, 720, 80, 40], [660, 820, 40, 30], [620, 790, 30, 25]]) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0.3, 0, 7); ctx.fill(); }
+    const pins = Math.round((spec.pins || 0) * 9);
+    const pp = [[360, 710], [400, 760], [470, 790], [560, 700], [600, 735], [650, 700], [680, 820], [480, 850], [330, 760]];
+    for (let i = 0; i < pins; i++) { ctx.fillStyle = '#d9342b'; ctx.beginPath(); ctx.arc(pp[i][0], pp[i][1], 14, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.stroke(); }
+    ctx.fillStyle = '#7f8796'; ctx.font = '700 40px Poppins'; ctx.fillText(spec.sub || '', 512, 980);
+    ctx.fillStyle = '#231a17'; ctx.font = '800 44px Poppins'; ctx.fillText(spec.count || '', 512, 1050);
+    // hands
+    ctx.fillStyle = '#231a17'; for (const sg of [-1, 1]) { ctx.beginPath(); ctx.arc(512 + sg * 292, 1070, 34, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#fff'; for (const sg of [-1, 1]) { ctx.beginPath(); ctx.arc(512 + sg * 292 - 10, 1060, 6, 0, 7); ctx.fill(); }
+    povTex.needsUpdate = true;
+  };
 
   // ---------- Dressing ----------
   // bench
@@ -250,11 +289,10 @@ export function buildStation(scene) {
   const paperMat = paintedMat({ base: '#f4f1ea', dabs: 40, seed: 31 });
   for (let i = 0; i < 6; i++) { const p = plane(0.25, 0.18, paperMat); p.rotation.x = -Math.PI / 2; p.rotation.z = rnd() * 3; at(p, (rnd() - 0.5) * 14, 0.015, 1.5 + rnd() * 3); root.add(p); }
 
-  // ---------- Sky ----------
-  const sky = document.createElement('canvas'); sky.width = 16; sky.height = 512;
-  { const ctx = sky.getContext('2d'); const g = ctx.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#6fa8e8'); g.addColorStop(0.6, '#bcd8f2'); g.addColorStop(1, '#f6e2c8'); ctx.fillStyle = g; ctx.fillRect(0, 0, 16, 512); }
-  const skyTex = new THREE.CanvasTexture(sky); skyTex.colorSpace = THREE.SRGBColorSpace;
-  scene.background = skyTex;
+  // ---------- Sky (morning / evening) ----------
+  const mkSky = (stops) => { const c = document.createElement('canvas'); c.width = 16; c.height = 512; const ctx = c.getContext('2d'); const g = ctx.createLinearGradient(0, 0, 0, 512); stops.forEach(([o, col]) => g.addColorStop(o, col)); ctx.fillStyle = g; ctx.fillRect(0, 0, 16, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+  api.skies = { morning: mkSky([[0, '#6fa8e8'], [0.6, '#bcd8f2'], [1, '#f6e2c8']]), evening: mkSky([[0, '#3b3f8f'], [0.45, '#b06aa8'], [0.8, '#f29a5c'], [1, '#ffd08a']]), day: mkSky([[0, '#5d9fe6'], [0.7, '#b9dbf5'], [1, '#e8f1f7']]) };
+  scene.background = api.skies.morning;
 
   // ---------- Atmosphere: god-ray slab + dust motes ----------
   const rayMat = new THREE.ShaderMaterial({
