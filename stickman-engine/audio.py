@@ -1,0 +1,100 @@
+"""Procedural SFX + underscore for a film.json (no downloaded audio).
+Usage: python3 audio.py <slug>  -> out/<slug>/mix.wav
+The music ducks 4 dB while caption words are on screen (stand-in for the VO).
+"""
+import json, sys, wave
+from pathlib import Path
+import numpy as np
+
+SR = 48000
+root = Path(__file__).parent
+slug = sys.argv[1] if len(sys.argv) > 1 else 'train-sorry'
+film = json.loads((root / 'films' / slug / 'film.json').read_text())
+N = int(film['duration'] * SR)
+rng = np.random.default_rng(7)
+
+def t_(d): return np.arange(int(d * SR)) / SR
+def env(n, a=0.005, r=0.2):
+    e = np.ones(n); na = max(1, int(a * SR)); nr = min(n, int(r * SR))
+    e[:na] = np.linspace(0, 1, na); e[-nr:] *= np.linspace(1, 0, nr) ** 2
+    return e
+def tone(f, d, harm=(1, .4, .2), decay=4.0):
+    t = t_(d); s = sum(a * np.sin(2 * np.pi * f * (i + 1) * t) for i, a in enumerate(harm))
+    return s * np.exp(-decay * t)
+def lowpass(x, k):
+    a = np.exp(-2 * np.pi * k / SR); y = np.zeros_like(x); acc = 0.0
+    for i, v in enumerate(x): acc = (1 - a) * v + a * acc; y[i] = acc
+    return y
+def noise(d): return rng.standard_normal(int(d * SR))
+
+def chime():  # three-note platform jingle
+    out = np.zeros(int(1.6 * SR))
+    for i, f in enumerate([659.3, 830.6, 987.8]):
+        s = tone(f, 1.0, (1, .25, .08), 3.0) * 0.5; o = int(i * 0.18 * SR); out[o:o + len(s)] += s
+    return out * 0.5
+def rumble(d):
+    t = t_(d); x = lowpass(noise(d), 120) * 6
+    clack = np.zeros_like(t)
+    for k in np.arange(0.3, d, 0.55): i = int(k * SR); c = tone(90, 0.12, (1, .5), 30) ; clack[i:i + len(c)] += c[:len(clack) - i]
+    e = np.minimum(t / 0.6, 1) * np.clip((d - t) / 1.5, 0, 1)
+    return (x + clack * 0.6) * e * 0.35
+def whoosh(d=0.45, up=True):
+    t = t_(d); x = noise(d); x = x - lowpass(x, 400); x = lowpass(x, 2500)
+    e = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 2
+    return x * e * 0.35
+def beep():
+    out = np.zeros(int(1.4 * SR))
+    for k in range(4):
+        s = np.sign(np.sin(2 * np.pi * 1760 * t_(0.08))) * env(int(0.08 * SR), .002, .03) * 0.12
+        o = int(k * 0.44 * SR); out[o:o + len(s)] += s
+    return out
+def pop():
+    t = t_(0.12); f = 900 * np.exp(-30 * t) + 200
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-25 * t) * 0.5
+def alarm():
+    out = np.zeros(int(0.9 * SR))
+    for k in range(3):
+        f = 880 if k % 2 == 0 else 698
+        s = (np.sin(2 * np.pi * f * t_(0.22)) + 0.3 * np.sin(2 * np.pi * 2 * f * t_(0.22))) * env(int(0.22 * SR), .005, .05) * 0.22
+        o = int(k * 0.28 * SR); out[o:o + len(s)] += s
+    return out
+def thud():
+    t = t_(0.35); return np.sin(2 * np.pi * (70 + 60 * np.exp(-20 * t)) * t) * np.exp(-12 * t) * 0.9 + lowpass(noise(0.35), 300) * np.exp(-30 * t) * 2
+def stamp():
+    t = t_(0.6); return np.sin(2 * np.pi * 55 * t) * np.exp(-6 * t) * 0.8 + lowpass(noise(0.6), 500) * np.exp(-18 * t) * 3
+
+SFX = {'chime': chime, 'rumble': rumble, 'whoosh': whoosh, 'whooshDown': lambda: whoosh(0.5, False),
+       'beep': beep, 'pop': pop, 'alarm': alarm, 'thud': thud, 'stamp': stamp}
+
+sfx = np.zeros(N)
+for e in film['sfx']:
+    s = SFX[e['type']](e['dur']) if 'dur' in e else SFX[e['type']]()
+    o = int(e['at'] * SR); n = min(len(s), N - o); sfx[o:o + n] += s[:n]
+
+# Underscore: light pizzicato pluck pattern, 112 BPM, curious minor-ish
+bpm = 112; beat = 60 / bpm
+notes = [57, 64, 60, 64, 55, 64, 59, 64, 57, 64, 60, 67, 62, 65, 64, 60]
+mus = np.zeros(N)
+k = 0; tt = 0.0
+while tt < film['duration'] - 0.6:
+    m = notes[k % len(notes)]; f = 440 * 2 ** ((m - 69) / 12)
+    s = tone(f, 0.5, (1, .35, .15, .05), 9) * 0.22
+    if k % 4 == 0: s += tone(f / 2, 0.5, (1, .2), 6) * 0.18
+    o = int(tt * SR); n = min(len(s), N - o); mus[o:o + n] += s[:n]
+    tt += beat / 2; k += 1
+# swell on the button, then cut to the stamp
+tm = np.arange(N) / SR
+mus *= np.where(tm > 8.2, 1.25, 1.0) * np.clip((9.8 - tm) / 0.3, 0, 1)
+# duck 4 dB under words
+duck = np.ones(N)
+for w in film['words']:
+    a, b = int(w['t0'] * SR), int(min(w['t1'] + 0.1, film['duration']) * SR); duck[a:b] = 10 ** (-4 / 20)
+duck = lowpass(duck, 8)
+mix = sfx * 0.9 + mus * duck * 0.55
+mix = mix / (np.max(np.abs(mix)) + 1e-9) * 10 ** (-3 / 20)
+st = np.stack([mix, mix], 1)
+out = root / 'out' / slug / 'mix.wav'
+with wave.open(str(out), 'wb') as w:
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+    w.writeframes((st * 32767).astype('<i2').tobytes())
+print('wrote', out)

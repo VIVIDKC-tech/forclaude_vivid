@@ -1,0 +1,575 @@
+{
+ "slug": "train-sorry",
+ "title": "The train that left 20 seconds early",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 10.0,
+ "set": "station",
+ "words": [
+  {
+   "w": "This",
+   "t0": 0.1,
+   "t1": 0.4
+  },
+  {
+   "w": "train",
+   "t0": 0.4,
+   "t1": 0.8
+  },
+  {
+   "w": "left",
+   "t0": 0.8,
+   "t1": 1.4
+  },
+  {
+   "w": "twenty",
+   "t0": 2.0,
+   "t1": 2.4
+  },
+  {
+   "w": "seconds",
+   "t0": 2.4,
+   "t1": 2.9
+  },
+  {
+   "w": "early.",
+   "t0": 2.9,
+   "t1": 3.7,
+   "emph": true
+  },
+  {
+   "w": "One",
+   "t0": 3.85,
+   "t1": 4.05
+  },
+  {
+   "w": "rider",
+   "t0": 4.05,
+   "t1": 4.35
+  },
+  {
+   "w": "shrugs:",
+   "t0": 4.35,
+   "t1": 4.8
+  },
+  {
+   "w": "\"Who",
+   "t0": 4.85,
+   "t1": 5.1
+  },
+  {
+   "w": "even",
+   "t0": 5.1,
+   "t1": 5.35
+  },
+  {
+   "w": "noticed?\"",
+   "t0": 5.35,
+   "t1": 6.0
+  },
+  {
+   "w": "The",
+   "t0": 6.05,
+   "t1": 6.25
+  },
+  {
+   "w": "company",
+   "t0": 6.25,
+   "t1": 6.7
+  },
+  {
+   "w": "did.",
+   "t0": 6.7,
+   "t1": 7.1
+  },
+  {
+   "w": "So",
+   "t0": 7.2,
+   "t1": 7.35
+  },
+  {
+   "w": "they",
+   "t0": 7.35,
+   "t1": 7.5
+  },
+  {
+   "w": "apologized.",
+   "t0": 7.5,
+   "t1": 8.2,
+   "emph": true
+  },
+  {
+   "w": "In",
+   "t0": 8.4,
+   "t1": 8.7
+  },
+  {
+   "w": "writing.",
+   "t0": 8.7,
+   "t1": 9.6,
+   "emph": true
+  }
+ ],
+ "cast": {
+  "ono": {
+   "name": "Conductor Ono",
+   "bodyW": 0.9,
+   "bodyH": 1.08,
+   "color": "#2f5fd0",
+   "hair": "cap",
+   "capColor": "#1f3566",
+   "mustache": true,
+   "extras": [
+    "collar",
+    "tie",
+    "buttons"
+   ]
+  },
+  "pip": {
+   "name": "Pip",
+   "bodyW": 1.0,
+   "bodyH": 0.9,
+   "color": "#f5c518",
+   "hair": "tuft",
+   "hairColor": "#6b4126",
+   "extras": [
+    "collar",
+    "nametag:PIP"
+   ]
+  },
+  "mika": {
+   "name": "Mika",
+   "bodyW": 0.85,
+   "bodyH": 1.0,
+   "color": "#7d4fc9",
+   "hair": "side-part",
+   "hairColor": "#1e1b22",
+   "extras": [
+    "buttons"
+   ]
+  }
+ },
+ "train": {
+  "x0": 0,
+  "v": 0.4,
+  "a": 1.6
+ },
+ "shots": [
+  {
+   "id": "s01-hook-wide",
+   "t0": 0.0,
+   "t1": 2.0,
+   "grade": "morning-platform",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     -0.3,
+     1.2,
+     6.6
+    ],
+    "to": [
+     -0.4,
+     1.25,
+     5.7
+    ],
+    "lookAt": [
+     -0.4,
+     1.95,
+     -1.5
+    ],
+    "lens": 28,
+    "shake": 0.15
+   },
+   "actors": [
+    {
+     "id": "ono",
+     "pos": [
+      -1.7,
+      0,
+      -0.5
+     ],
+     "tint": "#fff4e6",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "eyes": "side",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "at": 0.85,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o",
+       "pop": true
+      }
+     ]
+    },
+    {
+     "id": "pip",
+     "pos": [
+      0.9,
+      0,
+      0.6
+     ],
+     "tint": "#f1ede8",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "hold-phone",
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smile"
+      }
+     ]
+    },
+    {
+     "id": "mika",
+     "pos": [
+      4.3,
+      0,
+      2.2
+     ],
+     "tint": "#e6e4ec",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "arms-up",
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smile"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s02-clock-snap",
+   "t0": 2.0,
+   "t1": 3.8,
+   "grade": "morning-platform",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "snapZoom",
+    "from": [
+     1.7,
+     2.6,
+     6.4
+    ],
+    "to": [
+     1.7,
+     3.4,
+     4.25
+    ],
+    "lookAt": [
+     1.7,
+     3.45,
+     0.55
+    ],
+    "lens": 35,
+    "shake": 0.25
+   },
+   "events": [
+    {
+     "at": 0.4,
+     "do": "clockBlink"
+    }
+   ],
+   "actors": []
+  },
+  {
+   "id": "s03-skeptic",
+   "t0": 3.8,
+   "t1": 6.0,
+   "grade": "morning-platform",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "arc",
+    "from": [
+     2.7,
+     1.2,
+     3.4
+    ],
+    "to": [
+     1.3,
+     1.15,
+     3.25
+    ],
+    "lookAt": [
+     1.3,
+     1.15,
+     0.6
+    ],
+    "lens": 45,
+    "shake": 0.1
+   },
+   "actors": [
+    {
+     "id": "pip",
+     "pos": [
+      1.3,
+      0,
+      0.6
+     ],
+     "tint": "#f1ede8",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "hold-phone",
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "at": 0.55,
+       "pose": "shrug",
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk",
+       "pop": true
+      },
+      {
+       "at": 1.05,
+       "talk": [
+        1.05,
+        2.1
+       ]
+      },
+      {
+       "at": 1.6,
+       "eyes": "side"
+      }
+     ]
+    },
+    {
+     "id": "mika",
+     "pos": [
+      3.6,
+      0,
+      -0.2
+     ],
+     "tint": "#ece9ef",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "eyes": "side",
+       "brows": "flat",
+       "mouth": "line"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s04-apology-board",
+   "t0": 6.0,
+   "t1": 8.2,
+   "grade": "board-alarm",
+   "transitionIn": "flash",
+   "camera": {
+    "move": "pushIn",
+    "from": [
+     -2.25,
+     0.55,
+     4.6
+    ],
+    "to": [
+     -2.45,
+     0.7,
+     3.7
+    ],
+    "lookAt": [
+     -2.45,
+     1.75,
+     0.0
+    ],
+    "lens": 24,
+    "shake": 0.2
+   },
+   "events": [
+    {
+     "at": 0.15,
+     "do": "boardApology"
+    }
+   ],
+   "actors": [
+    {
+     "id": "ono",
+     "pos": [
+      -2.4,
+      0,
+      -0.3
+     ],
+     "tint": "#ffe8e4",
+     "rim": "#ff6a5c",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweat"
+       ]
+      },
+      {
+       "at": 1.5,
+       "pose": "bow",
+       "eyes": "sleep",
+       "brows": "worried",
+       "mouth": "line",
+       "extras": [
+        "sweat"
+       ],
+       "pop": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s05-button-pullback",
+   "t0": 8.2,
+   "t1": 10.0,
+   "grade": "board-alarm",
+   "transitionIn": "cut",
+   "camera": {
+    "move": "pullOut",
+    "from": [
+     -1.8,
+     1.25,
+     3.6
+    ],
+    "to": [
+     -0.6,
+     2.0,
+     7.6
+    ],
+    "lookAt": [
+     -1.9,
+     1.55,
+     -0.4
+    ],
+    "lookAtTo": [
+     -1.0,
+     1.8,
+     -0.6
+    ],
+    "lens": 32,
+    "shake": 0.1
+   },
+   "iris": {
+    "t0": 9.3,
+    "t1": 9.8,
+    "target": "ono",
+    "targetY": 0.9
+   },
+   "actors": [
+    {
+     "id": "ono",
+     "pos": [
+      -2.4,
+      0,
+      -0.3
+     ],
+     "tint": "#ffece6",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "bow",
+       "eyes": "sleep",
+       "brows": "worried",
+       "mouth": "line"
+      }
+     ]
+    },
+    {
+     "id": "pip",
+     "pos": [
+      1.3,
+      0,
+      0.6
+     ],
+     "tint": "#f1ede8",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o"
+      },
+      {
+       "at": 0.6,
+       "extras": [
+        "sweat"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mika",
+     "pos": [
+      3.6,
+      0,
+      -0.2
+     ],
+     "tint": "#ece9ef",
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "eyes": "dot",
+       "brows": "worried",
+       "mouth": "frown"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0.0,
+   "type": "chime"
+  },
+  {
+   "at": 0.1,
+   "type": "rumble",
+   "dur": 4.5
+  },
+  {
+   "at": 2.0,
+   "type": "whoosh"
+  },
+  {
+   "at": 2.4,
+   "type": "beep"
+  },
+  {
+   "at": 4.35,
+   "type": "pop"
+  },
+  {
+   "at": 6.0,
+   "type": "alarm"
+  },
+  {
+   "at": 7.5,
+   "type": "thud"
+  },
+  {
+   "at": 9.3,
+   "type": "whooshDown"
+  },
+  {
+   "at": 9.8,
+   "type": "stamp"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+// Post chain: Render -> Bloom -> Output (ACES + sRGB) -> grade/vignette/grain.
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+
+const GradeShader = {
+  uniforms: {
+    tDiffuse: { value: null },
+    uLift: { value: new THREE.Vector3(0, 0, 0) },
+    uGain: { value: new THREE.Vector3(1, 1, 1) },
+    uSat: { value: 1.08 },
+    uShadowTint: { value: new THREE.Vector3(0.0, 0.0, 0.02) },
+    uHighTint: { value: new THREE.Vector3(0.02, 0.01, 0.0) },
+    uVignette: { value: 0.32 },
+    uGrain: { value: 0.025 },
+    uSeed: { value: 0 },
+    uAspect: { value: 1080 / 1920 },
+  },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform vec3 uLift, uGain, uShadowTint, uHighTint; uniform float uSat, uVignette, uGrain, uSeed, uAspect;
+    varying vec2 vUv;
+    float rand(vec2 c){ return fract(sin(dot(c, vec2(12.9898,78.233)) + uSeed) * 43758.5453); }
+    void main(){
+      vec3 c = texture2D(tDiffuse, vUv).rgb;
+      float l = dot(c, vec3(0.299,0.587,0.114));
+      c = mix(vec3(l), c, uSat);
+      c += uShadowTint * (1.0 - l) + uHighTint * l;
+      c = uLift + c * (uGain - uLift);
+      vec2 d = (vUv - 0.5) * vec2(uAspect * 1.6, 1.0);
+      c *= 1.0 - uVignette * smoothstep(0.25, 0.95, length(d) * 1.25);
+      c += (rand(vUv * 1000.0) - 0.5) * uGrain;
+      gl_FragColor = vec4(c, 1.0);
+    }`,
+};
+
+export function makePost(renderer, scene, camera, W, H) {
+  const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+  const composer = new EffectComposer(renderer, rt);
+  composer.setPixelRatio(1);
+  composer.setSize(W, H);
+  const renderPass = new RenderPass(scene, camera);
+  composer.addPass(renderPass);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.45, 0.5, 0.85);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+  const grade = new ShaderPass(GradeShader);
+  composer.addPass(grade);
+  return { composer, bloom, grade, renderPass };
+}
+
+export const GRADES = {
+  'morning-platform': { lift: [0.01, 0.01, 0.03], gain: [1.02, 1.0, 0.97], sat: 1.1, shadowTint: [0, 0.005, 0.03], highTint: [0.03, 0.015, 0], vignette: 0.3, bloom: 0.3 },
+  'board-alarm': { lift: [0.01, 0.0, 0.02], gain: [1.02, 0.98, 0.97], sat: 1.1, shadowTint: [0.01, 0, 0.03], highTint: [0.03, 0.0, 0], vignette: 0.36, bloom: 0.35 },
+};

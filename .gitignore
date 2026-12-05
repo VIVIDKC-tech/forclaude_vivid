@@ -1,0 +1,5 @@
+node_modules/
+stickman-engine/out/**/silent.mp4
+stickman-engine/out/**/mix.wav
+stickman-engine/out/**/still_*.png
+__pycache__/

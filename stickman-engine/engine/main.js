@@ -1,0 +1,207 @@
+// Engine core: the whole film is a pure function renderFrame(i).
+import * as THREE from 'three';
+import { buildStation } from './sets/station.js';
+import { makeCast } from './character.js';
+import { makePost, GRADES } from './post.js';
+import { Overlay } from './overlay.js';
+import { lerp, clamp, easeInOutSine, easeOutExpo, easeOutBack, noise1, mulberry32 } from './util.js';
+
+const SETS = { station: buildStation };
+
+function lensToFov(mm) {
+  // 9:16 frame on a 36 mm-tall vertical "sensor": vertical FOV from focal length.
+  return (2 * Math.atan(18 / mm) * 180) / Math.PI;
+}
+const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
+
+export async function boot({ filmUrl, glCanvas, overlayCanvas }) {
+  const film = await (await fetch(filmUrl)).json();
+  const { width: W, height: H, fps } = film;
+  await document.fonts.load('800 74px Poppins');
+  await document.fonts.load('700 60px Poppins');
+  await document.fonts.load('600 40px Poppins');
+
+  const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H, false);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.95;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog('#e9dcc8', 22, 60);
+  const camera = new THREE.PerspectiveCamera(50, W / H, 0.05, 200);
+
+  // Lighting preset: morning platform (warm sun, sky fill, a red alarm light we can switch on).
+  const hemi = new THREE.HemisphereLight('#cfe0ff', '#6a5040', 0.85);
+  scene.add(hemi);
+  const sun = new THREE.DirectionalLight("#ffe9c4", 2.6);
+  sun.position.set(9, 11, 5);
+  sun.target.position.set(0, 0, -1);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 10, bottom: -8, near: 1, far: 40 });
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 0.02;
+  scene.add(sun, sun.target);
+  const alarm = new THREE.PointLight("#ff3b30", 0, 5, 2);
+  alarm.position.set(-2.6, 2.6, 1.6);
+  scene.add(alarm);
+  const underFill = new THREE.PointLight("#fff1dc", 2.5, 10, 1.5); // canopy lamps bounce
+  underFill.position.set(0, 4.0, 2.5);
+  scene.add(underFill);
+
+  const set = SETS[film.set](scene);
+  const cast = makeCast(film.cast);
+  for (const c of Object.values(cast)) scene.add(c.group);
+
+  const post = makePost(renderer, scene, camera, W, H);
+  overlayCanvas.width = W;
+  overlayCanvas.height = H;
+  const overlay = new Overlay(overlayCanvas, fps);
+  const totalFrames = Math.round(film.duration * fps);
+
+  const sunDir = new THREE.Vector3().subVectors(sun.position, sun.target.position).normalize();
+  const camRight = new THREE.Vector3();
+
+  function shotAt(t) {
+    let s = film.shots[0];
+    for (const sh of film.shots) if (t >= sh.t0) s = sh;
+    return s;
+  }
+
+  function placeCamera(shot, t) {
+    const c = shot.camera;
+    const u = clamp((t - shot.t0) / (shot.t1 - shot.t0), 0, 1);
+    let e;
+    if (c.move === 'snapZoom') e = 0.82 * easeOutExpo(Math.min(u / 0.12, 1)) + 0.18 * easeInOutSine(u);
+    else e = easeInOutSine(u);
+    const from = v3(c.from), to = v3(c.to);
+    const look = c.lookAtTo ? v3(c.lookAt).lerp(v3(c.lookAtTo), e) : v3(c.lookAt);
+    let pos;
+    if (c.move === 'arc') {
+      // orbit around the look target, interpolating angle and radius
+      const a0 = Math.atan2(from.x - look.x, from.z - look.z), a1 = Math.atan2(to.x - look.x, to.z - look.z);
+      const r0 = Math.hypot(from.x - look.x, from.z - look.z), r1 = Math.hypot(to.x - look.x, to.z - look.z);
+      const a = lerp(a0, a1, e), r = lerp(r0, r1, e);
+      pos = new THREE.Vector3(look.x + Math.sin(a) * r, lerp(from.y, to.y, e), look.z + Math.cos(a) * r);
+    } else pos = from.lerp(to, e);
+    camera.position.copy(pos);
+    camera.fov = lensToFov(c.lens || 40);
+    camera.updateProjectionMatrix();
+    camera.lookAt(look);
+    // handheld drift (deterministic noise), in degrees
+    const sh = (c.shake ?? 0.15) * (Math.PI / 180);
+    camera.rotateX(noise1(t * 1.3, 3) * sh);
+    camera.rotateY(noise1(t * 1.1, 7) * sh);
+    camera.rotateZ(noise1(t * 0.9, 11) * sh * 0.6);
+  }
+
+  function actorState(actor, local, t, id) {
+    // accumulate keys up to the local time
+    const st = { pose: 'stand', eyes: 'dot', brows: 'flat', mouth: 'line', extras: [] };
+    let popAt = null, talk = null;
+    for (const k of actor.keys) {
+      if (k.at > local) break;
+      for (const f of ['pose', 'eyes', 'brows', 'mouth', 'extras']) if (k[f] !== undefined) st[f] = k[f];
+      if (k.pop) popAt = k.at;
+      if (k.talk) talk = k.talk;
+    }
+    // lip-flap on quoted lines (about 9 changes per second)
+    if (talk && local >= talk[0] && local < talk[1]) {
+      const n = Math.floor((local - talk[0]) * 9);
+      st.mouth = ['open-shout', 'line', 'o', 'smirk'][n % 4];
+    }
+    // idle life: breathing + seeded blinks
+    const seed = id.charCodeAt(0) * 13 + id.length;
+    let squash = 1 + Math.sin(t * 2 * Math.PI * 0.4 + seed) * 0.015;
+    const r = mulberry32(seed);
+    let blink = false;
+    for (let bt = 0.8 + r() * 1.5; bt < 12; bt += 2.5 + r() * 1.5) if (t >= bt && t < bt + 2 / fps) blink = true;
+    if (st.eyes === 'sleep' || st.eyes === 'happy') blink = false;
+    // pop: squash 0.82 for 2 frames then overshoot 1.08, settle by frame 6
+    if (popAt !== null) {
+      const f = (local - popAt) * fps;
+      if (f < 2) squash *= 0.82;
+      else if (f < 8) squash *= 1 + 0.08 * Math.sin(((f - 2) / 6) * Math.PI) ;
+    }
+    st.squash = +squash.toFixed(4);
+    st.blink = blink;
+    if (st.extras.includes('sweat')) st.sweatY = Math.round(((local * fps) % 20) * 2);
+    return st;
+  }
+
+  function renderFrame(i) {
+    const t = i / fps;
+    const shot = shotAt(t);
+    const local = t - shot.t0;
+    placeCamera(shot, t);
+    camera.updateMatrixWorld();
+    camRight.setFromMatrixColumn(camera.matrixWorld, 0);
+    const lightSide = clamp(sunDir.dot(camRight) * 1.6, -1, 1);
+
+    // Train: departs with constant acceleration
+    const tr = film.train;
+    set.train.position.x = tr.x0 + tr.v * t + 0.5 * tr.a * t * t;
+
+    // Clock + board state
+    const blinkOn = shot.id.startsWith('s02') && local > 0.4 && Math.floor((local - 0.4) / 0.22) % 2 === 0;
+    set.drawClock('c', blinkOn ? 1 : 0);
+    const apology = t >= 6.15;
+    const flashOn = apology && t < 6.8 && Math.floor((t - 6.15) / 0.16) % 2 === 0;
+    set.drawBoard(apology ? 'apology' : 'normal', flashOn ? 1 : 0);
+    alarm.intensity = apology ? 5 + (flashOn ? 4 : 0) : 0;
+
+    // Grade per shot
+    const g = GRADES[shot.grade] || GRADES['morning-platform'];
+    const u = post.grade.uniforms;
+    u.uLift.value.set(...g.lift); u.uGain.value.set(...g.gain); u.uSat.value = g.sat;
+    u.uShadowTint.value.set(...g.shadowTint); u.uHighTint.value.set(...g.highTint);
+    u.uVignette.value = g.vignette; u.uSeed.value = (i * 7.31) % 100;
+    post.bloom.strength = g.bloom;
+
+    // Atmosphere
+    set.rayMat.uniforms.uTime.value = t;
+    set.updateDust(t);
+
+    // Characters
+    const visible = new Set();
+    for (const a of shot.actors || []) {
+      const ch = cast[a.id];
+      visible.add(a.id);
+      ch.group.position.set(...a.pos);
+      ch.face(camera, a.tint);
+      const st = actorState(a, local, t, a.id);
+      st.lightSide = +lightSide.toFixed(2);
+      if (a.rim && apology) st.rim = a.rim;
+      ch.draw(st);
+    }
+    for (const [id, ch] of Object.entries(cast)) ch.group.visible = visible.has(id);
+
+    post.composer.render();
+
+    // Overlay FX
+    const fx = { flash: 0, iris: null };
+    if (shot.transitionIn === 'flash') {
+      const f = local * fps;
+      if (f < 2) fx.flash = 0.9; else if (f < 4) fx.flash = 0.35;
+    }
+    const iris = shot.iris;
+    if (iris && t >= iris.t0) {
+      const target = cast[iris.target].group.position.clone();
+      target.y += iris.targetY || 1;
+      const p = target.project(camera);
+      const x = (p.x * 0.5 + 0.5) * W, y = (-p.y * 0.5 + 0.5) * H;
+      const k = clamp((t - iris.t0) / (iris.t1 - iris.t0), 0, 1);
+      const r0 = Math.hypot(W, H);
+      fx.iris = { x, y, r: lerp(r0, 0, easeInOutSine(k) ** 1.2) };
+      if (k >= 1) fx.iris.r = 0;
+    }
+    overlay.draw(t, film, fx);
+    return { t, shot: shot.id };
+  }
+
+  return { film, renderFrame, totalFrames, fps, W, H };
+}

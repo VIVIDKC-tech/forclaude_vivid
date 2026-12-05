@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stickman 3D engine</title>
+<style>
+  @font-face { font-family: 'Poppins'; src: url('assets/fonts/Poppins-ExtraBold.ttf') format('truetype'); font-weight: 600 900; }
+  html, body { margin: 0; background: #111; color: #ddd; font: 14px system-ui, sans-serif; }
+  #stage { position: relative; width: 1080px; height: 1920px; transform-origin: 0 0; }
+  #stage canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  body.preview #stage { transform: scale(var(--s, 0.4)); }
+  #ui { position: fixed; right: 12px; top: 12px; width: 320px; display: none; gap: 8px; flex-direction: column; }
+  body.preview #ui { display: flex; }
+  #ui input { width: 100%; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="stage"><canvas id="gl"></canvas><canvas id="ov"></canvas></div>
+<div id="ui">
+  <div id="info">loading…</div>
+  <input id="scrub" type="range" min="0" value="0">
+  <button id="play">Play / pause</button>
+</div>
+<script type="module">
+  import { boot } from './engine/main.js';
+  const q = new URLSearchParams(location.search);
+  const slug = q.get('film') || 'train-sorry';
+  const exportMode = q.has('export');
+  if (!exportMode) document.body.classList.add('preview');
+  const eng = await boot({ filmUrl: `films/${slug}/film.json`, glCanvas: document.getElementById('gl'), overlayCanvas: document.getElementById('ov') });
+  window.renderFrame = (i) => eng.renderFrame(i);
+  window.totalFrames = eng.totalFrames;
+  window.engineReady = true;
+  if (!exportMode) {
+    const s = Math.min((innerHeight - 20) / 1920, (innerWidth - 360) / 1080);
+    document.documentElement.style.setProperty('--s', s);
+    const scrub = document.getElementById('scrub'), info = document.getElementById('info');
+    scrub.max = eng.totalFrames - 1;
+    let frame = 0, playing = true, last = 0;
+    const show = () => { const r = eng.renderFrame(frame); info.textContent = `frame ${frame} · ${r.t.toFixed(2)}s · ${r.shot}`; scrub.value = frame; };
+    scrub.oninput = () => { frame = +scrub.value; playing = false; show(); };
+    document.getElementById('play').onclick = () => (playing = !playing);
+    const loop = (ts) => { if (playing && ts - last >= 1000 / eng.fps) { last = ts; frame = (frame + 1) % eng.totalFrames; show(); } requestAnimationFrame(loop); };
+    show(); requestAnimationFrame(loop);
+  }
+</script>
+</body>
+</html>
