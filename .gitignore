@@ -4,3 +4,4 @@ stickman-engine/out/**/mix.wav
 stickman-engine/out/**/still_*.png
 __pycache__/
 stickman-engine/out/**/seg_*.mp4
+stickman-engine/out/twenty-seconds/final.mp4
