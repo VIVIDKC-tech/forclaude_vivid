@@ -90,7 +90,18 @@ duck = np.ones(N)
 for w in film['words']:
     a, b = int(w['t0'] * SR), int(min(w['t1'] + 0.1, film['duration']) * SR); duck[a:b] = 10 ** (-4 / 20)
 duck = lowpass(duck, 8)
-mix = sfx * 0.9 + mus * duck * 0.55
+vo_path = root / 'films' / slug / film.get('vo', 'vo.wav')
+if film.get('vo') and vo_path.exists():
+    import subprocess
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(vo_path), '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout
+    vo = np.frombuffer(raw, '<i2').astype(np.float64) / 32768
+    vo = vo / (np.max(np.abs(vo)) + 1e-9)
+    v = np.zeros(N); v[:min(N, len(vo))] = vo[:N]
+    # narrator on top: music about -20 dB under VO peaks, ducked a further 4 dB under words; SFX about -9 dB
+    bed = sfx * 0.35 + mus * duck * 0.16
+    mix = v * 0.9 + bed
+else:
+    mix = sfx * 0.9 + mus * duck * 0.55
 mix = mix / (np.max(np.abs(mix)) + 1e-9) * 10 ** (-3 / 20)
 st = np.stack([mix, mix], 1)
 out = root / 'out' / slug / 'mix.wav'

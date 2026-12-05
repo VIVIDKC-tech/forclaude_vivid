@@ -149,8 +149,9 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     // Clock + board state
     const blinkOn = shot.id.startsWith('s02') && local > 0.4 && Math.floor((local - 0.4) / 0.22) % 2 === 0;
     set.drawClock('c', blinkOn ? 1 : 0);
-    const apology = t >= 6.15;
-    const flashOn = apology && t < 6.8 && Math.floor((t - 6.15) / 0.16) % 2 === 0;
+    const apology = t >= (film.boardApologyAt ?? 6.15);
+    const aT = film.boardApologyAt ?? 6.15;
+    const flashOn = apology && t < aT + 0.65 && Math.floor((t - aT) / 0.16) % 2 === 0;
     set.drawBoard(apology ? 'apology' : 'normal', flashOn ? 1 : 0);
     alarm.intensity = apology ? 5 + (flashOn ? 4 : 0) : 0;
 
