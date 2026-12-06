@@ -15,7 +15,7 @@ while i<n:
     else: i+=1
 def asr(k):
     a,b=spans[k]
-    wav=subprocess.run(['ffmpeg','-v','error','-ss',str(max(0,a-0.05)),'-to',str(b+0.05),'-i',str(d/'vo.wav'),'-f','wav','-'],capture_output=True).stdout
+    wav=subprocess.run(['ffmpeg','-v','error','-i',str(d/'vo.wav'),'-ss',str(max(0,a-0.05)),'-to',str(b+0.05),'-f','wav','-'],capture_output=True).stdout
     body={"model":"gemini-3.5-flash","messages":[{"role":"user","content":[{"type":"text","text":"Transcribe this short audio clip exactly. Output only the words, nothing else."},{"type":"input_audio","input_audio":{"data":base64.b64encode(wav).decode(),"format":"wav"}}]}]}
     for _ in range(3):
         r=subprocess.run(['curl','-sS','https://generativelanguage.googleapis.com/v1beta/openai/chat/completions','-H','Authorization: Bearer proxy-injected','-H','Content-Type: application/json','-d','@-'],input=json.dumps(body),capture_output=True,text=True)

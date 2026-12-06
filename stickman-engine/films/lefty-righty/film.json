@@ -1,0 +1,8809 @@
+{
+ "slug": "lefty-righty",
+ "title": "Lefty vs Righty",
+ "engine": "blocky",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 55.71,
+ "teams": {
+  "L": {
+   "name": "LEFTY",
+   "color": "#D93A3A",
+   "chant": "#FF6B6B",
+   "shop1": "LEFT MART",
+   "shop2": "LEFT PIZZA",
+   "shop3": "LEFT SHOES"
+  },
+  "R": {
+   "name": "RIGHTY",
+   "color": "#1FA7B5",
+   "chant": "#4FE0EC",
+   "shop1": "RIGHT FOODS",
+   "shop2": "RIGHT CAFE",
+   "shop3": "RIGHT TOYS"
+  },
+  "M": {
+   "name": "MIDDLY",
+   "color": "#F2C230",
+   "chant": "#FFD84A"
+  },
+  "sign": [
+   {
+    "text": "MIDDLETON",
+    "size": 170,
+    "y": 215
+   },
+   {
+    "text": "POP. 2 SIDES",
+    "size": 72,
+    "y": 365,
+    "color": "#6b7480"
+   }
+  ]
+ },
+ "cast": {
+  "max": {
+   "shirt": "#8A929C",
+   "pants": "#3a3f48",
+   "shoes": "#F2C230",
+   "hair": "spiky",
+   "hairColor": "#5a3a22",
+   "top": "hoodie"
+  },
+  "lefty": {
+   "shirt": "#D93A3A",
+   "pants": "#22262E",
+   "shoes": "#D93A3A",
+   "hair": "flat",
+   "hairColor": "#2B2D30",
+   "top": "hoodie"
+  },
+  "righty": {
+   "shirt": "#1FA7B5",
+   "pants": "#22262E",
+   "shoes": "#1FA7B5",
+   "hair": "bun",
+   "hairColor": "#4a2e1c",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  },
+  "driver": {
+   "shirt": "#3a4250",
+   "pants": "#2a3a5a",
+   "shoes": "#22262E",
+   "hair": "cap",
+   "capColor": "#F2C230",
+   "badgeColor": "#ffffff",
+   "hairColor": "#7a7f88",
+   "top": "vest",
+   "vest": "#F2C230"
+  },
+  "dogL": {
+   "kind": "dog",
+   "color": "#c89a6a",
+   "collar": "#D93A3A"
+  },
+  "dogR": {
+   "kind": "dog",
+   "color": "#e8e2d8",
+   "collar": "#1FA7B5"
+  },
+  "truck": {
+   "kind": "truck",
+   "color": "#F2C230"
+  },
+  "L0": {
+   "shirt": "#D93A3A",
+   "pants": "#22262E",
+   "shoes": "#D93A3A",
+   "hair": "spiky",
+   "hairColor": "#2B2D30",
+   "skin": "#C9B29C",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  },
+  "L1": {
+   "shirt": "#D93A3A",
+   "pants": "#22262E",
+   "shoes": "#D93A3A",
+   "hair": "side",
+   "hairColor": "#2B2D30",
+   "skin": "#C9B29C",
+   "top": "hoodie",
+   "stripe": "#ffffff"
+  },
+  "L2": {
+   "shirt": "#D93A3A",
+   "pants": "#22262E",
+   "shoes": "#D93A3A",
+   "hair": "bun",
+   "hairColor": "#5a3a22",
+   "skin": "#C9B29C",
+   "top": "hoodie",
+   "stripe": "#ffffff"
+  },
+  "L3": {
+   "shirt": "#D93A3A",
+   "pants": "#22262E",
+   "shoes": "#D93A3A",
+   "hair": "bun",
+   "hairColor": "#5a3a22",
+   "skin": "#E3D3C2",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  },
+  "L4": {
+   "shirt": "#D93A3A",
+   "pants": "#22262E",
+   "shoes": "#D93A3A",
+   "hair": "flat",
+   "hairColor": "#c08a3a",
+   "skin": "#B08E72",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  },
+  "L5": {
+   "shirt": "#D93A3A",
+   "pants": "#22262E",
+   "shoes": "#D93A3A",
+   "hair": "spiky",
+   "hairColor": "#8a5a2a",
+   "skin": "#E3D3C2",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  },
+  "L6": {
+   "shirt": "#D93A3A",
+   "pants": "#22262E",
+   "shoes": "#D93A3A",
+   "hair": "side",
+   "hairColor": "#8a5a2a",
+   "skin": "#B08E72",
+   "top": "hoodie",
+   "stripe": "#ffffff"
+  },
+  "L7": {
+   "shirt": "#D93A3A",
+   "pants": "#22262E",
+   "shoes": "#D93A3A",
+   "hair": "bun",
+   "hairColor": "#8a5a2a",
+   "skin": "#D6C8B8",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  },
+  "L8": {
+   "shirt": "#D93A3A",
+   "pants": "#22262E",
+   "shoes": "#D93A3A",
+   "hair": "bun",
+   "hairColor": "#8a5a2a",
+   "skin": "#E3D3C2",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  },
+  "L9": {
+   "shirt": "#D93A3A",
+   "pants": "#22262E",
+   "shoes": "#D93A3A",
+   "hair": "bun",
+   "hairColor": "#8a5a2a",
+   "skin": "#D6C8B8",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  },
+  "L10": {
+   "shirt": "#D93A3A",
+   "pants": "#22262E",
+   "shoes": "#D93A3A",
+   "hair": "spiky",
+   "hairColor": "#5a3a22",
+   "skin": "#C9B29C",
+   "top": "hoodie",
+   "stripe": "#ffffff"
+  },
+  "L11": {
+   "shirt": "#D93A3A",
+   "pants": "#22262E",
+   "shoes": "#D93A3A",
+   "hair": "bun",
+   "hairColor": "#c08a3a",
+   "skin": "#B08E72",
+   "top": "hoodie",
+   "stripe": "#ffffff"
+  },
+  "L12": {
+   "shirt": "#D93A3A",
+   "pants": "#22262E",
+   "shoes": "#D93A3A",
+   "hair": "side",
+   "hairColor": "#c08a3a",
+   "skin": "#B08E72",
+   "top": "hoodie",
+   "stripe": "#ffffff"
+  },
+  "L13": {
+   "shirt": "#D93A3A",
+   "pants": "#22262E",
+   "shoes": "#D93A3A",
+   "hair": "bun",
+   "hairColor": "#2B2D30",
+   "skin": "#D6C8B8",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  },
+  "R0": {
+   "shirt": "#1FA7B5",
+   "pants": "#22262E",
+   "shoes": "#1FA7B5",
+   "hair": "side",
+   "hairColor": "#8a5a2a",
+   "skin": "#C9B29C",
+   "top": "hoodie",
+   "stripe": "#ffffff"
+  },
+  "R1": {
+   "shirt": "#1FA7B5",
+   "pants": "#22262E",
+   "shoes": "#1FA7B5",
+   "hair": "spiky",
+   "hairColor": "#8a5a2a",
+   "skin": "#B08E72",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  },
+  "R2": {
+   "shirt": "#1FA7B5",
+   "pants": "#22262E",
+   "shoes": "#1FA7B5",
+   "hair": "side",
+   "hairColor": "#2B2D30",
+   "skin": "#D6C8B8",
+   "top": "hoodie",
+   "stripe": "#ffffff"
+  },
+  "R3": {
+   "shirt": "#1FA7B5",
+   "pants": "#22262E",
+   "shoes": "#1FA7B5",
+   "hair": "spiky",
+   "hairColor": "#8a5a2a",
+   "skin": "#D6C8B8",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  },
+  "R4": {
+   "shirt": "#1FA7B5",
+   "pants": "#22262E",
+   "shoes": "#1FA7B5",
+   "hair": "bun",
+   "hairColor": "#8a5a2a",
+   "skin": "#D6C8B8",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  },
+  "R5": {
+   "shirt": "#1FA7B5",
+   "pants": "#22262E",
+   "shoes": "#1FA7B5",
+   "hair": "spiky",
+   "hairColor": "#c08a3a",
+   "skin": "#C9B29C",
+   "top": "hoodie",
+   "stripe": "#ffffff"
+  },
+  "R6": {
+   "shirt": "#1FA7B5",
+   "pants": "#22262E",
+   "shoes": "#1FA7B5",
+   "hair": "side",
+   "hairColor": "#5a3a22",
+   "skin": "#C9B29C",
+   "top": "hoodie",
+   "stripe": "#ffffff"
+  },
+  "R7": {
+   "shirt": "#1FA7B5",
+   "pants": "#22262E",
+   "shoes": "#1FA7B5",
+   "hair": "spiky",
+   "hairColor": "#c08a3a",
+   "skin": "#C9B29C",
+   "top": "hoodie",
+   "stripe": "#ffffff"
+  },
+  "R8": {
+   "shirt": "#1FA7B5",
+   "pants": "#22262E",
+   "shoes": "#1FA7B5",
+   "hair": "bun",
+   "hairColor": "#1d1d1d",
+   "skin": "#C9B29C",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  },
+  "R9": {
+   "shirt": "#1FA7B5",
+   "pants": "#22262E",
+   "shoes": "#1FA7B5",
+   "hair": "spiky",
+   "hairColor": "#1d1d1d",
+   "skin": "#B08E72",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  },
+  "R10": {
+   "shirt": "#1FA7B5",
+   "pants": "#22262E",
+   "shoes": "#1FA7B5",
+   "hair": "spiky",
+   "hairColor": "#1d1d1d",
+   "skin": "#C9B29C",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  },
+  "R11": {
+   "shirt": "#1FA7B5",
+   "pants": "#22262E",
+   "shoes": "#1FA7B5",
+   "hair": "bun",
+   "hairColor": "#5a3a22",
+   "skin": "#B08E72",
+   "top": "hoodie",
+   "stripe": "#ffffff"
+  },
+  "R12": {
+   "shirt": "#1FA7B5",
+   "pants": "#22262E",
+   "shoes": "#1FA7B5",
+   "hair": "flat",
+   "hairColor": "#8a5a2a",
+   "skin": "#B08E72",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  },
+  "R13": {
+   "shirt": "#1FA7B5",
+   "pants": "#22262E",
+   "shoes": "#1FA7B5",
+   "hair": "bun",
+   "hairColor": "#2B2D30",
+   "skin": "#B08E72",
+   "top": "jacket",
+   "stripe": "#ffffff"
+  }
+ },
+ "shots": [
+  {
+   "id": "s01-hook",
+   "t0": 0.0,
+   "t1": 2.14,
+   "cam": {
+    "from": [
+     0,
+     3.8,
+     7.0
+    ],
+    "to": [
+     0,
+     3.6,
+     5.8
+    ],
+    "lookAt": [
+     0,
+     0.7,
+     -26
+    ],
+    "fov": 40,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "L0",
+     "pos": [
+      -3.3,
+      0.16,
+      -3.0
+     ],
+     "ry": 0.33665598790539664,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.28
+    },
+    {
+     "id": "L1",
+     "pos": [
+      -4.05,
+      0.16,
+      -4.46
+     ],
+     "ry": 0.33230610984974196,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.09
+    },
+    {
+     "id": "L2",
+     "pos": [
+      -3.3,
+      0.16,
+      -5.92
+     ],
+     "ry": 0.5712774137675296,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.12
+    },
+    {
+     "id": "L3",
+     "pos": [
+      -4.05,
+      0.16,
+      -7.38
+     ],
+     "ry": 0.462447159907606,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.15
+    },
+    {
+     "id": "L4",
+     "pos": [
+      -3.3,
+      0.16,
+      -8.85
+     ],
+     "ry": 0.5372763492174272,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.03
+    },
+    {
+     "id": "L5",
+     "pos": [
+      -4.05,
+      0.16,
+      -10.31
+     ],
+     "ry": 0.4136567068686645,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.18
+    },
+    {
+     "id": "L6",
+     "pos": [
+      -3.3,
+      0.16,
+      -11.77
+     ],
+     "ry": 0.5238341307525843,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.1
+    },
+    {
+     "id": "L7",
+     "pos": [
+      -4.05,
+      0.16,
+      -13.23
+     ],
+     "ry": 0.3171227598075348,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.16
+    },
+    {
+     "id": "L8",
+     "pos": [
+      -3.3,
+      0.16,
+      -14.69
+     ],
+     "ry": 0.5517344145730021,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.12
+    },
+    {
+     "id": "L9",
+     "pos": [
+      -4.05,
+      0.16,
+      -16.15
+     ],
+     "ry": 0.5805558795676916,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.1
+    },
+    {
+     "id": "L10",
+     "pos": [
+      -3.3,
+      0.16,
+      -17.62
+     ],
+     "ry": 0.34413582607812715,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.23
+    },
+    {
+     "id": "L11",
+     "pos": [
+      -4.05,
+      0.16,
+      -19.08
+     ],
+     "ry": 0.5744904962895816,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.09
+    },
+    {
+     "id": "L12",
+     "pos": [
+      -3.3,
+      0.16,
+      -20.54
+     ],
+     "ry": 0.3299625042023763,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.25
+    },
+    {
+     "id": "L13",
+     "pos": [
+      -4.05,
+      0.16,
+      -22.0
+     ],
+     "ry": 0.45855185779491875,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.25
+    },
+    {
+     "id": "R0",
+     "pos": [
+      3.3,
+      0.16,
+      -3.5
+     ],
+     "ry": -0.5633440120946034,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.28
+    },
+    {
+     "id": "R1",
+     "pos": [
+      4.05,
+      0.16,
+      -4.96
+     ],
+     "ry": -0.5676938901502581,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.09
+    },
+    {
+     "id": "R2",
+     "pos": [
+      3.3,
+      0.16,
+      -6.42
+     ],
+     "ry": -0.32872258623247036,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.12
+    },
+    {
+     "id": "R3",
+     "pos": [
+      4.05,
+      0.16,
+      -7.88
+     ],
+     "ry": -0.43755284009239404,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.15
+    },
+    {
+     "id": "R4",
+     "pos": [
+      3.3,
+      0.16,
+      -9.35
+     ],
+     "ry": -0.36272365078257285,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.03
+    },
+    {
+     "id": "R5",
+     "pos": [
+      4.05,
+      0.16,
+      -10.81
+     ],
+     "ry": -0.4863432931313355,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.18
+    },
+    {
+     "id": "R6",
+     "pos": [
+      3.3,
+      0.16,
+      -12.27
+     ],
+     "ry": -0.3761658692474157,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.1
+    },
+    {
+     "id": "R7",
+     "pos": [
+      4.05,
+      0.16,
+      -13.73
+     ],
+     "ry": -0.5828772401924652,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.16
+    },
+    {
+     "id": "R8",
+     "pos": [
+      3.3,
+      0.16,
+      -15.19
+     ],
+     "ry": -0.34826558542699787,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.12
+    },
+    {
+     "id": "R9",
+     "pos": [
+      4.05,
+      0.16,
+      -16.65
+     ],
+     "ry": -0.3194441204323084,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.1
+    },
+    {
+     "id": "R10",
+     "pos": [
+      3.3,
+      0.16,
+      -18.12
+     ],
+     "ry": -0.5558641739218728,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.23
+    },
+    {
+     "id": "R11",
+     "pos": [
+      4.05,
+      0.16,
+      -19.58
+     ],
+     "ry": -0.32550950371041837,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.09
+    },
+    {
+     "id": "R12",
+     "pos": [
+      3.3,
+      0.16,
+      -21.04
+     ],
+     "ry": -0.5700374957976237,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.25
+    },
+    {
+     "id": "R13",
+     "pos": [
+      4.05,
+      0.16,
+      -22.5
+     ],
+     "ry": -0.4414481422050813,
+     "keys": [
+      {
+       "at": 0.0,
+       "face": "stern",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.25
+    }
+   ],
+   "keyTarget": [
+    0,
+    0,
+    -10
+   ],
+   "shadowSpan": 22,
+   "light": "DAY"
+  },
+  {
+   "id": "s02-faceoff",
+   "t0": 2.14,
+   "t1": 3.34,
+   "cam": {
+    "from": [
+     0,
+     1.5,
+     2.5
+    ],
+    "to": [
+     0,
+     1.5,
+     2.0
+    ],
+    "lookAt": [
+     0,
+     1.4,
+     -40
+    ],
+    "fov": 40,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "lefty",
+     "pos": [
+      -0.4,
+      0,
+      -1.6
+     ],
+     "ry": 1.1207963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern"
+      },
+      {
+       "at": 2.47,
+       "face": "angry_shout"
+      }
+     ]
+    },
+    {
+     "id": "righty",
+     "pos": [
+      0.4,
+      0,
+      -1.6
+     ],
+     "ry": -1.1207963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern"
+      },
+      {
+       "at": 2.47,
+       "face": "angry_shout"
+      }
+     ]
+    }
+   ],
+   "keyTarget": [
+    0,
+    0,
+    -3
+   ],
+   "light": "DAY"
+  },
+  {
+   "id": "s03-chantL",
+   "t0": 3.34,
+   "t1": 4.4,
+   "cam": {
+    "from": [
+     -1.85,
+     1.2,
+     -6.7
+    ],
+    "to": [
+     -2.15,
+     1.25,
+     -6.95
+    ],
+    "lookAt": [
+     -4.5,
+     1.75,
+     -8.0
+    ],
+    "fov": 40,
+    "shake": 0.03,
+    "shakeHz": 6,
+    "ease": "out"
+   },
+   "actors": [
+    {
+     "id": "lefty",
+     "pos": [
+      -4.5,
+      0.16,
+      -8.0
+     ],
+     "ry": 1.2,
+     "keys": [
+      {
+       "at": 3.34,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ]
+    }
+   ],
+   "dof": {
+    "focus": 3.0,
+    "aperture": 0.0015
+   },
+   "keyTarget": [
+    -4.5,
+    0,
+    -8.0
+   ],
+   "shadowSpan": 6,
+   "light": "DAY"
+  },
+  {
+   "id": "s04-chantR",
+   "t0": 4.4,
+   "t1": 5.86,
+   "cam": {
+    "from": [
+     1.85,
+     1.2,
+     -7.7
+    ],
+    "to": [
+     2.15,
+     1.25,
+     -7.95
+    ],
+    "lookAt": [
+     4.5,
+     1.75,
+     -9.0
+    ],
+    "fov": 40,
+    "shake": 0.03,
+    "shakeHz": 6,
+    "ease": "out"
+   },
+   "actors": [
+    {
+     "id": "righty",
+     "pos": [
+      4.5,
+      0.16,
+      -9.0
+     ],
+     "ry": -1.2,
+     "keys": [
+      {
+       "at": 4.4,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ]
+    }
+   ],
+   "dof": {
+    "focus": 3.0,
+    "aperture": 0.0015
+   },
+   "keyTarget": [
+    4.5,
+    0,
+    -9.0
+   ],
+   "shadowSpan": 6,
+   "light": "DAY"
+  },
+  {
+   "id": "s05-left-walk",
+   "t0": 5.86,
+   "t1": 8.32,
+   "cam": {
+    "from": [
+     -1.2,
+     1.0,
+     3.5
+    ],
+    "to": [
+     -1.35,
+     1.0,
+     3.0
+    ],
+    "lookAt": [
+     -4.0,
+     1.1,
+     -8
+    ],
+    "fov": 40,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "L0",
+     "pos": [
+      -3.6,
+      0.16,
+      -6.0
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "smug",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 5.86,
+       "t1": 8.32,
+       "from": [
+        -3.6,
+        0.16,
+        -6.0
+       ],
+       "to": [
+        -3.6,
+        0.16,
+        -3.0
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.27
+    },
+    {
+     "id": "L1",
+     "pos": [
+      -4.4,
+      0.16,
+      -7.7
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 5.86,
+       "t1": 8.32,
+       "from": [
+        -4.4,
+        0.16,
+        -7.7
+       ],
+       "to": [
+        -4.4,
+        0.16,
+        -4.7
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.42
+    },
+    {
+     "id": "L2",
+     "pos": [
+      -3.6,
+      0.16,
+      -9.4
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 5.86,
+       "t1": 8.32,
+       "from": [
+        -3.6,
+        0.16,
+        -9.4
+       ],
+       "to": [
+        -3.6,
+        0.16,
+        -6.4
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.3
+    },
+    {
+     "id": "L3",
+     "pos": [
+      -4.4,
+      0.16,
+      -11.1
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "smug",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 5.86,
+       "t1": 8.32,
+       "from": [
+        -4.4,
+        0.16,
+        -11.1
+       ],
+       "to": [
+        -4.4,
+        0.16,
+        -8.1
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.9
+    },
+    {
+     "id": "L4",
+     "pos": [
+      -3.6,
+      0.16,
+      -12.8
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 5.86,
+       "t1": 8.32,
+       "from": [
+        -3.6,
+        0.16,
+        -12.8
+       ],
+       "to": [
+        -3.6,
+        0.16,
+        -9.8
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.62
+    },
+    {
+     "id": "L5",
+     "pos": [
+      -4.4,
+      0.16,
+      -14.5
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 5.86,
+       "t1": 8.32,
+       "from": [
+        -4.4,
+        0.16,
+        -14.5
+       ],
+       "to": [
+        -4.4,
+        0.16,
+        -11.5
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.91
+    },
+    {
+     "id": "L6",
+     "pos": [
+      -3.6,
+      0.16,
+      -16.2
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "smug",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 5.86,
+       "t1": 8.32,
+       "from": [
+        -3.6,
+        0.16,
+        -16.2
+       ],
+       "to": [
+        -3.6,
+        0.16,
+        -13.2
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.69
+    },
+    {
+     "id": "L7",
+     "pos": [
+      -4.4,
+      0.16,
+      -17.9
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 5.86,
+       "t1": 8.32,
+       "from": [
+        -4.4,
+        0.16,
+        -17.9
+       ],
+       "to": [
+        -4.4,
+        0.16,
+        -14.9
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.12
+    }
+   ],
+   "keyTarget": [
+    -4,
+    0,
+    -6
+   ],
+   "light": "DAY"
+  },
+  {
+   "id": "s06-right-walk",
+   "t0": 8.32,
+   "t1": 9.79,
+   "cam": {
+    "from": [
+     1.2,
+     1.0,
+     3.5
+    ],
+    "to": [
+     1.35,
+     1.0,
+     3.0
+    ],
+    "lookAt": [
+     4.0,
+     1.1,
+     -8
+    ],
+    "fov": 40,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "R0",
+     "pos": [
+      3.6,
+      0.16,
+      -6.0
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "smug",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 8.32,
+       "t1": 9.79,
+       "from": [
+        3.6,
+        0.16,
+        -6.0
+       ],
+       "to": [
+        3.6,
+        0.16,
+        -3.6
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.21
+    },
+    {
+     "id": "R1",
+     "pos": [
+      4.4,
+      0.16,
+      -7.7
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 8.32,
+       "t1": 9.79,
+       "from": [
+        4.4,
+        0.16,
+        -7.7
+       ],
+       "to": [
+        4.4,
+        0.16,
+        -5.3
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.83
+    },
+    {
+     "id": "R2",
+     "pos": [
+      3.6,
+      0.16,
+      -9.4
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 8.32,
+       "t1": 9.79,
+       "from": [
+        3.6,
+        0.16,
+        -9.4
+       ],
+       "to": [
+        3.6,
+        0.16,
+        -7.0
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.54
+    },
+    {
+     "id": "R3",
+     "pos": [
+      4.4,
+      0.16,
+      -11.1
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "smug",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 8.32,
+       "t1": 9.79,
+       "from": [
+        4.4,
+        0.16,
+        -11.1
+       ],
+       "to": [
+        4.4,
+        0.16,
+        -8.7
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.03
+    },
+    {
+     "id": "R4",
+     "pos": [
+      3.6,
+      0.16,
+      -12.8
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 8.32,
+       "t1": 9.79,
+       "from": [
+        3.6,
+        0.16,
+        -12.8
+       ],
+       "to": [
+        3.6,
+        0.16,
+        -10.4
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.11
+    },
+    {
+     "id": "R5",
+     "pos": [
+      4.4,
+      0.16,
+      -14.5
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 8.32,
+       "t1": 9.79,
+       "from": [
+        4.4,
+        0.16,
+        -14.5
+       ],
+       "to": [
+        4.4,
+        0.16,
+        -12.1
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.27
+    },
+    {
+     "id": "R6",
+     "pos": [
+      3.6,
+      0.16,
+      -16.2
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "smug",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 8.32,
+       "t1": 9.79,
+       "from": [
+        3.6,
+        0.16,
+        -16.2
+       ],
+       "to": [
+        3.6,
+        0.16,
+        -13.799999999999999
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.97
+    },
+    {
+     "id": "R7",
+     "pos": [
+      4.4,
+      0.16,
+      -17.9
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 8.32,
+       "t1": 9.79,
+       "from": [
+        4.4,
+        0.16,
+        -17.9
+       ],
+       "to": [
+        4.4,
+        0.16,
+        -15.5
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.43
+    }
+   ],
+   "keyTarget": [
+    4,
+    0,
+    -6
+   ],
+   "light": "DAY"
+  },
+  {
+   "id": "s07-shops",
+   "t0": 9.79,
+   "t1": 11.46,
+   "cam": {
+    "from": [
+     -5.0,
+     1.7,
+     -14.8
+    ],
+    "to": [
+     -4.7,
+     1.7,
+     -14.4
+    ],
+    "lookAt": [
+     6.0,
+     1.9,
+     -9.0
+    ],
+    "fov": 42,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "L0",
+     "pos": [
+      -5.4,
+      0.16,
+      -12.0
+     ],
+     "ry": 1.25,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "stern"
+      }
+     ]
+    },
+    {
+     "id": "L1",
+     "pos": [
+      -5.9,
+      0.16,
+      -10.6
+     ],
+     "ry": 1.45,
+     "keys": [
+      {
+       "at": 0,
+       "face": "angry_shout",
+       "pose": "point"
+      }
+     ]
+    },
+    {
+     "id": "R0",
+     "pos": [
+      5.6,
+      0.16,
+      -8.5
+     ],
+     "ry": -1.9,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "stern"
+      }
+     ]
+    },
+    {
+     "id": "R1",
+     "pos": [
+      5.9,
+      0.16,
+      -10.2
+     ],
+     "ry": -1.7,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "point"
+      }
+     ]
+    }
+   ],
+   "keyTarget": [
+    0,
+    0,
+    -10
+   ],
+   "shadowSpan": 12,
+   "light": "DAY"
+  },
+  {
+   "id": "s08-class",
+   "t0": 11.46,
+   "t1": 13.37,
+   "cam": {
+    "from": [
+     60,
+     5.2,
+     7.8
+    ],
+    "to": [
+     60,
+     5.0,
+     7.2
+    ],
+    "lookAt": [
+     60,
+     1.0,
+     -2.0
+    ],
+    "fov": 50,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "L8",
+     "pos": [
+      59.05,
+      -0.24,
+      -1.1800000000000002
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "drive",
+       "p": {
+        "headTurn": -30,
+        "armL": 60,
+        "armR": 60
+       }
+      }
+     ]
+    },
+    {
+     "id": "L9",
+     "pos": [
+      57.6,
+      -0.24,
+      -1.1800000000000002
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "drive",
+       "p": {
+        "headTurn": -30,
+        "armL": 60,
+        "armR": 60
+       }
+      }
+     ]
+    },
+    {
+     "id": "L10",
+     "pos": [
+      59.05,
+      -0.24,
+      0.7199999999999999
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "drive",
+       "p": {
+        "headTurn": -30,
+        "armL": 60,
+        "armR": 60
+       }
+      }
+     ]
+    },
+    {
+     "id": "L11",
+     "pos": [
+      57.6,
+      -0.24,
+      0.7199999999999999
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "drive",
+       "p": {
+        "headTurn": -30,
+        "armL": 60,
+        "armR": 60
+       }
+      }
+     ]
+    },
+    {
+     "id": "L12",
+     "pos": [
+      59.05,
+      -0.24,
+      2.6199999999999997
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "drive",
+       "p": {
+        "headTurn": -30,
+        "armL": 60,
+        "armR": 60
+       }
+      }
+     ]
+    },
+    {
+     "id": "L13",
+     "pos": [
+      57.6,
+      -0.24,
+      2.6199999999999997
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "drive",
+       "p": {
+        "headTurn": -30,
+        "armL": 60,
+        "armR": 60
+       }
+      }
+     ]
+    },
+    {
+     "id": "R8",
+     "pos": [
+      60.95,
+      -0.24,
+      -1.1800000000000002
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "drive",
+       "p": {
+        "headTurn": 30,
+        "armL": 60,
+        "armR": 60
+       }
+      }
+     ]
+    },
+    {
+     "id": "R9",
+     "pos": [
+      62.4,
+      -0.24,
+      -1.1800000000000002
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "drive",
+       "p": {
+        "headTurn": 30,
+        "armL": 60,
+        "armR": 60
+       }
+      }
+     ]
+    },
+    {
+     "id": "R10",
+     "pos": [
+      60.95,
+      -0.24,
+      0.7199999999999999
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "drive",
+       "p": {
+        "headTurn": 30,
+        "armL": 60,
+        "armR": 60
+       }
+      }
+     ]
+    },
+    {
+     "id": "R11",
+     "pos": [
+      62.4,
+      -0.24,
+      0.7199999999999999
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "drive",
+       "p": {
+        "headTurn": 30,
+        "armL": 60,
+        "armR": 60
+       }
+      }
+     ]
+    },
+    {
+     "id": "R12",
+     "pos": [
+      60.95,
+      -0.24,
+      2.6199999999999997
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "drive",
+       "p": {
+        "headTurn": 30,
+        "armL": 60,
+        "armR": 60
+       }
+      }
+     ]
+    },
+    {
+     "id": "R13",
+     "pos": [
+      62.4,
+      -0.24,
+      2.6199999999999997
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "drive",
+       "p": {
+        "headTurn": 30,
+        "armL": 60,
+        "armR": 60
+       }
+      }
+     ]
+    }
+   ],
+   "keyTarget": [
+    60,
+    0,
+    0
+   ],
+   "shadowSpan": 8,
+   "light": "DAY"
+  },
+  {
+   "id": "s09-dogs",
+   "t0": 13.37,
+   "t1": 15.28,
+   "cam": {
+    "from": [
+     0,
+     0.55,
+     1.3
+    ],
+    "to": [
+     0,
+     0.52,
+     0.8
+    ],
+    "lookAt": [
+     0,
+     0.5,
+     -6.5
+    ],
+    "fov": 44,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "dogL",
+     "pos": [
+      -0.5,
+      0,
+      -3.4
+     ],
+     "ry": 1.0707963267948966,
+     "keys": []
+    },
+    {
+     "id": "dogR",
+     "pos": [
+      0.5,
+      0,
+      -3.5
+     ],
+     "ry": -1.0707963267948966,
+     "keys": []
+    },
+    {
+     "id": "L2",
+     "pos": [
+      -1.3,
+      0,
+      -6.2
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern"
+      }
+     ]
+    },
+    {
+     "id": "R2",
+     "pos": [
+      1.3,
+      0,
+      -6.4
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern"
+      }
+     ]
+    }
+   ],
+   "keyTarget": [
+    0,
+    0,
+    -4
+   ],
+   "shadowSpan": 6,
+   "light": "DAY"
+  },
+  {
+   "id": "s10-crowdL",
+   "t0": 15.28,
+   "t1": 16.4,
+   "cam": {
+    "from": [
+     -1.2,
+     2.6,
+     -1.0
+    ],
+    "to": [
+     -1.35,
+     2.6,
+     -1.4
+    ],
+    "lookAt": [
+     -4.2,
+     1.7,
+     -8.0
+    ],
+    "fov": 40,
+    "shake": 0.035,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "L0",
+     "pos": [
+      -3.4,
+      0.16,
+      -5.0
+     ],
+     "ry": 0.9,
+     "keys": [
+      {
+       "at": 15.28,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.02
+    },
+    {
+     "id": "L1",
+     "pos": [
+      -4.2,
+      0.16,
+      -6.15
+     ],
+     "ry": 0.9,
+     "keys": [
+      {
+       "at": 15.28,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.05
+    },
+    {
+     "id": "L2",
+     "pos": [
+      -5.0,
+      0.16,
+      -7.3
+     ],
+     "ry": 0.9,
+     "keys": [
+      {
+       "at": 15.28,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.03
+    },
+    {
+     "id": "L3",
+     "pos": [
+      -3.4,
+      0.16,
+      -8.45
+     ],
+     "ry": 0.9,
+     "keys": [
+      {
+       "at": 15.28,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.24
+    },
+    {
+     "id": "L4",
+     "pos": [
+      -4.2,
+      0.16,
+      -9.6
+     ],
+     "ry": 0.9,
+     "keys": [
+      {
+       "at": 15.28,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.06
+    },
+    {
+     "id": "L5",
+     "pos": [
+      -5.0,
+      0.16,
+      -10.75
+     ],
+     "ry": 0.9,
+     "keys": [
+      {
+       "at": 15.28,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.06
+    },
+    {
+     "id": "L6",
+     "pos": [
+      -3.4,
+      0.16,
+      -11.899999999999999
+     ],
+     "ry": 0.9,
+     "keys": [
+      {
+       "at": 15.28,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.2
+    },
+    {
+     "id": "L7",
+     "pos": [
+      -4.2,
+      0.16,
+      -13.049999999999999
+     ],
+     "ry": 0.9,
+     "keys": [
+      {
+       "at": 15.28,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.28
+    },
+    {
+     "id": "L8",
+     "pos": [
+      -5.0,
+      0.16,
+      -14.2
+     ],
+     "ry": 0.9,
+     "keys": [
+      {
+       "at": 15.28,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.2
+    },
+    {
+     "id": "L9",
+     "pos": [
+      -3.4,
+      0.16,
+      -15.35
+     ],
+     "ry": 0.9,
+     "keys": [
+      {
+       "at": 15.28,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.29
+    }
+   ],
+   "keyTarget": [
+    -4,
+    0,
+    -8
+   ],
+   "light": "DAY"
+  },
+  {
+   "id": "s11-crowdR",
+   "t0": 16.4,
+   "t1": 17.56,
+   "cam": {
+    "from": [
+     1.2,
+     2.6,
+     -1.0
+    ],
+    "to": [
+     1.35,
+     2.6,
+     -1.4
+    ],
+    "lookAt": [
+     4.2,
+     1.7,
+     -8.0
+    ],
+    "fov": 40,
+    "shake": 0.035,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "R0",
+     "pos": [
+      3.4,
+      0.16,
+      -5.0
+     ],
+     "ry": -0.9,
+     "keys": [
+      {
+       "at": 16.4,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.02
+    },
+    {
+     "id": "R1",
+     "pos": [
+      4.2,
+      0.16,
+      -6.15
+     ],
+     "ry": -0.9,
+     "keys": [
+      {
+       "at": 16.4,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.05
+    },
+    {
+     "id": "R2",
+     "pos": [
+      5.0,
+      0.16,
+      -7.3
+     ],
+     "ry": -0.9,
+     "keys": [
+      {
+       "at": 16.4,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.03
+    },
+    {
+     "id": "R3",
+     "pos": [
+      3.4,
+      0.16,
+      -8.45
+     ],
+     "ry": -0.9,
+     "keys": [
+      {
+       "at": 16.4,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.24
+    },
+    {
+     "id": "R4",
+     "pos": [
+      4.2,
+      0.16,
+      -9.6
+     ],
+     "ry": -0.9,
+     "keys": [
+      {
+       "at": 16.4,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.06
+    },
+    {
+     "id": "R5",
+     "pos": [
+      5.0,
+      0.16,
+      -10.75
+     ],
+     "ry": -0.9,
+     "keys": [
+      {
+       "at": 16.4,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.06
+    },
+    {
+     "id": "R6",
+     "pos": [
+      3.4,
+      0.16,
+      -11.899999999999999
+     ],
+     "ry": -0.9,
+     "keys": [
+      {
+       "at": 16.4,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.2
+    },
+    {
+     "id": "R7",
+     "pos": [
+      4.2,
+      0.16,
+      -13.049999999999999
+     ],
+     "ry": -0.9,
+     "keys": [
+      {
+       "at": 16.4,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.28
+    },
+    {
+     "id": "R8",
+     "pos": [
+      5.0,
+      0.16,
+      -14.2
+     ],
+     "ry": -0.9,
+     "keys": [
+      {
+       "at": 16.4,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.2
+    },
+    {
+     "id": "R9",
+     "pos": [
+      3.4,
+      0.16,
+      -15.35
+     ],
+     "ry": -0.9,
+     "keys": [
+      {
+       "at": 16.4,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.29
+    }
+   ],
+   "keyTarget": [
+    4,
+    0,
+    -8
+   ],
+   "light": "DAY"
+  },
+  {
+   "id": "s12-night-sign",
+   "t0": 17.56,
+   "t1": 20.46,
+   "cam": {
+    "from": [
+     -0.6,
+     1.2,
+     -1.2
+    ],
+    "to": [
+     -0.75,
+     1.25,
+     -1.6
+    ],
+    "lookAt": [
+     -3.1,
+     1.75,
+     -6.2
+    ],
+    "fov": 42,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "driver",
+     "pos": [
+      -3.45,
+      0.16,
+      -6.75
+     ],
+     "ry": -0.3,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "idle"
+      },
+      {
+       "at": 18.62,
+       "p": {
+        "armR": 165,
+        "armRz": -10
+       }
+      }
+     ]
+    }
+   ],
+   "light": "NIGHT",
+   "spot": {
+    "from": [
+     -0.8,
+     7.0,
+     -3.5
+    ],
+    "to": [
+     -3.2,
+     1.2,
+     -6.4
+    ]
+   },
+   "glitchIn": true,
+   "keyTarget": [
+    -3,
+    0,
+    -6
+   ],
+   "shadowSpan": 6,
+   "fogNear": 10,
+   "fogFar": 60
+  },
+  {
+   "id": "s13-new-kid",
+   "t0": 20.46,
+   "t1": 21.99,
+   "cam": {
+    "from": [
+     0.9,
+     1.45,
+     -35.0
+    ],
+    "to": [
+     0.9,
+     1.45,
+     -35.4
+    ],
+    "lookAt": [
+     0.6,
+     1.25,
+     -44.0
+    ],
+    "fov": 38,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "max",
+     "pos": [
+      0.6,
+      0,
+      -45.0
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "smile",
+       "pose": "walk",
+       "p": {
+        "armL": 80,
+        "armR": 80
+       }
+      }
+     ],
+     "move": [
+      {
+       "t0": 20.46,
+       "t1": 21.99,
+       "from": [
+        0.6,
+        0,
+        -45.0
+       ],
+       "to": [
+        0.6,
+        0,
+        -42.6
+       ],
+       "ease": "linear"
+      }
+     ],
+     "prop": "box"
+    }
+   ],
+   "keyTarget": [
+    0,
+    0,
+    -44
+   ],
+   "shadowSpan": 8,
+   "light": "DAY"
+  },
+  {
+   "id": "s14-max-cu",
+   "t0": 21.99,
+   "t1": 23.09,
+   "cam": {
+    "from": [
+     0.62,
+     1.73,
+     -40.9
+    ],
+    "to": [
+     0.61,
+     1.72,
+     -41.1
+    ],
+    "lookAt": [
+     0.6,
+     1.7,
+     -42.6
+    ],
+    "fov": 38,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "max",
+     "pos": [
+      0.6,
+      0,
+      -42.6
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "smile",
+       "pose": "idle",
+       "p": {
+        "armL": 80,
+        "armR": 80
+       }
+      },
+      {
+       "at": 22.42,
+       "face": "wink"
+      }
+     ],
+     "prop": "box"
+    }
+   ],
+   "dof": {
+    "focus": 1.6,
+    "aperture": 0.003
+   },
+   "keyTarget": [
+    0.6,
+    0,
+    -42.6
+   ],
+   "shadowSpan": 4,
+   "light": "DAY"
+  },
+  {
+   "id": "s15-nobody",
+   "t0": 23.09,
+   "t1": 24.83,
+   "cam": {
+    "from": [
+     0.6,
+     1.55,
+     -43.3
+    ],
+    "to": [
+     0.6,
+     1.55,
+     -42.9
+    ],
+    "lookAt": [
+     0.6,
+     1.45,
+     -36.0
+    ],
+    "fov": 40,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "lefty",
+     "pos": [
+      0.05,
+      0,
+      -38.6
+     ],
+     "ry": 3.3415926535897933,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "stern",
+       "p": {
+        "headRoll": 10
+       }
+      },
+      {
+       "at": 23.87,
+       "face": "smug"
+      }
+     ]
+    },
+    {
+     "id": "righty",
+     "pos": [
+      1.15,
+      0,
+      -38.6
+     ],
+     "ry": 2.941592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "stern",
+       "p": {
+        "headRoll": -10
+       }
+      },
+      {
+       "at": 23.87,
+       "face": "worried"
+      }
+     ]
+    }
+   ],
+   "keyTarget": [
+    0.6,
+    0,
+    -38.6
+   ],
+   "shadowSpan": 5,
+   "light": "DAY"
+  },
+  {
+   "id": "s16-line-up",
+   "t0": 24.83,
+   "t1": 27.43,
+   "cam": {
+    "from": [
+     0,
+     3.3,
+     5.5
+    ],
+    "to": [
+     0,
+     3.2,
+     4.6
+    ],
+    "lookAt": [
+     0,
+     1.0,
+     -30
+    ],
+    "fov": 36,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "L0",
+     "pos": [
+      -6.2,
+      0.16,
+      -2.0
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.43,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.03,
+       "t1": 26.43,
+       "from": [
+        -6.2,
+        0.16,
+        -2.0
+       ],
+       "to": [
+        -3.15,
+        0.16,
+        -2.0
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.97
+    },
+    {
+     "id": "L1",
+     "pos": [
+      -6.7,
+      0.16,
+      -4.2
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.43,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.03,
+       "t1": 26.43,
+       "from": [
+        -6.7,
+        0.16,
+        -4.2
+       ],
+       "to": [
+        -3.8499999999999996,
+        0.16,
+        -4.2
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.82
+    },
+    {
+     "id": "L2",
+     "pos": [
+      -6.2,
+      0.16,
+      -6.4
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.43,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.03,
+       "t1": 26.43,
+       "from": [
+        -6.2,
+        0.16,
+        -6.4
+       ],
+       "to": [
+        -3.15,
+        0.16,
+        -6.4
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.04
+    },
+    {
+     "id": "L3",
+     "pos": [
+      -6.7,
+      0.16,
+      -8.600000000000001
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.43,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.03,
+       "t1": 26.43,
+       "from": [
+        -6.7,
+        0.16,
+        -8.600000000000001
+       ],
+       "to": [
+        -3.8499999999999996,
+        0.16,
+        -8.600000000000001
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.02
+    },
+    {
+     "id": "L4",
+     "pos": [
+      -6.2,
+      0.16,
+      -10.8
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.43,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.03,
+       "t1": 26.43,
+       "from": [
+        -6.2,
+        0.16,
+        -10.8
+       ],
+       "to": [
+        -3.15,
+        0.16,
+        -10.8
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.82
+    },
+    {
+     "id": "L5",
+     "pos": [
+      -6.7,
+      0.16,
+      -13.0
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.43,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.03,
+       "t1": 26.43,
+       "from": [
+        -6.7,
+        0.16,
+        -13.0
+       ],
+       "to": [
+        -3.8499999999999996,
+        0.16,
+        -13.0
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.09
+    },
+    {
+     "id": "L6",
+     "pos": [
+      -6.2,
+      0.16,
+      -15.200000000000001
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.43,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.03,
+       "t1": 26.43,
+       "from": [
+        -6.2,
+        0.16,
+        -15.200000000000001
+       ],
+       "to": [
+        -3.15,
+        0.16,
+        -15.200000000000001
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.26
+    },
+    {
+     "id": "L7",
+     "pos": [
+      -6.7,
+      0.16,
+      -17.400000000000002
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.43,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.03,
+       "t1": 26.43,
+       "from": [
+        -6.7,
+        0.16,
+        -17.400000000000002
+       ],
+       "to": [
+        -3.8499999999999996,
+        0.16,
+        -17.400000000000002
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.14
+    },
+    {
+     "id": "L8",
+     "pos": [
+      -6.2,
+      0.16,
+      -19.6
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.43,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.03,
+       "t1": 26.43,
+       "from": [
+        -6.2,
+        0.16,
+        -19.6
+       ],
+       "to": [
+        -3.15,
+        0.16,
+        -19.6
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.67
+    },
+    {
+     "id": "L9",
+     "pos": [
+      -6.7,
+      0.16,
+      -21.8
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.43,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.03,
+       "t1": 26.43,
+       "from": [
+        -6.7,
+        0.16,
+        -21.8
+       ],
+       "to": [
+        -3.8499999999999996,
+        0.16,
+        -21.8
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.42
+    },
+    {
+     "id": "L10",
+     "pos": [
+      -6.2,
+      0.16,
+      -24.0
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.43,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.03,
+       "t1": 26.43,
+       "from": [
+        -6.2,
+        0.16,
+        -24.0
+       ],
+       "to": [
+        -3.15,
+        0.16,
+        -24.0
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.74
+    },
+    {
+     "id": "L11",
+     "pos": [
+      -6.7,
+      0.16,
+      -26.200000000000003
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.43,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.03,
+       "t1": 26.43,
+       "from": [
+        -6.7,
+        0.16,
+        -26.200000000000003
+       ],
+       "to": [
+        -3.8499999999999996,
+        0.16,
+        -26.200000000000003
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.84
+    },
+    {
+     "id": "L12",
+     "pos": [
+      -6.2,
+      0.16,
+      -28.400000000000002
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.43,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.03,
+       "t1": 26.43,
+       "from": [
+        -6.2,
+        0.16,
+        -28.400000000000002
+       ],
+       "to": [
+        -3.15,
+        0.16,
+        -28.400000000000002
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.7
+    },
+    {
+     "id": "L13",
+     "pos": [
+      -6.7,
+      0.16,
+      -30.6
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.43,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.03,
+       "t1": 26.43,
+       "from": [
+        -6.7,
+        0.16,
+        -30.6
+       ],
+       "to": [
+        -3.8499999999999996,
+        0.16,
+        -30.6
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.88
+    },
+    {
+     "id": "R0",
+     "pos": [
+      6.2,
+      0.16,
+      -2.0
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.53,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.13,
+       "t1": 26.53,
+       "from": [
+        6.2,
+        0.16,
+        -2.0
+       ],
+       "to": [
+        3.15,
+        0.16,
+        -2.0
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.97
+    },
+    {
+     "id": "R1",
+     "pos": [
+      6.7,
+      0.16,
+      -4.2
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.53,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.13,
+       "t1": 26.53,
+       "from": [
+        6.7,
+        0.16,
+        -4.2
+       ],
+       "to": [
+        3.8499999999999996,
+        0.16,
+        -4.2
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.82
+    },
+    {
+     "id": "R2",
+     "pos": [
+      6.2,
+      0.16,
+      -6.4
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.53,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.13,
+       "t1": 26.53,
+       "from": [
+        6.2,
+        0.16,
+        -6.4
+       ],
+       "to": [
+        3.15,
+        0.16,
+        -6.4
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.04
+    },
+    {
+     "id": "R3",
+     "pos": [
+      6.7,
+      0.16,
+      -8.600000000000001
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.53,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.13,
+       "t1": 26.53,
+       "from": [
+        6.7,
+        0.16,
+        -8.600000000000001
+       ],
+       "to": [
+        3.8499999999999996,
+        0.16,
+        -8.600000000000001
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.02
+    },
+    {
+     "id": "R4",
+     "pos": [
+      6.2,
+      0.16,
+      -10.8
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.53,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.13,
+       "t1": 26.53,
+       "from": [
+        6.2,
+        0.16,
+        -10.8
+       ],
+       "to": [
+        3.15,
+        0.16,
+        -10.8
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.82
+    },
+    {
+     "id": "R5",
+     "pos": [
+      6.7,
+      0.16,
+      -13.0
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.53,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.13,
+       "t1": 26.53,
+       "from": [
+        6.7,
+        0.16,
+        -13.0
+       ],
+       "to": [
+        3.8499999999999996,
+        0.16,
+        -13.0
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.09
+    },
+    {
+     "id": "R6",
+     "pos": [
+      6.2,
+      0.16,
+      -15.200000000000001
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.53,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.13,
+       "t1": 26.53,
+       "from": [
+        6.2,
+        0.16,
+        -15.200000000000001
+       ],
+       "to": [
+        3.15,
+        0.16,
+        -15.200000000000001
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.26
+    },
+    {
+     "id": "R7",
+     "pos": [
+      6.7,
+      0.16,
+      -17.400000000000002
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.53,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.13,
+       "t1": 26.53,
+       "from": [
+        6.7,
+        0.16,
+        -17.400000000000002
+       ],
+       "to": [
+        3.8499999999999996,
+        0.16,
+        -17.400000000000002
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.14
+    },
+    {
+     "id": "R8",
+     "pos": [
+      6.2,
+      0.16,
+      -19.6
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.53,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.13,
+       "t1": 26.53,
+       "from": [
+        6.2,
+        0.16,
+        -19.6
+       ],
+       "to": [
+        3.15,
+        0.16,
+        -19.6
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.67
+    },
+    {
+     "id": "R9",
+     "pos": [
+      6.7,
+      0.16,
+      -21.8
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.53,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.13,
+       "t1": 26.53,
+       "from": [
+        6.7,
+        0.16,
+        -21.8
+       ],
+       "to": [
+        3.8499999999999996,
+        0.16,
+        -21.8
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.42
+    },
+    {
+     "id": "R10",
+     "pos": [
+      6.2,
+      0.16,
+      -24.0
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.53,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.13,
+       "t1": 26.53,
+       "from": [
+        6.2,
+        0.16,
+        -24.0
+       ],
+       "to": [
+        3.15,
+        0.16,
+        -24.0
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.74
+    },
+    {
+     "id": "R11",
+     "pos": [
+      6.7,
+      0.16,
+      -26.200000000000003
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.53,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.13,
+       "t1": 26.53,
+       "from": [
+        6.7,
+        0.16,
+        -26.200000000000003
+       ],
+       "to": [
+        3.8499999999999996,
+        0.16,
+        -26.200000000000003
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.84
+    },
+    {
+     "id": "R12",
+     "pos": [
+      6.2,
+      0.16,
+      -28.400000000000002
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.53,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.13,
+       "t1": 26.53,
+       "from": [
+        6.2,
+        0.16,
+        -28.400000000000002
+       ],
+       "to": [
+        3.15,
+        0.16,
+        -28.400000000000002
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.7
+    },
+    {
+     "id": "R13",
+     "pos": [
+      6.7,
+      0.16,
+      -30.6
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern",
+       "pose": "walk"
+      },
+      {
+       "at": 26.53,
+       "pose": "idle"
+      }
+     ],
+     "move": [
+      {
+       "t0": 25.13,
+       "t1": 26.53,
+       "from": [
+        6.7,
+        0.16,
+        -30.6
+       ],
+       "to": [
+        3.8499999999999996,
+        0.16,
+        -30.6
+       ],
+       "ease": "linear"
+      }
+     ],
+     "phase": 0.88
+    },
+    {
+     "id": "max",
+     "pos": [
+      0,
+      0,
+      -40.0
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ]
+    }
+   ],
+   "keyTarget": [
+    0,
+    0,
+    -16
+   ],
+   "shadowSpan": 26,
+   "light": "DAY"
+  },
+  {
+   "id": "s17-chantL2",
+   "t0": 27.43,
+   "t1": 28.32,
+   "cam": {
+    "from": [
+     -0.9,
+     1.2,
+     -10.6
+    ],
+    "to": [
+     -1.15,
+     1.25,
+     -10.85
+    ],
+    "lookAt": [
+     -3.4,
+     1.75,
+     -12.0
+    ],
+    "fov": 40,
+    "shake": 0.03,
+    "shakeHz": 6,
+    "ease": "out"
+   },
+   "actors": [
+    {
+     "id": "L3",
+     "pos": [
+      -3.4,
+      0.16,
+      -12.0
+     ],
+     "ry": 1.0,
+     "keys": [
+      {
+       "at": 27.43,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ]
+    }
+   ],
+   "dof": {
+    "focus": 2.92,
+    "aperture": 0.0015
+   },
+   "keyTarget": [
+    -3.4,
+    0,
+    -12.0
+   ],
+   "shadowSpan": 6,
+   "light": "DAY"
+  },
+  {
+   "id": "s18-chantR2",
+   "t0": 28.32,
+   "t1": 29.04,
+   "cam": {
+    "from": [
+     0.9,
+     1.2,
+     -10.6
+    ],
+    "to": [
+     1.15,
+     1.25,
+     -10.85
+    ],
+    "lookAt": [
+     3.4,
+     1.75,
+     -12.0
+    ],
+    "fov": 40,
+    "shake": 0.03,
+    "shakeHz": 6,
+    "ease": "out"
+   },
+   "actors": [
+    {
+     "id": "R3",
+     "pos": [
+      3.4,
+      0.16,
+      -12.0
+     ],
+     "ry": -1.0,
+     "keys": [
+      {
+       "at": 28.32,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ]
+    }
+   ],
+   "dof": {
+    "focus": 2.92,
+    "aperture": 0.0015
+   },
+   "keyTarget": [
+    3.4,
+    0,
+    -12.0
+   ],
+   "shadowSpan": 6,
+   "light": "DAY"
+  },
+  {
+   "id": "s19-chantL3",
+   "t0": 29.04,
+   "t1": 29.71,
+   "cam": {
+    "from": [
+     -1.2,
+     1.25,
+     -14.0
+    ],
+    "to": [
+     -1.45,
+     1.28,
+     -14.3
+    ],
+    "lookAt": [
+     -3.4,
+     1.75,
+     -16.0
+    ],
+    "fov": 40,
+    "shake": 0.03,
+    "shakeHz": 6,
+    "ease": "out"
+   },
+   "actors": [
+    {
+     "id": "lefty",
+     "pos": [
+      -3.4,
+      0.16,
+      -16.0
+     ],
+     "ry": 0.8,
+     "keys": [
+      {
+       "at": 29.04,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ]
+    }
+   ],
+   "dof": {
+    "focus": 3.01,
+    "aperture": 0.0015
+   },
+   "keyTarget": [
+    -3.4,
+    0,
+    -16.0
+   ],
+   "shadowSpan": 6,
+   "light": "DAY"
+  },
+  {
+   "id": "s20-chantR3",
+   "t0": 29.71,
+   "t1": 30.55,
+   "cam": {
+    "from": [
+     1.2,
+     1.25,
+     -14.0
+    ],
+    "to": [
+     1.45,
+     1.28,
+     -14.3
+    ],
+    "lookAt": [
+     3.4,
+     1.75,
+     -16.0
+    ],
+    "fov": 40,
+    "shake": 0.03,
+    "shakeHz": 6,
+    "ease": "out"
+   },
+   "actors": [
+    {
+     "id": "righty",
+     "pos": [
+      3.4,
+      0.16,
+      -16.0
+     ],
+     "ry": -0.8,
+     "keys": [
+      {
+       "at": 29.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ]
+    }
+   ],
+   "dof": {
+    "focus": 3.01,
+    "aperture": 0.0015
+   },
+   "keyTarget": [
+    3.4,
+    0,
+    -16.0
+   ],
+   "shadowSpan": 6,
+   "light": "DAY"
+  },
+  {
+   "id": "s21-stakes",
+   "t0": 30.55,
+   "t1": 33.71,
+   "cam": {
+    "from": [
+     0.25,
+     1.55,
+     -37.4
+    ],
+    "to": [
+     0.15,
+     1.62,
+     -38.1
+    ],
+    "lookAt": [
+     0,
+     1.55,
+     -40.0
+    ],
+    "fov": 38,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "max",
+     "pos": [
+      0,
+      0,
+      -40.0
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "worried",
+       "pose": "idle"
+      },
+      {
+       "at": 31.88,
+       "face": "sweat_shock"
+      }
+     ]
+    }
+   ],
+   "dof": {
+    "focus": 2.2,
+    "aperture": 0.002
+   },
+   "keyTarget": [
+    0,
+    0,
+    -40.0
+   ],
+   "shadowSpan": 5,
+   "light": "DAY"
+  },
+  {
+   "id": "s22-shaking",
+   "t0": 33.71,
+   "t1": 35.28,
+   "cam": {
+    "from": [
+     0,
+     3.0,
+     4.0
+    ],
+    "to": [
+     0,
+     3.0,
+     3.6
+    ],
+    "lookAt": [
+     0,
+     1.0,
+     -30
+    ],
+    "fov": 36,
+    "shake": 0.09,
+    "shakeHz": 14,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "L0",
+     "pos": [
+      -3.15,
+      0.16,
+      -2.0
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.97
+    },
+    {
+     "id": "L1",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -4.2
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.82
+    },
+    {
+     "id": "L2",
+     "pos": [
+      -3.15,
+      0.16,
+      -6.4
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.04
+    },
+    {
+     "id": "L3",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -8.600000000000001
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.02
+    },
+    {
+     "id": "L4",
+     "pos": [
+      -3.15,
+      0.16,
+      -10.8
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.82
+    },
+    {
+     "id": "L5",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -13.0
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.09
+    },
+    {
+     "id": "L6",
+     "pos": [
+      -3.15,
+      0.16,
+      -15.200000000000001
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.26
+    },
+    {
+     "id": "L7",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -17.400000000000002
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.14
+    },
+    {
+     "id": "L8",
+     "pos": [
+      -3.15,
+      0.16,
+      -19.6
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.67
+    },
+    {
+     "id": "L9",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -21.8
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.42
+    },
+    {
+     "id": "L10",
+     "pos": [
+      -3.15,
+      0.16,
+      -24.0
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.74
+    },
+    {
+     "id": "L11",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -26.200000000000003
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.84
+    },
+    {
+     "id": "L12",
+     "pos": [
+      -3.15,
+      0.16,
+      -28.400000000000002
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.7
+    },
+    {
+     "id": "L13",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -30.6
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.88
+    },
+    {
+     "id": "R0",
+     "pos": [
+      3.15,
+      0.16,
+      -2.0
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.97
+    },
+    {
+     "id": "R1",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -4.2
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.82
+    },
+    {
+     "id": "R2",
+     "pos": [
+      3.15,
+      0.16,
+      -6.4
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.04
+    },
+    {
+     "id": "R3",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -8.600000000000001
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.02
+    },
+    {
+     "id": "R4",
+     "pos": [
+      3.15,
+      0.16,
+      -10.8
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.82
+    },
+    {
+     "id": "R5",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -13.0
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.09
+    },
+    {
+     "id": "R6",
+     "pos": [
+      3.15,
+      0.16,
+      -15.200000000000001
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.26
+    },
+    {
+     "id": "R7",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -17.400000000000002
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.14
+    },
+    {
+     "id": "R8",
+     "pos": [
+      3.15,
+      0.16,
+      -19.6
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.67
+    },
+    {
+     "id": "R9",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -21.8
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.42
+    },
+    {
+     "id": "R10",
+     "pos": [
+      3.15,
+      0.16,
+      -24.0
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.74
+    },
+    {
+     "id": "R11",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -26.200000000000003
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.84
+    },
+    {
+     "id": "R12",
+     "pos": [
+      3.15,
+      0.16,
+      -28.400000000000002
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.7
+    },
+    {
+     "id": "R13",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -30.6
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 33.71,
+       "face": "angry_shout",
+       "pose": "chant"
+      }
+     ],
+     "phase": 0.88
+    },
+    {
+     "id": "max",
+     "pos": [
+      0,
+      0,
+      -40.0
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "worried"
+      }
+     ]
+    }
+   ],
+   "keyTarget": [
+    0,
+    0,
+    -16
+   ],
+   "shadowSpan": 26,
+   "light": "DAY"
+  },
+  {
+   "id": "s23-look-left",
+   "t0": 35.28,
+   "t1": 36.38,
+   "cam": {
+    "from": [
+     0.0,
+     1.55,
+     -37.4
+    ],
+    "to": [
+     0.0,
+     1.55,
+     -37.7
+    ],
+    "lookAt": [
+     0,
+     1.6,
+     -40.0
+    ],
+    "fov": 38,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "max",
+     "pos": [
+      0,
+      0,
+      -40.0
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "worried"
+      },
+      {
+       "at": 35.65,
+       "face": "worried",
+       "p": {
+        "headTurn": 40
+       }
+      }
+     ]
+    }
+   ],
+   "dof": {
+    "focus": 1.9,
+    "aperture": 0.002
+   },
+   "keyTarget": [
+    0,
+    0,
+    -40.0
+   ],
+   "shadowSpan": 5,
+   "light": "DAY"
+  },
+  {
+   "id": "s24-look-right",
+   "t0": 36.38,
+   "t1": 38.01,
+   "cam": {
+    "from": [
+     0.0,
+     1.55,
+     -37.7
+    ],
+    "to": [
+     0.0,
+     1.55,
+     -38.0
+    ],
+    "lookAt": [
+     0,
+     1.6,
+     -40.0
+    ],
+    "fov": 38,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "max",
+     "pos": [
+      0,
+      0,
+      -40.0
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "worried",
+       "p": {
+        "headTurn": 40
+       }
+      },
+      {
+       "at": 36.85,
+       "face": "worried",
+       "p": {
+        "headTurn": -40
+       }
+      }
+     ]
+    }
+   ],
+   "dof": {
+    "focus": 1.8,
+    "aperture": 0.002
+   },
+   "keyTarget": [
+    0,
+    0,
+    -40.0
+   ],
+   "shadowSpan": 5,
+   "light": "DAY"
+  },
+  {
+   "id": "s25-silence",
+   "t0": 38.01,
+   "t1": 39.26,
+   "cam": {
+    "from": [
+     0,
+     3.3,
+     5.0
+    ],
+    "to": [
+     0,
+     3.3,
+     5.0
+    ],
+    "lookAt": [
+     0,
+     1.0,
+     -30
+    ],
+    "fov": 36,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "L0",
+     "pos": [
+      -3.15,
+      0.16,
+      -2.0
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.97
+    },
+    {
+     "id": "L1",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -4.2
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.82
+    },
+    {
+     "id": "L2",
+     "pos": [
+      -3.15,
+      0.16,
+      -6.4
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.04
+    },
+    {
+     "id": "L3",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -8.600000000000001
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.02
+    },
+    {
+     "id": "L4",
+     "pos": [
+      -3.15,
+      0.16,
+      -10.8
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.82
+    },
+    {
+     "id": "L5",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -13.0
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.09
+    },
+    {
+     "id": "L6",
+     "pos": [
+      -3.15,
+      0.16,
+      -15.200000000000001
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.26
+    },
+    {
+     "id": "L7",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -17.400000000000002
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.14
+    },
+    {
+     "id": "L8",
+     "pos": [
+      -3.15,
+      0.16,
+      -19.6
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.67
+    },
+    {
+     "id": "L9",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -21.8
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.42
+    },
+    {
+     "id": "L10",
+     "pos": [
+      -3.15,
+      0.16,
+      -24.0
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.74
+    },
+    {
+     "id": "L11",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -26.200000000000003
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.84
+    },
+    {
+     "id": "L12",
+     "pos": [
+      -3.15,
+      0.16,
+      -28.400000000000002
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.7
+    },
+    {
+     "id": "L13",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -30.6
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.88
+    },
+    {
+     "id": "R0",
+     "pos": [
+      3.15,
+      0.16,
+      -2.0
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.97
+    },
+    {
+     "id": "R1",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -4.2
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.82
+    },
+    {
+     "id": "R2",
+     "pos": [
+      3.15,
+      0.16,
+      -6.4
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.04
+    },
+    {
+     "id": "R3",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -8.600000000000001
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.02
+    },
+    {
+     "id": "R4",
+     "pos": [
+      3.15,
+      0.16,
+      -10.8
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.82
+    },
+    {
+     "id": "R5",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -13.0
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.09
+    },
+    {
+     "id": "R6",
+     "pos": [
+      3.15,
+      0.16,
+      -15.200000000000001
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.26
+    },
+    {
+     "id": "R7",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -17.400000000000002
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.14
+    },
+    {
+     "id": "R8",
+     "pos": [
+      3.15,
+      0.16,
+      -19.6
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.67
+    },
+    {
+     "id": "R9",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -21.8
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.42
+    },
+    {
+     "id": "R10",
+     "pos": [
+      3.15,
+      0.16,
+      -24.0
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.74
+    },
+    {
+     "id": "R11",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -26.200000000000003
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.84
+    },
+    {
+     "id": "R12",
+     "pos": [
+      3.15,
+      0.16,
+      -28.400000000000002
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.7
+    },
+    {
+     "id": "R13",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -30.6
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle"
+      }
+     ],
+     "phase": 0.88
+    },
+    {
+     "id": "max",
+     "pos": [
+      0,
+      0,
+      -40.0
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral"
+      }
+     ]
+    }
+   ],
+   "keyTarget": [
+    0,
+    0,
+    -16
+   ],
+   "shadowSpan": 26,
+   "light": "DAY"
+  },
+  {
+   "id": "s26-middle",
+   "t0": 39.26,
+   "t1": 42.21,
+   "cam": {
+    "from": [
+     0,
+     1.55,
+     -29.0
+    ],
+    "to": [
+     0,
+     1.55,
+     -28.3
+    ],
+    "lookAt": [
+     0,
+     1.2,
+     -39.0
+    ],
+    "fov": 46,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "L0",
+     "pos": [
+      -3.05,
+      0.16,
+      -30.5
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern"
+      },
+      {
+       "at": 40.5,
+       "face": "o_mouth"
+      }
+     ]
+    },
+    {
+     "id": "L1",
+     "pos": [
+      -3.05,
+      0.16,
+      -32.1
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern"
+      },
+      {
+       "at": 40.5,
+       "face": "o_mouth"
+      }
+     ]
+    },
+    {
+     "id": "L2",
+     "pos": [
+      -3.05,
+      0.16,
+      -33.7
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern"
+      },
+      {
+       "at": 40.5,
+       "face": "o_mouth"
+      }
+     ]
+    },
+    {
+     "id": "L3",
+     "pos": [
+      -3.05,
+      0.16,
+      -35.3
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern"
+      },
+      {
+       "at": 40.5,
+       "face": "o_mouth"
+      }
+     ]
+    },
+    {
+     "id": "L4",
+     "pos": [
+      -3.05,
+      0.16,
+      -36.9
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern"
+      },
+      {
+       "at": 40.5,
+       "face": "o_mouth"
+      }
+     ]
+    },
+    {
+     "id": "L5",
+     "pos": [
+      -3.05,
+      0.16,
+      -38.5
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern"
+      },
+      {
+       "at": 40.5,
+       "face": "o_mouth"
+      }
+     ]
+    },
+    {
+     "id": "R0",
+     "pos": [
+      3.05,
+      0.16,
+      -30.5
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern"
+      },
+      {
+       "at": 40.5,
+       "face": "o_mouth"
+      }
+     ]
+    },
+    {
+     "id": "R1",
+     "pos": [
+      3.05,
+      0.16,
+      -32.1
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern"
+      },
+      {
+       "at": 40.5,
+       "face": "o_mouth"
+      }
+     ]
+    },
+    {
+     "id": "R2",
+     "pos": [
+      3.05,
+      0.16,
+      -33.7
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern"
+      },
+      {
+       "at": 40.5,
+       "face": "o_mouth"
+      }
+     ]
+    },
+    {
+     "id": "R3",
+     "pos": [
+      3.05,
+      0.16,
+      -35.3
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern"
+      },
+      {
+       "at": 40.5,
+       "face": "o_mouth"
+      }
+     ]
+    },
+    {
+     "id": "R4",
+     "pos": [
+      3.05,
+      0.16,
+      -36.9
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern"
+      },
+      {
+       "at": 40.5,
+       "face": "o_mouth"
+      }
+     ]
+    },
+    {
+     "id": "R5",
+     "pos": [
+      3.05,
+      0.16,
+      -38.5
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "stern"
+      },
+      {
+       "at": 40.5,
+       "face": "o_mouth"
+      }
+     ]
+    },
+    {
+     "id": "max",
+     "pos": [
+      0,
+      0,
+      -40.0
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "walk"
+      }
+     ],
+     "move": [
+      {
+       "t0": 39.41,
+       "t1": 42.21,
+       "from": [
+        0,
+        0,
+        -40.0
+       ],
+       "to": [
+        0,
+        0,
+        -36.4
+       ],
+       "ease": "linear"
+      }
+     ]
+    }
+   ],
+   "keyTarget": [
+    0,
+    0,
+    -36
+   ],
+   "shadowSpan": 10,
+   "light": "DAY"
+  },
+  {
+   "id": "s27-horn",
+   "t0": 42.21,
+   "t1": 43.93,
+   "cam": {
+    "from": [
+     0.1,
+     1.55,
+     -34.1
+    ],
+    "to": [
+     0.1,
+     1.58,
+     -34.4
+    ],
+    "lookAt": [
+     0,
+     1.55,
+     -36.4
+    ],
+    "fov": 40,
+    "shake": 0.02,
+    "shakeHz": 10,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "max",
+     "pos": [
+      0,
+      0,
+      -36.4
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "sweat_shock",
+       "p": {
+        "armL": 25,
+        "armR": 25,
+        "armLz": 35,
+        "armRz": 35
+       }
+      }
+     ]
+    }
+   ],
+   "spot": {
+    "from": [
+     0,
+     1.2,
+     -30.4
+    ],
+    "to": [
+     0,
+     1.6,
+     -36.4
+    ]
+   },
+   "keyTarget": [
+    0,
+    0,
+    -36.4
+   ],
+   "shadowSpan": 4,
+   "bloom": 0.25,
+   "light": "DAY"
+  },
+  {
+   "id": "s28-screech",
+   "t0": 43.93,
+   "t1": 45.02,
+   "cam": {
+    "from": [
+     2.1,
+     1.3,
+     -40.0
+    ],
+    "to": [
+     2.0,
+     1.3,
+     -39.8
+    ],
+    "lookAt": [
+     0.2,
+     1.4,
+     -32.4
+    ],
+    "fov": 44,
+    "shake": 0.02,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "max",
+     "pos": [
+      0,
+      0,
+      -36.4
+     ],
+     "ry": 0,
+     "keys": [
+      {
+       "at": 0,
+       "face": "sweat_shock",
+       "p": {
+        "armL": 25,
+        "armR": 25,
+        "armLz": 35,
+        "armRz": 35
+       }
+      }
+     ]
+    },
+    {
+     "id": "truck",
+     "pos": [
+      0,
+      0,
+      -12.0
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "lights": true
+      }
+     ],
+     "move": [
+      {
+       "t0": 43.93,
+       "t1": 44.36,
+       "from": [
+        0,
+        0,
+        -14.0
+       ],
+       "to": [
+        0,
+        0,
+        -32.65
+       ],
+       "ease": "out"
+      }
+     ]
+    }
+   ],
+   "keyTarget": [
+    0,
+    0,
+    -34.4
+   ],
+   "shadowSpan": 10,
+   "light": "DAY"
+  },
+  {
+   "id": "s29-window",
+   "t0": 45.02,
+   "t1": 47.74,
+   "cam": {
+    "from": [
+     3.6,
+     1.95,
+     -33.879999999999995
+    ],
+    "to": [
+     3.2,
+     1.95,
+     -33.98
+    ],
+    "lookAt": [
+     1.16,
+     1.95,
+     -34.08
+    ],
+    "fov": 40,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "truck",
+     "pos": [
+      0,
+      0,
+      -32.65
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "lights": true
+      },
+      {
+       "at": 45.55,
+       "window": 0.0
+      },
+      {
+       "at": 45.849999999999994,
+       "window": 0.3
+      },
+      {
+       "at": 46.15,
+       "window": 0.6
+      },
+      {
+       "at": 46.449999999999996,
+       "window": 1.0
+      }
+     ]
+    },
+    {
+     "id": "driver",
+     "pos": [
+      0.42,
+      0.3,
+      -33.949999999999996
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle",
+       "p": {
+        "armL": 70,
+        "armR": 70
+       }
+      }
+     ]
+    }
+   ],
+   "spot": {
+    "from": [
+     4.0,
+     3.2,
+     -33.48
+    ],
+    "to": [
+     0.42,
+     1.9,
+     -34.08
+    ]
+   },
+   "keyTarget": [
+    0,
+    0,
+    -32.65
+   ],
+   "shadowSpan": 8,
+   "light": "DAY"
+  },
+  {
+   "id": "s30-middly",
+   "t0": 47.74,
+   "t1": 49.24,
+   "cam": {
+    "from": [
+     2.05,
+     2.0,
+     -33.96
+    ],
+    "to": [
+     1.9,
+     2.0,
+     -33.98
+    ],
+    "lookAt": [
+     0.42,
+     2.0,
+     -33.96
+    ],
+    "fov": 38,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "truck",
+     "pos": [
+      0,
+      0,
+      -32.65
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "lights": true,
+       "window": 1.0
+      }
+     ]
+    },
+    {
+     "id": "driver",
+     "pos": [
+      0.42,
+      0.3,
+      -33.949999999999996
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "neutral",
+       "pose": "idle",
+       "p": {
+        "armL": 70,
+        "armR": 70
+       }
+      },
+      {
+       "at": 47.79,
+       "face": "o_mouth"
+      },
+      {
+       "at": 48.16,
+       "face": "smug"
+      }
+     ]
+    }
+   ],
+   "dof": {
+    "focus": 1.55,
+    "aperture": 0.002
+   },
+   "spot": {
+    "from": [
+     3.0,
+     2.6,
+     -33.68
+    ],
+    "to": [
+     0.42,
+     2.0,
+     -34.08
+    ]
+   },
+   "keyTarget": [
+    0,
+    0,
+    -32.65
+   ],
+   "shadowSpan": 5,
+   "light": "DAY"
+  },
+  {
+   "id": "s31-third",
+   "t0": 49.24,
+   "t1": 50.55,
+   "cam": {
+    "from": [
+     0.0,
+     1.55,
+     -38.6
+    ],
+    "to": [
+     0.0,
+     1.55,
+     -38.3
+    ],
+    "lookAt": [
+     0,
+     1.55,
+     -36.4
+    ],
+    "fov": 40,
+    "shake": 0.015,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "max",
+     "pos": [
+      0,
+      0,
+      -36.4
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "face": "shocked",
+       "p": {
+        "armL": 25,
+        "armR": 25,
+        "armLz": 35,
+        "armRz": 35
+       }
+      },
+      {
+       "at": 50.13,
+       "face": "sweat_shock"
+      }
+     ]
+    }
+   ],
+   "keyTarget": [
+    0,
+    0,
+    -36.4
+   ],
+   "shadowSpan": 4,
+   "light": "DAY"
+  },
+  {
+   "id": "s32-reveal",
+   "t0": 50.55,
+   "t1": 51.55,
+   "cam": {
+    "from": [
+     8.0,
+     2.4,
+     -33.85
+    ],
+    "to": [
+     7.6,
+     2.4,
+     -34.05
+    ],
+    "lookAt": [
+     0,
+     1.7,
+     -34.25
+    ],
+    "fov": 42,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "truck",
+     "pos": [
+      0,
+      0,
+      -32.65
+     ],
+     "ry": 3.141592653589793,
+     "keys": [
+      {
+       "at": 0,
+       "lights": true,
+       "window": 1.0
+      }
+     ]
+    },
+    {
+     "id": "driver",
+     "pos": [
+      0.42,
+      0.3,
+      -33.949999999999996
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "smug",
+       "pose": "idle",
+       "p": {
+        "armL": 70,
+        "armR": 70
+       }
+      }
+     ]
+    },
+    {
+     "id": "max",
+     "pos": [
+      0,
+      0,
+      -36.4
+     ],
+     "ry": -0.6,
+     "keys": [
+      {
+       "at": 0,
+       "face": "sweat_shock"
+      }
+     ]
+    },
+    {
+     "id": "R0",
+     "pos": [
+      3.6,
+      0.16,
+      -37.65
+     ],
+     "ry": -1.9707963267948965,
+     "keys": [
+      {
+       "at": 0,
+       "face": "o_mouth"
+      }
+     ]
+    },
+    {
+     "id": "R1",
+     "pos": [
+      4.3,
+      0.16,
+      -39.25
+     ],
+     "ry": -1.9707963267948965,
+     "keys": [
+      {
+       "at": 0,
+       "face": "o_mouth"
+      }
+     ]
+    },
+    {
+     "id": "R2",
+     "pos": [
+      3.6,
+      0.16,
+      -40.85
+     ],
+     "ry": -1.9707963267948965,
+     "keys": [
+      {
+       "at": 0,
+       "face": "o_mouth"
+      }
+     ]
+    },
+    {
+     "id": "R3",
+     "pos": [
+      4.3,
+      0.16,
+      -42.45
+     ],
+     "ry": -1.9707963267948965,
+     "keys": [
+      {
+       "at": 0,
+       "face": "o_mouth"
+      }
+     ]
+    },
+    {
+     "id": "R4",
+     "pos": [
+      3.6,
+      0.16,
+      -44.05
+     ],
+     "ry": -1.9707963267948965,
+     "keys": [
+      {
+       "at": 0,
+       "face": "o_mouth"
+      }
+     ]
+    }
+   ],
+   "glitchIn": true,
+   "keyTarget": [
+    0,
+    0,
+    -32.65
+   ],
+   "shadowSpan": 10,
+   "light": "DAY"
+  },
+  {
+   "id": "s33-cta",
+   "t0": 51.55,
+   "t1": 55.71,
+   "cam": {
+    "from": [
+     0,
+     2.6,
+     -29.0
+    ],
+    "to": [
+     0,
+     2.5,
+     -29.6
+    ],
+    "lookAt": [
+     0,
+     1.3,
+     -38.0
+    ],
+    "fov": 40,
+    "shake": 0.0,
+    "shakeHz": 6,
+    "ease": "sine"
+   },
+   "actors": [
+    {
+     "id": "L0",
+     "pos": [
+      -3.15,
+      0.16,
+      -18.0
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.97
+    },
+    {
+     "id": "L1",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -20.2
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.82
+    },
+    {
+     "id": "L2",
+     "pos": [
+      -3.15,
+      0.16,
+      -22.4
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.04
+    },
+    {
+     "id": "L3",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -24.6
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.02
+    },
+    {
+     "id": "L4",
+     "pos": [
+      -3.15,
+      0.16,
+      -26.8
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.82
+    },
+    {
+     "id": "L5",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -29.0
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.09
+    },
+    {
+     "id": "L6",
+     "pos": [
+      -3.15,
+      0.16,
+      -31.200000000000003
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.26
+    },
+    {
+     "id": "L7",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -33.400000000000006
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.14
+    },
+    {
+     "id": "L8",
+     "pos": [
+      -3.15,
+      0.16,
+      -35.6
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.67
+    },
+    {
+     "id": "L9",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -37.8
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.42
+    },
+    {
+     "id": "L10",
+     "pos": [
+      -3.15,
+      0.16,
+      -40.0
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.74
+    },
+    {
+     "id": "L11",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -42.2
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.84
+    },
+    {
+     "id": "L12",
+     "pos": [
+      -3.15,
+      0.16,
+      -44.400000000000006
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.7
+    },
+    {
+     "id": "L13",
+     "pos": [
+      -3.8499999999999996,
+      0.16,
+      -46.6
+     ],
+     "ry": 1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.88
+    },
+    {
+     "id": "R0",
+     "pos": [
+      3.15,
+      0.16,
+      -18.0
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.97
+    },
+    {
+     "id": "R1",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -20.2
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.82
+    },
+    {
+     "id": "R2",
+     "pos": [
+      3.15,
+      0.16,
+      -22.4
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.04
+    },
+    {
+     "id": "R3",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -24.6
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.02
+    },
+    {
+     "id": "R4",
+     "pos": [
+      3.15,
+      0.16,
+      -26.8
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.82
+    },
+    {
+     "id": "R5",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -29.0
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.09
+    },
+    {
+     "id": "R6",
+     "pos": [
+      3.15,
+      0.16,
+      -31.200000000000003
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.26
+    },
+    {
+     "id": "R7",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -33.400000000000006
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.14
+    },
+    {
+     "id": "R8",
+     "pos": [
+      3.15,
+      0.16,
+      -35.6
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.67
+    },
+    {
+     "id": "R9",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -37.8
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.42
+    },
+    {
+     "id": "R10",
+     "pos": [
+      3.15,
+      0.16,
+      -40.0
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.74
+    },
+    {
+     "id": "R11",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -42.2
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.84
+    },
+    {
+     "id": "R12",
+     "pos": [
+      3.15,
+      0.16,
+      -44.400000000000006
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.7
+    },
+    {
+     "id": "R13",
+     "pos": [
+      3.8499999999999996,
+      0.16,
+      -46.6
+     ],
+     "ry": -1.5707963267948966,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "cheer"
+      }
+     ],
+     "phase": 0.88
+    },
+    {
+     "id": "driver",
+     "pos": [
+      0.9,
+      0,
+      -36.8
+     ],
+     "ry": -0.25,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "chant"
+      }
+     ]
+    },
+    {
+     "id": "max",
+     "pos": [
+      -0.6,
+      0,
+      -36.4
+     ],
+     "ry": 0.2,
+     "keys": [
+      {
+       "at": 0,
+       "face": "grin",
+       "pose": "wave"
+      }
+     ]
+    }
+   ],
+   "keyTarget": [
+    0,
+    0,
+    -28
+   ],
+   "shadowSpan": 22,
+   "light": "DAY"
+  }
+ ],
+ "captions": [
+  {
+   "t0": 0.11,
+   "words": [
+    {
+     "w": "In",
+     "t0": 0.11
+    },
+    {
+     "w": "this",
+     "t0": 0.33
+    },
+    {
+     "w": "town,",
+     "t0": 0.56
+    }
+   ],
+   "t1": 0.89
+  },
+  {
+   "t0": 0.89,
+   "words": [
+    {
+     "w": "you're",
+     "t0": 0.89
+    },
+    {
+     "w": "either",
+     "t0": 0.91
+    },
+    {
+     "w": "a",
+     "t0": 1.47
+    }
+   ],
+   "t1": 1.51
+  },
+  {
+   "t0": 1.51,
+   "words": [
+    {
+     "w": "Lefty",
+     "t0": 1.51,
+     "color": "#FF6B6B"
+    },
+    {
+     "w": "or",
+     "t0": 2.16
+    }
+   ],
+   "t1": 2.26
+  },
+  {
+   "t0": 2.26,
+   "words": [
+    {
+     "w": "a",
+     "t0": 2.26
+    },
+    {
+     "w": "Righty.",
+     "t0": 2.47,
+     "color": "#4FE0EC"
+    }
+   ],
+   "t1": 3.34
+  },
+  {
+   "t0": 3.34,
+   "words": [
+    {
+     "w": "LEFTY!",
+     "t0": 3.34
+    }
+   ],
+   "color": "#FF6B6B",
+   "t1": 4.4
+  },
+  {
+   "t0": 4.4,
+   "words": [
+    {
+     "w": "RIGHTY!",
+     "t0": 4.4
+    }
+   ],
+   "color": "#4FE0EC",
+   "t1": 5.3
+  },
+  {
+   "t0": 5.86,
+   "words": [
+    {
+     "w": "Lefties",
+     "t0": 5.86,
+     "color": "#FF6B6B"
+    },
+    {
+     "w": "walk",
+     "t0": 6.22
+    },
+    {
+     "w": "on",
+     "t0": 6.48
+    }
+   ],
+   "t1": 6.65
+  },
+  {
+   "t0": 6.65,
+   "words": [
+    {
+     "w": "the",
+     "t0": 6.65
+    },
+    {
+     "w": "left",
+     "t0": 6.91
+    },
+    {
+     "w": "side",
+     "t0": 6.99
+    }
+   ],
+   "t1": 7.28
+  },
+  {
+   "t0": 7.28,
+   "words": [
+    {
+     "w": "of",
+     "t0": 7.28
+    },
+    {
+     "w": "the",
+     "t0": 7.52
+    },
+    {
+     "w": "street.",
+     "t0": 7.61
+    }
+   ],
+   "t1": 8.32
+  },
+  {
+   "t0": 8.32,
+   "words": [
+    {
+     "w": "Righties",
+     "t0": 8.32,
+     "color": "#4FE0EC"
+    },
+    {
+     "w": "walk",
+     "t0": 8.71
+    },
+    {
+     "w": "on",
+     "t0": 8.73
+    }
+   ],
+   "t1": 8.89
+  },
+  {
+   "t0": 8.89,
+   "words": [
+    {
+     "w": "the",
+     "t0": 8.89
+    },
+    {
+     "w": "right.",
+     "t0": 9.13
+    }
+   ],
+   "t1": 9.79
+  },
+  {
+   "t0": 9.79,
+   "words": [
+    {
+     "w": "They",
+     "t0": 9.79
+    },
+    {
+     "w": "shop",
+     "t0": 10.0
+    },
+    {
+     "w": "at",
+     "t0": 10.17
+    }
+   ],
+   "t1": 10.4
+  },
+  {
+   "t0": 10.4,
+   "words": [
+    {
+     "w": "different",
+     "t0": 10.4
+    },
+    {
+     "w": "stores.",
+     "t0": 10.81
+    }
+   ],
+   "t1": 11.46
+  },
+  {
+   "t0": 11.46,
+   "words": [
+    {
+     "w": "They",
+     "t0": 11.46
+    },
+    {
+     "w": "sit",
+     "t0": 11.52
+    },
+    {
+     "w": "on",
+     "t0": 11.83
+    }
+   ],
+   "t1": 11.85
+  },
+  {
+   "t0": 11.85,
+   "words": [
+    {
+     "w": "different",
+     "t0": 11.85
+    },
+    {
+     "w": "sides",
+     "t0": 12.4
+    }
+   ],
+   "t1": 12.92
+  },
+  {
+   "t0": 12.92,
+   "words": [
+    {
+     "w": "of",
+     "t0": 12.92
+    },
+    {
+     "w": "class.",
+     "t0": 13.13
+    }
+   ],
+   "t1": 13.37
+  },
+  {
+   "t0": 13.37,
+   "words": [
+    {
+     "w": "Even",
+     "t0": 13.37
+    },
+    {
+     "w": "the",
+     "t0": 13.73
+    },
+    {
+     "w": "dogs",
+     "t0": 13.88
+    }
+   ],
+   "t1": 14.13
+  },
+  {
+   "t0": 14.13,
+   "words": [
+    {
+     "w": "pick",
+     "t0": 14.13
+    },
+    {
+     "w": "a",
+     "t0": 14.22
+    },
+    {
+     "w": "side.",
+     "t0": 14.43
+    }
+   ],
+   "t1": 15.28
+  },
+  {
+   "t0": 15.28,
+   "words": [
+    {
+     "w": "LEFTY!",
+     "t0": 15.28
+    }
+   ],
+   "color": "#FF6B6B",
+   "t1": 16.4
+  },
+  {
+   "t0": 16.4,
+   "words": [
+    {
+     "w": "RIGHTY!",
+     "t0": 16.4
+    }
+   ],
+   "color": "#4FE0EC",
+   "t1": 17.61
+  },
+  {
+   "t0": 17.61,
+   "words": [
+    {
+     "w": "Every",
+     "t0": 17.61
+    },
+    {
+     "w": "morning,",
+     "t0": 18.05
+    },
+    {
+     "w": "someone",
+     "t0": 18.39
+    }
+   ],
+   "t1": 18.77
+  },
+  {
+   "t0": 18.77,
+   "words": [
+    {
+     "w": "flips",
+     "t0": 18.77
+    },
+    {
+     "w": "the",
+     "t0": 18.99
+    }
+   ],
+   "t1": 18.99
+  },
+  {
+   "t0": 18.99,
+   "words": [
+    {
+     "w": "one-way",
+     "t0": 18.99
+    },
+    {
+     "w": "sign.",
+     "t0": 19.51
+    }
+   ],
+   "t1": 20.46
+  },
+  {
+   "t0": 20.46,
+   "words": [
+    {
+     "w": "Then",
+     "t0": 20.46
+    },
+    {
+     "w": "a",
+     "t0": 20.64
+    },
+    {
+     "w": "new",
+     "t0": 20.64
+    }
+   ],
+   "t1": 20.84
+  },
+  {
+   "t0": 20.84,
+   "words": [
+    {
+     "w": "kid",
+     "t0": 20.84
+    },
+    {
+     "w": "moves",
+     "t0": 20.89
+    }
+   ],
+   "t1": 21.14
+  },
+  {
+   "t0": 21.14,
+   "words": [
+    {
+     "w": "to",
+     "t0": 21.14
+    },
+    {
+     "w": "town.",
+     "t0": 21.33
+    }
+   ],
+   "t1": 21.99
+  },
+  {
+   "t0": 21.99,
+   "words": [
+    {
+     "w": "His",
+     "t0": 21.99
+    },
+    {
+     "w": "name",
+     "t0": 22.1
+    }
+   ],
+   "t1": 22.36
+  },
+  {
+   "t0": 22.36,
+   "words": [
+    {
+     "w": "is",
+     "t0": 22.36
+    },
+    {
+     "w": "Max.",
+     "t0": 22.37
+    }
+   ],
+   "t1": 23.09
+  },
+  {
+   "t0": 23.09,
+   "words": [
+    {
+     "w": "Nobody",
+     "t0": 23.09
+    },
+    {
+     "w": "knows",
+     "t0": 23.58
+    },
+    {
+     "w": "what",
+     "t0": 23.87
+    }
+   ],
+   "t1": 23.9
+  },
+  {
+   "t0": 23.9,
+   "words": [
+    {
+     "w": "he",
+     "t0": 23.9
+    },
+    {
+     "w": "is.",
+     "t0": 24.08
+    }
+   ],
+   "t1": 24.83
+  },
+  {
+   "t0": 24.83,
+   "words": [
+    {
+     "w": "On",
+     "t0": 24.83
+    },
+    {
+     "w": "his",
+     "t0": 24.93
+    },
+    {
+     "w": "first",
+     "t0": 25.14
+    }
+   ],
+   "t1": 25.4
+  },
+  {
+   "t0": 25.4,
+   "words": [
+    {
+     "w": "day,",
+     "t0": 25.4
+    },
+    {
+     "w": "both",
+     "t0": 25.71
+    },
+    {
+     "w": "sides",
+     "t0": 25.94
+    }
+   ],
+   "t1": 26.31
+  },
+  {
+   "t0": 26.31,
+   "words": [
+    {
+     "w": "line",
+     "t0": 26.31
+    },
+    {
+     "w": "up",
+     "t0": 26.48
+    }
+   ],
+   "t1": 26.78
+  },
+  {
+   "t0": 26.78,
+   "words": [
+    {
+     "w": "to",
+     "t0": 26.78
+    },
+    {
+     "w": "watch.",
+     "t0": 26.99
+    }
+   ],
+   "t1": 27.43
+  },
+  {
+   "t0": 27.43,
+   "words": [
+    {
+     "w": "LEFTY!",
+     "t0": 27.43
+    }
+   ],
+   "color": "#FF6B6B",
+   "t1": 28.32
+  },
+  {
+   "t0": 28.32,
+   "words": [
+    {
+     "w": "RIGHTY!",
+     "t0": 28.32
+    }
+   ],
+   "color": "#4FE0EC",
+   "t1": 29.04
+  },
+  {
+   "t0": 29.04,
+   "words": [
+    {
+     "w": "LEFTY!",
+     "t0": 29.04
+    }
+   ],
+   "color": "#FF6B6B",
+   "t1": 29.71
+  },
+  {
+   "t0": 29.71,
+   "words": [
+    {
+     "w": "RIGHTY!",
+     "t0": 29.71
+    }
+   ],
+   "color": "#4FE0EC",
+   "t1": 30.55
+  },
+  {
+   "t0": 30.55,
+   "words": [
+    {
+     "w": "Whoever",
+     "t0": 30.55
+    },
+    {
+     "w": "he",
+     "t0": 31.0
+    },
+    {
+     "w": "picks",
+     "t0": 31.2
+    }
+   ],
+   "t1": 31.38
+  },
+  {
+   "t0": 31.38,
+   "words": [
+    {
+     "w": "wins",
+     "t0": 31.38
+    },
+    {
+     "w": "the",
+     "t0": 31.45
+    }
+   ],
+   "t1": 31.77
+  },
+  {
+   "t0": 31.77,
+   "words": [
+    {
+     "w": "town",
+     "t0": 31.77
+    },
+    {
+     "w": "forever.",
+     "t0": 31.88
+    }
+   ],
+   "t1": 32.95
+  },
+  {
+   "t0": 33.63,
+   "words": [
+    {
+     "w": "The",
+     "t0": 33.63
+    },
+    {
+     "w": "ground",
+     "t0": 33.71
+    }
+   ],
+   "t1": 33.96
+  },
+  {
+   "t0": 33.96,
+   "words": [
+    {
+     "w": "starts",
+     "t0": 33.96
+    },
+    {
+     "w": "shaking.",
+     "t0": 34.2
+    }
+   ],
+   "t1": 35.08
+  },
+  {
+   "t0": 35.08,
+   "words": [
+    {
+     "w": "Max",
+     "t0": 35.08
+    },
+    {
+     "w": "looks",
+     "t0": 35.28
+    },
+    {
+     "w": "left.",
+     "t0": 35.65
+    }
+   ],
+   "t1": 36.38
+  },
+  {
+   "t0": 36.38,
+   "words": [
+    {
+     "w": "Max",
+     "t0": 36.38
+    },
+    {
+     "w": "looks",
+     "t0": 36.63
+    },
+    {
+     "w": "right.",
+     "t0": 36.85
+    }
+   ],
+   "t1": 38.01
+  },
+  {
+   "t0": 38.01,
+   "words": [
+    {
+     "w": "Silence.",
+     "t0": 38.01
+    }
+   ],
+   "t1": 39.26
+  },
+  {
+   "t0": 39.26,
+   "words": [
+    {
+     "w": "Then",
+     "t0": 39.26
+    },
+    {
+     "w": "he",
+     "t0": 39.38
+    },
+    {
+     "w": "walks",
+     "t0": 39.71
+    }
+   ],
+   "t1": 39.91
+  },
+  {
+   "t0": 39.91,
+   "words": [
+    {
+     "w": "straight",
+     "t0": 39.91
+    },
+    {
+     "w": "down",
+     "t0": 40.12
+    },
+    {
+     "w": "the",
+     "t0": 40.22
+    }
+   ],
+   "t1": 40.5
+  },
+  {
+   "t0": 40.5,
+   "words": [
+    {
+     "w": "middle",
+     "t0": 40.5
+    },
+    {
+     "w": "of",
+     "t0": 40.76
+    }
+   ],
+   "t1": 41.09
+  },
+  {
+   "t0": 41.09,
+   "words": [
+    {
+     "w": "the",
+     "t0": 41.09
+    },
+    {
+     "w": "road.",
+     "t0": 41.18
+    }
+   ],
+   "t1": 41.9
+  },
+  {
+   "t0": 41.9,
+   "words": [
+    {
+     "w": "A",
+     "t0": 41.9
+    },
+    {
+     "w": "horn",
+     "t0": 42.21
+    },
+    {
+     "w": "blasts.",
+     "t0": 42.45
+    }
+   ],
+   "t1": 42.83
+  },
+  {
+   "t0": 42.83,
+   "words": [
+    {
+     "w": "A",
+     "t0": 42.83
+    },
+    {
+     "w": "truck",
+     "t0": 43.04
+    },
+    {
+     "w": "screeches",
+     "t0": 43.2
+    }
+   ],
+   "t1": 43.72
+  },
+  {
+   "t0": 43.72,
+   "words": [
+    {
+     "w": "to",
+     "t0": 43.72
+    },
+    {
+     "w": "a",
+     "t0": 43.93
+    },
+    {
+     "w": "stop.",
+     "t0": 44.11
+    }
+   ],
+   "t1": 45.08
+  },
+  {
+   "t0": 45.08,
+   "words": [
+    {
+     "w": "The",
+     "t0": 45.08
+    },
+    {
+     "w": "driver",
+     "t0": 45.14
+    },
+    {
+     "w": "slowly",
+     "t0": 45.55
+    }
+   ],
+   "t1": 45.87
+  },
+  {
+   "t0": 45.87,
+   "words": [
+    {
+     "w": "rolls",
+     "t0": 45.87
+    },
+    {
+     "w": "down",
+     "t0": 46.07
+    }
+   ],
+   "t1": 46.07
+  },
+  {
+   "t0": 46.07,
+   "words": [
+    {
+     "w": "his",
+     "t0": 46.07
+    },
+    {
+     "w": "window\u2026",
+     "t0": 46.39
+    }
+   ],
+   "t1": 47.01
+  },
+  {
+   "t0": 47.74,
+   "words": [
+    {
+     "w": "Middly?",
+     "t0": 47.74,
+     "color": "#FFD84A"
+    }
+   ],
+   "t1": 48.54
+  },
+  {
+   "t0": 49.24,
+   "words": [
+    {
+     "w": "Wait\u2026",
+     "t0": 49.24
+    }
+   ],
+   "t1": 49.45
+  },
+  {
+   "t0": 49.45,
+   "words": [
+    {
+     "w": "there's",
+     "t0": 49.45
+    },
+    {
+     "w": "a",
+     "t0": 49.83
+    }
+   ],
+   "t1": 50.13
+  },
+  {
+   "t0": 50.13,
+   "words": [
+    {
+     "w": "THIRD",
+     "t0": 50.13,
+     "color": "#E1335D"
+    },
+    {
+     "w": "side?!",
+     "t0": 50.25,
+     "color": "#E1335D"
+    }
+   ],
+   "t1": 50.91
+  },
+  {
+   "t0": 51.55,
+   "words": [
+    {
+     "w": "Comment",
+     "t0": 51.55
+    },
+    {
+     "w": "Lefty,",
+     "t0": 51.95,
+     "color": "#FF6B6B"
+    },
+    {
+     "w": "Righty",
+     "t0": 52.55,
+     "color": "#4FE0EC"
+    }
+   ],
+   "t1": 52.88
+  },
+  {
+   "t0": 52.88,
+   "words": [
+    {
+     "w": "or",
+     "t0": 52.88
+    },
+    {
+     "w": "Middly.",
+     "t0": 53.06,
+     "color": "#FFD84A"
+    }
+   ],
+   "t1": 53.86
+  },
+  {
+   "t0": 53.86,
+   "words": [
+    {
+     "w": "Most",
+     "t0": 53.86
+    },
+    {
+     "w": "comments",
+     "t0": 54.02
+    },
+    {
+     "w": "wins",
+     "t0": 54.51
+    }
+   ],
+   "t1": 54.72
+  },
+  {
+   "t0": 54.72,
+   "words": [
+    {
+     "w": "Part",
+     "t0": 54.72
+    },
+    {
+     "w": "2.",
+     "t0": 54.75
+    }
+   ],
+   "t1": 55.71
+  }
+ ],
+ "overlays": [
+  {
+   "type": "cta",
+   "t0": 51.55,
+   "t1": 55.71,
+   "parts": [
+    {
+     "text": "LEFTY",
+     "color": "#FF6B6B",
+     "size": 70
+    },
+    {
+     "text": "RIGHTY",
+     "color": "#4FE0EC",
+     "size": 70
+    },
+    {
+     "text": "MIDDLY",
+     "color": "#FFD84A",
+     "size": 70
+    }
+   ],
+   "sub": "MOST COMMENTS WINS PART 2"
+  }
+ ],
+ "events": {
+  "flips": [
+   18.82
+  ],
+  "impacts": [
+   42.24
+  ],
+  "flashes": [
+   {
+    "t": 42.44,
+    "color": "#ffffff",
+    "frames": 1,
+    "alpha": 0.85
+   }
+  ]
+ },
+ "sfx": [
+  {
+   "at": 3.34,
+   "type": "chant"
+  },
+  {
+   "at": 4.4,
+   "type": "chant"
+  },
+  {
+   "at": 15.28,
+   "type": "chant"
+  },
+  {
+   "at": 16.4,
+   "type": "chant"
+  },
+  {
+   "at": 27.43,
+   "type": "chant"
+  },
+  {
+   "at": 28.32,
+   "type": "chant"
+  },
+  {
+   "at": 29.04,
+   "type": "chant"
+  },
+  {
+   "at": 29.71,
+   "type": "chant"
+  },
+  {
+   "at": 17.56,
+   "type": "glitch"
+  },
+  {
+   "at": 18.82,
+   "type": "creak"
+  },
+  {
+   "at": 22.42,
+   "type": "ding"
+  },
+  {
+   "at": 33.71,
+   "type": "rumble",
+   "dur": 1.5
+  },
+  {
+   "at": 42.21,
+   "type": "horn"
+  },
+  {
+   "at": 42.24,
+   "type": "boom"
+  },
+  {
+   "at": 44.03,
+   "type": "screech"
+  },
+  {
+   "at": 45.55,
+   "type": "window"
+  },
+  {
+   "at": 47.74,
+   "type": "sting"
+  },
+  {
+   "at": 50.55,
+   "type": "glitch"
+  },
+  {
+   "at": 51.55,
+   "type": "crowd",
+   "dur": 3.5
+  },
+  {
+   "at": 35.65,
+   "type": "swish"
+  },
+  {
+   "at": 36.85,
+   "type": "swish"
+  }
+ ],
+ "music": {
+  "mute": [
+   38.01,
+   47.74
+  ],
+  "gainDb": -6
+ },
+ "vo": "vo.wav",
+ "words": [
+  {
+   "w": "In",
+   "t0": 0.11,
+   "t1": 0.33,
+   "chant": false
+  },
+  {
+   "w": "this",
+   "t0": 0.33,
+   "t1": 0.56,
+   "chant": false
+  },
+  {
+   "w": "town,",
+   "t0": 0.56,
+   "t1": 0.89,
+   "chant": false
+  },
+  {
+   "w": "you're",
+   "t0": 0.89,
+   "t1": 0.91,
+   "chant": false
+  },
+  {
+   "w": "either",
+   "t0": 0.91,
+   "t1": 1.47,
+   "chant": false
+  },
+  {
+   "w": "a",
+   "t0": 1.47,
+   "t1": 1.51,
+   "chant": false
+  },
+  {
+   "w": "Lefty",
+   "t0": 1.51,
+   "t1": 1.98,
+   "chant": false
+  },
+  {
+   "w": "or",
+   "t0": 2.16,
+   "t1": 2.26,
+   "chant": false
+  },
+  {
+   "w": "a",
+   "t0": 2.26,
+   "t1": 2.47,
+   "chant": false
+  },
+  {
+   "w": "Righty.",
+   "t0": 2.47,
+   "t1": 2.78,
+   "chant": false
+  },
+  {
+   "w": "LEFTY!",
+   "t0": 3.34,
+   "t1": 3.98,
+   "chant": true
+  },
+  {
+   "w": "RIGHTY!",
+   "t0": 4.4,
+   "t1": 5.21,
+   "chant": true
+  },
+  {
+   "w": "Lefties",
+   "t0": 5.86,
+   "t1": 6.22,
+   "chant": false
+  },
+  {
+   "w": "walk",
+   "t0": 6.22,
+   "t1": 6.48,
+   "chant": false
+  },
+  {
+   "w": "on",
+   "t0": 6.48,
+   "t1": 6.65,
+   "chant": false
+  },
+  {
+   "w": "the",
+   "t0": 6.65,
+   "t1": 6.91,
+   "chant": false
+  },
+  {
+   "w": "left",
+   "t0": 6.91,
+   "t1": 6.99,
+   "chant": false
+  },
+  {
+   "w": "side",
+   "t0": 6.99,
+   "t1": 7.28,
+   "chant": false
+  },
+  {
+   "w": "of",
+   "t0": 7.28,
+   "t1": 7.52,
+   "chant": false
+  },
+  {
+   "w": "the",
+   "t0": 7.52,
+   "t1": 7.61,
+   "chant": false
+  },
+  {
+   "w": "street.",
+   "t0": 7.61,
+   "t1": 8.0,
+   "chant": false
+  },
+  {
+   "w": "Righties",
+   "t0": 8.32,
+   "t1": 8.71,
+   "chant": false
+  },
+  {
+   "w": "walk",
+   "t0": 8.71,
+   "t1": 8.73,
+   "chant": false
+  },
+  {
+   "w": "on",
+   "t0": 8.73,
+   "t1": 8.89,
+   "chant": false
+  },
+  {
+   "w": "the",
+   "t0": 8.89,
+   "t1": 9.13,
+   "chant": false
+  },
+  {
+   "w": "right.",
+   "t0": 9.13,
+   "t1": 9.36,
+   "chant": false
+  },
+  {
+   "w": "They",
+   "t0": 9.79,
+   "t1": 10.0,
+   "chant": false
+  },
+  {
+   "w": "shop",
+   "t0": 10.0,
+   "t1": 10.17,
+   "chant": false
+  },
+  {
+   "w": "at",
+   "t0": 10.17,
+   "t1": 10.4,
+   "chant": false
+  },
+  {
+   "w": "different",
+   "t0": 10.4,
+   "t1": 10.81,
+   "chant": false
+  },
+  {
+   "w": "stores.",
+   "t0": 10.81,
+   "t1": 11.46,
+   "chant": false
+  },
+  {
+   "w": "They",
+   "t0": 11.46,
+   "t1": 11.52,
+   "chant": false
+  },
+  {
+   "w": "sit",
+   "t0": 11.52,
+   "t1": 11.83,
+   "chant": false
+  },
+  {
+   "w": "on",
+   "t0": 11.83,
+   "t1": 11.85,
+   "chant": false
+  },
+  {
+   "w": "different",
+   "t0": 11.85,
+   "t1": 12.4,
+   "chant": false
+  },
+  {
+   "w": "sides",
+   "t0": 12.4,
+   "t1": 12.92,
+   "chant": false
+  },
+  {
+   "w": "of",
+   "t0": 12.92,
+   "t1": 13.13,
+   "chant": false
+  },
+  {
+   "w": "class.",
+   "t0": 13.13,
+   "t1": 13.37,
+   "chant": false
+  },
+  {
+   "w": "Even",
+   "t0": 13.37,
+   "t1": 13.73,
+   "chant": false
+  },
+  {
+   "w": "the",
+   "t0": 13.73,
+   "t1": 13.88,
+   "chant": false
+  },
+  {
+   "w": "dogs",
+   "t0": 13.88,
+   "t1": 14.13,
+   "chant": false
+  },
+  {
+   "w": "pick",
+   "t0": 14.13,
+   "t1": 14.22,
+   "chant": false
+  },
+  {
+   "w": "a",
+   "t0": 14.22,
+   "t1": 14.43,
+   "chant": false
+  },
+  {
+   "w": "side.",
+   "t0": 14.43,
+   "t1": 14.76,
+   "chant": false
+  },
+  {
+   "w": "LEFTY!",
+   "t0": 15.28,
+   "t1": 15.98,
+   "chant": true
+  },
+  {
+   "w": "RIGHTY!",
+   "t0": 16.4,
+   "t1": 16.99,
+   "chant": true
+  },
+  {
+   "w": "Every",
+   "t0": 17.61,
+   "t1": 18.05,
+   "chant": false
+  },
+  {
+   "w": "morning,",
+   "t0": 18.05,
+   "t1": 18.39,
+   "chant": false
+  },
+  {
+   "w": "someone",
+   "t0": 18.39,
+   "t1": 18.77,
+   "chant": false
+  },
+  {
+   "w": "flips",
+   "t0": 18.77,
+   "t1": 18.99,
+   "chant": false
+  },
+  {
+   "w": "the",
+   "t0": 18.99,
+   "t1": 18.99,
+   "chant": false
+  },
+  {
+   "w": "one-way",
+   "t0": 18.99,
+   "t1": 19.51,
+   "chant": false
+  },
+  {
+   "w": "sign.",
+   "t0": 19.51,
+   "t1": 19.79,
+   "chant": false
+  },
+  {
+   "w": "Then",
+   "t0": 20.46,
+   "t1": 20.64,
+   "chant": false
+  },
+  {
+   "w": "a",
+   "t0": 20.64,
+   "t1": 20.64,
+   "chant": false
+  },
+  {
+   "w": "new",
+   "t0": 20.64,
+   "t1": 20.84,
+   "chant": false
+  },
+  {
+   "w": "kid",
+   "t0": 20.84,
+   "t1": 20.89,
+   "chant": false
+  },
+  {
+   "w": "moves",
+   "t0": 20.89,
+   "t1": 21.14,
+   "chant": false
+  },
+  {
+   "w": "to",
+   "t0": 21.14,
+   "t1": 21.33,
+   "chant": false
+  },
+  {
+   "w": "town.",
+   "t0": 21.33,
+   "t1": 21.53,
+   "chant": false
+  },
+  {
+   "w": "His",
+   "t0": 21.99,
+   "t1": 22.1,
+   "chant": false
+  },
+  {
+   "w": "name",
+   "t0": 22.1,
+   "t1": 22.36,
+   "chant": false
+  },
+  {
+   "w": "is",
+   "t0": 22.36,
+   "t1": 22.37,
+   "chant": false
+  },
+  {
+   "w": "Max.",
+   "t0": 22.37,
+   "t1": 22.67,
+   "chant": false
+  },
+  {
+   "w": "Nobody",
+   "t0": 23.09,
+   "t1": 23.58,
+   "chant": false
+  },
+  {
+   "w": "knows",
+   "t0": 23.58,
+   "t1": 23.87,
+   "chant": false
+  },
+  {
+   "w": "what",
+   "t0": 23.87,
+   "t1": 23.9,
+   "chant": false
+  },
+  {
+   "w": "he",
+   "t0": 23.9,
+   "t1": 24.08,
+   "chant": false
+  },
+  {
+   "w": "is.",
+   "t0": 24.08,
+   "t1": 24.43,
+   "chant": false
+  },
+  {
+   "w": "On",
+   "t0": 24.83,
+   "t1": 24.93,
+   "chant": false
+  },
+  {
+   "w": "his",
+   "t0": 24.93,
+   "t1": 25.14,
+   "chant": false
+  },
+  {
+   "w": "first",
+   "t0": 25.14,
+   "t1": 25.4,
+   "chant": false
+  },
+  {
+   "w": "day,",
+   "t0": 25.4,
+   "t1": 25.71,
+   "chant": false
+  },
+  {
+   "w": "both",
+   "t0": 25.71,
+   "t1": 25.94,
+   "chant": false
+  },
+  {
+   "w": "sides",
+   "t0": 25.94,
+   "t1": 26.31,
+   "chant": false
+  },
+  {
+   "w": "line",
+   "t0": 26.31,
+   "t1": 26.48,
+   "chant": false
+  },
+  {
+   "w": "up",
+   "t0": 26.48,
+   "t1": 26.78,
+   "chant": false
+  },
+  {
+   "w": "to",
+   "t0": 26.78,
+   "t1": 26.99,
+   "chant": false
+  },
+  {
+   "w": "watch.",
+   "t0": 26.99,
+   "t1": 27.23,
+   "chant": false
+  },
+  {
+   "w": "LEFTY!",
+   "t0": 27.43,
+   "t1": 28.14,
+   "chant": true
+  },
+  {
+   "w": "RIGHTY!",
+   "t0": 28.32,
+   "t1": 28.82,
+   "chant": true
+  },
+  {
+   "w": "LEFTY!",
+   "t0": 29.04,
+   "t1": 29.55,
+   "chant": true
+  },
+  {
+   "w": "RIGHTY!",
+   "t0": 29.71,
+   "t1": 30.22,
+   "chant": true
+  },
+  {
+   "w": "Whoever",
+   "t0": 30.55,
+   "t1": 31.0,
+   "chant": false
+  },
+  {
+   "w": "he",
+   "t0": 31.0,
+   "t1": 31.2,
+   "chant": false
+  },
+  {
+   "w": "picks",
+   "t0": 31.2,
+   "t1": 31.38,
+   "chant": false
+  },
+  {
+   "w": "wins",
+   "t0": 31.38,
+   "t1": 31.45,
+   "chant": false
+  },
+  {
+   "w": "the",
+   "t0": 31.45,
+   "t1": 31.77,
+   "chant": false
+  },
+  {
+   "w": "town",
+   "t0": 31.77,
+   "t1": 31.88,
+   "chant": false
+  },
+  {
+   "w": "forever.",
+   "t0": 31.88,
+   "t1": 32.65,
+   "chant": false
+  },
+  {
+   "w": "The",
+   "t0": 33.63,
+   "t1": 33.71,
+   "chant": false
+  },
+  {
+   "w": "ground",
+   "t0": 33.71,
+   "t1": 33.96,
+   "chant": false
+  },
+  {
+   "w": "starts",
+   "t0": 33.96,
+   "t1": 34.2,
+   "chant": false
+  },
+  {
+   "w": "shaking.",
+   "t0": 34.2,
+   "t1": 34.56,
+   "chant": false
+  },
+  {
+   "w": "Max",
+   "t0": 35.08,
+   "t1": 35.28,
+   "chant": false
+  },
+  {
+   "w": "looks",
+   "t0": 35.28,
+   "t1": 35.65,
+   "chant": false
+  },
+  {
+   "w": "left.",
+   "t0": 35.65,
+   "t1": 36.06,
+   "chant": false
+  },
+  {
+   "w": "Max",
+   "t0": 36.38,
+   "t1": 36.63,
+   "chant": false
+  },
+  {
+   "w": "looks",
+   "t0": 36.63,
+   "t1": 36.85,
+   "chant": false
+  },
+  {
+   "w": "right.",
+   "t0": 36.85,
+   "t1": 37.4,
+   "chant": false
+  },
+  {
+   "w": "Silence.",
+   "t0": 38.01,
+   "t1": 38.56,
+   "chant": false
+  },
+  {
+   "w": "Then",
+   "t0": 39.26,
+   "t1": 39.38,
+   "chant": false
+  },
+  {
+   "w": "he",
+   "t0": 39.38,
+   "t1": 39.71,
+   "chant": false
+  },
+  {
+   "w": "walks",
+   "t0": 39.71,
+   "t1": 39.91,
+   "chant": false
+  },
+  {
+   "w": "straight",
+   "t0": 39.91,
+   "t1": 40.12,
+   "chant": false
+  },
+  {
+   "w": "down",
+   "t0": 40.12,
+   "t1": 40.22,
+   "chant": false
+  },
+  {
+   "w": "the",
+   "t0": 40.22,
+   "t1": 40.5,
+   "chant": false
+  },
+  {
+   "w": "middle",
+   "t0": 40.5,
+   "t1": 40.76,
+   "chant": false
+  },
+  {
+   "w": "of",
+   "t0": 40.76,
+   "t1": 41.09,
+   "chant": false
+  },
+  {
+   "w": "the",
+   "t0": 41.09,
+   "t1": 41.18,
+   "chant": false
+  },
+  {
+   "w": "road.",
+   "t0": 41.18,
+   "t1": 41.55,
+   "chant": false
+  },
+  {
+   "w": "A",
+   "t0": 41.9,
+   "t1": 42.21,
+   "chant": false
+  },
+  {
+   "w": "horn",
+   "t0": 42.21,
+   "t1": 42.45,
+   "chant": false
+  },
+  {
+   "w": "blasts.",
+   "t0": 42.45,
+   "t1": 42.83,
+   "chant": false
+  },
+  {
+   "w": "A",
+   "t0": 42.83,
+   "t1": 43.04,
+   "chant": false
+  },
+  {
+   "w": "truck",
+   "t0": 43.04,
+   "t1": 43.2,
+   "chant": false
+  },
+  {
+   "w": "screeches",
+   "t0": 43.2,
+   "t1": 43.72,
+   "chant": false
+  },
+  {
+   "w": "to",
+   "t0": 43.72,
+   "t1": 43.93,
+   "chant": false
+  },
+  {
+   "w": "a",
+   "t0": 43.93,
+   "t1": 44.11,
+   "chant": false
+  },
+  {
+   "w": "stop.",
+   "t0": 44.11,
+   "t1": 44.58,
+   "chant": false
+  },
+  {
+   "w": "The",
+   "t0": 45.08,
+   "t1": 45.14,
+   "chant": false
+  },
+  {
+   "w": "driver",
+   "t0": 45.14,
+   "t1": 45.55,
+   "chant": false
+  },
+  {
+   "w": "slowly",
+   "t0": 45.55,
+   "t1": 45.87,
+   "chant": false
+  },
+  {
+   "w": "rolls",
+   "t0": 45.87,
+   "t1": 46.07,
+   "chant": false
+  },
+  {
+   "w": "down",
+   "t0": 46.07,
+   "t1": 46.07,
+   "chant": false
+  },
+  {
+   "w": "his",
+   "t0": 46.07,
+   "t1": 46.39,
+   "chant": false
+  },
+  {
+   "w": "window\u2026",
+   "t0": 46.39,
+   "t1": 46.71,
+   "chant": false
+  },
+  {
+   "w": "Middly?",
+   "t0": 47.74,
+   "t1": 48.24,
+   "chant": false
+  },
+  {
+   "w": "Wait\u2026",
+   "t0": 49.24,
+   "t1": 49.45,
+   "chant": false
+  },
+  {
+   "w": "there's",
+   "t0": 49.45,
+   "t1": 49.83,
+   "chant": false
+  },
+  {
+   "w": "a",
+   "t0": 49.83,
+   "t1": 50.13,
+   "chant": false
+  },
+  {
+   "w": "THIRD",
+   "t0": 50.13,
+   "t1": 50.25,
+   "chant": false
+  },
+  {
+   "w": "side?!",
+   "t0": 50.25,
+   "t1": 50.61,
+   "chant": false
+  },
+  {
+   "w": "Comment",
+   "t0": 51.55,
+   "t1": 51.95,
+   "chant": false
+  },
+  {
+   "w": "Lefty,",
+   "t0": 51.95,
+   "t1": 52.55,
+   "chant": false
+  },
+  {
+   "w": "Righty",
+   "t0": 52.55,
+   "t1": 52.88,
+   "chant": false
+  },
+  {
+   "w": "or",
+   "t0": 52.88,
+   "t1": 53.06,
+   "chant": false
+  },
+  {
+   "w": "Middly.",
+   "t0": 53.06,
+   "t1": 53.6,
+   "chant": false
+  },
+  {
+   "w": "Most",
+   "t0": 53.86,
+   "t1": 54.02,
+   "chant": false
+  },
+  {
+   "w": "comments",
+   "t0": 54.02,
+   "t1": 54.51,
+   "chant": false
+  },
+  {
+   "w": "wins",
+   "t0": 54.51,
+   "t1": 54.72,
+   "chant": false
+  },
+  {
+   "w": "Part",
+   "t0": 54.72,
+   "t1": 54.75,
+   "chant": false
+  },
+  {
+   "w": "2.",
+   "t0": 54.75,
+   "t1": 55.15,
+   "chant": false
+  }
+ ]
+}

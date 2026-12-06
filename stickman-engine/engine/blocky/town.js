@@ -99,7 +99,16 @@ export function buildTruck(color) {
   const g = new THREE.Group();
   const body = std(color, 0.55), dark = std('#22262E', 0.7), glass = std('#1d2a36', 0.1, { metalness: 0.4 });
   const cargo = rb(2.4, 2.4, 4.0, std('#E9EEF2', 0.7), 0.15); cargo.position.set(0, 1.75, -1.6); g.add(cargo);
-  const cab = rb(2.4, 2.0, 1.9, body, 0.2); cab.position.set(0, 1.55, 1.4); g.add(cab);
+  // cab built from panels so the left window is a real opening (driver visible inside)
+  const inner = std('#1b1f26', 0.9);
+  const cabLow = rb(2.4, 1.2, 1.9, body, 0.18); cabLow.position.set(0, 1.15, 1.4); g.add(cabLow);
+  const roof = rb(2.4, 0.3, 1.9, body, 0.12); roof.position.set(0, 2.42, 1.4); g.add(roof);
+  const rightWall = rb(0.12, 0.75, 1.9, body, 0.04); rightWall.position.set(1.14, 1.98, 1.4); g.add(rightWall);
+  const backWall = rb(2.4, 0.75, 0.14, body, 0.04); backWall.position.set(0, 1.98, 0.52); g.add(backWall);
+  const pillarF = rb(0.12, 0.75, 0.25, body, 0.04); pillarF.position.set(-1.14, 1.98, 2.24); g.add(pillarF);
+  const pillarB = rb(0.12, 0.75, 0.3, body, 0.04); pillarB.position.set(-1.14, 1.98, 0.62); g.add(pillarB);
+  const cabIn = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.75, 1.6), new THREE.MeshStandardMaterial({ color: '#1b1f26', roughness: 0.9, side: THREE.BackSide })); cabIn.position.set(0, 1.98, 1.4); g.add(cabIn);
+  const seat = rb(0.9, 0.7, 0.3, inner, 0.08); seat.position.set(-0.45, 1.85, 0.78); g.add(seat);
   const hood = rb(2.3, 0.9, 1.0, body, 0.18); hood.position.set(0, 1.0, 2.6); g.add(hood);
   const wind = rb(2.1, 0.9, 0.06, glass, 0.04); wind.position.set(0, 2.0, 2.36); wind.rotation.x = -0.12; g.add(wind);
   const grille = rb(1.6, 0.5, 0.06, dark, 0.05); grille.position.set(0, 0.95, 3.11); g.add(grille);
@@ -108,10 +117,32 @@ export function buildTruck(color) {
   for (const sg of [-1, 1]) { const l = rb(0.4, 0.3, 0.08, std('#fff6d8', 0.2, { emissive: '#fff1c0', emissiveIntensity: 2.5 }), 0.06); l.position.set(sg * 0.85, 1.15, 3.12); g.add(l); lights.push(l); }
   for (const [x, z] of [[-1.15, 2.2], [1.15, 2.2], [-1.15, -2.4], [1.15, -2.4]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.4, 24), dark); w.rotation.z = Math.PI / 2; w.position.set(x, 0.5, z); w.castShadow = true; g.add(w); }
   // side window (left side, x = -1.2) that slides down
-  const win = rb(0.06, 0.75, 1.1, glass, 0.03); win.position.set(-1.22, 2.05, 1.45); g.add(win);
+  const win = rb(0.05, 0.72, 1.3, std('#2a3a48', 0.1, { metalness: 0.3, transparent: true, opacity: 0.85 }), 0.02); win.position.set(-1.16, 1.98, 1.43); g.add(win);
   const sideTxt = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.1), std('#ffffff', 0.6, { map: signCanvas([{ text: 'MIDDLE', size: 190, y: 250, color }], { w: 1024, h: 512, bg: '#E9EEF2', border: '#E9EEF2' }), transparent: false }));
   sideTxt.rotation.y = -Math.PI / 2; sideTxt.position.set(-1.21, 1.9, -1.6); g.add(sideTxt);
   const hl = new THREE.SpotLight('#fff1c0', 0, 30, 0.45, 0.5, 1.2); hl.position.set(0, 1.2, 3.2); hl.target.position.set(0, 0.5, 12); g.add(hl, hl.target);
   g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-  return { g, win, lights, headlight: hl, setWindow(k) { win.position.y = 2.05 - k * 0.72; }, setLights(on) { for (const l of lights) l.material.emissiveIntensity = on ? 6 : 2.5; hl.intensity = on ? 60 : 0; } };
+  return { g, win, lights, headlight: hl, setWindow(k) { win.position.y = 1.98 - k * 0.74; }, setLights(on) { for (const l of lights) l.material.emissiveIntensity = on ? 6 : 2.5; hl.intensity = on ? 60 : 0; } };
+}
+
+// Classroom split down the middle (team L on the left, team R on the right). Built at x = 60.
+export function buildClass(scene, T, X = 60) {
+  const g = new THREE.Group(); g.position.x = X; scene.add(g);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), std('#c9a77c', 0.8)); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; g.add(floor);
+  for (const [sg, c] of [[-1, T.L.color], [1, T.R.color]]) { const half = new THREE.Mesh(new THREE.PlaneGeometry(6, 12), new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, transparent: true, opacity: 0.18, polygonOffset: true, polygonOffsetFactor: -1 })); half.rotation.x = -Math.PI / 2; half.position.set(sg * 3, 0.002, 0); g.add(half); }
+  const line = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 12), std('#f4f4f4', 0.6)); line.rotation.x = -Math.PI / 2; line.position.y = 0.004; g.add(line);
+  const wall = rb(12, 4, 0.3, std('#E3E8DA', 0.85), 0.05); wall.position.set(0, 2, -4.2); g.add(wall);
+  const side = rb(0.3, 4, 12, std('#E3E8DA', 0.85), 0.05); side.position.set(-6, 2, 1.8); g.add(side); const side2 = side.clone(); side2.position.x = 6; g.add(side2);
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.9), std('#ffffff', 0.7, { map: canvasTex(1024, 360, (c, w, h) => { c.fillStyle = '#2d4a3a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#8a6a44'; c.lineWidth = 22; c.strokeRect(0, 0, w, h); c.font = '900 120px Nunito'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = T.L.chant; c.fillText('LEFT', w * 0.27, h / 2); c.fillStyle = T.R.chant; c.fillText('RIGHT', w * 0.73, h / 2); c.fillStyle = '#f4f4f4'; c.fillRect(w / 2 - 4, 30, 8, h - 60); }) }));
+  board.position.set(0, 2.3, -4.04); g.add(board);
+  const deskMat = std('#a07850', 0.7), legMat = std('#5b6068', 0.5, { metalness: 0.4 });
+  const desks = [];
+  for (const sg of [-1, 1]) for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) {
+    const x = sg * (0.95 + c * 1.45), z = -1.8 + r * 1.9;
+    const top = rb(1.2, 0.08, 0.7, deskMat, 0.03); top.position.set(x, 0.74, z); g.add(top);
+    for (const [dx, dz] of [[-0.5, -0.28], [0.5, -0.28], [-0.5, 0.28], [0.5, 0.28]]) { const l = rb(0.06, 0.72, 0.06, legMat, 0.02); l.position.set(x + dx, 0.36, z + dz); g.add(l); }
+    const chair = rb(0.55, 0.06, 0.5, std(sg < 0 ? T.L.color : T.R.color, 0.6), 0.03); chair.position.set(x, 0.45, z + 0.62); g.add(chair);
+    desks.push([X + x, z + 0.62]);
+  }
+  return { g, desks };
 }

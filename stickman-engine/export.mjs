@@ -12,6 +12,10 @@ const slug = process.argv[2] || 'train-sorry';
 const stillsArg = process.argv.indexOf('--stills');
 const stills = stillsArg > 0 ? process.argv[stillsArg + 1].split(',').map(Number) : null;
 const nocaps = process.argv.includes('--nocaps');
+const pageArg = process.argv.indexOf('--page');
+const pageName = pageArg > 0 ? process.argv[pageArg + 1] : 'index.html';
+const rangeArg = process.argv.indexOf('--range');
+const range = rangeArg > 0 ? process.argv[rangeArg + 1].split(',').map(Number) : null;
 const outDir = path.join(root, 'out', slug);
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -27,14 +31,14 @@ const port = server.address().port;
 
 const wArg = process.argv.indexOf('--workers');
 const workers = wArg > 0 ? +process.argv[wArg + 1] : 1;
-const outName = nocaps ? 'silent_nocaps.mp4' : 'silent.mp4';
+const outName = range ? `range_${range[0]}_${range[1]}.mp4` : nocaps ? 'silent_nocaps.mp4' : 'silent.mp4';
 
 async function openPage() {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.type(), m.text()); });
   page.on('pageerror', (e) => console.log('[pageerror]', e.message));
-  await page.goto(`http://127.0.0.1:${port}/index.html?film=${slug}&export=1${nocaps ? '&nocaps=1' : ''}`);
+  await page.goto(`http://127.0.0.1:${port}/${pageName}?film=${slug}&export=1${nocaps ? '&nocaps=1' : ''}`);
   await page.waitForFunction('window.engineReady === true', null, { timeout: 180000 });
   return { browser, page, stage: await page.$('#stage'), total: await page.evaluate('window.totalFrames') };
 }
@@ -65,10 +69,11 @@ if (stills) {
   await browser.close();
 } else {
   const probe = await openPage(); const total = probe.total; await probe.browser.close();
-  const per = Math.ceil(total / workers), segs = [];
+  const F0 = range ? range[0] : 0, F1 = range ? Math.min(range[1], total) : total;
+  const per = Math.ceil((F1 - F0) / workers), segs = [];
   const jobs = [];
   for (let k = 0; k < workers; k++) {
-    const a = k * per, b = Math.min(total, a + per); if (a >= b) break;
+    const a = F0 + k * per, b = Math.min(F1, a + per); if (a >= b) break;
     const f = path.join(outDir, `seg_${k}.mp4`); segs.push(f);
     jobs.push(renderRange(a, b, f, k));
   }

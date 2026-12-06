@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>blocky reel</title>
+<style>
+@font-face { font-family: 'Nunito'; src: url('assets/fonts/nunito-latin-900-normal.woff2') format('woff2'); font-weight: 900; }
+@font-face { font-family: 'Open Sans'; src: url('assets/fonts/open-sans-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+html, body { margin: 0; background: #000; } #stage { position: relative; width: 1080px; height: 1920px; } #stage canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+</head><body>
+<div id="stage"><canvas id="gl"></canvas><canvas id="ov" width="1080" height="1920"></canvas></div>
+<script type="module">
+import { createPlayer } from './engine/blocky/player.js';
+const q = new URLSearchParams(location.search);
+await document.fonts.load('900 40px Nunito'); await document.fonts.load('700 40px "Open Sans"');
+const film = await (await fetch(`films/${q.get('film')}/film.json`)).json();
+if (q.has('nocaps')) film.nocaps = true;
+const eng = createPlayer(film, document.getElementById('gl'), document.getElementById('ov').getContext('2d'));
+window.renderFrame = (i) => eng.renderFrame(i);
+window.totalFrames = eng.totalFrames;
+window.engineReady = true;
+</script></body></html>

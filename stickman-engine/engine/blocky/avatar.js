@@ -104,7 +104,7 @@ function addHair(head, spec) {
       const sp = new THREE.Mesh(new THREE.ConeGeometry(0.2 * U * s, 0.42 * U * s, 4), m); sp.castShadow = true;
       sp.position.set(x * U, (top / 2 + 0.36) * U, z * U); sp.rotation.set(0, Math.PI / 4, rz); head.add(sp);
     }
-    for (const sg of [-1, 1]) { const sb = rb(0.16, 0.6, 1.0, m, 0.2); sb.position.set(sg * 0.64 * U, 0.18 * U, -0.08 * U); head.add(sb); }
+    for (const sg of [-1, 1]) { const sb = rb(0.12, 0.42, 0.55, m, 0.2); sb.position.set(sg * 0.62 * U, 0.28 * U, -0.28 * U); head.add(sb); }
   } else if (h === 'flat') {
     for (let i = 0; i < 4; i++) { const s = rb(0.36, 0.38, 1.3, m, 0.25); s.position.set((-0.48 + i * 0.32) * U, (top / 2 + 0.12) * U, -0.02 * U); head.add(s); }
     const back = rb(1.3, 0.8, 0.28, m, 0.15); back.position.set(0, 0.2 * U, -0.54 * U); head.add(back);
@@ -182,6 +182,15 @@ export class Avatar {
       for (const sg of [-1, 1]) { const p = rb(0.7, 1.9, 0.08, clothMat(spec.vest || '#F2C230', 0.7, 1.9), 0.2); p.position.set(sg * 0.66 * U, 0, 0.5 * U); torso.add(p); }
     } else if (top === 'tee') {
       const col = rb(0.7, 0.12, 0.06, clothMat('#' + dark.getHexString(), 0.7, 0.1), 0.4); col.position.set(0, 0.92 * U, 0.5 * U); torso.add(col);
+    }
+  }
+  setProp(kind) {
+    this.props ||= {};
+    for (const [k, m] of Object.entries(this.props)) m.visible = k === kind;
+    if (kind && !this.props[kind]) {
+      let m;
+      if (kind === 'box') { m = rb(2.2, 1.5, 1.6, new THREE.MeshStandardMaterial({ color: '#c49a62', roughness: 0.85 }), 0.04); m.position.set(0, 2.9 * U, 1.45 * U); const tape = new THREE.Mesh(new THREE.BoxGeometry(2.22 * U, 0.12 * U, 0.35 * U), new THREE.MeshStandardMaterial({ color: '#d9c28a', roughness: 0.5 })); tape.position.y = 0.75 * U; m.add(tape); }
+      this.body.add(m); this.props[kind] = m;
     }
   }
   setFace(name) { if (name === this._face) return; this._face = name; drawFace(this.faceCtx, name); this.faceTex.needsUpdate = true; }
