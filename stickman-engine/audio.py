@@ -161,5 +161,10 @@ print('wrote', out)
 if film.get('look') != 'classic':
     import subprocess
     norm = out.with_name('mix_norm.wav')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=7', '-ar', '48000', str(norm)], check=True)
+    import json as _j  # two-pass loudnorm: measure, then apply (single pass undershoots by about 1 LU)
+    m = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(out), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    m = _j.loads(m[m.rindex('{'):m.rindex('}') + 1])
+    af = (f"loudnorm=I=-14:TP=-1.5:LRA=7:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+          f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out), '-af', af, '-ar', '48000', str(norm)], check=True)
     print('wrote', norm, '(-14 LUFS)')

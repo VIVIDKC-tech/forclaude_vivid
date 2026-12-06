@@ -205,6 +205,141 @@ export function buildPlane(scene, X = 2000) {
   const ground = plane(1200, 1200, new THREE.MeshStandardMaterial({ map: gTex, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -90; S.add(ground); api.ground = ground;
   const skySun = new THREE.DirectionalLight('#fff1d8', 0); skySun.position.set(-30, 40, 30); skySun.target = P; S.add(skySun); api.skySun = skySun;
 
+  // crack factory: a branching ink crack drawn progressively on a transparent decal
+  const makeCrack = (parent, pos, size = 1.6, seed = 99, angle = -0.75) => {
+    const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    const segs = []; const r = mulberry32(seed); const grow = (a0, b0, a, len, d) => { if (d > 4 || len < 10) return; const a2 = a0 + Math.cos(a) * len, b2 = b0 + Math.sin(a) * len; segs.push([a0, b0, a2, b2, d]); grow(a2, b2, a + (r() - 0.5) * 0.9, len * 0.75, d + 1); if (r() < 0.55) grow(a2, b2, a + (r() < 0.5 ? 0.8 : -0.8), len * 0.55, d + 1); };
+    grow(256, 256, angle, 70, 0); grow(256, 256, angle + 2.95, 55, 1);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+    m.position.copy(pos); parent.add(m); let drawn = -1;
+    return { mesh: m, draw: (k) => { m.visible = k > 0; const n = Math.round(k * segs.length); if (n === drawn) return; drawn = n; x.clearRect(0, 0, 512, 512); x.lineCap = 'round'; x.strokeStyle = '#1a0f0a';
+      for (let i = 0; i < n; i++) { const [a, b, cc, d, dep] = segs[i]; x.lineWidth = 9 - dep * 1.6; x.beginPath(); x.moveTo(a, b); x.lineTo(cc, d); x.stroke(); } tex.needsUpdate = true; } };
+  };
+  const darkIn = new THREE.MeshStandardMaterial({ color: '#2a2420', roughness: 0.9 });
+  // a Comet fuselage section with square windows on +z (used for the breakup jet and the tank test article)
+  const fuselage = (len, nWin, x0) => {
+    const grp = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(FR, FR, len, 48), [white, darkIn, darkIn]); body.rotation.z = Math.PI / 2; body.castShadow = body.receiveShadow = true; grp.add(body);
+    const ln = rbox(len, 0.16, 0.04, navy, 0.01); ln.position.set(0, 0.05, FR - 0.005); grp.add(ln);
+    const wins = [];
+    for (let i = 0; i < nWin; i++) { const fr = rbox(0.5, 0.5, 0.06, silver, 0.03); fr.position.set(x0 + i * 1.15, 0.42, FR - 0.01); grp.add(fr);
+      const pn = rbox(0.38, 0.38, 0.07, new THREE.MeshStandardMaterial({ color: '#2a3d58', roughness: 0.15, metalness: 0.3, emissive: '#1a2a40', emissiveIntensity: 0.4 }), 0.02); pn.position.copy(fr.position); pn.position.z += 0.008; grp.add(pn); wins.push(fr); }
+    return { grp, body, wins };
+  };
+
+  // ---- the breakup jet (sky zone, 70 m behind the hero jet): two halves that tear apart on planeEvents.breakup
+  const J2 = new THREE.Group(); at(J2, 70, 0, 0); S.add(J2); api.jet2 = J2;
+  const j2f = new THREE.Group(), j2r = new THREE.Group(); J2.add(j2f, j2r);
+  { const f = fuselage(10, 7, -3.6); f.grp.position.x = -5; j2f.add(f.grp);
+    const n2 = new THREE.Mesh(new THREE.SphereGeometry(FR, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), white); n2.rotation.z = Math.PI / 2; n2.scale.set(1, 2.0, 1); n2.position.x = -10; j2f.add(n2);
+    for (const sz of [-1, 1]) { const w = new THREE.Mesh(wingGeo, silver); w.rotation.x = sz * Math.PI / 2; w.position.set(-2.4, -0.7, 0); j2f.add(w); }
+    const r2 = fuselage(10, 7, -3.6); r2.grp.position.x = 5; j2r.add(r2.grp);
+    const t2 = new THREE.Mesh(new THREE.CylinderGeometry(FR, 0.35, 6, 48), white); t2.rotation.z = -Math.PI / 2; t2.position.set(13, 0.35, 0); j2r.add(t2);
+    const f2 = new THREE.Mesh(new THREE.ExtrudeGeometry(finShape, { depth: 0.2, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 1 }), white); f2.position.set(10.6, 0.8, -0.1); j2r.add(f2);
+    for (const sz of [-1, 1]) { const h = new THREE.Mesh(hGeo, silver); h.rotation.x = sz * Math.PI / 2; h.position.set(11.8, 0.5, 0); j2r.add(h); }
+    api.j2crack = makeCrack(j2r, new THREE.Vector3(-3.3, 0.6, FR + 0.05), 1.8, 41, -1.2);
+  }
+  J2.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+
+  // ======================= HANGAR: the 1954 water-tank test (local x = 400) =======================
+  const HG = new THREE.Group(); at(HG, 400, 0, 0); g.add(HG); api.hangar = HG;
+  const HM = {
+    concrete: paintedMat({ base: '#8f897c', pattern: 'tiles', cells: [6, 6], rep: [4, 4], seed: 560, lineColor: 'rgba(40,30,20,0.18)', grime: 0.3 }, { roughness: 0.95 }),
+    wall: paintedMat({ base: '#5d6e74', pattern: 'planks', cells: [14], rep: [3, 1], seed: 561, lineColor: 'rgba(0,0,0,0.28)', grime: 0.25 }, { roughness: 0.8 }),
+    rust: paintedMat({ base: '#a8562e', dabs: 300, seed: 562, grime: 0.3 }, { roughness: 0.7 }),
+    yellow: paintedMat({ base: '#e8b53a', dabs: 200, seed: 563 }, { roughness: 0.6 }),
+    crate: paintedMat({ base: '#9a7046', pattern: 'planks', cells: [4], rep: [1, 1], seed: 564 }, { roughness: 0.8 }),
+  };
+  { const fl = plane(60, 40, HM.concrete); fl.rotation.x = -Math.PI / 2; HG.add(fl);
+    const bw = plane(60, 16, HM.wall); at(bw, 0, 8, -12); HG.add(bw);
+    for (const sx of [-1, 1]) { const sw = plane(30, 16, HM.wall); at(sw, sx * 26, 8, 3, -sx * Math.PI / 2); HG.add(sw); }
+    for (let tx = -24; tx <= 24; tx += 6) { const tr = rbox(0.3, 0.5, 26, M.dark, 0.02); at(tr, tx, 11, 0); HG.add(tr); const cord = cyl(0.01, 0.01, 2.6, M.dark, 4); at(cord, tx, 9.7, 1); HG.add(cord);
+      const shade = cyl(0.12, 0.6, 0.35, M.steel, 16); at(shade, tx, 8.3, 1); HG.add(shade); const pl = new THREE.PointLight('#ffcf90', 9, 16, 1.4); pl.position.set(tx, 7.8, 1); HG.add(pl); }
+    // the tank: steel frame + glass walls + water
+    const TL = 16, TW = 6, TH = 4.6;
+    for (const x of [-TL / 2, -TL / 4, 0, TL / 4, TL / 2]) for (const z of [-TW / 2, TW / 2]) { const post = rbox(0.22, TH, 0.22, HM.rust, 0.02); at(post, x, TH / 2, z); HG.add(post); }
+    for (const z of [-TW / 2, TW / 2]) for (const y of [0.15, TH]) { const beam = rbox(TL + 0.2, 0.22, 0.22, HM.rust, 0.02); at(beam, 0, y, z); HG.add(beam); }
+    for (const x of [-TL / 2, TL / 2]) { const beam = rbox(0.22, 0.22, TW, HM.rust, 0.02); at(beam, x, TH, 0); HG.add(beam); }
+    const glass = new THREE.MeshStandardMaterial({ color: '#9fd0e8', roughness: 0.1, metalness: 0.1, transparent: true, opacity: 0.18, depthWrite: false });
+    const front = plane(TL, TH, glass); at(front, 0, TH / 2, TW / 2); HG.add(front);
+    const water = rbox(TL - 0.1, TH - 0.6, TW - 0.1, new THREE.MeshStandardMaterial({ color: '#3f8cbf', roughness: 0.2, transparent: true, opacity: 0.32, depthWrite: false }), 0.02); at(water, 0, (TH - 0.6) / 2 + 0.05, 0); HG.add(water);
+    const surf = plane(TL - 0.1, TW - 0.1, new THREE.MeshStandardMaterial({ color: '#7fc4e8', roughness: 0.15, transparent: true, opacity: 0.45, depthWrite: false })); surf.rotation.x = -Math.PI / 2; surf.position.y = TH - 0.5; HG.add(surf); api.tankSurf = surf;
+    // walkway along the front + railing, ladder, pump, pipes, gauges
+    const walk = rbox(TL + 2, 0.12, 1.2, M.steel, 0.02); at(walk, 0, TH + 0.06, TW / 2 + 0.7); HG.add(walk);
+    for (let x = -TL / 2 - 1; x <= TL / 2 + 1; x += 2) { const rp = rbox(0.05, 1.0, 0.05, HM.yellow, 0.01); at(rp, x, TH + 0.6, TW / 2 + 1.25); HG.add(rp); }
+    const rail = rbox(TL + 2, 0.06, 0.06, HM.yellow, 0.01); at(rail, 0, TH + 1.1, TW / 2 + 1.25); HG.add(rail);
+    for (let y = 0.4; y < TH; y += 0.4) { const rung = rbox(0.6, 0.04, 0.04, M.steel, 0.01); at(rung, TL / 2 + 1.4, y, TW / 2 + 0.3); HG.add(rung); }
+    for (const sx of [-0.3, 0.3]) { const st = rbox(0.06, TH + 1, 0.06, M.steel, 0.01); at(st, TL / 2 + 1.4 + sx, (TH + 1) / 2, TW / 2 + 0.3); HG.add(st); }
+    const pump = rbox(2.2, 1.6, 1.4, HM.yellow, 0.08); at(pump, -TL / 2 - 2.6, 0.8, 2.2); HG.add(pump);
+    const motor = cyl(0.5, 0.5, 1.2, M.dark, 20); motor.rotation.z = Math.PI / 2; at(motor, -TL / 2 - 2.6, 1.9, 2.2); HG.add(motor);
+    api.pumpFly = cyl(0.35, 0.35, 0.12, M.steel, 12); api.pumpFly.rotation.z = Math.PI / 2; at(api.pumpFly, -TL / 2 - 1.9, 1.9, 2.2); HG.add(api.pumpFly);
+    for (const [y, z] of [[0.9, 1.6], [1.4, 2.6]]) { const pipe = cyl(0.12, 0.12, 2.4, HM.rust, 12); pipe.rotation.z = Math.PI / 2; at(pipe, -TL / 2 - 0.6, y, z); HG.add(pipe); }
+    for (let k = 0; k < 3; k++) { const gauge = new THREE.Mesh(new THREE.CircleGeometry(0.16, 20), new THREE.MeshStandardMaterial({ color: '#f4efe2' })); at(gauge, -TL / 2 - 2.0 + k * 0.5, 1.1, 2.91); HG.add(gauge);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.025, 6, 20), M.dark); ring.position.copy(gauge.position); HG.add(ring); }
+    // props: crates, barrels, workbench with clipboards, tool cart, hoses
+    const r = mulberry32(570);
+    for (const [x, z, s2] of [[-14, -6, 1.2], [-12.6, -6.4, 0.9], [-13.4, -6, 0.7], [12, -7, 1.1], [13.4, -6.6, 0.8], [17, 4, 1.0], [18.2, 4.6, 0.7]]) { const cr = rbox(s2, s2, s2, HM.crate, 0.03); at(cr, x, s2 / 2 + (s2 < 0.8 && r() < 0.5 ? 1.0 : 0), z, r() * 0.4); HG.add(cr); }
+    for (const [x, z] of [[-15.5, 4.5], [-16.2, 3.6], [15.5, -4], [16.3, -4.6]]) { const br = cyl(0.42, 0.42, 1.1, r() < 0.5 ? HM.rust : paintedMat({ base: '#3a6a4a', dabs: 120, seed: 571 }), 18); at(br, x, 0.55, z); HG.add(br); }
+    const bench = rbox(3, 0.1, 1, M.wood, 0.02); at(bench, -11.5, 1.0, 5.4); HG.add(bench);
+    for (const lx of [-1.3, 1.3]) { const lg = rbox(0.08, 1.0, 0.9, M.dark, 0.01); at(lg, -11.5 + lx, 0.5, 5.4); HG.add(lg); }
+    for (let k = 0; k < 3; k++) { const cb = rbox(0.3, 0.02, 0.4, new THREE.MeshStandardMaterial({ color: '#f3efe2' }), 0.005); at(cb, -12.4 + k * 0.8, 1.07, 5.4, r() * 0.5); HG.add(cb); }
+    const mug = cyl(0.06, 0.05, 0.12, HM.yellow, 12); at(mug, -10.6, 1.11, 5.2); HG.add(mug);
+    // signs: TEST TANK + the flight counter
+    const tankSign = sign(3.2, 0.7, { w: 960, h: 210, bg: '#f2e6c8', fg: '#2a2622', lines: [{ text: 'PRESSURE TEST TANK', size: 96, y: 135 }] }, 0); at(tankSign, 0, TH + 1.6, TW / 2 + 1.3); HG.add(tankSign);
+    const cc = document.createElement('canvas'); cc.width = 512; cc.height = 256; const cx = cc.getContext('2d'); const ctex = new THREE.CanvasTexture(cc); ctex.colorSpace = THREE.SRGBColorSpace;
+    const counter = plane(2.4, 1.2, new THREE.MeshStandardMaterial({ map: ctex, emissive: '#ffffff', emissiveMap: ctex, emissiveIntensity: 0.55, roughness: 0.6 })); at(counter, -6, 6.2, -11.9); HG.add(counter);
+    let lastN = -1; api.drawCounter = (n) => { if (n === lastN) return; lastN = n; cx.fillStyle = '#16191c'; cx.fillRect(0, 0, 512, 256); cx.strokeStyle = '#e8b53a'; cx.lineWidth = 10; cx.strokeRect(8, 8, 496, 240);
+      cx.fillStyle = '#e8b53a'; cx.font = '700 44px Poppins'; cx.textAlign = 'center'; cx.fillText('FLIGHTS', 256, 70); cx.fillStyle = '#ffefc2'; cx.font = '800 120px Poppins'; cx.fillText(String(n).padStart(4, '0'), 256, 200); ctex.needsUpdate = true; };
+    api.drawCounter(0);
+    // the test article: a Comet fuselage section in the water
+    const ta = fuselage(12, 9, -4.6); ta.grp.position.set(2.0, 2.1, 0); HG.add(ta.grp); api.testFus = ta; // window 4 sits between tank posts (x = 0 and 4)
+    // skin panel that tears open at the corner of window 4
+    const w4 = ta.wins[4];
+    api.tankCrack = makeCrack(ta.grp, new THREE.Vector3(w4.position.x + 0.3, w4.position.y + 0.3, FR + 0.06), 1.4, 77, -0.8);
+    const flap = rbox(0.7, 0.5, 0.04, white, 0.01); const hinge = new THREE.Group(); hinge.position.set(w4.position.x + 0.25, w4.position.y + 0.25, FR + 0.02); hinge.add(flap); flap.position.set(0.35, 0.25, 0); ta.grp.add(hinge); api.flap = hinge; hinge.visible = false;
+  }
+  // stress-diagram rig (in the hangar, right of the tank): two skin panels, a square and a round window, with animated stress flow
+  { const rig = new THREE.Group(); at(rig, 14, 0, -1); HG.add(rig); api.rig = rig;
+    const skinC = document.createElement('canvas'); skinC.width = skinC.height = 512; const sk = skinC.getContext('2d'); sk.fillStyle = '#d9dcdc'; sk.fillRect(0, 0, 512, 512);
+    sk.strokeStyle = 'rgba(70,70,70,0.35)'; sk.lineWidth = 3; for (let k = 0; k <= 4; k++) { sk.beginPath(); sk.moveTo(0, k * 128); sk.lineTo(512, k * 128); sk.stroke(); sk.beginPath(); sk.moveTo(k * 128, 0); sk.lineTo(k * 128, 512); sk.stroke(); }
+    sk.fillStyle = 'rgba(60,60,60,0.55)'; for (let a = 8; a < 512; a += 16) for (const b of [6, 122, 134, 250, 262, 378, 390, 506]) { sk.beginPath(); sk.arc(a, b, 2.4, 0, 7); sk.fill(); sk.beginPath(); sk.arc(b, a, 2.4, 0, 7); sk.fill(); }
+    const skinTex = new THREE.CanvasTexture(skinC); skinTex.colorSpace = THREE.SRGBColorSpace;
+    const skinMat = new THREE.MeshStandardMaterial({ map: skinTex, roughness: 0.45, metalness: 0.35 });
+    api.stress = [];
+    for (const [kind, px] of [['square', -2.2], ['round', 2.2]]) {
+      const panel = rbox(3.8, 3.8, 0.12, skinMat, 0.03); at(panel, px, 2.6, 0); rig.add(panel);
+      const stand = rbox(0.16, 0.8, 0.16, M.dark, 0.02); at(stand, px, 0.4, 0); rig.add(stand); const foot = rbox(1.2, 0.08, 0.6, M.dark, 0.02); at(foot, px, 0.04, 0); rig.add(foot);
+      const hole = new THREE.Mesh(new THREE.ShapeGeometry(kind === 'square' ? roundRectShape(1.2, 1.2, 0.04) : roundRectShape(0.95, 1.3, 0.47), 16), new THREE.MeshStandardMaterial({ color: '#1f2c40', roughness: 0.2, emissive: '#22344e', emissiveIntensity: 0.5 }));
+      at(hole, px, 2.6, 0.065); rig.add(hole);
+      const bz = new THREE.Mesh(new THREE.ShapeGeometry(kind === 'square' ? roundRectShape(1.36, 1.36, 0.06) : roundRectShape(1.1, 1.46, 0.54), 16), bezelMat); at(bz, px, 2.6, 0.062); rig.add(bz);
+      const sc = document.createElement('canvas'); sc.width = sc.height = 768; const stex = new THREE.CanvasTexture(sc); stex.colorSpace = THREE.SRGBColorSpace;
+      const ov = plane(3.8, 3.8, new THREE.MeshBasicMaterial({ map: stex, transparent: true, depthWrite: false })); at(ov, px, 2.6, 0.075); rig.add(ov);
+      const label = sign(1.4, 0.36, { w: 560, h: 144, bg: kind === 'square' ? '#c8452e' : '#3a8a5a', fg: '#fff', lines: [{ text: kind === 'square' ? 'SQUARE' : 'ROUND', size: 96, y: 104 }] }, 0.3); at(label, px, 4.85, 0.1); rig.add(label);
+      api.stress.push({ kind, ctx: sc.getContext('2d'), tex: stex, crack: kind === 'square' ? makeCrack(rig, new THREE.Vector3(px + 0.75, 2.6 + 0.75, 0.09), 1.1, 13, -0.78) : null });
+    }
+  }
+  // draw animated stress flow lines around a window (k = how strongly stress shows, 0..1; heat = corner glow 0..1)
+  const drawStress = (st, t, k, heat) => {
+    const x = st.ctx, N = 768, U = N / 3.8; x.clearRect(0, 0, N, N); if (k <= 0) { st.tex.needsUpdate = true; return; }
+    const sq = st.kind === 'square', hw = sq ? 0.68 : 0.55, hh = sq ? 0.68 : 0.73;
+    const bump = (xx) => sq ? (Math.abs(xx) < hw ? 1 : Math.exp(-(((Math.abs(xx) - hw) / 0.12) ** 2))) : Math.exp(-((xx / (hw * 1.25)) ** 2)) * (Math.abs(xx) < hw ? 1 : 1);
+    x.globalAlpha = k; x.lineCap = 'round';
+    for (let i = -9; i <= 9; i++) { if (i === 0) continue; const y0 = i * 0.19;
+      x.beginPath(); let first = true;
+      for (let xx = -1.9; xx <= 1.9; xx += 0.02) { let yy = y0; const lim = (sq ? hh : hh * Math.sqrt(Math.max(0, 1 - (xx / (hw * 1.05)) ** 2))) + 0.06;
+        if (sq) { if (Math.abs(y0) < hh + 0.35) yy = Math.sign(y0) * Math.max(Math.abs(y0), (hh + 0.04 + Math.abs(y0) * 0.08) * bump(xx) + Math.abs(y0) * (1 - bump(xx))); }
+        else { if (Math.abs(y0) < hh + 0.5) yy = Math.sign(y0) * Math.max(Math.abs(y0) * (1 - bump(xx)) + (hh + 0.06 + Math.abs(y0) * 0.18) * bump(xx), lim); }
+        const X = N / 2 + xx * U, Y = N / 2 - yy * U; if (first) { x.moveTo(X, Y); first = false; } else x.lineTo(X, Y); }
+      const near = Math.abs(y0) < hh + 0.35; x.setLineDash([22, 16]); x.lineDashOffset = -t * 90;
+      x.strokeStyle = near ? (sq ? '#d8402a' : '#2f8a5a') : '#2a3550'; x.lineWidth = near ? 7 : 5; x.stroke(); }
+    x.setLineDash([]);
+    if (sq && heat > 0) for (const [cxx, cyy] of [[-hw, -hh], [hw, -hh], [-hw, hh], [hw, hh]]) {
+      const X = N / 2 + cxx * U, Y = N / 2 - cyy * U, r = 70 + 18 * Math.sin(t * 9);
+      const gr = x.createRadialGradient(X, Y, 0, X, Y, r); gr.addColorStop(0, `rgba(255,70,30,${0.85 * heat})`); gr.addColorStop(1, 'rgba(255,70,30,0)'); x.fillStyle = gr; x.beginPath(); x.arc(X, Y, r, 0, 7); x.fill(); }
+    x.globalAlpha = 1; st.tex.needsUpdate = true;
+  };
+
   const paintSky = () => {
     const c = document.createElement('canvas'); c.width = 512; c.height = 1024; const x = c.getContext('2d');
     const gr = x.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, '#2f63b0'); gr.addColorStop(0.5, '#749fcc'); gr.addColorStop(0.85, '#d6c4a8'); gr.addColorStop(1, '#e0b484');
@@ -215,7 +350,7 @@ export function buildPlane(scene, X = 2000) {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   };
   const mkSky = (stops) => { const c = document.createElement('canvas'); c.width = 16; c.height = 512; const ctx = c.getContext('2d'); const gr = ctx.createLinearGradient(0, 0, 0, 512); stops.forEach(([o, col]) => gr.addColorStop(o, col)); ctx.fillStyle = gr; ctx.fillRect(0, 0, 16, 512); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx; };
-  api.skies = { cabin: mkSky([[0, '#2a241e'], [1, '#14110e']]), air: paintSky() };
+  api.skies = { cabin: mkSky([[0, '#2a241e'], [1, '#14110e']]), air: paintSky(), hangar: mkSky([[0, '#2a2620'], [1, '#14110e']]) };
 
   api.update = (t, film, L, shot) => {
     const E = film.planeEvents || {};
@@ -233,7 +368,32 @@ export function buildPlane(scene, X = 2000) {
     for (const [i, pl] of api.winLights.entries()) pl.intensity = (i === 3 ? 2 : 3 + 2.2 * bank);
     skySun.position.set(-30 + 20 * Math.sin(t * 0.5), 40, 30 * Math.cos(t * 0.5));
     const ck = E.crack ? clamp((t - E.crack[0]) / (E.crack[1] - E.crack[0]), 0, 1) : 0;
-    crack.visible = ck > 0; drawCrack(easeInOutSine(ck));
+    crack.visible = ck > 0 && (E.crackHide == null || t < E.crackHide); drawCrack(easeInOutSine(ck));
+    // breakup jet: halves tear apart and tumble after E.breakup
+    if (E.breakup != null) {
+      const bk = Math.max(0, t - E.breakup);
+      api.j2crack.draw(clamp((t - E.breakup + 0.6) / 0.6, 0, 1));
+      j2r.position.set(bk * 2.2, -bk * bk * 2.4, bk * 0.8); j2r.rotation.set(bk * 0.3, bk * 0.2, -bk * 0.55);
+      j2f.position.set(-bk * 0.6, -bk * bk * 1.4, 0); j2f.rotation.z = bk * 0.25;
+      J2.position.y = Math.sin(t * 0.9 + 1) * 0.25;
+    } else api.j2crack.draw(0);
+    // swell: the hero jet's cabin balloons as it climbs (E.swell [t0,t1])
+    if (E.swell) { const k = clamp((t - E.swell[0]) / (E.swell[1] - E.swell[0]), 0, 1); const sw = 1 + 0.07 * Math.sin(k * Math.PI) * (0.6 + 0.4 * Math.sin(t * 7));
+      fus.scale.set(sw, 1, sw); belly.scale.set(sw, 1, sw); P.rotation.z += -0.12 * Math.sin(Math.min(1, k * 1.4) * Math.PI / 2); }
+    // hangar: pump cycles squeeze the test fuselage; the flight counter runs; the skin splits at window 4
+    if (E.pump) { const on = t >= E.pump[0] && t <= E.pump[1]; const ph = Math.max(0, Math.sin((t - E.pump[0]) * Math.PI * 2 * 1.4));
+      const sw = on ? 1 + 0.035 * ph : 1; api.testFus.grp.scale.set(1, sw, sw); api.pumpFly.rotation.x = t * (on ? 14 : 2); api.tankSurf.position.y = 4.1 + (on ? 0.03 * ph : 0); }
+    if (E.counter) { const [c0, c1, n0, n1] = E.counter; const k = clamp((t - c0) / (c1 - c0), 0, 1); api.drawCounter(Math.round(n0 + (n1 - n0) * (k * k))); }
+    if (E.split != null) { const k = clamp((t - E.split) / 0.35, 0, 1); api.tankCrack.draw(clamp((t - E.split + 0.25) / 0.35, 0, 1)); api.flap.visible = k > 0; api.flap.rotation.set(-0.9 * easeInOutSine(k), 0.5 * easeInOutSine(k), 0); }
+    else api.tankCrack.draw(0);
+    // stress diagram: E.stress = {square:[t0,t1], heat:[t0,t1], round:[t0,t1], crack:[t0,t1]}
+    const SE = E.stress;
+    if (SE && L.sky === 'hangar') {
+      const vis = (r) => (r ? clamp((t - r[0]) / 0.4, 0, 1) * clamp((r[1] - t) / 0.4 + 1, 0, 1) : 0);
+      const heat = SE.heat ? clamp((t - SE.heat[0]) / 0.6, 0, 1) : 0;
+      drawStress(api.stress[0], t, vis(SE.square), heat); drawStress(api.stress[1], t, vis(SE.round), 0);
+      api.stress[0].crack.draw(SE.crack ? clamp((t - SE.crack[0]) / (SE.crack[1] - SE.crack[0]), 0, 1) : 0);
+    }
   };
   return api;
 }

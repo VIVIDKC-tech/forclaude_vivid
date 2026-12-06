@@ -110,6 +110,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     'lab-dim': { origin: [1400, 0, -1], sun: '#9ab8d8', sunI: 0.3, dir: [-3, 8, 6], sky: 'lab', hemi: ['#9ab0c8', '#1a1612', 0.4], under: 0, exposure: 1.0, fog: '#1a1612', fogNear: 10, fogFar: 30, lab: 'lab-dim' },
     'cabin': { origin: [2000, 0, 0], sun: '#fff1dc', sunI: 0.0, dir: [2, 8, 6], sky: 'cabin', hemi: ['#ffe6c4', '#2c3a52', 0.55], under: 0, exposure: 0.76, fog: '#2a241e', fogNear: 14, fogFar: 40 },
     'air': { origin: [2200, 0, 0], sun: '#fff1d8', sunI: 0.0, dir: [-6, 10, 6], sky: 'air', hemi: ['#cfe4ff', '#8a7a5a', 0.9], under: 0, exposure: 0.72, fog: '#d8e6f2', fogNear: 60, fogFar: 260 },
+    'hangar': { origin: [2400, 0, 0], sun: '#ffe6c0', sunI: 0.6, dir: [-4, 10, 8], sky: 'hangar', hemi: ['#ffe2b8', '#3a3a48', 0.7], under: 0, exposure: 0.85, fog: '#2a2620', fogNear: 22, fogFar: 60 },
     'void': { origin: [1440, 1.5, 0], sun: '#bfe8ff', sunI: 0.6, dir: [2, 6, 8], sky: 'void', hemi: ['#4a7aa8', '#02060c', 0.6], under: 0, exposure: 1.0, fog: '#02060c', fogNear: 12, fogFar: 40, lab: 'void' },
     'cab-day': { origin: [400, 0, -4], sun: '#fff1dc', sunI: 3.0, dir: [6, 10, -4], sky: 'day', hemi: ['#cfe0ff', '#5a6a40', 1.0], under: 0, exposure: 0.95, fog: '#cfe0f0' },
   };
