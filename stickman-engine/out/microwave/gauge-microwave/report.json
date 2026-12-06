@@ -1,0 +1,764 @@
+{
+ "checks": [
+  {
+   "check": "Shot length (median)",
+   "unit": "s",
+   "yours": 1.8333,
+   "ref_min": 1.8333,
+   "ref_median": 2.5833250000000003,
+   "ref_max": 5.5208,
+   "digits": 1,
+   "area": "editing",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Shots per minute",
+   "unit": "/min",
+   "yours": 31.496062992125985,
+   "ref_min": 10.698371886105132,
+   "ref_median": 18.302226173522502,
+   "ref_max": 21.609834439200238,
+   "digits": 1,
+   "area": "editing",
+   "side": "high",
+   "verdict": "more shots per minute",
+   "severity": 0.9060406434810571
+  },
+  {
+   "check": "Dissolves among transitions",
+   "unit": "%",
+   "yours": 31.818181818181817,
+   "ref_min": 14.285714285714285,
+   "ref_median": 92.58241758241758,
+   "ref_max": 100.0,
+   "digits": 0,
+   "area": "editing",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Dissolve length (median)",
+   "unit": "s",
+   "yours": 0.333,
+   "ref_min": 0.2083,
+   "ref_median": 0.25,
+   "ref_max": 0.375,
+   "digits": 2,
+   "area": "editing",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Camera moving (share of time)",
+   "unit": "%",
+   "yours": 96.78993871595331,
+   "ref_min": 92.24553715670436,
+   "ref_median": 97.98892309285256,
+   "ref_max": 99.8871546275395,
+   "digits": 0,
+   "area": "camera",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Camera speed (median per shot)",
+   "unit": "% width/s",
+   "yours": 8.4148,
+   "ref_min": 12.02426,
+   "ref_median": 27.302395,
+   "ref_max": 41.39406,
+   "digits": 1,
+   "area": "camera",
+   "side": "low",
+   "verdict": "the camera moves more slowly",
+   "severity": 0.12289698942451088
+  },
+  {
+   "check": "Zoom / push-in rate (median per shot)",
+   "unit": "%/s",
+   "yours": 5.5136,
+   "ref_min": 5.14555,
+   "ref_median": 9.663499999999999,
+   "ref_max": 15.934,
+   "digits": 2,
+   "area": "camera",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Brightness (mean luma)",
+   "unit": "Y' 0-255",
+   "yours": 120.56,
+   "ref_min": 60.121,
+   "ref_median": 106.5025,
+   "ref_max": 129.32,
+   "digits": 0,
+   "area": "light",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Shadows (5th percentile luma)",
+   "unit": "Y'",
+   "yours": 28.194,
+   "ref_min": 1.7328,
+   "ref_median": 29.761,
+   "ref_max": 38.7615,
+   "digits": 0,
+   "area": "light",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Highlights (95th percentile luma)",
+   "unit": "Y'",
+   "yours": 220.4,
+   "ref_min": 177.88,
+   "ref_median": 205.91250000000002,
+   "ref_max": 231.59,
+   "digits": 0,
+   "area": "light",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Contrast (p95 - p05)",
+   "unit": "Y'",
+   "yours": 197.54,
+   "ref_min": 164.97,
+   "ref_median": 171.465,
+   "ref_max": 201.41,
+   "digits": 0,
+   "area": "light",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Saturation",
+   "unit": "HSV S",
+   "yours": 0.45122,
+   "ref_min": 0.30658,
+   "ref_median": 0.47341500000000003,
+   "ref_max": 0.56984,
+   "digits": 2,
+   "area": "colour",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Colourfulness",
+   "unit": "M",
+   "yours": 55.488,
+   "ref_min": 39.7485,
+   "ref_median": 62.1005,
+   "ref_max": 80.67,
+   "digits": 0,
+   "area": "colour",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Green / magenta tint (G - (R+B)/2)",
+   "unit": "R'G'B'",
+   "yours": -0.9984999999999928,
+   "ref_min": -18.86200000000001,
+   "ref_median": -3.9158749999999927,
+   "ref_max": 11.167000000000002,
+   "digits": 1,
+   "area": "colour",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Warm / cool balance (R - B)",
+   "unit": "R'G'B'",
+   "yours": 65.75,
+   "ref_min": -42.45099999999999,
+   "ref_median": 14.775000000000006,
+   "ref_max": 66.74549999999999,
+   "digits": 1,
+   "area": "colour",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Reds, oranges and yellows (hue 330-60 deg)",
+   "unit": "%",
+   "yours": 88.69375877894402,
+   "ref_min": 12.238127061199217,
+   "ref_median": 51.06208744873692,
+   "ref_max": 95.19932659826827,
+   "digits": 0,
+   "area": "colour",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Yellow-greens and greens (hue 60-180 deg)",
+   "unit": "%",
+   "yours": 2.821079113063639,
+   "ref_min": 0.4779304228815405,
+   "ref_median": 1.7071241280148093,
+   "ref_max": 23.277008857833273,
+   "digits": 0,
+   "area": "colour",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Cyans and blues (hue 180-270 deg)",
+   "unit": "%",
+   "yours": 8.42235126119605,
+   "ref_min": 2.7673792558686254,
+   "ref_median": 32.84014905371565,
+   "ref_max": 82.14842013092995,
+   "digits": 0,
+   "area": "colour",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Fine detail (edge density)",
+   "unit": "%",
+   "yours": 5.296,
+   "ref_min": 5.8500000000000005,
+   "ref_median": 12.027000000000001,
+   "ref_max": 19.56,
+   "digits": 1,
+   "area": "detail",
+   "side": "low",
+   "verdict": "less fine detail: surfaces look emptier",
+   "severity": 0.040408460977388795
+  },
+  {
+   "check": "Sharpness (Laplacian variance)",
+   "unit": "",
+   "yours": 159.05,
+   "ref_min": 526.86,
+   "ref_median": 1423.075,
+   "ref_max": 2499.35,
+   "digits": 0,
+   "area": "detail",
+   "side": "low",
+   "verdict": "the picture is softer",
+   "severity": 0.18646989338348993
+  },
+  {
+   "check": "Light change inside a shot (luma IQR)",
+   "unit": "Y'",
+   "yours": 4.8134,
+   "ref_min": 6.08075,
+   "ref_median": 9.30475,
+   "ref_max": 13.4875,
+   "digits": 1,
+   "area": "light",
+   "side": "low",
+   "verdict": "the brightness inside a shot is steadier",
+   "severity": 0.17110743578492596
+  },
+  {
+   "check": "New pictures per second",
+   "unit": "/s",
+   "yours": 12.220472440944881,
+   "ref_min": 18.69027566522841,
+   "ref_median": 23.137219352657706,
+   "ref_max": 25.48751387858006,
+   "digits": 1,
+   "area": "animation rate",
+   "side": "low",
+   "verdict": "fewer new pictures per second: more frames are held",
+   "severity": 0.9518282309975615
+  },
+  {
+   "check": "Loudness (integrated)",
+   "unit": "LUFS",
+   "yours": -14.4,
+   "ref_min": -15.6,
+   "ref_median": -14.0,
+   "ref_max": -14.0,
+   "digits": 1,
+   "area": "sound",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  },
+  {
+   "check": "Loudness range",
+   "unit": "LU",
+   "yours": 3.1,
+   "ref_min": 1.6,
+   "ref_median": 2.4,
+   "ref_max": 3.5,
+   "digits": 1,
+   "area": "sound",
+   "side": "",
+   "verdict": "like theirs",
+   "severity": 0.0
+  }
+ ],
+ "shots": [
+  {
+   "shot": 20,
+   "start": "0:33.4",
+   "what": "brightness",
+   "how": "darker",
+   "yours": 24.695,
+   "ref_p5": 47.90355,
+   "ref_p95": 152.97424999999998
+  },
+  {
+   "shot": 3,
+   "start": "0:03.5",
+   "what": "contrast",
+   "how": "flatter",
+   "yours": 69.852,
+   "ref_p5": 116.6505,
+   "ref_p95": 230.53724999999997
+  },
+  {
+   "shot": 3,
+   "start": "0:03.5",
+   "what": "saturation",
+   "how": "more saturated",
+   "yours": 0.76359,
+   "ref_p5": 0.264428,
+   "ref_p95": 0.7372744999999998
+  },
+  {
+   "shot": 9,
+   "start": "0:14.5",
+   "what": "saturation",
+   "how": "more saturated",
+   "yours": 0.75755,
+   "ref_p5": 0.264428,
+   "ref_p95": 0.7372744999999998
+  },
+  {
+   "shot": 20,
+   "start": "0:33.4",
+   "what": "saturation",
+   "how": "more saturated",
+   "yours": 0.92056,
+   "ref_p5": 0.264428,
+   "ref_p95": 0.7372744999999998
+  },
+  {
+   "shot": 3,
+   "start": "0:03.5",
+   "what": "warm/cool balance",
+   "how": "warmer",
+   "yours": 97.663,
+   "ref_p5": -46.2349,
+   "ref_p95": 72.46012500000002
+  },
+  {
+   "shot": 9,
+   "start": "0:14.5",
+   "what": "warm/cool balance",
+   "how": "warmer",
+   "yours": 146.825,
+   "ref_p5": -46.2349,
+   "ref_p95": 72.46012500000002
+  },
+  {
+   "shot": 12,
+   "start": "0:20.1",
+   "what": "warm/cool balance",
+   "how": "warmer",
+   "yours": 89.41999999999999,
+   "ref_p5": -46.2349,
+   "ref_p95": 72.46012500000002
+  },
+  {
+   "shot": 13,
+   "start": "0:22.7",
+   "what": "warm/cool balance",
+   "how": "warmer",
+   "yours": 89.18700000000001,
+   "ref_p5": -46.2349,
+   "ref_p95": 72.46012500000002
+  },
+  {
+   "shot": 16,
+   "start": "0:27.3",
+   "what": "warm/cool balance",
+   "how": "warmer",
+   "yours": 88.921,
+   "ref_p5": -46.2349,
+   "ref_p95": 72.46012500000002
+  },
+  {
+   "shot": 22,
+   "start": "0:38.8",
+   "what": "warm/cool balance",
+   "how": "warmer",
+   "yours": 86.61,
+   "ref_p5": -46.2349,
+   "ref_p95": 72.46012500000002
+  },
+  {
+   "shot": 7,
+   "start": "0:13.3",
+   "what": "camera speed",
+   "how": "stiller",
+   "yours": 0.36908,
+   "ref_p5": 4.8484675,
+   "ref_p95": 100.21791699999999
+  },
+  {
+   "shot": 8,
+   "start": "0:13.9",
+   "what": "camera speed",
+   "how": "stiller",
+   "yours": 0.43402,
+   "ref_p5": 4.8484675,
+   "ref_p95": 100.21791699999999
+  },
+  {
+   "shot": 10,
+   "start": "0:15.5",
+   "what": "camera speed",
+   "how": "stiller",
+   "yours": 4.8473,
+   "ref_p5": 4.8484675,
+   "ref_p95": 100.21791699999999
+  },
+  {
+   "shot": 18,
+   "start": "0:30.0",
+   "what": "camera speed",
+   "how": "stiller",
+   "yours": 4.6196,
+   "ref_p5": 4.8484675,
+   "ref_p95": 100.21791699999999
+  },
+  {
+   "shot": 3,
+   "start": "0:03.5",
+   "what": "fine detail",
+   "how": "emptier",
+   "yours": 0.012127,
+   "ref_p5": 0.0517045,
+   "ref_p95": 0.2320815
+  },
+  {
+   "shot": 5,
+   "start": "0:10.0",
+   "what": "fine detail",
+   "how": "emptier",
+   "yours": 0.031886,
+   "ref_p5": 0.0517045,
+   "ref_p95": 0.2320815
+  },
+  {
+   "shot": 7,
+   "start": "0:13.3",
+   "what": "fine detail",
+   "how": "emptier",
+   "yours": 0.034008,
+   "ref_p5": 0.0517045,
+   "ref_p95": 0.2320815
+  },
+  {
+   "shot": 8,
+   "start": "0:13.9",
+   "what": "fine detail",
+   "how": "emptier",
+   "yours": 0.048807,
+   "ref_p5": 0.0517045,
+   "ref_p95": 0.2320815
+  },
+  {
+   "shot": 9,
+   "start": "0:14.5",
+   "what": "fine detail",
+   "how": "emptier",
+   "yours": 0.042273,
+   "ref_p5": 0.0517045,
+   "ref_p95": 0.2320815
+  },
+  {
+   "shot": 12,
+   "start": "0:20.1",
+   "what": "fine detail",
+   "how": "emptier",
+   "yours": 0.03216,
+   "ref_p5": 0.0517045,
+   "ref_p95": 0.2320815
+  },
+  {
+   "shot": 13,
+   "start": "0:22.7",
+   "what": "fine detail",
+   "how": "emptier",
+   "yours": 0.028461,
+   "ref_p5": 0.0517045,
+   "ref_p95": 0.2320815
+  },
+  {
+   "shot": 14,
+   "start": "0:24.2",
+   "what": "fine detail",
+   "how": "emptier",
+   "yours": 0.037208,
+   "ref_p5": 0.0517045,
+   "ref_p95": 0.2320815
+  },
+  {
+   "shot": 16,
+   "start": "0:27.3",
+   "what": "fine detail",
+   "how": "emptier",
+   "yours": 0.021145,
+   "ref_p5": 0.0517045,
+   "ref_p95": 0.2320815
+  },
+  {
+   "shot": 19,
+   "start": "0:31.2",
+   "what": "fine detail",
+   "how": "emptier",
+   "yours": 0.039702,
+   "ref_p5": 0.0517045,
+   "ref_p95": 0.2320815
+  },
+  {
+   "shot": 20,
+   "start": "0:33.4",
+   "what": "fine detail",
+   "how": "emptier",
+   "yours": 0.044853,
+   "ref_p5": 0.0517045,
+   "ref_p95": 0.2320815
+  }
+ ],
+ "patterns": [
+  {
+   "id": "P001",
+   "title": "One continuous voice-over carries the whole video at 200-235 words per minute",
+   "holds": true,
+   "yours": "203 words/min",
+   "theirs": "201\u2013235 words/min"
+  },
+  {
+   "id": "P002",
+   "title": "No intro and no outro: voice at full level within 0.1 s, last word 0.04-0.52 s before the end of the file",
+   "holds": false,
+   "yours": "sound at full level after 0.00 s, level stays up until 0.12 s before the end; first word at 0.00 s, last word ends 0.72 s before the end",
+   "theirs": "full level by 0.05\u20130.25 s; up until 0.0\u20130.28 s before the end; first word at 0.00 s, last word ends 0.04\u20130.52 s before the end"
+  },
+  {
+   "id": "P003",
+   "title": "Pauses are short, frequent and sit only at punctuation: about 26 per minute, median 0.23 s, none of 0.5 s",
+   "holds": false,
+   "yours": "5 pauses/min, longest 0.35 s",
+   "theirs": "20\u201335 pauses \u2265 0.15 s per min, none of 0.5 s"
+  },
+  {
+   "id": "P004",
+   "title": "Sentence profile: 12-21 sentences per minute, median 9-18.5 words, long sentences broken by 2-5-word beats",
+   "holds": false,
+   "yours": "21.4 sentences/min, median 9 words",
+   "theirs": "12.3\u201320.6 sentences/min, median 9\u201318.5 words"
+  },
+  {
+   "id": "P007",
+   "title": "'You see,' opens an explanation: once per video, either right after the hook or at about two thirds",
+   "holds": false,
+   "yours": "0 \u00d7 'You see'",
+   "theirs": "1\u20132 \u00d7 'You see' opening a sentence (9 of 10 videos), at 0.04\u20130.15 or 0.65\u20130.75"
+  },
+  {
+   "id": "P010",
+   "title": "No call to action, greeting, narrator 'I' or closing question anywhere in the ten scripts",
+   "holds": true,
+   "yours": "no first person, no call to action",
+   "theirs": "no 'I'/'my'/'we' outside quotes, no call to action, last sentence a statement"
+  },
+  {
+   "id": "P013",
+   "title": "People are called by role, not by name; no dates; at most three figures per video",
+   "holds": false,
+   "yours": "2 figures, years 1945",
+   "theirs": "at most 3 figures, no years"
+  },
+  {
+   "id": "P015",
+   "title": "Spoken-style sentence openers: 29-50 % of sentences start with So / But / And / Then / You see",
+   "holds": false,
+   "yours": "6 % of sentences",
+   "theirs": "29\u201350 % open with So / But / And / Then / You see"
+  },
+  {
+   "id": "P017",
+   "title": "No dramatic pause: the reveal and the last line are preceded by the ordinary 0.2 s gap, and the bed does not drop",
+   "holds": true,
+   "yours": "0.10 s before the last sentence",
+   "theirs": "0.00\u20130.36 s (no pause anywhere longer than 0.42 s)"
+  },
+  {
+   "id": "P023",
+   "title": "Shot count and cutting density: 10\u201322 shots per video, three density levels",
+   "holds": false,
+   "yours": "31.5 shots/min (25 shots)",
+   "theirs": "10.7\u201321.6 shots/min"
+  },
+  {
+   "id": "P024",
+   "title": "Shot duration profile: short shots mixed with a few long takes that carry about half of the running time",
+   "holds": false,
+   "yours": "shots of \u2265 5 s hold 0 % of the time",
+   "theirs": "26\u201381 %"
+  },
+  {
+   "id": "P025",
+   "title": "First cut arrives within the first seconds; the video opens directly on the protagonist in motion",
+   "holds": false,
+   "yours": "frame 0 differs by 0.1 Y\u2032; opening camera speed 2.71 % width/s",
+   "theirs": "0.0\u20137.0 Y\u2032; 9\u2013156 % width/s"
+  },
+  {
+   "id": "P027",
+   "title": "The video ends on a settled final picture, without fade-out or end card",
+   "holds": false,
+   "yours": "last 12 frames at 26.6 % width/s; last frame differs by 2.6 Y\u2032",
+   "theirs": "0.1\u20137.1 % width/s (9 of 10); within 1.9 Y\u2032"
+  },
+  {
+   "id": "P029",
+   "title": "The frame is practically never locked off",
+   "holds": true,
+   "yours": "camera moving 97",
+   "theirs": "92\u2013100"
+  },
+  {
+   "id": "P030",
+   "title": "Shots start and end in motion; moves run through the boundaries",
+   "holds": true,
+   "yours": "both sides moving at 67 % of 24 joins; 4 % of shots start at rest, 8 % end at rest",
+   "theirs": "80 % of joins (119/148); 4 % start at rest, 12 % end at rest"
+  },
+  {
+   "id": "P031",
+   "title": "Push-in is the default move: seven of ten shots end closer than they began",
+   "holds": true,
+   "yours": "88 % of shots grow > 3 % (push in)",
+   "theirs": "48 %\u201390 %"
+  },
+  {
+   "id": "P037",
+   "title": "Transition repertoire: the short cross-dissolve is the default join; one video is cut-led",
+   "holds": true,
+   "yours": "dissolves among transitions 32",
+   "theirs": "14\u2013100"
+  },
+  {
+   "id": "P038",
+   "title": "Dissolve length: about six frames (a quarter of a second), 4\u20138 frames in four cases out of five",
+   "holds": true,
+   "yours": "dissolve length 0.33",
+   "theirs": "0.21\u20130.38"
+  },
+  {
+   "id": "P041",
+   "title": "Absent editing devices: no fades through black or white, no geometric wipes, no title or end cards",
+   "holds": true,
+   "yours": "no fade",
+   "theirs": "no fade through black or white"
+  },
+  {
+   "id": "P076",
+   "title": "Motion is rendered at the full frame rate: no stepped (on-twos / on-threes) cadence",
+   "holds": false,
+   "yours": "new pictures per second 12.2",
+   "theirs": "18.7\u201325.5"
+  },
+  {
+   "id": "P078",
+   "title": "Whole-picture stills of a quarter second or more in about half of the shots, more often late in the shot",
+   "holds": true,
+   "yours": "72 % of shots hold a still of \u2265 8 frames",
+   "theirs": "35 %\u201386 %"
+  },
+  {
+   "id": "P114",
+   "title": "Shot-level tone, contrast and saturation sit in a narrow, repeatable band",
+   "holds": true,
+   "yours": "brightness 121; contrast 198; saturation 0.45",
+   "theirs": "60\u2013129; 165\u2013201; 0.31\u20130.57"
+  },
+  {
+   "id": "P125",
+   "title": "Master: about -14 LUFS integrated, loudness range 1.6-3.5 LU, true peak -1.1 to -2.9 dBTP, 48 kHz stereo, no clipping",
+   "holds": false,
+   "yours": "loudness -14.4; loudness range 3.1; true peak -0.9 dBTP; 48000 Hz, 2 ch",
+   "theirs": "-15.6\u2013-14.0; 1.6\u20133.5; \u22122.9 to \u22121.1 dBTP; 48000 Hz, 2 ch"
+  },
+  {
+   "id": "P126",
+   "title": "Loudness is flat over the running time; the loudest moment lies in running speech in the middle, never at the final effect",
+   "holds": false,
+   "yours": "63 % of 100 ms steps within \u00b13 LU of the median",
+   "theirs": "84\u201393 %"
+  },
+  {
+   "id": "P127",
+   "title": "A continuous bed fills every pause: the mix never falls silent, and the pause floor sits 15-19 dB under the voice",
+   "holds": false,
+   "yours": "lowest 50 ms level -49.8 dBFS; 4.5 % of 10 ms frames below \u221240",
+   "theirs": "\u221241 to \u221255.5 dBFS; at most 1 %"
+  },
+  {
+   "id": "P128",
+   "title": "Stereo: a centred, practically mono mix (correlation 0.98-1.00, side 21-32 dB under mid) that widens only in short bursts",
+   "holds": true,
+   "yours": "correlation 1.000, side -43.1 dB",
+   "theirs": "0.984\u20130.999; \u221221 to \u221232 dB"
+  },
+  {
+   "id": "P133",
+   "title": "Every shot is spoken over: 163 of 164 shots contain narration, at 3.3-3.9 words per second",
+   "holds": true,
+   "yours": "3.35 words/s in shots \u2265 1 s; words in every shot",
+   "theirs": "3.32\u20133.94 words/s; words in every shot (163/164)"
+  },
+  {
+   "id": "P136",
+   "title": "Every video swings widely in brightness between shots and contains at least one dark shot",
+   "holds": true,
+   "yours": "shot brightness spans 126 levels, darkest shot 25",
+   "theirs": "spans 69\u2013112 levels; at least one shot darker than 70"
+  },
+  {
+   "id": "P141",
+   "title": "The opening across all directions: voice, caption, music, camera move and character action all start on the first frame",
+   "holds": false,
+   "yours": "first frame luma 141; camera 2.71 % width/s at the start; first word at 0.00 s, 8 words in 2 s",
+   "theirs": "first-frame luma 55\u2013147; camera moving from frame 0; first word at 0.00 s, 6\u20139 words in 2 s"
+  },
+  {
+   "id": "P142",
+   "title": "The ending across all directions: last caption word on the last frame, voice ends 0.04-0.52 s before the file, camera nearly at rest, an effect in the last shot, no fade",
+   "holds": false,
+   "yours": "camera 26.6 % width/s at the end, last frame step 2.6 Y\u2032; last word ends 0.72 s before the end",
+   "theirs": "camera nearly at rest; no fade; last word ends 0.04\u20130.52 s before the end"
+  }
+ ]
+}
