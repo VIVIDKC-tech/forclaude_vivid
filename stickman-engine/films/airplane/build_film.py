@@ -95,6 +95,11 @@ film = {
     'train': {'x0': -200, 'v': 0, 'a': 0},
     'planeEvents': {'crack': [t_tore, t_you], 'speed': 8},
     'shots': shots,
+    # effects kit: reaction mark on the thumb pop, then a diagram ring + arrow on the cracking corner
+    'fx': [{'at': 0.45, 'type': 'bang', 'actor': 'pax', 'dur': 0.6, 'size': 0.8},
+           {'at': t_tore, 'type': 'impact', 'pos': P(*W5), 'dur': 0.45, 'size': 0.9},
+           {'at': t_tore + 0.25, 'type': 'ring', 'pos': P(*W5), 'dur': t_you - t_tore, 'size': 1.1},
+           {'at': t_tore + 0.35, 'type': 'arrow', 'pos': P(W5[0] - 1.2, W5[1] + 0.9, W5[2]), 'to': P(W5[0] - 0.35, W5[1] + 0.25, W5[2]), 'dur': t_you - t_tore - 0.1}],
     'sfx': [{'at': 0.0, 'type': 'cabin', 'dur': t_because + 0.6, 'gain': 0.8}, {'at': 0.0, 'type': 'ding', 'gain': 0.35},
             {'at': 0.45, 'type': 'tap'}, {'at': t_because, 'type': 'whoosh'}, {'at': t_because, 'type': 'jet', 'dur': dur - t_because + 0.5},
             {'at': t_tore, 'type': 'crack'}, {'at': t_you, 'type': 'whooshDown', 'gain': 0.7}],
