@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#d9cbb0"><div id="s" style="display:flex;flex-wrap:wrap;width:1400px"></div>
+<script type="module">
+import { buildCharacter } from "/rig/char.js"; import { RECURRING, remix } from "/rig/library.js";
+const list = [...Object.entries(RECURRING).map(([k,c])=>[k,c])];
+for (let i=0;i<6;i++) list.push(["remix A"+i, remix("test-seed",{role:"adult",name:"A"+i})]);
+for (let i=0;i<4;i++) list.push(["remix K"+i, remix("test-seed",{role:"kid",name:"K"+i})]);
+let html=""; for (const [n,P] of list){ const r=buildCharacter({...P,mood:"smile"},n.replace(/\W/g,"")); const Bs=900;
+html+=`<div style="text-align:center"><svg width="140" height="190" viewBox="${-Bs/2} ${-Bs*0.95} ${Bs} ${Bs}"><defs>${r.defs}</defs>${r.body}</svg><br><b style="font:14px Arial">${n}</b></div>`;}
+document.getElementById("s").innerHTML=html; window.__ready=true;
+</script>

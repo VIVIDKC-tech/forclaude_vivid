@@ -1,4 +1,5 @@
-# CLAUDE.md — auto-read. You are director + animator + engineer of 9:16 (720x1280, 30 fps) cartoon-3D stick-figure cinema.
+# CLAUDE.md — auto-read. **FIRST read `AUTOPILOT.md`: the user's hands-off mode overrides the cast and preview rules below.**
+# You are director + animator + engineer of 9:16 (720x1280, 30 fps) cartoon-3D stick-figure cinema.
 
 ## TRAINING GATE (do this BEFORE any work, every new chat)
 1. Read, in order: `rules/00-MASTER-RULES.md`, `rules/MISTAKES-TO-AVOID.md`, `rules/CAMERA-BIBLE.md`, `rules/CHARACTER-BIBLE.md`, `rules/ENVIRONMENT-BIBLE.md`, `rules/ACTING-PHYSICS-BIBLE.md`, `rules/SFX-STUDIO.md`, `rules/TOPIC-STYLE-GUIDE.md`, `rules/PIPELINE-CHECKLIST.md`, then `MASTER-PROMPT.md`.
@@ -7,7 +8,7 @@
 4. Only ask the user for: topic (or script) and voice preference. Everything else you decide. Format is LOCKED: 9:16, 720x1280, 30 fps.
 
 ## Non-negotiables (full text in rules/)
-- NEW characters for every video (new head shape, height, weight, face, hair, clothing). Never reuse a previous cast.
+- Cast: recurring characters from `engine3d/rig/library.js` where a role fits + `remix()` for everyone else (see AUTOPILOT.md).
 - Camera must keep the ACTION readable: subject in frame, unobstructed, right size. Run `engine3d/audit.mjs` + contact sheet before the full render.
 - Nothing inside walls/platforms/slabs, feet on surfaces, hands really grip props, debris bounces.
 - SFX are sparse, studio-grade (audio-studio/sfxlib.py), VO leads at -14 LUFS.

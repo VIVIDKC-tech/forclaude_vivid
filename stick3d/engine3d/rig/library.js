@@ -1,0 +1,78 @@
+// CHARACTER LIBRARY — every character ever built, as (1) a recurring cast you can cast by id and
+// (2) a parts pool that `remix()` recombines into brand-new characters (user decision 2026-12-06: "Both").
+//
+//   import { RECURRING, remix, castFor } from "./rig/library.js";
+//   RECURRING["v4.kay"]                        -> exact recurring character
+//   remix("my-video-seed", { role: "adult", name: "Vera" })  -> new character (deterministic per seed+name)
+//
+// A remix takes head proportions from one source, hair from a second, clothing from a third and eyes from a
+// fourth (all different), then re-rolls skin/cloth/hair/shoe colours and jitters head size, so it never matches
+// a source character. Add each new video's defs file to SOURCES below so the pool keeps growing.
+import * as d1 from "./defs.js";
+import * as d2 from "./defs2.js";
+import * as d3 from "./defs3.js";
+import * as d4 from "./defs4.js";
+
+const SOURCES = { v1: d1, v2: d2, v3: d3, v4: d4 };
+const isChar = (o) => o && typeof o === "object" && typeof o.headW === "number" && typeof o.name === "string";
+
+// every character, keyed "v<video>.<export>"
+export const RECURRING = {};
+for (const [v, mod] of Object.entries(SOURCES)) for (const [k, o] of Object.entries(mod)) if (isChar(o)) RECURRING[`${v}.${k}`] = o;
+
+export const roleOf = (c) => (c.torsoH < 210 ? "kid" : "adult");
+export const POOL = Object.entries(RECURRING).map(([id, c]) => ({ id, c, role: roleOf(c) }));
+
+// deterministic PRNG from a string seed
+function rng(seed) {
+  let h = 1779033703 ^ seed.length;
+  for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+  return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+}
+const pick = (r, a) => a[Math.floor(r() * a.length)];
+
+const SKIN = ["#fbe0c8", "#f3cfae", "#e9b896", "#d9a67c", "#c98f62", "#b97a54", "#a56b47", "#93603f", "#7a4a30", "#5e3a26"];
+const HAIR = ["#1c1214", "#3a2416", "#5a3a22", "#8a3a1e", "#d9631f", "#e9c25a", "#c9c3b8", "#4a4650", "#2a1636", "#7d5a8a"];
+const CLOTH = ["#2f6fc0", "#5fae8e", "#b3262f", "#e3a124", "#7a3f9d", "#1f3556", "#e8792a", "#3d7a3a", "#c2496e", "#5b6f8f", "#8a5a2e", "#1fa3a8"];
+const SHOE = ["#231b17", "#3a2a4a", "#b8283a", "#2d5a3a", "#f4f1ea", "#1d1a22", "#6a4a2a"];
+
+// swap the dominant fill colour in a hair SVG string for a new one
+function recolor(fn, to) {
+  if (typeof fn !== "function") return fn;
+  return (args) => {
+    const s = fn(args); const counts = {};
+    for (const m of s.matchAll(/fill="(#[0-9a-fA-F]{6})"/g)) counts[m[1]] = (counts[m[1]] || 0) + 1;
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+    return top ? s.split(top[0]).join(to) : s;
+  };
+}
+
+export function remix(seed, { role = "adult", name = "Extra", exclude = [] } = {}) {
+  const r = rng(`${seed}|${name}|${role}`);
+  const pool = POOL.filter((p) => p.role === role && !exclude.includes(p.id));
+  if (pool.length < 2) throw new Error(`remix: not enough ${role} sources`);
+  // choose distinct sources for body / hair / clothing / eyes (reuse only if the pool is too small)
+  const order = [...pool].sort(() => r() - 0.5);
+  const at = (i) => order[i % order.length].c;
+  const body = at(0), hair = at(1), clothes = at(2), face = at(3);
+  const hairCol = pick(r, HAIR), j = () => 1 + (r() - 0.5) * 0.16;
+  return {
+    name, remixOf: [0, 1, 2, 3].map((i) => order[i % order.length].id),
+    headW: Math.round(body.headW * j()), headH: Math.round(body.headH * j()),
+    chinTaper: body.chinTaper, chinDrop: body.chinDrop, overlap: body.overlap, faceShift: (r() - 0.5) * 0.06,
+    torsoProfile: body.torsoProfile, torsoH: body.torsoH, leg: body.leg, stance: body.stance, knee: body.knee,
+    skin: pick(r, SKIN), cloth: pick(r, CLOTH), shoe: pick(r, SHOE), sole: clothes.sole || "#f1e6d0",
+    eyes: { ...face.eyes, browCol: hairCol },
+    glasses: r() < 0.25 ? { color: pick(r, ["#2a2230", "#c9a24a", "#8a2a2a"]) } : undefined,
+    arms: body.arms,
+    hairBack: recolor(hair.hairBack, hairCol), hairFront: recolor(hair.hairFront, hairCol),
+    faceExtra: face.faceExtra, clothing: clothes.clothing,
+  };
+}
+
+// cast a video: spec = [{ name, role, use?: "v4.kay" }]. Entries with `use` are recurring, the rest are remixed.
+export function castFor(seed, spec) {
+  const out = {};
+  for (const s of spec) out[s.name.toLowerCase()] = s.use ? { ...RECURRING[s.use], name: s.name } : remix(seed, { role: s.role || "adult", name: s.name });
+  return out;
+}
