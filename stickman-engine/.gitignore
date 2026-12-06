@@ -1,2 +1,6 @@
 out/*/sheet/
 out/*/dbg/
+gauge.log
+gauge-*/stills/
+gauge-*/strips/
+gauge-*/*.csv
