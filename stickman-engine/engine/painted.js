@@ -146,7 +146,7 @@ export function paintedTexture(opts) {
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.anisotropy = 4;
+  tex.anisotropy = 16;
   if (opts.rep) tex.repeat.set(opts.rep[0], opts.rep[1]);
   cache.set(key, tex);
   return tex;
@@ -203,6 +203,6 @@ export function signTexture({ w = 1024, h = 256, bg = '#1d2b4a', fg = '#ffffff',
   }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = 16;
   return tex;
 }

@@ -6,6 +6,7 @@ import { shade, hexToRgb } from './util.js';
 const INK = '#231a17';
 const HEAD = '#fbfbf9';
 const W = 640, HC = 780, FEET_Y = 720, U = 200; // U = H in px
+const RES = 2; // canvas supersampling: drawn at 2x so close-ups keep crisp outlines
 export const HEAD_M = 0.5; // head diameter in metres
 const PX2M = HEAD_M / U;
 
@@ -192,7 +193,7 @@ export class Character {
     this.id = id;
     this.spec = spec;
     this.canvas = document.createElement('canvas');
-    this.canvas.width = W; this.canvas.height = HC;
+    this.canvas.width = W * RES; this.canvas.height = HC * RES;
     this.ctx = this.canvas.getContext('2d');
     this.tex = new THREE.CanvasTexture(this.canvas);
     this.tex.colorSpace = THREE.SRGBColorSpace;
@@ -215,6 +216,7 @@ export class Character {
     if (key === this.lastKey) return;
     this.lastKey = key;
     const s = this.spec, ctx = this.ctx;
+    ctx.setTransform(RES, 0, 0, RES, 0, 0);
     ctx.clearRect(0, 0, W, HC);
     const P = POSES[st.pose] || POSES.stand;
     const cx = W / 2;

@@ -287,7 +287,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     const u = post.grade.uniforms;
     u.uLift.value.set(...g.lift); u.uGain.value.set(...g.gain); u.uSat.value = g.sat;
     u.uShadowTint.value.set(...g.shadowTint); u.uHighTint.value.set(...g.highTint);
-    u.uVignette.value = film.post?.vignette ?? g.vignette; u.uGrain.value = film.post?.grain ?? 0.025; u.uSeed.value = (i * 7.31) % 100;
+    u.uVignette.value = film.post?.vignette ?? g.vignette; u.uGrain.value = film.post?.grain ?? 0.025; u.uSharpen.value = film.post?.sharpen ?? 0; u.uTexel.value.set(1 / W, 1 / H); u.uSeed.value = (i * 7.31) % 100;
     post.bloom.strength = shot.bloom ?? g.bloom;
 
     // Atmosphere

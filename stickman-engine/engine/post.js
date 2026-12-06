@@ -18,14 +18,21 @@ const GradeShader = {
     uGrain: { value: 0.025 },
     uSeed: { value: 0 },
     uAspect: { value: 1080 / 1920 },
+    uSharpen: { value: 0 },
+    uTexel: { value: new THREE.Vector2(1 / 1080, 1 / 1920) },
   },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform vec3 uLift, uGain, uShadowTint, uHighTint; uniform float uSat, uVignette, uGrain, uSeed, uAspect;
+    uniform sampler2D tDiffuse; uniform vec3 uLift, uGain, uShadowTint, uHighTint; uniform float uSat, uVignette, uGrain, uSeed, uAspect, uSharpen; uniform vec2 uTexel;
     varying vec2 vUv;
     float rand(vec2 c){ return fract(sin(dot(c, vec2(12.9898,78.233)) + uSeed) * 43758.5453); }
     void main(){
       vec3 c = texture2D(tDiffuse, vUv).rgb;
+      if (uSharpen > 0.0) {  // unsharp mask (crisp surface detail, as in the references)
+        vec3 nb = texture2D(tDiffuse, vUv + vec2(uTexel.x, 0.0)).rgb + texture2D(tDiffuse, vUv - vec2(uTexel.x, 0.0)).rgb
+                + texture2D(tDiffuse, vUv + vec2(0.0, uTexel.y)).rgb + texture2D(tDiffuse, vUv - vec2(0.0, uTexel.y)).rgb;
+        c = max(c + uSharpen * (4.0 * c - nb), 0.0);
+      }
       float l = dot(c, vec3(0.299,0.587,0.114));
       c = mix(vec3(l), c, uSat);
       c += uShadowTint * (1.0 - l) + uHighTint * l;
@@ -65,7 +72,7 @@ export const GRADES = {
   'sub-gas': { lift: [0.0, 0.02, 0.0], gain: [0.98, 1.04, 0.95], sat: 1.12, shadowTint: [0, 0.03, 0.02], highTint: [0.02, 0.04, 0], vignette: 0.42, bloom: 0.38 },
   'ocean': { lift: [0.0, 0.015, 0.04], gain: [0.95, 1.0, 1.05], sat: 1.12, shadowTint: [0, 0.01, 0.05], highTint: [0.0, 0.02, 0.03], vignette: 0.38, bloom: 0.35 },
   'surface': { lift: [0.01, 0.015, 0.03], gain: [1.0, 1.0, 1.02], sat: 1.05, shadowTint: [0, 0.01, 0.04], highTint: [0.02, 0.02, 0.01], vignette: 0.3, bloom: 0.28 },
-  'lab': { lift: [0.0, 0.01, 0.03], gain: [1.06, 1.0, 0.9], sat: 1.08, shadowTint: [-0.02, 0.0, 0.05], highTint: [0.05, 0.03, 0.0], vignette: 0.4, bloom: 0.32 },
+  'lab': { lift: [0.035, 0.045, 0.07], gain: [0.97, 0.93, 0.84], sat: 1.08, shadowTint: [-0.02, 0.0, 0.05], highTint: [0.05, 0.03, 0.0], vignette: 0.4, bloom: 0.32 },
   'void': { lift: [0.0, 0.01, 0.03], gain: [0.98, 1.02, 1.08], sat: 1.15, shadowTint: [0.0, 0.01, 0.05], highTint: [0.0, 0.02, 0.04], vignette: 0.45, bloom: 0.5 },
   'dusk': { lift: [0.02, 0.0, 0.03], gain: [1.05, 0.97, 0.92], sat: 1.15, shadowTint: [0.02, 0, 0.05], highTint: [0.06, 0.02, 0], vignette: 0.38, bloom: 0.38 },
 };

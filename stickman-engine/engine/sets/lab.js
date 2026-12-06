@@ -53,7 +53,7 @@ export function buildLab(scene, X = 1400) {
   const right = plane(12, 6, M.cream); at(right, 8, 3, 1, -Math.PI / 2); g.add(right);
   const ceil = plane(16, 12, M.steelDark); ceil.rotation.x = Math.PI / 2; at(ceil, 0, 5, 1); g.add(ceil);
   // tall factory windows on the back wall (cool daylight)
-  const paneMat = new THREE.MeshStandardMaterial({ color: '#cfe4f2', emissive: '#bcdcf0', emissiveIntensity: 0.55, roughness: 0.2 });
+  const paneMat = new THREE.MeshStandardMaterial({ color: '#cfe4f2', emissive: '#a9cbe6', emissiveIntensity: 0.32, roughness: 0.2 });
   for (const wx of [-5, -1.5, 2]) {
     const fr = rbox(2.2, 2.6, 0.12, M.steelDark, 0.02); at(fr, wx, 3.0, -4.95); g.add(fr);
     for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) { const p = plane(0.62, 0.56, paneMat); at(p, wx - 0.68 + i * 0.68, 2.05 + j * 0.62, -4.87); g.add(p); }

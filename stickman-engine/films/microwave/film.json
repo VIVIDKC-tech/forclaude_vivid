@@ -2553,7 +2553,8 @@
  "idleSway": 1.3,
  "post": {
   "grain": 0,
-  "vignette": 0
+  "vignette": 0,
+  "sharpen": 0.55
  },
  "dissolveLinear": true,
  "musicSwellAt": 41.4,
