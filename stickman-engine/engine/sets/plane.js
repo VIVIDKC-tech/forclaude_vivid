@@ -207,7 +207,7 @@ export function buildPlane(scene, X = 2000) {
 
   const paintSky = () => {
     const c = document.createElement('canvas'); c.width = 512; c.height = 1024; const x = c.getContext('2d');
-    const gr = x.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, '#3d72c4'); gr.addColorStop(0.5, '#86b4e2'); gr.addColorStop(0.85, '#e8d9c0'); gr.addColorStop(1, '#f2c89a');
+    const gr = x.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, '#2f63b0'); gr.addColorStop(0.5, '#749fcc'); gr.addColorStop(0.85, '#d6c4a8'); gr.addColorStop(1, '#e0b484');
     x.fillStyle = gr; x.fillRect(0, 0, 512, 1024);
     const r = mulberry32(777);
     for (let k = 0; k < 60; k++) { x.globalAlpha = 0.05 + r() * 0.1; x.fillStyle = '#ffffff'; x.beginPath(); x.ellipse(r() * 512, 200 + r() * 700, 60 + r() * 140, 6 + r() * 14, (r() - 0.5) * 0.2, 0, 7); x.fill(); }
@@ -224,7 +224,7 @@ export function buildPlane(scene, X = 2000) {
     if (api.setWindowsCached !== kind) { api.setWindows(kind); api.setWindowsCached = kind; }
     // the jet: gentle bob + bank; clouds stream past at speed
     P.position.set(0, Math.sin(t * 0.9) * 0.25, 0); P.rotation.x = Math.sin(t * 0.6) * 0.04; P.rotation.z = Math.sin(t * 0.45) * 0.015;
-    const v = E.speed ?? 38;
+    const v = E.speed ?? 8; // slower background: fewer 'new pictures' per second (Rick's Clips 18.7-25.5)
     for (const c of clouds) { let x = c.home.x + (t * v) % 240; if (x > 120) x -= 240; c.cl.position.x = x; }
     ground.material.map.offset.x = -(t * 0.004) % 1;
     skySun.intensity = L.sky === 'air' ? 2.4 : 0;

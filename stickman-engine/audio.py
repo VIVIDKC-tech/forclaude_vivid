@@ -157,3 +157,9 @@ with wave.open(str(out), 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((st * 32767).astype('<i2').tobytes())
 print('wrote', out)
+# Master to the Shorts loudness target (Rick's Clips about -14 LUFS, true peak -1.5) unless the film is 'classic'
+if film.get('look') != 'classic':
+    import subprocess
+    norm = out.with_name('mix_norm.wav')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=7', '-ar', '48000', str(norm)], check=True)
+    print('wrote', norm, '(-14 LUFS)')

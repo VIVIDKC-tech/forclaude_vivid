@@ -93,7 +93,7 @@ film = {
     'slug': 'airplane', 'title': 'Why plane windows are round', 'fps': 30, 'width': 1080, 'height': 1920, 'duration': dur,
     'set': 'station', 'extraSets': ['plane'], 'words': [w for w in words if w['t0'] < dur], 'cast': cast,
     'train': {'x0': -200, 'v': 0, 'a': 0},
-    'planeEvents': {'crack': [t_tore, t_you], 'speed': 14},
+    'planeEvents': {'crack': [t_tore, t_you], 'speed': 8},
     'shots': shots,
     'sfx': [{'at': 0.0, 'type': 'cabin', 'dur': t_because + 0.6, 'gain': 0.8}, {'at': 0.0, 'type': 'ding', 'gain': 0.35},
             {'at': 0.45, 'type': 'tap'}, {'at': t_because, 'type': 'whoosh'}, {'at': t_because, 'type': 'jet', 'dur': dur - t_because + 0.5},

@@ -70,6 +70,27 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
   if ((film.extraSets || []).includes('plane')) { extra.plane = buildPlane(scene, 2000); Object.assign(set.skies, extra.plane.skies); }
   if ((film.extraSets || []).includes('rural')) { extra.rural = buildRural(scene, 600); Object.assign(set.skies, extra.rural.skies); }
 
+  // Surface detail (Rick's Clips fine-detail / sharpness checks): a near-white weave + speckle multiplied into
+  // every untextured lit set material, so walls, seats and hulls carry small marks instead of flat fills.
+  if (!CLASSIC && film.surfaceDetail !== false) {
+    const dc = document.createElement('canvas'); dc.width = dc.height = 256; const dx = dc.getContext('2d');
+    dx.fillStyle = '#fff'; dx.fillRect(0, 0, 256, 256);
+    const rr = mulberry32(7);
+    for (let y = 0; y < 256; y += 4) { dx.fillStyle = `rgba(90,70,55,${0.05 + rr() * 0.04})`; dx.fillRect(0, y, 256, 1); }
+    for (let x = 0; x < 256; x += 6) { dx.fillStyle = `rgba(90,70,55,${0.03 + rr() * 0.03})`; dx.fillRect(x, 0, 1, 256); }
+    for (let n = 0; n < 900; n++) { const a = 0.05 + rr() * 0.12; dx.fillStyle = `rgba(60,45,35,${a})`; dx.fillRect(rr() * 256, rr() * 256, 1 + rr() * 2, 1 + rr() * 2); }
+    for (let n = 0; n < 40; n++) { dx.strokeStyle = `rgba(60,45,35,${0.08 + rr() * 0.08})`; dx.lineWidth = 1; dx.beginPath(); const x0 = rr() * 256, y0 = rr() * 256; dx.moveTo(x0, y0); dx.lineTo(x0 + (rr() - 0.5) * 30, y0 + (rr() - 0.5) * 30); dx.stroke(); }
+    const detailTex = new THREE.CanvasTexture(dc); detailTex.colorSpace = THREE.SRGBColorSpace;
+    detailTex.wrapS = detailTex.wrapT = THREE.RepeatWrapping; detailTex.repeat.set(3, 3); detailTex.anisotropy = 4;
+    scene.traverse((o) => {
+      if (!o.isMesh || !o.geometry?.attributes?.uv) return;
+      for (const m of [].concat(o.material)) {
+        if (!m || m.map || m.transparent || !(m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial)) continue;
+        m.map = detailTex; m.needsUpdate = true;
+      }
+    });
+  }
+
   // Lighting presets: sun follows the active set (shadow camera re-centred per shot).
   const LIGHTS = {
     'morning-platform': { origin: [0, 0, 0], sun: '#ffe9c4', sunI: 2.6, dir: [9, 11, 5], sky: 'morning', hemi: ['#cfe0ff', '#6a5040', 0.85], under: 2.5, exposure: 0.95, fog: '#e9dcc8' },
@@ -233,9 +254,16 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     sun.position.copy(sun.target.position).add(new THREE.Vector3(...L.dir));
     sun.color.set(L.sun); sun.intensity = L.sunI;
     sunDir.subVectors(sun.position, sun.target.position).normalize();
-    hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2];
-    underFill.intensity = L.under;
-    renderer.toneMappingExposure = L.exposure;
+    // shot.lightKeys: [{at (shot-local s), k (multiplier)}] light changes within a shot; shot.flicker: 0..1
+    let lk = 1;
+    if (shot.lightKeys?.length) {
+      const ks = shot.lightKeys; lk = ks[0].k;
+      for (let j = 0; j < ks.length; j++) { if (local >= ks[j].at) { lk = ks[j].k; const nx = ks[j + 1]; if (nx && local < nx.at) lk = lerp(ks[j].k, nx.k, easeInOutSine((local - ks[j].at) / (nx.at - ks[j].at))); } }
+    }
+    if (shot.flicker) { const fr = Math.floor(t * 12); lk *= 1 - shot.flicker * 0.35 * (mulberry32(fr * 31 + 5)() > 0.7 ? 1 : 0); }
+    hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2] * lk;
+    underFill.intensity = L.under * lk; sun.intensity *= lk;
+    renderer.toneMappingExposure = L.exposure * (CLASSIC ? 1 : (film.exposureScale ?? 0.9));
     scene.background = set.skies ? set.skies[L.sky] : scene.background;
     scene.fog.color.set(L.fog); scene.fog.near = L.fogNear ?? 22; scene.fog.far = L.fogFar ?? 60;
     if (extra.rural) { extra.rural.lamp.intensity = L.lamp ?? 0; extra.rural.update(t); }
@@ -294,11 +322,11 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     // Grade per shot
     const g = GRADES[shot.grade] || GRADES['morning-platform'];
     const u = post.grade.uniforms;
-    u.uLift.value.set(...g.lift); u.uGain.value.set(...g.gain); u.uSat.value = g.sat;
+    u.uLift.value.set(...g.lift.map((v) => v + (CLASSIC ? 0 : (film.post?.shadowLift ?? 0.012)))); u.uGain.value.set(...g.gain); u.uSat.value = g.sat;
     u.uShadowTint.value.set(...g.shadowTint); u.uHighTint.value.set(...g.highTint);
     u.uVignette.value = film.post?.vignette ?? (CLASSIC ? g.vignette : 0); u.uGrain.value = film.post?.grain ?? (CLASSIC ? 0.025 : 0); u.uSharpen.value = film.post?.sharpen ?? 0; u.uTexel.value.set(1 / W, 1 / H); u.uSeed.value = (i * 7.31) % 100;
     post.bloom.strength = shot.bloom ?? g.bloom;
-    { const iu = post.ink.uniforms, ik = film.post?.ink ?? (CLASSIC ? 0 : 1); iu.uInk.value = shot.ink ?? ik; iu.uWidth.value = film.post?.inkWidth ?? 2.6; }
+    { const iu = post.ink.uniforms, ik = film.post?.ink ?? (CLASSIC ? 0 : 1); iu.uInk.value = shot.ink ?? ik; iu.uWidth.value = film.post?.inkWidth ?? 2.6; iu.uCrease.value = film.post?.inkCrease ?? (CLASSIC ? 0.006 : 0.0045); }
 
     // Atmosphere
     set.rayMat.uniforms.uTime.value = t;
@@ -306,12 +334,24 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
 
     // Characters
     const visible = new Set();
+    const reactor = shot.reactor ?? (shot.actors?.[0]?.id);
+    const autoReact = !CLASSIC && film.autoReact !== false && shot.autoReact !== false;
     for (const a of shot.actors || []) {
       const ch = cast[a.id];
       visible.add(a.id);
       ch.group.position.set(...a.pos);
       ch.face(camera, a.tint);
       const st = actorState(a, local, t, a.id);
+      if (autoReact && a.id === reactor) {
+        let e = null;
+        for (const w of film.words || []) if (w.emph && w.t0 >= shot.t0 && w.t0 <= t) e = w.t0;
+        const f = e === null ? 99 : (t - e) * fps;
+        const own = a.keys.some((k) => k.pop && Math.abs(k.at + shot.t0 - (e ?? -9)) < 0.3);
+        if (f < 8 && !own) {
+          if (f < 2) st.squash *= 0.86; else st.squash *= 1 + 0.06 * Math.sin(((f - 2) / 6) * Math.PI);
+          ch.group.position.y += 0.07 * Math.sin(clamp(f / 8, 0, 1) * Math.PI);
+        }
+      }
       st.lightSide = +lightSide.toFixed(2);
       if (a.rim && apology) st.rim = a.rim;
       ch.draw(st);
@@ -356,7 +396,21 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     }
 
     // Overlay FX
-    const fx = { flash: 0, iris: null, under };
+    const fx = { flash: 0, iris: null, under, marks: [] };
+    // film.fx: [{at, type, dur?, actor?|pos?, to?, text?, color?, size?}] -> screen-space effect marks
+    const toScreen = (v) => { const p = v.clone().project(camera); return { x: (p.x * 0.5 + 0.5) * W, y: (-p.y * 0.5 + 0.5) * H, ok: p.z < 1 }; };
+    for (const e of film.fx || []) {
+      const dur = e.dur ?? 0.5;
+      if (t < e.at || t > e.at + dur) continue;
+      let wp;
+      if (e.actor && cast[e.actor]?.group.visible !== false && (shot.actors || []).some((a) => a.id === e.actor)) { wp = cast[e.actor].group.position.clone(); wp.y += e.dy ?? 1.6; }
+      else if (e.pos) wp = new THREE.Vector3(...e.pos); else wp = null;
+      const sp = wp ? toScreen(wp) : { x: W / 2, y: H * 0.42, ok: true };
+      if (!sp.ok) continue;
+      const m = { ...e, x: sp.x, y: sp.y, k: (t - e.at) / dur };
+      if (e.to) { const q = toScreen(new THREE.Vector3(...e.to)); m.x2 = q.x; m.y2 = q.y; }
+      fx.marks.push(m);
+    }
     if (shot.transitionIn === 'flash') {
       const f = local * fps;
       if (f < 2) fx.flash = 0.9; else if (f < 4) fx.flash = 0.35;
