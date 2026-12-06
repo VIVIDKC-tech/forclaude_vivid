@@ -150,7 +150,7 @@ sfx = [
 film = {'slug': 'microwave', 'title': 'The Chocolate Bar That Invented the Microwave', 'fps': 30, 'width': 1080, 'height': 1920, 'duration': DUR,
         'set': 'station', 'extraSets': ['lab'], 'words': words, 'cast': cast, 'labEvents': lab_events,
         'train': {'x0': -200, 'v': 0, 'a': 0}, 'screens': {}, 'shots': shots, 'sfx': sfx,
-        'vo': 'vo.wav', 'camShake': 0, 'idleSway': 1.3, 'post': {'grain': 0, 'vignette': 0, 'sharpen': 0.55, 'ink': 1.0}, 'dissolveLinear': True, 'musicSwellAt': t_first, 'musicEndAt': DUR - 0.2}
+        'vo': 'vo.wav', 'camShake': 0, 'idleSway': 1.3, 'post': {'grain': 0, 'vignette': 0, 'sharpen': 0, 'ink': 1.0}, 'dissolveLinear': True, 'musicSwellAt': t_first, 'musicEndAt': DUR - 0.2}
 (here / 'film.json').write_text(json.dumps(film, indent=1))
 lens = [s['t1'] - s['t0'] for s in shots]
 print(len(shots), 'shots; avg', round(sum(lens) / len(lens), 2), 'max', round(max(lens), 2), 'min', round(min(lens), 2))

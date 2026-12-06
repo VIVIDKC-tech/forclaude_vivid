@@ -89,7 +89,27 @@ def ding():
     t = t_(1.8); s = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-k * t) for f, a, k in [(1568, 1, 2.2), (3136, .3, 4), (4704, .12, 6)])
     return s * 0.45
 
-SFX = {'hum': hum, 'squelch': squelch, 'popcorn': popcorn, 'rattle': rattle, 'splat': splat, 'clang': clang, 'ding': ding, 'chime': chime, 'rumble': rumble, 'whoosh': whoosh, 'whooshDown': lambda: whoosh(0.5, False),
+def jet(d=3.0):  # airliner pass: roaring low noise + whine, swelling and fading
+    t = t_(d); n = lowpass(noise(d), 700) * 1.6 + lowpass(noise(d), 2500) * 0.4
+    wh = np.sin(2 * np.pi * (2400 + 300 * t / d) * t) * 0.05
+    e = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 0.7
+    return (n + wh) * e * 0.5
+def cabin(d=5.0):  # continuous cabin drone (keeps a bed under everything)
+    t = t_(d); n = lowpass(noise(d), 260) * 1.8 + np.sin(2 * np.pi * 110 * t) * 0.04
+    return n * np.clip(t / 0.3, 0, 1) * np.clip((d - t) / 0.3, 0, 1) * 0.35
+def crack():
+    t = t_(1.0); s = noise(1.0) * np.exp(-30 * t) * 1.2
+    for k in range(6): o = int((0.05 + k * 0.07) * SR); m = min(len(s) - o, int(0.03 * SR)); s[o:o + m] += noise(0.03)[:m] * np.exp(-np.arange(m) / (0.005 * SR)) * (1.2 - k * 0.15)
+    creak = np.sin(2 * np.pi * (180 + 90 * np.sin(6 * t)) * t) * np.exp(-3 * t) * 0.25
+    return (s + creak) * 0.5
+def tap():
+    s = np.zeros(int(0.5 * SR))
+    for o in (0.0, 0.16):
+        tt = t_(0.08); k = np.sin(2 * np.pi * 900 * tt) * np.exp(-60 * tt) + lowpass(noise(0.08), 3000) * np.exp(-80 * tt)
+        a = int(o * SR); s[a:a + len(k)] += k * 0.5
+    return s
+
+SFX = {'jet': jet, 'cabin': cabin, 'crack': crack, 'tap': tap, 'hum': hum, 'squelch': squelch, 'popcorn': popcorn, 'rattle': rattle, 'splat': splat, 'clang': clang, 'ding': ding, 'chime': chime, 'rumble': rumble, 'whoosh': whoosh, 'whooshDown': lambda: whoosh(0.5, False),
        'beep': beep, 'pop': pop, 'alarm': alarm, 'thud': thud, 'stamp': stamp}
 
 sfx = np.zeros(N)
@@ -118,7 +138,7 @@ duck = np.ones(N)
 for w in film['words']:
     a, b = int(w['t0'] * SR), int(min(w['t1'] + 0.1, film['duration']) * SR); duck[a:b] = 10 ** (-4 / 20)
 duck = lowpass(duck, 8)
-vo_path = root / 'films' / slug / film.get('vo', 'vo.wav')
+vo_path = root / 'films' / slug / (film.get('vo') or 'vo.wav')
 if film.get('vo') and vo_path.exists():
     import subprocess
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(vo_path), '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout

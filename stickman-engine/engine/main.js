@@ -5,6 +5,7 @@ import { buildOffice, buildCab } from './sets/extra.js';
 import { buildRural } from './sets/rural.js';
 import { buildSub } from './sets/sub.js';
 import { buildLab } from './sets/lab.js';
+import { buildPlane } from './sets/plane.js';
 import { makeCast } from './character.js';
 import { makePost, GRADES } from './post.js';
 import { Overlay } from './overlay.js';
@@ -63,6 +64,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
   if ((film.extraSets || []).includes('cab')) extra.cab = buildCab(scene, 400);
   if ((film.extraSets || []).includes('sub')) { extra.sub = buildSub(scene, 800); Object.assign(set.skies, extra.sub.skies); }
   if ((film.extraSets || []).includes('lab')) { extra.lab = buildLab(scene, 1400); Object.assign(set.skies, extra.lab.skies); }
+  if ((film.extraSets || []).includes('plane')) { extra.plane = buildPlane(scene, 2000); Object.assign(set.skies, extra.plane.skies); }
   if ((film.extraSets || []).includes('rural')) { extra.rural = buildRural(scene, 600); Object.assign(set.skies, extra.rural.skies); }
 
   // Lighting presets: sun follows the active set (shadow camera re-centred per shot).
@@ -82,6 +84,8 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     'surface-dusk': { origin: [1100, 0, 0], sun: '#ff8a50', sunI: 2.0, dir: [-12, 4, 6], sky: 'dusk', hemi: ['#7a6a98', '#20202c', 0.8], under: 0, exposure: 0.95, fog: '#6a5a78', fogNear: 30, fogFar: 160, sub: 'surface' },
     'lab': { origin: [1400, 0, -1], sun: '#fff1dc', sunI: 0.9, dir: [-3, 8, 6], sky: 'lab', hemi: ['#ffe6c4', '#2c3a52', 0.75], under: 0, exposure: 1.0, fog: '#2a241e', fogNear: 14, fogFar: 40, lab: 'lab' },
     'lab-dim': { origin: [1400, 0, -1], sun: '#9ab8d8', sunI: 0.3, dir: [-3, 8, 6], sky: 'lab', hemi: ['#9ab0c8', '#1a1612', 0.4], under: 0, exposure: 1.0, fog: '#1a1612', fogNear: 10, fogFar: 30, lab: 'lab-dim' },
+    'cabin': { origin: [2000, 0, 0], sun: '#fff1dc', sunI: 0.0, dir: [2, 8, 6], sky: 'cabin', hemi: ['#ffe6c4', '#2c3a52', 0.55], under: 0, exposure: 0.76, fog: '#2a241e', fogNear: 14, fogFar: 40 },
+    'air': { origin: [2200, 0, 0], sun: '#fff1d8', sunI: 0.0, dir: [-6, 10, 6], sky: 'air', hemi: ['#cfe4ff', '#8a7a5a', 0.9], under: 0, exposure: 0.72, fog: '#d8e6f2', fogNear: 60, fogFar: 260 },
     'void': { origin: [1440, 1.5, 0], sun: '#bfe8ff', sunI: 0.6, dir: [2, 6, 8], sky: 'void', hemi: ['#4a7aa8', '#02060c', 0.6], under: 0, exposure: 1.0, fog: '#02060c', fogNear: 12, fogFar: 40, lab: 'void' },
     'cab-day': { origin: [400, 0, -4], sun: '#fff1dc', sunI: 3.0, dir: [6, 10, -4], sky: 'day', hemi: ['#cfe0ff', '#5a6a40', 1.0], under: 0, exposure: 0.95, fog: '#cfe0f0' },
   };
@@ -179,7 +183,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     let popAt = null, talk = null;
     for (const k of actor.keys) {
       if (k.at > local) break;
-      for (const f of ['pose', 'eyes', 'brows', 'mouth', 'extras', 'slip', 'lean', 'stance']) if (k[f] !== undefined) st[f] = k[f];
+      for (const f of ['pose', 'eyes', 'brows', 'mouth', 'extras', 'slip', 'lean', 'stance', 'sit']) if (k[f] !== undefined) st[f] = k[f];
       if (k.pop) popAt = k.at;
       if (k.talk) talk = k.talk;
     }
@@ -233,6 +237,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     if (extra.rural) { extra.rural.lamp.intensity = L.lamp ?? 0; extra.rural.update(t); }
     if (extra.sub) extra.sub.update(t, film, L, shot);
     if (extra.lab) extra.lab.update(t, film, L, shot);
+    if (extra.plane) extra.plane.update(t, film, L, shot);
     const lightSide = clamp(sunDir.dot(camRight) * 1.6, -1, 1);
 
     // Train(s): each entry {from, depart}; the latest one whose 'from' has passed drives the train.
@@ -289,7 +294,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     u.uShadowTint.value.set(...g.shadowTint); u.uHighTint.value.set(...g.highTint);
     u.uVignette.value = film.post?.vignette ?? g.vignette; u.uGrain.value = film.post?.grain ?? 0.025; u.uSharpen.value = film.post?.sharpen ?? 0; u.uTexel.value.set(1 / W, 1 / H); u.uSeed.value = (i * 7.31) % 100;
     post.bloom.strength = shot.bloom ?? g.bloom;
-    { const iu = post.ink.uniforms, ik = film.post?.ink ?? 0; iu.uInk.value = shot.ink ?? ik; iu.uWidth.value = film.post?.inkWidth ?? 1.6; }
+    { const iu = post.ink.uniforms, ik = film.post?.ink ?? 0; iu.uInk.value = shot.ink ?? ik; iu.uWidth.value = film.post?.inkWidth ?? 2.6; }
 
     // Atmosphere
     set.rayMat.uniforms.uTime.value = t;

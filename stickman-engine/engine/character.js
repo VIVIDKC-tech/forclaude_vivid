@@ -27,6 +27,9 @@ const POSES = {
   'pocket':   { R: { c: [0.30, 0.42], e: [0.06, 0.62] }, L: { c: [0.10, 0.38], e: [0.16, 0.74] } },
   'hold-egg': { R: { c: [0.36, 0.30], e: [0.30, 0.04] }, L: { c: [0.10, 0.38], e: [0.16, 0.74] }, egg: true },
   'hands-up-shield': { R: { c: [0.30, -0.05], e: [0.05, -0.42] }, L: { c: [0.30, -0.05], e: [0.05, -0.42] }, headTilt: -8 },
+  'tap':      { R: { c: [0.42, 0.0], e: [0.74, -0.30] }, L: { c: [0.16, 0.2], e: [0.30, 0.38] }, headTilt: 8 },
+  'thumb':    { R: { c: [0.16, 0.24], e: [0.10, 0.44] }, L: { c: [0.50, -0.32], e: [0.42, -0.92] }, headTilt: -6 },
+  'lap':      { R: { c: [0.16, 0.24], e: [0.10, 0.44] }, L: { c: [0.16, 0.24], e: [0.10, 0.44] } },
   'cheer':    { R: { c: [0.30, -0.25], e: [0.42, -0.62] }, L: { c: [0.30, -0.25], e: [0.42, -0.62] }, legs: { R: [0.3, 0], L: [-0.3, 0] } },
 };
 
@@ -256,7 +259,7 @@ export class Character {
     const cx = W / 2;
     const RC = s.style === 'rc';
     const bw = (RC ? 0.74 : (s.bodyW || 0.95)) * U * (RC ? (s.bodyW || 1) : 1), bh = (s.bodyH || 0.95) * U * (RC ? 1.04 : 1);
-    const legLen = (s.legH || (RC ? 1.15 : 1.05)) * U;
+    const legLen = (s.legH || (RC ? 1.15 : 1.05)) * U * (st.sit ? 0.5 : 1);
     const hipY = FEET_Y - legLen;
     const bodyTop = hipY - bh + 8;
     const rx = RC ? U * 0.54 : U / 2, ry = RC ? rx : U * 0.46;
@@ -271,7 +274,12 @@ export class Character {
       const root = [cx + sgn * bw * 0.17, hipY - 4];
       const lg = P.legs ? P.legs[sgn > 0 ? 'R' : 'L'] : null;
       const foot = lg ? [cx + lg[0] * U, FEET_Y - 10 + lg[1] * U] : [cx + sgn * U * (st.stance ?? s.stance ?? 0.2), FEET_Y - 10];
-      if (RC) {
+      if (st.sit) {
+        // seated, seen from the front: thighs foreshortened outward, shins straight down
+        const knee = [root[0] + sgn * U * 0.2, root[1] + U * 0.1], ft = [knee[0] + sgn * 4, FEET_Y - 4];
+        ctx.strokeStyle = INK; ctx.lineWidth = LW; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(root[0], root[1]); ctx.lineTo(knee[0], knee[1]); ctx.lineTo(ft[0], ft[1]); ctx.quadraticCurveTo(ft[0] + sgn * 10, ft[1] + 2, ft[0] + sgn * 28, ft[1] - 1); ctx.stroke();
+      } else if (RC) {
         const fy = FEET_Y - 4;
         const ft = [foot[0], fy];
         limb(ctx, root, [root[0] + sgn * 4, (root[1] + fy) / 2], ft, LW);

@@ -57,19 +57,27 @@ const InkShader = {
     uniform sampler2D tDiffuse, tDepth; uniform vec2 uTexel; uniform float uNear, uFar, uInk, uWidth, uJump, uCrease;
     varying vec2 vUv;
     float ld(vec2 uv){ float z = texture2D(tDepth, uv).x * 2.0 - 1.0; return 2.0 * uNear * uFar / (uFar + uNear - z * (uFar - uNear)); }
+    float edgeAt(vec2 uv, float c, float w){
+      vec2 o = uTexel * w;
+      float l = ld(uv - vec2(o.x, 0.0)), r = ld(uv + vec2(o.x, 0.0)), u = ld(uv + vec2(0.0, o.y)), d = ld(uv - vec2(0.0, o.y));
+      // line on the NEAR object's rim: a neighbour clearly farther than this pixel (also catches the sky)
+      float jump = max(max(l - c, r - c), max(u - c, d - c)) / c;
+      float crease = (abs(l + r - 2.0 * c) + abs(u + d - 2.0 * c)) / c;
+      return max(smoothstep(uJump * 0.6, uJump * 2.2, jump), smoothstep(uCrease * 0.6, uCrease * 3.0, crease));
+    }
     void main(){
       vec4 col = texture2D(tDiffuse, vUv);
       if (uInk <= 0.0) { gl_FragColor = col; return; }
-      vec2 o = uTexel * uWidth;
+      // hand-drawn wobble: line width breathes slowly along the screen
+      vec2 px = vUv / uTexel;
+      float wob = 0.75 + 0.25 * sin(px.x * 0.021 + px.y * 0.013) * sin(px.y * 0.017 - px.x * 0.008 + 1.7);
+      float w = uWidth * wob;
       float c = ld(vUv);
-      float l = ld(vUv - vec2(o.x, 0.0)), r = ld(vUv + vec2(o.x, 0.0)), u = ld(vUv + vec2(0.0, o.y)), d = ld(vUv - vec2(0.0, o.y));
-      // silhouette: a neighbour clearly nearer than this pixel (line sits on the far side's front object edge)
-      float jump = max(max(c - l, c - r), max(c - u, c - d)) / c;
-      // crease: second derivative of depth (bent surfaces, box edges)
-      float crease = (abs(l + r - 2.0 * c) + abs(u + d - 2.0 * c)) / c;
-      float e = max(smoothstep(uJump, uJump * 2.0, jump), smoothstep(uCrease, uCrease * 2.5, crease));
-      e *= smoothstep(uFar * 0.25, uFar * 0.08, c); // fade on the far background
-      col.rgb = mix(col.rgb, vec3(0.018, 0.012, 0.010), e * uInk);
+      // soft, anti-aliased line: average the edge over three radii (thick core, feathered rim)
+      float e = 0.45 * edgeAt(vUv, c, w) + 0.35 * edgeAt(vUv, c, w * 0.55) + 0.20 * edgeAt(vUv, c, w * 1.45);
+      e = smoothstep(0.08, 0.75, e);
+      e *= smoothstep(uFar * 0.6, uFar * 0.3, c);
+      col.rgb = mix(col.rgb, vec3(0.032, 0.018, 0.012), e * uInk * 0.92);
       gl_FragColor = col;
     }`,
 };
@@ -114,6 +122,8 @@ export const GRADES = {
   'ocean': { lift: [0.0, 0.015, 0.04], gain: [0.95, 1.0, 1.05], sat: 1.12, shadowTint: [0, 0.01, 0.05], highTint: [0.0, 0.02, 0.03], vignette: 0.38, bloom: 0.35 },
   'surface': { lift: [0.01, 0.015, 0.03], gain: [1.0, 1.0, 1.02], sat: 1.05, shadowTint: [0, 0.01, 0.04], highTint: [0.02, 0.02, 0.01], vignette: 0.3, bloom: 0.28 },
   'lab': { lift: [0.035, 0.045, 0.07], gain: [0.97, 0.93, 0.84], sat: 1.08, shadowTint: [-0.02, 0.0, 0.05], highTint: [0.05, 0.03, 0.0], vignette: 0.4, bloom: 0.32 },
+  'warm-cabin': { lift: [0.012, 0.014, 0.03], gain: [1.0, 0.96, 0.88], sat: 1.12, shadowTint: [-0.015, 0.0, 0.04], highTint: [0.05, 0.03, 0.0], vignette: 0, bloom: 0.3 },
+  'air': { lift: [0.0, 0.005, 0.02], gain: [1.02, 0.99, 0.95], sat: 1.0, shadowTint: [0.0, 0.0, 0.03], highTint: [0.07, 0.04, 0.0], vignette: 0, bloom: 0.28 },
   'void': { lift: [0.0, 0.01, 0.03], gain: [0.98, 1.02, 1.08], sat: 1.15, shadowTint: [0.0, 0.01, 0.05], highTint: [0.0, 0.02, 0.04], vignette: 0.45, bloom: 0.5 },
   'dusk': { lift: [0.02, 0.0, 0.03], gain: [1.05, 0.97, 0.92], sat: 1.15, shadowTint: [0.02, 0, 0.05], highTint: [0.06, 0.02, 0], vignette: 0.38, bloom: 0.38 },
 };
