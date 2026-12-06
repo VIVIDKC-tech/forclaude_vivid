@@ -10,5 +10,5 @@ transition,boundary_F24,boundary_s,type,mix_dur_s
 9,757,31.542,dissolve,0.292
 10,807,33.625,dissolve,0.292
 11,864,36.0,dissolve,0.292
-12,1015,42.292,dissolve,0.292
-13,1091,45.458,dissolve,0.333
+12,1015,42.292,dissolve,0.625
+13,1091,45.458,dissolve,0.292
