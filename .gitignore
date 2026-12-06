@@ -12,3 +12,4 @@ stickman-engine/out/**/*_preview.mp4
 stickman-engine/out/**/mix_norm.wav
 stickman-engine/out/**/mix_norm.wav
 stickman-engine/out/**/mix_comp.wav
+stickman-engine/out/**/draft_*.mp4
