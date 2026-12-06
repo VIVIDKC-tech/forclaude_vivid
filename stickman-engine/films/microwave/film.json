@@ -995,6 +995,7 @@
  "cast": {
   "percy": {
    "name": "Percy Spencer",
+   "style": "rc",
    "bodyW": 1.0,
    "bodyH": 1.0,
    "color": "#4a5a6e",
@@ -1009,6 +1010,7 @@
   },
   "cw": {
    "name": "Coworker",
+   "style": "rc",
    "bodyW": 0.95,
    "bodyH": 1.0,
    "color": "#eeeae0",
@@ -2554,7 +2556,8 @@
  "post": {
   "grain": 0,
   "vignette": 0,
-  "sharpen": 0.55
+  "sharpen": 0.55,
+  "ink": 1.0
  },
  "dissolveLinear": true,
  "musicSwellAt": 41.4,

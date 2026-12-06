@@ -41,6 +41,40 @@ function bean(ctx, cx, top, bw, bh) {
   ctx.closePath();
 }
 
+// Rick's-Clips-style torso: a tall capsule, slightly narrower at the shoulders.
+function pill(ctx, cx, top, bw, bh) {
+  const tw = bw * 0.84, r = bw / 2;
+  ctx.beginPath();
+  ctx.moveTo(cx, top);
+  ctx.bezierCurveTo(cx + tw * 0.56, top, cx + r, top + bh * 0.18, cx + r, top + bh * 0.5);
+  ctx.bezierCurveTo(cx + r, top + bh * 0.9, cx + r * 0.7, top + bh, cx, top + bh);
+  ctx.bezierCurveTo(cx - r * 0.7, top + bh, cx - r, top + bh * 0.9, cx - r, top + bh * 0.5);
+  ctx.bezierCurveTo(cx - r, top + bh * 0.18, cx - tw * 0.56, top, cx, top);
+  ctx.closePath();
+}
+let GRAIN = null;
+function grainPattern(ctx) {
+  if (!GRAIN) {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d'), im = g.createImageData(256, 256);
+    let x = 12345; const rnd = () => ((x = (x * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+    for (let i = 0; i < 256 * 256; i++) { const v = 128 + (rnd() - 0.5) * 120; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
+    g.putImageData(im, 0, 0);
+    // a few pencil-like strokes for the crayon texture on clothes
+    g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 1;
+    for (let k = 0; k < 160; k++) { const a = rnd() * 256, b = rnd() * 256; g.beginPath(); g.moveTo(a, b); g.lineTo(a + 6 + rnd() * 10, b + (rnd() - 0.5) * 4); g.stroke(); }
+    GRAIN = c;
+  }
+  return ctx.createPattern(GRAIN, 'repeat');
+}
+// cel shadow inside the current path: an offset copy of the shape, away from the light
+function celShade(ctx, pathFn, dx, dy, col, alpha) {
+  ctx.save(); pathFn(); ctx.clip();
+  ctx.globalAlpha = alpha; ctx.fillStyle = col;
+  ctx.beginPath(); ctx.rect(-4000, -4000, 8000, 8000); ctx.save(); ctx.translate(dx, dy); pathFn(); ctx.restore();
+  ctx.fill('evenodd'); ctx.restore();
+}
+
 function limb(ctx, root, c, e, w = 13) {
   ctx.strokeStyle = INK;
   ctx.lineWidth = w;
@@ -77,13 +111,13 @@ function drawEyes(ctx, cx, cy, kind) {
       case 'squint':
         ctx.beginPath(); ctx.moveTo(x - 12 * s, cy - 10); ctx.lineTo(x + 8 * s, cy); ctx.lineTo(x - 12 * s, cy + 10); ctx.stroke(); break;
       case 'smug':
-        ctx.beginPath(); ctx.ellipse(x, cy + 3, 9, 11, 0, 0, 7); ctx.fill();
+        ctx.save(); ctx.beginPath(); ctx.rect(x - 30, cy - 3, 60, 40); ctx.clip();
+        ctx.beginPath(); ctx.ellipse(x, cy + 3, 9, 11, 0, 0, 7); ctx.fill(); ctx.restore();
         ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x - 17, cy - 3); ctx.lineTo(x + 17, cy - 3); ctx.stroke();
-        ctx.fillStyle = HEAD; ctx.fillRect(x - 16, cy - 16, 32, 12); ctx.fillStyle = INK;
         break;
       case 'lid':
-        ctx.beginPath(); ctx.ellipse(x, cy + 2, 10, 12, 0, 0, 7); ctx.fill();
-        ctx.fillStyle = HEAD; ctx.fillRect(x - 17, cy - 16, 34, 13); ctx.fillStyle = INK;
+        ctx.save(); ctx.beginPath(); ctx.rect(x - 30, cy - 3, 60, 40); ctx.clip();
+        ctx.beginPath(); ctx.ellipse(x, cy + 2, 10, 12, 0, 0, 7); ctx.fill(); ctx.restore();
         ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x - 16, cy - 3); ctx.lineTo(x + 16, cy - 3); ctx.stroke(); ctx.lineWidth = 7;
         break;
       case 'side':
@@ -220,12 +254,15 @@ export class Character {
     ctx.clearRect(0, 0, W, HC);
     const P = POSES[st.pose] || POSES.stand;
     const cx = W / 2;
-    const bw = (s.bodyW || 0.95) * U, bh = (s.bodyH || 0.95) * U;
-    const legLen = (s.legH || 1.05) * U;
+    const RC = s.style === 'rc';
+    const bw = (RC ? 0.74 : (s.bodyW || 0.95)) * U * (RC ? (s.bodyW || 1) : 1), bh = (s.bodyH || 0.95) * U * (RC ? 1.04 : 1);
+    const legLen = (s.legH || (RC ? 1.15 : 1.05)) * U;
     const hipY = FEET_Y - legLen;
     const bodyTop = hipY - bh + 8;
-    const rx = U / 2, ry = U * 0.46;
-    const headCy = bodyTop + 22 - ry + (P.headDrop || 0) * U;
+    const rx = RC ? U * 0.54 : U / 2, ry = RC ? rx : U * 0.46;
+    const headCy = bodyTop + (RC ? 30 : 22) - ry + (P.headDrop || 0) * U;
+    const body = RC ? pill : bean;
+    const LW = RC ? 9 : 13;
     const L = st.lightSide ?? 0.5;
     const sq = st.squash ?? 1;
 
@@ -234,9 +271,17 @@ export class Character {
       const root = [cx + sgn * bw * 0.17, hipY - 4];
       const lg = P.legs ? P.legs[sgn > 0 ? 'R' : 'L'] : null;
       const foot = lg ? [cx + lg[0] * U, FEET_Y - 10 + lg[1] * U] : [cx + sgn * U * (st.stance ?? s.stance ?? 0.2), FEET_Y - 10];
+      if (RC) {
+        const fy = FEET_Y - 4;
+        const ft = [foot[0], fy];
+        limb(ctx, root, [root[0] + sgn * 4, (root[1] + fy) / 2], ft, LW);
+        // small hooked foot pointing outward
+        ctx.beginPath(); ctx.moveTo(ft[0], ft[1]); ctx.quadraticCurveTo(ft[0] + sgn * 10, ft[1] + 2, ft[0] + sgn * 30, ft[1] - 1); ctx.lineWidth = LW; ctx.stroke();
+      } else {
       limb(ctx, root, [root[0] + sgn * 6, (root[1] + foot[1]) / 2], foot);
       ctx.fillStyle = INK;
       ctx.beginPath(); ctx.ellipse(foot[0] + sgn * 14, FEET_Y - 8, 24, 11, 0, 0, 7); ctx.fill();
+      }
     }
 
     ctx.save();
@@ -248,12 +293,12 @@ export class Character {
 
     // Body
     const col = s.color;
-    bean(ctx, cx, bodyTop, bw, bh);
+    body(ctx, cx, bodyTop, bw, bh);
     const g = ctx.createLinearGradient(cx - bw / 2 * Math.sign(L || 1), 0, cx + bw / 2 * Math.sign(L || 1), 0);
     g.addColorStop(0, shade(col, 0.78));
     g.addColorStop(0.55, col);
     g.addColorStop(1, shade(col, 1.08));
-    ctx.fillStyle = g; ctx.fill();
+    ctx.fillStyle = RC ? col : g; ctx.fill();
     ctx.save(); ctx.clip();
     const vg = ctx.createLinearGradient(0, bodyTop, 0, bodyTop + bh);
     vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.12)');
@@ -286,9 +331,14 @@ export class Character {
       ctx.fillText(tag.slice(8), 0, 1); ctx.restore();
     }
     ctx.restore();
-    bean(ctx, cx, bodyTop, bw, bh);
-    ctx.strokeStyle = INK; ctx.lineWidth = 12; ctx.stroke();
-    if (st.rim) { ctx.save(); ctx.strokeStyle = st.rim; ctx.lineWidth = 5; ctx.globalAlpha = 0.9; ctx.translate(Math.sign(L) * 4, 0); bean(ctx, cx, bodyTop, bw - 14, bh - 6); ctx.restore(); }
+    if (RC) {
+      const sd = Math.sign(L || 1);
+      celShade(ctx, () => body(ctx, cx, bodyTop, bw, bh), sd * bw * 0.22, -bh * 0.04, shade(col, 0.55), 0.55);
+      ctx.save(); body(ctx, cx, bodyTop, bw, bh); ctx.clip(); ctx.globalAlpha = 0.16; ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = grainPattern(ctx); ctx.fillRect(0, 0, W, HC); ctx.restore();
+    }
+    body(ctx, cx, bodyTop, bw, bh);
+    ctx.strokeStyle = INK; ctx.lineWidth = RC ? 11 : 12; ctx.stroke();
+    if (st.rim) { ctx.save(); ctx.strokeStyle = st.rim; ctx.lineWidth = 5; ctx.globalAlpha = 0.9; ctx.translate(Math.sign(L) * 4, 0); body(ctx, cx, bodyTop, bw - 14, bh - 6); ctx.restore(); }
 
     if (ex.includes('scarf')) {
       ctx.fillStyle = '#d9342b'; ctx.strokeStyle = INK; ctx.lineWidth = 7;
@@ -299,12 +349,12 @@ export class Character {
     const armY = bodyTop + bh * 0.3;
     for (const [side, sgn] of [['R', 1], ['L', -1]]) {
       const a = P[side];
-      const root = [cx + sgn * bw * 0.4, armY];
+      const root = [cx + sgn * bw * (RC ? 0.44 : 0.4), armY];
       const c = [root[0] + sgn * a.c[0] * U, root[1] + a.c[1] * U];
       const e = [root[0] + sgn * a.e[0] * U, root[1] + a.e[1] * U];
-      limb(ctx, root, c, e, 12);
-      dot(ctx, e[0], e[1], 12);
-      dot(ctx, e[0] - 3, e[1] - 4, 2.2, '#ffffff'); // house touch: highlight spark
+      limb(ctx, root, c, e, RC ? LW : 12);
+      dot(ctx, e[0], e[1], RC ? 9 : 12);
+      if (!RC) dot(ctx, e[0] - 3, e[1] - 4, 2.2, '#ffffff'); // house touch: highlight spark
       if (P.slip && side === 'R') {
         ctx.save(); ctx.translate(e[0] - 4, e[1] - 40); ctx.rotate(-0.12);
         ctx.fillStyle = '#fffdf4'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
@@ -354,6 +404,13 @@ export class Character {
       ctx.beginPath(); ctx.roundRect(cx - rx * 1.12, headCy - ry * 0.7, rx * 2.24, ry * 1.75, [rx, rx, 26, 26]); ctx.fill(); ctx.stroke();
     }
     ctx.beginPath(); ctx.ellipse(cx, headCy, rx, ry, 0, 0, 7);
+    if (RC) {
+      ctx.fillStyle = s.skin || '#f6f1ea'; ctx.fill();
+      const sd = Math.sign(L || 1), hp = () => { ctx.beginPath(); ctx.ellipse(cx, headCy, rx, ry, 0, 0, 7); };
+      celShade(ctx, hp, sd * rx * 0.28, -ry * 0.22, '#c9b8a8', 0.55);
+      ctx.save(); hp(); ctx.clip(); ctx.globalAlpha = 0.07; ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = grainPattern(ctx); ctx.fillRect(0, 0, W, HC); ctx.restore();
+      hp(); ctx.strokeStyle = INK; ctx.lineWidth = 11; ctx.stroke();
+    } else {
     const hg = ctx.createRadialGradient(cx + L * 46, headCy - 30, 10, cx + L * 30, headCy - 10, rx * 1.25);
     hg.addColorStop(0, '#ffffff'); hg.addColorStop(0.6, HEAD); hg.addColorStop(1, '#cfd2de');
     ctx.fillStyle = hg; ctx.fill();
@@ -361,8 +418,9 @@ export class Character {
     // tiny highlight
     ctx.fillStyle = 'rgba(255,255,255,0.9)';
     ctx.beginPath(); ctx.ellipse(cx + L * 52, headCy - 50, 12, 6, -0.5 * Math.sign(L || 1), 0, 7); ctx.fill();
+    }
     if (s.hair && s.hair !== 'none' && s.hair !== 'cap') drawHair(ctx, cx, headCy, rx, ry, s.hair, s.hairColor || '#5a3a22');
-    const fy = headCy + 6;
+    const fy = headCy + (RC ? 10 : 6);
     drawBrows(ctx, cx, fy, st.brows || 'flat');
     drawEyes(ctx, cx, fy, st.blink ? 'sleep' : st.eyes || 'dot');
     drawMouth(ctx, cx, fy, st.mouth || 'line');

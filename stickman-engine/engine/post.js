@@ -44,19 +44,60 @@ const GradeShader = {
     }`,
 };
 
+// Ink pass: inked edges on the 3D set from the depth buffer (silhouettes + creases), as in the
+// references where every prop carries a dark hand-drawn outline. Runs on the linear HDR image.
+const InkShader = {
+  uniforms: {
+    tDiffuse: { value: null }, tDepth: { value: null }, uTexel: { value: new THREE.Vector2(1 / 1080, 1 / 1920) },
+    uNear: { value: 0.05 }, uFar: { value: 200 }, uInk: { value: 0 }, uWidth: { value: 1.6 },
+    uJump: { value: 0.035 }, uCrease: { value: 0.006 },
+  },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader: `
+    uniform sampler2D tDiffuse, tDepth; uniform vec2 uTexel; uniform float uNear, uFar, uInk, uWidth, uJump, uCrease;
+    varying vec2 vUv;
+    float ld(vec2 uv){ float z = texture2D(tDepth, uv).x * 2.0 - 1.0; return 2.0 * uNear * uFar / (uFar + uNear - z * (uFar - uNear)); }
+    void main(){
+      vec4 col = texture2D(tDiffuse, vUv);
+      if (uInk <= 0.0) { gl_FragColor = col; return; }
+      vec2 o = uTexel * uWidth;
+      float c = ld(vUv);
+      float l = ld(vUv - vec2(o.x, 0.0)), r = ld(vUv + vec2(o.x, 0.0)), u = ld(vUv + vec2(0.0, o.y)), d = ld(vUv - vec2(0.0, o.y));
+      // silhouette: a neighbour clearly nearer than this pixel (line sits on the far side's front object edge)
+      float jump = max(max(c - l, c - r), max(c - u, c - d)) / c;
+      // crease: second derivative of depth (bent surfaces, box edges)
+      float crease = (abs(l + r - 2.0 * c) + abs(u + d - 2.0 * c)) / c;
+      float e = max(smoothstep(uJump, uJump * 2.0, jump), smoothstep(uCrease, uCrease * 2.5, crease));
+      e *= smoothstep(uFar * 0.25, uFar * 0.08, c); // fade on the far background
+      col.rgb = mix(col.rgb, vec3(0.018, 0.012, 0.010), e * uInk);
+      gl_FragColor = col;
+    }`,
+};
+class InkPass extends ShaderPass {
+  constructor() { super(InkShader); }
+  render(renderer, writeBuffer, readBuffer, deltaTime, maskActive) {
+    this.uniforms.tDepth.value = readBuffer.depthTexture;
+    super.render(renderer, writeBuffer, readBuffer, deltaTime, maskActive);
+  }
+}
+
 export function makePost(renderer, scene, camera, W, H) {
   const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+  rt.depthTexture = new THREE.DepthTexture(W, H); rt.depthTexture.type = THREE.UnsignedIntType;
   const composer = new EffectComposer(renderer, rt);
   composer.setPixelRatio(1);
   composer.setSize(W, H);
   const renderPass = new RenderPass(scene, camera);
   composer.addPass(renderPass);
+  const ink = new InkPass();
+  ink.uniforms.uTexel.value.set(1 / W, 1 / H); ink.uniforms.uNear.value = camera.near; ink.uniforms.uFar.value = camera.far;
+  composer.addPass(ink);
   const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.45, 0.5, 0.85);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
   const grade = new ShaderPass(GradeShader);
   composer.addPass(grade);
-  return { composer, bloom, grade, renderPass };
+  return { composer, bloom, grade, renderPass, ink };
 }
 
 export const GRADES = {

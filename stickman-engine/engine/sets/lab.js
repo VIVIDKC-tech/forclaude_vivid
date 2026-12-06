@@ -51,7 +51,10 @@ export function buildLab(scene, X = 1400) {
   const wains = plane(16, 1.2, M.green); at(wains, 0, 0.6, -4.99); g.add(wains);
   const left = plane(12, 6, M.brick); at(left, -8, 3, 1, Math.PI / 2); g.add(left);
   const right = plane(12, 6, M.cream); at(right, 8, 3, 1, -Math.PI / 2); g.add(right);
-  const ceil = plane(16, 12, M.steelDark); ceil.rotation.x = Math.PI / 2; at(ceil, 0, 5, 1); g.add(ceil);
+  const ceilMat = paintedMat({ base: '#6a4e36', pattern: 'planks', cells: [10], rep: [3, 2], seed: 412 }, { roughness: 0.85 });
+  const ceil = plane(16, 12, ceilMat); ceil.rotation.x = Math.PI / 2; at(ceil, 0, 4.45, 1); g.add(ceil);
+  for (let bx = -7; bx <= 7; bx += 1.75) { const beam = rbox(0.2, 0.28, 12, M.wood, 0.02); at(beam, bx, 4.3, 1); g.add(beam); }
+  for (const [pz, py, col] of [[-4.6, 4.0, M.copper], [-4.4, 3.82, M.steelDark], [-0.2, 4.12, M.steel]]) { const pipe = cyl(0.05, 0.05, 16, col, 12); pipe.rotation.z = Math.PI / 2; at(pipe, 0, py, pz); g.add(pipe); }
   // tall factory windows on the back wall (cool daylight)
   const paneMat = new THREE.MeshStandardMaterial({ color: '#cfe4f2', emissive: '#a9cbe6', emissiveIntensity: 0.32, roughness: 0.2 });
   for (const wx of [-5, -1.5, 2]) {
@@ -67,7 +70,10 @@ export function buildLab(scene, X = 1400) {
   api.lamps = [];
   for (const lx of [-3.5, 0.2, 4.0]) {
     const shade = cyl(0.08, 0.38, 0.28, M.green, 20); at(shade, lx, 3.6, -0.8); g.add(shade);
-    const cord = cyl(0.01, 0.01, 1.3, M.steelDark, 6); at(cord, lx, 4.35, -0.8); g.add(cord);
+    const cord = cyl(0.012, 0.012, 0.75, M.steelDark, 6); at(cord, lx, 4.1, -0.8); g.add(cord);
+    // soft light cone under the shade (the visible beam in the references)
+    const beamMat = new THREE.MeshBasicMaterial({ color: '#ffd08a', transparent: true, opacity: 0.03, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+    const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 1.5, 3.4, 32, 1, true), beamMat); at(cone, lx, 1.78, -0.8); cone.userData.noInk = true; g.add(cone);
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 8), new THREE.MeshStandardMaterial({ color: '#fff2c4', emissive: '#ffd98a', emissiveIntensity: 3 })); at(bulb, lx, 3.47, -0.8); g.add(bulb);
     const pl = new THREE.PointLight('#ffd49a', 9, 9, 1.4); pl.position.set(lx, 3.3, -0.8); pl.castShadow = lx === 0.2; if (pl.castShadow) pl.shadow.mapSize.set(1024, 1024); g.add(pl); api.lamps.push(pl);
   }
@@ -239,6 +245,66 @@ export function buildLab(scene, X = 1400) {
       const curve = new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(...q)));
       const cab = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.022, 6, false), cableMat); cab.castShadow = cab.receiveShadow = true; g.add(cab);
     }
+  }
+
+
+  // ---------------- Dense dressing pass 2 (rug, insert-table clutter, floor clutter) ----------------
+  {
+    const rnd = mulberry32(4242);
+    const solid = (col, r = 0.6, m = 0.05) => new THREE.MeshStandardMaterial({ color: col, roughness: r, metalness: m });
+    // concentric striped rug under Percy's mark (as in the references' rooms)
+    const rc = document.createElement('canvas'); rc.width = rc.height = 1024; const rg = rc.getContext('2d');
+    const rings = ['#3b2418', '#d9b98a', '#3b2418', '#c99a62', '#3b2418', '#e2c79a', '#5a3a26', '#d9b98a'];
+    for (let i = 0; i < 16; i++) { rg.fillStyle = rings[i % rings.length]; rg.beginPath(); rg.arc(512, 512, 512 - i * 31, 0, 7); rg.fill(); }
+    rg.globalAlpha = 0.12; for (let k = 0; k < 4000; k++) { rg.fillStyle = rnd() < 0.5 ? '#000' : '#fff'; rg.fillRect(rnd() * 1024, rnd() * 1024, 2, 2); }
+    const rugTex = new THREE.CanvasTexture(rc); rugTex.colorSpace = THREE.SRGBColorSpace; rugTex.anisotropy = 16;
+    const rug = new THREE.Mesh(new THREE.CircleGeometry(1.7, 64), new THREE.MeshStandardMaterial({ map: rugTex, roughness: 0.95, transparent: true, alphaTest: 0.5 }));
+    rug.rotation.x = -Math.PI / 2; rug.scale.set(1.2, 1, 1); rug.receiveShadow = true; at(rug, 0.3, 0.006, -0.3); g.add(rug);
+
+    // insert table: papers, pencils, tools, screws, mug, lamp, lunch plate (keep the chocolate spot clear)
+    const paperMat = solid('#f3ecd8', 0.9);
+    for (const [x, z, r] of [[-3.95, 0.85, 0.3], [-3.85, 0.9, -0.2], [-5.15, 0.9, 0.5]]) { const pp = rbox(0.3, 0.008, 0.4, paperMat, 0.002); at(pp, x, 0.895, z, r); g.add(pp); }
+    const nb = rbox(0.24, 0.04, 0.32, M.red, 0.01); at(nb, -3.9, 0.91, 1.55, -0.4); g.add(nb);
+    for (let i = 0; i < 3; i++) { const pc = cyl(0.008, 0.008, 0.18, solid(['#f2c53a', '#3a6a3a', '#c8221c'][i]), 6); pc.rotation.z = Math.PI / 2; pc.rotation.y = 0.4 + i * 0.5; at(pc, -4.2 + i * 0.05, 0.9, 1.6 - i * 0.04); g.add(pc); }
+    const sd = new THREE.Group(); at(sd, -4.55, 0.9, 0.82, 0.7); g.add(sd);
+    { const h = cyl(0.025, 0.025, 0.12, M.red, 10); h.rotation.z = Math.PI / 2; h.position.x = -0.06; sd.add(h); const sh = cyl(0.007, 0.007, 0.14, M.steel, 6); sh.rotation.z = Math.PI / 2; sh.position.x = 0.07; sd.add(sh); }
+    const wr = rbox(0.24, 0.015, 0.04, M.steel, 0.005); at(wr, -5.0, 0.9, 1.68, 0.9); g.add(wr);
+    for (let i = 0; i < 9; i++) { const sc = cyl(0.009, 0.009, 0.025, M.steel, 6); sc.rotation.z = Math.PI / 2; sc.rotation.y = rnd() * 3; at(sc, -4.35 + (rnd() - 0.5) * 0.25, 0.9, 1.0 + (rnd() - 0.5) * 0.18); g.add(sc); }
+    const mug2 = cyl(0.055, 0.05, 0.12, solid('#2f5a8a', 0.4), 16); at(mug2, -5.2, 0.95, 1.6); g.add(mug2);
+    const plate = cyl(0.14, 0.1, 0.02, solid('#f4f1ea', 0.3), 24); at(plate, -3.95, 0.9, 1.25); g.add(plate);
+    const sand = rbox(0.16, 0.05, 0.1, solid('#d9a85a', 0.9), 0.02); at(sand, -3.95, 0.93, 1.25, 0.4); g.add(sand);
+    const bite = sign(0.2, 0.1, { w: 300, h: 150, bg: '#f6f1e2', fg: '#2a2420', lines: [{ text: "Percy's", size: 50, y: 60 }, { text: 'LUNCH', size: 60, y: 125 }] });
+    bite.rotation.x = -Math.PI / 2; bite.rotation.z = 0.2; at(bite, -3.72, 0.902, 1.45); g.add(bite);
+    // desk lamp with a warm pool on the table
+    const lb = cyl(0.08, 0.09, 0.03, M.green, 16); at(lb, -5.25, 0.905, 0.85); g.add(lb);
+    const la = cyl(0.012, 0.012, 0.45, M.steelDark, 6); la.rotation.z = 0.35; at(la, -5.18, 1.12, 0.85); g.add(la);
+    const ls = cyl(0.03, 0.11, 0.14, M.green, 16); ls.rotation.z = -0.9; at(ls, -5.05, 1.33, 0.85); g.add(ls);
+    const dl = new THREE.PointLight('#ffc98a', 1.0, 1.6, 1.6); dl.position.set(-4.95, 1.2, 0.9); g.add(dl);
+
+    // floor around the insert table and the room
+    const shelfU = new THREE.Group(); at(shelfU, -6.9, 0, 1.6, Math.PI / 2); g.add(shelfU);
+    for (const y of [0.05, 0.6, 1.15, 1.7]) { const sh = rbox(1.6, 0.04, 0.5, M.wood, 0.01); sh.position.set(0, y, 0); shelfU.add(sh); }
+    for (const sx of [-0.78, 0.78]) { const up = rbox(0.05, 1.8, 0.5, M.wood, 0.01); up.position.set(sx, 0.9, 0); shelfU.add(up); }
+    for (const y of [0.07, 0.62, 1.17, 1.72]) { let x = -0.7; while (x < 0.65) { const w = 0.12 + rnd() * 0.22, h = 0.12 + rnd() * 0.3; const b = rbox(w, h, 0.32, solid(['#b9874f', '#c8221c', '#e2d6a8', '#4f7fae', '#7a8a5a'][(rnd() * 5) | 0], 0.85), 0.01); b.position.set(x + w / 2, y + 0.02 + h / 2, 0); shelfU.add(b); x += w + 0.04; } }
+    const cart = new THREE.Group(); at(cart, -5.6, 0, -0.4, 0.3); g.add(cart);
+    { const t1 = rbox(0.8, 0.04, 0.5, M.steel, 0.01); t1.position.y = 0.75; cart.add(t1); const t2 = t1.clone(); t2.position.y = 0.25; cart.add(t2);
+      for (const [a, b] of [[-0.38, -0.23], [0.38, -0.23], [-0.38, 0.23], [0.38, 0.23]]) { const l = cyl(0.015, 0.015, 0.75, M.steelDark, 6); l.position.set(a, 0.42, b); cart.add(l); const wh = cyl(0.04, 0.04, 0.03, M.steelDark, 10); wh.rotation.x = Math.PI / 2; wh.position.set(a, 0.04, b); cart.add(wh); }
+      const osc = rbox(0.42, 0.3, 0.32, M.steelDark, 0.02); osc.position.y = 0.92; cart.add(osc);
+      const scr = new THREE.Mesh(new THREE.CircleGeometry(0.09, 20), new THREE.MeshStandardMaterial({ color: '#103a1a', emissive: '#3aff7a', emissiveIntensity: 0.9 })); scr.position.set(-0.06, 0.94, 0.165); cart.add(scr);
+      const knb = cyl(0.025, 0.025, 0.02, M.enamel, 10); knb.rotation.x = Math.PI / 2; knb.position.set(0.12, 0.92, 0.17); cart.add(knb);
+      const box2 = rbox(0.5, 0.2, 0.35, M.wood, 0.01); box2.position.y = 0.37; cart.add(box2); }
+    const bin = cyl(0.18, 0.14, 0.42, M.green, 16); at(bin, -3.0, 0.21, 1.9); g.add(bin);
+    for (let i = 0; i < 4; i++) { const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(0.06, 0), paperMat); ball.castShadow = true; at(ball, -3.0 + (rnd() - 0.5) * 0.2, 0.42 + rnd() * 0.04, 1.9 + (rnd() - 0.5) * 0.2); g.add(ball); }
+    for (let i = 0; i < 3; i++) { const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(0.06, 0), paperMat); ball.castShadow = true; at(ball, -2.7 + rnd() * 0.5, 0.05, 1.6 + rnd() * 0.5); g.add(ball); }
+    // stacked crates + sacks around the room edges
+    for (const [x, z, y, r] of [[-6.2, 3.2, 0.3, 0.3], [-6.2, 3.2, 0.9, 0.0], [-5.5, 3.4, 0.3, -0.2], [5.8, -1.2, 0.3, 0.2], [-1.6, 3.6, 0.3, 0.4]]) { const c = rbox(0.6, 0.6, 0.6, M.wood, 0.02); at(c, x, y, z, r); g.add(c); }
+    for (const [x, z] of [[-6.6, 2.4], [6.4, -2.2], [-4.0, -3.4]]) { const sk = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), solid('#b8a07a', 0.95)); sk.scale.set(1, 0.75, 0.8); sk.castShadow = true; at(sk, x, 0.22, z); g.add(sk); }
+    // coat rack with a fedora
+    const rack2 = cyl(0.02, 0.02, 1.8, M.wood, 8); at(rack2, -2.6, 0.9, -3.8); g.add(rack2);
+    const foot = cyl(0.25, 0.25, 0.03, M.wood, 16); at(foot, -2.6, 0.015, -3.8); g.add(foot);
+    const hatB = cyl(0.12, 0.13, 0.1, solid('#3a2e26', 0.8), 18); at(hatB, -2.6, 1.86, -3.8); g.add(hatB);
+    const hatR = cyl(0.2, 0.2, 0.015, solid('#3a2e26', 0.8), 20); at(hatR, -2.6, 1.81, -3.8); g.add(hatR);
+    const coat = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.26, 0.9, 12), solid('#8a6a4a', 0.9)); coat.castShadow = true; at(coat, -2.52, 1.3, -3.75); g.add(coat);
   }
 
   // ---------------- Molecule zone (local x = 40): dark void with water molecules ----------------
