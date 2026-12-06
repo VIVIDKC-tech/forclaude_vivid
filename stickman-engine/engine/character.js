@@ -257,7 +257,7 @@ export class Character {
     ctx.clearRect(0, 0, W, HC);
     const P = POSES[st.pose] || POSES.stand;
     const cx = W / 2;
-    const RC = s.style === 'rc';
+    const RC = (s.style ?? this.defaultStyle) === 'rc';
     const bw = (RC ? 0.74 : (s.bodyW || 0.95)) * U * (RC ? (s.bodyW || 1) : 1), bh = (s.bodyH || 0.95) * U * (RC ? 1.04 : 1);
     const legLen = (s.legH || (RC ? 1.15 : 1.05)) * U * (st.sit ? 0.5 : 1);
     const hipY = FEET_Y - legLen;
@@ -473,8 +473,8 @@ export class Character {
   }
 }
 
-export function makeCast(castSpec) {
+export function makeCast(castSpec, defaultStyle = 'rc') {
   const out = {};
-  for (const [id, spec] of Object.entries(castSpec)) out[id] = new Character(id, spec);
+  for (const [id, spec] of Object.entries(castSpec)) { out[id] = new Character(id, spec); out[id].defaultStyle = defaultStyle; }
   return out;
 }

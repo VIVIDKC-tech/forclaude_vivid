@@ -173,7 +173,7 @@ sfx = [
     {'at': 54.62, 'type': 'thud'}, {'at': 56.76, 'type': 'whoosh'}, {'at': 59.02, 'type': 'chime'}, {'at': 62.62, 'type': 'thud'},
     {'at': 63.32, 'type': 'stamp'}, {'at': 64.95, 'type': 'whooshDown'},
 ]
-film = {'slug': 'sub-flush', 'title': "Why You Can't Flush Wrong on a Submarine", 'fps': 30, 'width': 1080, 'height': 1920, 'duration': 65.7,
+film = {'look': 'classic', 'slug': 'sub-flush', 'title': "Why You Can't Flush Wrong on a Submarine", 'fps': 30, 'width': 1080, 'height': 1920, 'duration': 65.7,
         'set': 'station', 'extraSets': ['sub'], 'words': words, 'cast': cast, 'subEvents': sub_events,
         'train': {'x0': -200, 'v': 0, 'a': 0}, 'screens': {}, 'shots': shots, 'sfx': sfx,
         'vo': 'vo.wav', 'musicSwellAt': 59.02, 'musicEndAt': 65.4}

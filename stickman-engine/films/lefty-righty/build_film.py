@@ -260,7 +260,7 @@ sfx = [{'at': c, 'type': 'chant'} for c in CH] + [
     {'at': round(t_ground, 3), 'type': 'rumble', 'dur': 1.5}, {'at': round(t_horn, 3), 'type': 'horn'}, {'at': round(t_horn + 0.03, 3), 'type': 'boom'},
     {'at': round(t_a2 + 0.1, 3), 'type': 'screech'}, {'at': round(t_slowly, 3), 'type': 'window'}, {'at': round(t_middly, 3), 'type': 'sting'},
     {'at': round(t_third + 0.42, 3), 'type': 'glitch'}, {'at': round(t_comment, 3), 'type': 'crowd', 'dur': 3.5}, {'at': round(t_left, 3), 'type': 'swish'}, {'at': round(t_right, 3), 'type': 'swish'}]
-film = {'slug': 'lefty-righty', 'title': 'Lefty vs Righty', 'engine': 'blocky', 'fps': 30, 'width': 1080, 'height': 1920, 'duration': DUR,
+film = {'look': 'classic', 'slug': 'lefty-righty', 'title': 'Lefty vs Righty', 'engine': 'blocky', 'fps': 30, 'width': 1080, 'height': 1920, 'duration': DUR,
         'teams': {**TEAMS, 'sign': SIGN}, 'cast': cast, 'shots': shots, 'captions': caps, 'overlays': overlays, 'events': events, 'sfx': sfx,
         'music': {'mute': [round(t_sil, 3), round(t_middly, 3)], 'gainDb': -6}, 'vo': 'vo.wav', 'words': words}
 (here / 'film.json').write_text(json.dumps(film, indent=1))

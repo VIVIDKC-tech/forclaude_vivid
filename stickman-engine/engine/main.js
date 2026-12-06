@@ -35,6 +35,9 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
+  // Look: Rick's-Clips-style is the default (soft ink, rc characters, no shake/grain/vignette, idle sway,
+  // linear dissolves). film.look = 'classic' restores the engine's original defaults for older films.
+  const CLASSIC = film.look === 'classic';
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog('#e9dcc8', 22, 60);
   const camera = new THREE.PerspectiveCamera(50, W / H, 0.05, 200);
@@ -89,7 +92,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     'void': { origin: [1440, 1.5, 0], sun: '#bfe8ff', sunI: 0.6, dir: [2, 6, 8], sky: 'void', hemi: ['#4a7aa8', '#02060c', 0.6], under: 0, exposure: 1.0, fog: '#02060c', fogNear: 12, fogFar: 40, lab: 'void' },
     'cab-day': { origin: [400, 0, -4], sun: '#fff1dc', sunI: 3.0, dir: [6, 10, -4], sky: 'day', hemi: ['#cfe0ff', '#5a6a40', 1.0], under: 0, exposure: 0.95, fog: '#cfe0f0' },
   };
-  const cast = makeCast(film.cast);
+  const cast = makeCast(film.cast, CLASSIC ? 'classic' : 'rc');
   for (const c of Object.values(cast)) scene.add(c.group);
 
   const post = makePost(renderer, scene, camera, W, H);
@@ -152,7 +155,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
       camera.position.copy(pos);
       camera.fov = lensToFov(c.lens || 40); camera.updateProjectionMatrix();
       camera.lookAt(c._look.getPoint(ee));
-      const shp = (c.shake ?? film.camShake ?? 0.1) * (Math.PI / 180);
+      const shp = (c.shake ?? film.camShake ?? (CLASSIC ? 0.1 : 0)) * (Math.PI / 180);
       camera.rotateX(noise1(t * 1.3, 3) * shp); camera.rotateY(noise1(t * 1.1, 7) * shp);
       if (c.roll) camera.rotateZ(lerp(c.roll[0], c.roll[1], ee) * Math.PI / 180);
       return;
@@ -171,7 +174,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     camera.updateProjectionMatrix();
     camera.lookAt(look);
     // handheld drift (deterministic noise), in degrees
-    const sh = (c.shake ?? film.camShake ?? 0.15) * (Math.PI / 180);
+    const sh = (c.shake ?? film.camShake ?? (CLASSIC ? 0.15 : 0)) * (Math.PI / 180);
     camera.rotateX(noise1(t * 1.3, 3) * sh);
     camera.rotateY(noise1(t * 1.1, 7) * sh);
     camera.rotateZ(noise1(t * 0.9, 11) * sh * 0.6);
@@ -206,10 +209,11 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
       else if (f < 8) squash *= 1 + 0.08 * Math.sin(((f - 2) / 6) * Math.PI) ;
     }
     // idle sway (Rick's Clips P081): a slow body sway and head bob, never fully still
-    if (film.idleSway) {
+    const idleSway = film.idleSway ?? (CLASSIC ? 0 : 1.3);
+    if (idleSway) {
       const ph = t * 2 * Math.PI;
-      st.tilt = +((st.lean || 0) + Math.sin(ph * 0.33 + seed) * film.idleSway).toFixed(2);
-      st.headTilt = +(Math.sin(ph * 0.27 + seed * 1.7) * film.idleSway * 1.6).toFixed(2);
+      st.tilt = +((st.lean || 0) + Math.sin(ph * 0.33 + seed) * idleSway).toFixed(2);
+      st.headTilt = +(Math.sin(ph * 0.27 + seed * 1.7) * idleSway * 1.6).toFixed(2);
     } else if (st.lean) st.tilt = st.lean;
     st.squash = +squash.toFixed(4);
     st.blink = blink;
@@ -292,9 +296,9 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     const u = post.grade.uniforms;
     u.uLift.value.set(...g.lift); u.uGain.value.set(...g.gain); u.uSat.value = g.sat;
     u.uShadowTint.value.set(...g.shadowTint); u.uHighTint.value.set(...g.highTint);
-    u.uVignette.value = film.post?.vignette ?? g.vignette; u.uGrain.value = film.post?.grain ?? 0.025; u.uSharpen.value = film.post?.sharpen ?? 0; u.uTexel.value.set(1 / W, 1 / H); u.uSeed.value = (i * 7.31) % 100;
+    u.uVignette.value = film.post?.vignette ?? (CLASSIC ? g.vignette : 0); u.uGrain.value = film.post?.grain ?? (CLASSIC ? 0.025 : 0); u.uSharpen.value = film.post?.sharpen ?? 0; u.uTexel.value.set(1 / W, 1 / H); u.uSeed.value = (i * 7.31) % 100;
     post.bloom.strength = shot.bloom ?? g.bloom;
-    { const iu = post.ink.uniforms, ik = film.post?.ink ?? 0; iu.uInk.value = shot.ink ?? ik; iu.uWidth.value = film.post?.inkWidth ?? 2.6; }
+    { const iu = post.ink.uniforms, ik = film.post?.ink ?? (CLASSIC ? 0 : 1); iu.uInk.value = shot.ink ?? ik; iu.uWidth.value = film.post?.inkWidth ?? 2.6; }
 
     // Atmosphere
     set.rayMat.uniforms.uTime.value = t;
@@ -348,7 +352,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     } else renderScene(shot, t, i);
     if (shot.transitionIn === 'dissolve' && si > 0 && local < D) {
       const k = clamp(local / D, 0, 1);
-      under.push({ img: bufPrev, alpha: 1 - (film.dissolveLinear ? k : easeInOutSine(k)) });
+      under.push({ img: bufPrev, alpha: 1 - ((film.dissolveLinear ?? !CLASSIC) ? k : easeInOutSine(k)) });
     }
 
     // Overlay FX

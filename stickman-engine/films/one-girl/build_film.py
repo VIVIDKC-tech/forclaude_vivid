@@ -149,7 +149,7 @@ sfx = [
     {'at': 34.05, 'type': 'pop'}, {'at': 34.78, 'type': 'whoosh'}, {'at': 35.6, 'type': 'rumble', 'dur': 2.6},
     {'at': 37.27, 'type': 'thud'}, {'at': 37.95, 'type': 'whooshDown'}, {'at': 38.45, 'type': 'stamp'},
 ]
-film = {'slug': 'one-girl', 'title': 'The Station That Stayed Open for One Girl', 'fps': 30, 'width': 1080, 'height': 1920, 'duration': 38.8,
+film = {'look': 'classic', 'slug': 'one-girl', 'title': 'The Station That Stayed Open for One Girl', 'fps': 30, 'width': 1080, 'height': 1920, 'duration': 38.8,
         'set': 'station', 'extraSets': ['office', 'rural'], 'words': words, 'cast': cast,
         'officeMonitor': [{'text': 'RIDERS / DAY', 'size': 46, 'y': 70}, {'text': '~1', 'size': 90, 'y': 180, 'color': '#ff5a4f'}],
         'train': {'x0': 0, 'v': 0, 'a': 0}, 'ruralTrain': rural_train, 'screens': {'notice': notice}, 'shots': shots, 'sfx': sfx,

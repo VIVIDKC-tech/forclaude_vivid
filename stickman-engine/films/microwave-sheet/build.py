@@ -20,7 +20,7 @@ shot('choc-hand', 6, cam([0.1, 1.25, 1.5], [0.1, 1.1, 0.2], 34), [A('percy', [0.
 shot('radarange', 7, cam([3.2, 1.3, 4.4], [5.0, 1.1, 1.4], 28), [A('percy', [4.2, 0, 1.9], pose='point', eyes='happy', mouth='grin-teeth')])
 shot('molecules', 8, cam([40, 1.5, 6.5], [40, 1.5, 0], 30), [], light='void', grade='void')
 shot('patent-box', 9, cam([-4.25, 1.75, 2.0], [-4.25, 0.9, 1.25], 30), [])
-film = {'slug': 'microwave-sheet', 'title': 'sheet', 'fps': 30, 'width': 1080, 'height': 1920, 'duration': 10.0, 'set': 'station', 'extraSets': ['lab'],
+film = {'look': 'classic', 'slug': 'microwave-sheet', 'title': 'sheet', 'fps': 30, 'width': 1080, 'height': 1920, 'duration': 10.0, 'set': 'station', 'extraSets': ['lab'],
         'words': [], 'cast': cast, 'train': {'x0': -200, 'v': 0, 'a': 0}, 'screens': {}, 'shots': shots, 'sfx': [],
         'labEvents': {'magOn': [0, 99], 'waves': [2, 3.0], 'popcorn': [2.6, 99], 'eggTremble': 3.5, 'eggSwell': 4.0, 'eggBurst': 4.9, 'chocMelt': [0, 0.5], 'boxClose': 99, 'stamp': 9.0, 'rrOn': 7.0, 'jiggle': [8.0, 9]}}
 json.dump(film, open('film.json', 'w'), indent=1)

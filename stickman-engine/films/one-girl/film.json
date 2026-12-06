@@ -2274,5 +2274,6 @@
  ],
  "vo": "vo.wav",
  "musicSwellAt": 34.8,
- "musicEndAt": 38.45
+ "musicEndAt": 38.45,
+ "look": "classic"
 }

@@ -187,7 +187,7 @@ sfx = [
     {'at': 41.2, 'type': 'thud'}, {'at': 42.2, 'type': 'whoosh'}, {'at': 43.35, 'type': 'thud'}, {'at': 46.22, 'type': 'pop'},
     {'at': 46.5, 'type': 'whooshDown'}, {'at': 47.0, 'type': 'stamp'},
 ]
-film = {'slug': 'twenty-seconds', 'title': 'The 20-Second Apology', 'fps': 30, 'width': 1080, 'height': 1920, 'duration': 47.4,
+film = {'look': 'classic', 'slug': 'twenty-seconds', 'title': 'The 20-Second Apology', 'fps': 30, 'width': 1080, 'height': 1920, 'duration': 47.4,
         'set': 'station', 'extraSets': ['office', 'cab'], 'words': words, 'cast': cast,
         'train': {'x0': 0, 'v': 0.4, 'a': 1.6}, 'trains': trains, 'screens': screens, 'shots': shots, 'sfx': sfx,
         'vo': 'vo.wav', 'musicSwellAt': 43.35, 'musicEndAt': 47.0}
