@@ -1,0 +1,14 @@
+transition,boundary_F24,boundary_s,type,mix_dur_s
+1,26,1.083,dissolve,0.292
+2,83,3.458,dissolve,0.292
+3,195,8.125,dissolve,0.25
+4,327,13.625,dissolve,0.292
+5,352,14.667,dissolve,0.25
+6,434,18.083,dissolve,0.25
+7,477,19.875,hard_cut,0.0
+8,627,26.125,dissolve,0.292
+9,757,31.542,dissolve,0.292
+10,807,33.625,dissolve,0.292
+11,864,36.0,dissolve,0.292
+12,1015,42.292,dissolve,0.292
+13,1091,45.458,dissolve,0.333
