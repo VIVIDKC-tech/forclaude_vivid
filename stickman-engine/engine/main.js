@@ -257,7 +257,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     sunDir.subVectors(sun.position, sun.target.position).normalize();
     // shot.lightKeys: [{at (shot-local s), k (multiplier)}] light changes within a shot; shot.flicker: 0..1
     let lk = 1;
-    if (!shot.lightKeys && !CLASSIC && film.lightDrift !== false) { const si = film.shots.indexOf(shot), k = easeInOutSine(clamp(local / Math.max(0.5, shot.t1 - shot.t0), 0, 1)); lk = si % 2 ? 1.1 - 0.22 * k : 0.88 + 0.22 * k; }
+    if (!shot.lightKeys && !CLASSIC && film.lightDrift !== false) { const si = film.shots.indexOf(shot), k = easeInOutSine(clamp(local / Math.max(0.5, shot.t1 - shot.t0), 0, 1)); lk = si % 2 ? 1.18 - 0.38 * k : 0.8 + 0.38 * k; }
     if (shot.lightKeys?.length) {
       const ks = shot.lightKeys; lk = ks[0].k;
       for (let j = 0; j < ks.length; j++) { if (local >= ks[j].at) { lk = ks[j].k; const nx = ks[j + 1]; if (nx && local < nx.at) lk = lerp(ks[j].k, nx.k, easeInOutSine((local - ks[j].at) / (nx.at - ks[j].at))); } }
@@ -324,7 +324,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     // Grade per shot
     const g = GRADES[shot.grade] || GRADES['morning-platform'];
     const u = post.grade.uniforms;
-    u.uLift.value.set(...g.lift.map((v) => v + (CLASSIC ? 0 : (film.post?.shadowLift ?? 0.012)))); u.uGain.value.set(...g.gain.map((v) => v * (CLASSIC ? 1 : (film.post?.highlights ?? 1.1)))); u.uSat.value = g.sat;
+    u.uLift.value.set(...g.lift.map((v) => v + (CLASSIC ? 0 : (film.post?.shadowLift ?? 0.012)))); u.uGain.value.set(...g.gain.map((v) => v * (CLASSIC ? 1 : (film.post?.highlights ?? 1.06)))); u.uSat.value = g.sat * (CLASSIC ? 1 : (film.post?.saturation ?? 0.9));
     u.uShadowTint.value.set(...g.shadowTint); u.uHighTint.value.set(...g.highTint);
     u.uVignette.value = film.post?.vignette ?? (CLASSIC ? g.vignette : 0); u.uGrain.value = film.post?.grain ?? (CLASSIC ? 0.025 : 0); u.uSharpen.value = film.post?.sharpen ?? 0; u.uContrast.value = film.post?.contrast ?? (CLASSIC ? 1 : 1.25); u.uTexel.value.set(1 / W, 1 / H); u.uSeed.value = (i * 7.31) % 100;
     post.bloom.strength = shot.bloom ?? g.bloom;

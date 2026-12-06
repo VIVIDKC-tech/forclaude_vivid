@@ -136,7 +136,8 @@ shot('H-tank-wide', t_they, t_then,
      G((t_they - LEAD, [HG - 6, 1.2, 13], [HG - 1, 2.4, 0], 20),
        ((t_they + t_then) / 2, [HG - 2, 4.2, 15], [HG, 2.6, 0], 20),
        (t_then + LEAD, [HG + 3, 6.5, 14], [HG + 0.5, 2.8, 0], 21)),
-     [dict(a, pos=P(HG - 3.0, 4.72, 3.7) if a['id'] == 'eng1' else P(HG + 2.5, 0.0, 4.4)) for a in ENG], light='hangar')
+     [dict(a, pos=P(HG - 3.0, 4.72, 3.7) if a['id'] == 'eng1' else P(HG + 2.5, 0.0, 4.4)) for a in ENG], light='hangar',
+     lightKeys=[{'at': 0, 'k': 0.42}, {'at': t_then - t_they, 'k': 0.7}])  # the dark shot of the film (P136): pools of bulb light over the tank
 
 # I (long take): push from the counter to window 4 as the skin splits: '...three thousand fake flights, the cabin split open. Right at the corner'
 shot('I-split', t_then, t_but2,
