@@ -19,11 +19,12 @@ const GradeShader = {
     uSeed: { value: 0 },
     uAspect: { value: 1080 / 1920 },
     uSharpen: { value: 0 },
+    uContrast: { value: 1.0 },
     uTexel: { value: new THREE.Vector2(1 / 1080, 1 / 1920) },
   },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform vec3 uLift, uGain, uShadowTint, uHighTint; uniform float uSat, uVignette, uGrain, uSeed, uAspect, uSharpen; uniform vec2 uTexel;
+    uniform sampler2D tDiffuse; uniform vec3 uLift, uGain, uShadowTint, uHighTint; uniform float uSat, uVignette, uGrain, uSeed, uAspect, uSharpen, uContrast; uniform vec2 uTexel;
     varying vec2 vUv;
     float rand(vec2 c){ return fract(sin(dot(c, vec2(12.9898,78.233)) + uSeed) * 43758.5453); }
     void main(){
@@ -37,6 +38,7 @@ const GradeShader = {
       c = mix(vec3(l), c, uSat);
       c += uShadowTint * (1.0 - l) + uHighTint * l;
       c = uLift + c * (uGain - uLift);
+      c = max((c - 0.42) * uContrast + 0.42, 0.0);  // S-free contrast around a low-mid pivot (Rick's Clips contrast 165-201)
       vec2 d = (vUv - 0.5) * vec2(uAspect * 1.6, 1.0);
       c *= 1.0 - uVignette * smoothstep(0.25, 0.95, length(d) * 1.25);
       c += (rand(vUv * 1000.0) - 0.5) * uGrain;

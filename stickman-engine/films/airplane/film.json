@@ -2230,6 +2230,7 @@
      ]
     }
    ],
+   "autoReact": false,
    "dissolve": 0.25
   }
  ],

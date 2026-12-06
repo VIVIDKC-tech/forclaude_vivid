@@ -161,6 +161,9 @@ print('wrote', out)
 if film.get('look') != 'classic':
     import subprocess
     norm = out.with_name('mix_norm.wav')
+    comp = out.with_name('mix_comp.wav')  # level the mix first (P126: loudness flat over the running time)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out), '-af', 'acompressor=threshold=-22dB:ratio=4:attack=4:release=90:makeup=2,alimiter=limit=0.9', str(comp)], check=True)
+    out = comp
     import json as _j  # two-pass loudnorm: measure, then apply (single pass undershoots by about 1 LU)
     m = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(out), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
     m = _j.loads(m[m.rindex('{'):m.rindex('}') + 1])

@@ -177,7 +177,7 @@ shot('N-egg', t_and, END,
        (END - 0.8, [-0.95, 1.6, 0.35], [0.05, 1.2, 1.2], 22),
        (END + 0.01, [-0.95, 1.6, 0.35], [0.05, 1.2, 1.2], 22)),
      [seated('pax', 0.0, 1.05, [K(0, pose='tap', eyes='lid', brows='flat', mouth='line'), K(t_egg - t_and - 0.6, pose='thumb', eyes='lid', brows='oneup', mouth='smirk', pop=True)])] + cabin_cast('calm')[:2],
-     **DS())
+     autoReact=False, **DS())
 
 dur = PREVIEW or END
 shots = [s for s in shots if s['t0'] < dur]

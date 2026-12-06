@@ -76,9 +76,9 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     const dc = document.createElement('canvas'); dc.width = dc.height = 256; const dx = dc.getContext('2d');
     dx.fillStyle = '#fff'; dx.fillRect(0, 0, 256, 256);
     const rr = mulberry32(7);
-    for (let y = 0; y < 256; y += 4) { dx.fillStyle = `rgba(90,70,55,${0.05 + rr() * 0.04})`; dx.fillRect(0, y, 256, 1); }
+    for (let y = 0; y < 256; y += 4) { dx.fillStyle = `rgba(90,70,55,${0.09 + rr() * 0.06})`; dx.fillRect(0, y, 256, 1); }
     for (let x = 0; x < 256; x += 6) { dx.fillStyle = `rgba(90,70,55,${0.03 + rr() * 0.03})`; dx.fillRect(x, 0, 1, 256); }
-    for (let n = 0; n < 900; n++) { const a = 0.05 + rr() * 0.12; dx.fillStyle = `rgba(60,45,35,${a})`; dx.fillRect(rr() * 256, rr() * 256, 1 + rr() * 2, 1 + rr() * 2); }
+    for (let n = 0; n < 1600; n++) { const a = 0.1 + rr() * 0.2; dx.fillStyle = `rgba(60,45,35,${a})`; dx.fillRect(rr() * 256, rr() * 256, 1 + rr() * 2, 1 + rr() * 2); }
     for (let n = 0; n < 40; n++) { dx.strokeStyle = `rgba(60,45,35,${0.08 + rr() * 0.08})`; dx.lineWidth = 1; dx.beginPath(); const x0 = rr() * 256, y0 = rr() * 256; dx.moveTo(x0, y0); dx.lineTo(x0 + (rr() - 0.5) * 30, y0 + (rr() - 0.5) * 30); dx.stroke(); }
     const detailTex = new THREE.CanvasTexture(dc); detailTex.colorSpace = THREE.SRGBColorSpace;
     detailTex.wrapS = detailTex.wrapT = THREE.RepeatWrapping; detailTex.repeat.set(3, 3); detailTex.anisotropy = 4;
@@ -110,7 +110,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     'lab-dim': { origin: [1400, 0, -1], sun: '#9ab8d8', sunI: 0.3, dir: [-3, 8, 6], sky: 'lab', hemi: ['#9ab0c8', '#1a1612', 0.4], under: 0, exposure: 1.0, fog: '#1a1612', fogNear: 10, fogFar: 30, lab: 'lab-dim' },
     'cabin': { origin: [2000, 0, 0], sun: '#fff1dc', sunI: 0.0, dir: [2, 8, 6], sky: 'cabin', hemi: ['#ffe6c4', '#2c3a52', 0.55], under: 0, exposure: 0.76, fog: '#2a241e', fogNear: 14, fogFar: 40 },
     'air': { origin: [2200, 0, 0], sun: '#fff1d8', sunI: 0.0, dir: [-6, 10, 6], sky: 'air', hemi: ['#cfe4ff', '#8a7a5a', 0.9], under: 0, exposure: 0.72, fog: '#d8e6f2', fogNear: 60, fogFar: 260 },
-    'hangar': { origin: [2400, 0, 0], sun: '#ffe6c0', sunI: 0.6, dir: [-4, 10, 8], sky: 'hangar', hemi: ['#ffe2b8', '#3a3a48', 0.7], under: 0, exposure: 0.85, fog: '#2a2620', fogNear: 22, fogFar: 60 },
+    'hangar': { origin: [2400, 0, 0], sun: '#ffe6c0', sunI: 1.2, dir: [-4, 10, 8], sky: 'hangar', hemi: ['#ffe2b8', '#4a4a58', 1.0], under: 0, exposure: 1.15, fog: '#2a2620', fogNear: 22, fogFar: 60 },
     'void': { origin: [1440, 1.5, 0], sun: '#bfe8ff', sunI: 0.6, dir: [2, 6, 8], sky: 'void', hemi: ['#4a7aa8', '#02060c', 0.6], under: 0, exposure: 1.0, fog: '#02060c', fogNear: 12, fogFar: 40, lab: 'void' },
     'cab-day': { origin: [400, 0, -4], sun: '#fff1dc', sunI: 3.0, dir: [6, 10, -4], sky: 'day', hemi: ['#cfe0ff', '#5a6a40', 1.0], under: 0, exposure: 0.95, fog: '#cfe0f0' },
   };
@@ -257,6 +257,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     sunDir.subVectors(sun.position, sun.target.position).normalize();
     // shot.lightKeys: [{at (shot-local s), k (multiplier)}] light changes within a shot; shot.flicker: 0..1
     let lk = 1;
+    if (!shot.lightKeys && !CLASSIC && film.lightDrift !== false) { const si = film.shots.indexOf(shot), k = easeInOutSine(clamp(local / Math.max(0.5, shot.t1 - shot.t0), 0, 1)); lk = si % 2 ? 1.1 - 0.22 * k : 0.88 + 0.22 * k; }
     if (shot.lightKeys?.length) {
       const ks = shot.lightKeys; lk = ks[0].k;
       for (let j = 0; j < ks.length; j++) { if (local >= ks[j].at) { lk = ks[j].k; const nx = ks[j + 1]; if (nx && local < nx.at) lk = lerp(ks[j].k, nx.k, easeInOutSine((local - ks[j].at) / (nx.at - ks[j].at))); } }
@@ -264,7 +265,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     if (shot.flicker) { const fr = Math.floor(t * 12); lk *= 1 - shot.flicker * 0.35 * (mulberry32(fr * 31 + 5)() > 0.7 ? 1 : 0); }
     hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2] * lk;
     underFill.intensity = L.under * lk; sun.intensity *= lk;
-    renderer.toneMappingExposure = L.exposure * (CLASSIC ? 1 : (film.exposureScale ?? 0.9));
+    renderer.toneMappingExposure = L.exposure * (CLASSIC ? 1 : (film.exposureScale ?? 1.0));
     scene.background = set.skies ? set.skies[L.sky] : scene.background;
     scene.fog.color.set(L.fog); scene.fog.near = L.fogNear ?? 22; scene.fog.far = L.fogFar ?? 60;
     if (extra.rural) { extra.rural.lamp.intensity = L.lamp ?? 0; extra.rural.update(t); }
@@ -323,9 +324,9 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     // Grade per shot
     const g = GRADES[shot.grade] || GRADES['morning-platform'];
     const u = post.grade.uniforms;
-    u.uLift.value.set(...g.lift.map((v) => v + (CLASSIC ? 0 : (film.post?.shadowLift ?? 0.012)))); u.uGain.value.set(...g.gain); u.uSat.value = g.sat;
+    u.uLift.value.set(...g.lift.map((v) => v + (CLASSIC ? 0 : (film.post?.shadowLift ?? 0.012)))); u.uGain.value.set(...g.gain.map((v) => v * (CLASSIC ? 1 : (film.post?.highlights ?? 1.1)))); u.uSat.value = g.sat;
     u.uShadowTint.value.set(...g.shadowTint); u.uHighTint.value.set(...g.highTint);
-    u.uVignette.value = film.post?.vignette ?? (CLASSIC ? g.vignette : 0); u.uGrain.value = film.post?.grain ?? (CLASSIC ? 0.025 : 0); u.uSharpen.value = film.post?.sharpen ?? 0; u.uTexel.value.set(1 / W, 1 / H); u.uSeed.value = (i * 7.31) % 100;
+    u.uVignette.value = film.post?.vignette ?? (CLASSIC ? g.vignette : 0); u.uGrain.value = film.post?.grain ?? (CLASSIC ? 0.025 : 0); u.uSharpen.value = film.post?.sharpen ?? 0; u.uContrast.value = film.post?.contrast ?? (CLASSIC ? 1 : 1.25); u.uTexel.value.set(1 / W, 1 / H); u.uSeed.value = (i * 7.31) % 100;
     post.bloom.strength = shot.bloom ?? g.bloom;
     { const iu = post.ink.uniforms, ik = film.post?.ink ?? (CLASSIC ? 0 : 1); iu.uInk.value = shot.ink ?? ik; iu.uWidth.value = film.post?.inkWidth ?? 2.6; iu.uCrease.value = film.post?.inkCrease ?? (CLASSIC ? 0.006 : 0.0045); }
 
@@ -367,6 +368,19 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
   const bufPrev = mk(), bufAcc = mk();
   const ctxPrev = bufPrev.getContext('2d'), ctxAcc = bufAcc.getContext('2d');
 
+  // Held stills: Rick's Clips freeze the whole picture for 8-10 frames late in about half the shots (P078),
+  // and the film ends on a still picture (P027). shot.hold = [from, to] (shot-local s) overrides; hold: false disables.
+  function sceneTime(shot, t) {
+    if (CLASSIC || film.holds === false || shot.hold === false) return t;
+    const si = film.shots.indexOf(shot), dur = shot.t1 - shot.t0, last = si === film.shots.length - 1;
+    let h = shot.hold;
+    if (!h && last) h = [dur - 0.45, dur + 1];
+    else if (!h && dur >= 2.2 && (si % 2 === 1 || dur >= 5)) h = [dur - 0.7, dur - 0.4];
+    if (!h) return t;
+    const local = t - shot.t0;
+    return local >= h[0] && local < h[1] ? shot.t0 + h[0] : t;
+  }
+
   function renderFrame(i) {
     const t = i / fps;
     const shot = shotAt(t);
@@ -390,7 +404,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
       }
       ctxAcc.globalAlpha = 1;
       under.push({ img: bufAcc, alpha: 1 });
-    } else renderScene(shot, t, i);
+    } else renderScene(shot, sceneTime(shot, t), i);
     if (shot.transitionIn === 'dissolve' && si > 0 && local < D) {
       const k = clamp(local / D, 0, 1);
       under.push({ img: bufPrev, alpha: 1 - ((film.dissolveLinear ?? !CLASSIC) ? k : easeInOutSine(k)) });

@@ -60,6 +60,12 @@ export function buildPlane(scene, X = 2000) {
   for (const [ex, ry] of [[-LEN / 2 + 0.05, Math.PI / 2], [LEN / 2 - 0.05, -Math.PI / 2]]) {
     const bh = new THREE.Mesh(new THREE.CircleGeometry(R, 48), M.panel); at(bh, ex, AY, 0, ry); g.add(bh);
   }
+  { const rc = document.createElement('canvas'); rc.width = 128; rc.height = 1024; const rx2 = rc.getContext('2d');
+    rx2.fillStyle = '#8a2e34'; rx2.fillRect(0, 0, 128, 1024); rx2.fillStyle = '#e0b860'; rx2.fillRect(8, 0, 6, 1024); rx2.fillRect(114, 0, 6, 1024);
+    for (let y = 16; y < 1024; y += 48) { rx2.fillStyle = '#c8a050'; rx2.beginPath(); rx2.moveTo(64, y); rx2.lineTo(84, y + 20); rx2.lineTo(64, y + 40); rx2.lineTo(44, y + 20); rx2.closePath(); rx2.fill(); rx2.fillStyle = '#5a1e22'; rx2.beginPath(); rx2.arc(64, y + 20, 6, 0, 7); rx2.fill(); }
+    const rt = new THREE.CanvasTexture(rc); rt.colorSpace = THREE.SRGBColorSpace; rt.wrapT = THREE.RepeatWrapping; rt.repeat.set(1, 6);
+    const runner = plane(LEN - 0.6, 0.62, new THREE.MeshStandardMaterial({ map: rt, roughness: 0.95 })); runner.rotation.x = -Math.PI / 2; runner.rotation.z = Math.PI / 2; runner.material.map.rotation = 0; runner.position.y = 0.008; g.add(runner);
+    runner.geometry = new THREE.PlaneGeometry(0.62, LEN - 0.6); runner.rotation.set(-Math.PI / 2, 0, Math.PI / 2); }
   const curtain = rbox(0.06, 1.9, 1.0, paintedMat({ base: '#7a2a3a', pattern: 'planks', cells: [9], rep: [1, 1], seed: 510, lineColor: 'rgba(0,0,0,0.25)' }, { roughness: 0.9 }), 0.02);
   at(curtain, -LEN / 2 + 0.3, 0.95, 0); g.add(curtain);
   const exitS = sign(0.6, 0.22, { w: 600, h: 220, bg: '#1d3a22', fg: '#9dff9d', lines: [{ text: 'EXIT', size: 150, y: 150 }] }, 0.9); at(exitS, -LEN / 2 + 0.32, 2.15, 0, Math.PI / 2); g.add(exitS);
@@ -198,10 +204,35 @@ export function buildPlane(scene, X = 2000) {
       const home = new THREE.Vector3((r() - 0.5) * 240, -6 - r() * 26 + (r() < 0.2 ? 14 : 0), (r() - 0.5) * 120);
       if (Math.abs(home.z) < 14 && home.y > -10) home.z += 30 * Math.sign(home.z || 1);
       cl.position.copy(home); S.add(cl); clouds.push({ cl, home }); } }
-  const gc = document.createElement('canvas'); gc.width = gc.height = 1024; { const gg = gc.getContext('2d'), r = mulberry32(540); const F = ['#7a9a4a', '#a8b45a', '#5f8a44', '#c9b46a', '#8aa860', '#b89a5a'];
-    for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) { gg.fillStyle = F[(r() * F.length) | 0]; gg.fillRect(i * 64 + (r() - 0.5) * 10, j * 64 + (r() - 0.5) * 10, 66, 66); }
-    }
-  const gTex = new THREE.CanvasTexture(gc); gTex.colorSpace = THREE.SRGBColorSpace; gTex.wrapS = gTex.wrapT = THREE.RepeatWrapping; gTex.repeat.set(8, 8);
+  // ground seen from altitude: crop fields with rows, roads, a river, villages with roofs, tree clumps
+  const gc = document.createElement('canvas'); gc.width = gc.height = 2048; { const gg = gc.getContext('2d'), r = mulberry32(540);
+    const F = ['#7a9a4a', '#a8b45a', '#5f8a44', '#c9b46a', '#8aa860', '#b89a5a', '#9ab070', '#6f9450'];
+    const cell = 128;
+    for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) { const x = i * cell, y = j * cell; gg.fillStyle = F[(r() * F.length) | 0]; gg.fillRect(x, y, cell + 1, cell + 1);
+      gg.strokeStyle = 'rgba(40,50,20,0.22)'; gg.lineWidth = 2; const ang = r() < 0.5; for (let k = 6; k < cell; k += 9) { gg.beginPath(); if (ang) { gg.moveTo(x + k, y); gg.lineTo(x + k, y + cell); } else { gg.moveTo(x, y + k); gg.lineTo(x + cell, y + k); } gg.stroke(); }
+      gg.strokeStyle = 'rgba(60,70,30,0.6)'; gg.lineWidth = 3; gg.strokeRect(x + 1, y + 1, cell - 2, cell - 2); }
+    // river
+    gg.strokeStyle = '#4a86b8'; gg.lineWidth = 26; gg.lineCap = 'round'; gg.beginPath(); gg.moveTo(0, 300); for (let x = 0; x <= 2048; x += 64) gg.lineTo(x, 300 + Math.sin(x / 260) * 180 + x * 0.25); gg.stroke();
+    gg.strokeStyle = '#7fb4d8'; gg.lineWidth = 8; gg.stroke();
+    // roads: a grid of main roads + a few diagonals, with a centre dash
+    const road = (pts, w) => { gg.lineCap = 'round'; gg.lineJoin = 'round'; gg.strokeStyle = '#6a6660'; gg.lineWidth = w; gg.beginPath(); gg.moveTo(...pts[0]); for (const p of pts.slice(1)) gg.lineTo(...p); gg.stroke();
+      gg.strokeStyle = '#e8e0c8'; gg.lineWidth = 2; gg.setLineDash([12, 12]); gg.stroke(); gg.setLineDash([]); };
+    for (const y of [512, 1408]) road([[0, y], [2048, y + 40]], 16);
+    for (const x of [768, 1664]) road([[x, 0], [x - 60, 2048]], 16);
+    road([[0, 1900], [900, 1100], [2048, 900]], 12); road([[200, 0], [520, 900], [400, 2048]], 10);
+    // villages: houses with roofs + shadows along the roads, and a town block
+    const house = (x, y, a) => { gg.save(); gg.translate(x, y); gg.rotate(a); const w = 14 + r() * 10, h = 10 + r() * 8;
+      gg.fillStyle = 'rgba(0,0,0,0.25)'; gg.fillRect(-w / 2 + 3, -h / 2 + 3, w, h); gg.fillStyle = ['#b8452e', '#8a3a2a', '#c8b8a0', '#6a6a72', '#d8d0c0'][(r() * 5) | 0]; gg.fillRect(-w / 2, -h / 2, w, h);
+      gg.strokeStyle = 'rgba(0,0,0,0.35)'; gg.lineWidth = 1.5; gg.beginPath(); gg.moveTo(-w / 2, 0); gg.lineTo(w / 2, 0); gg.stroke(); gg.restore(); };
+    for (const [cx, cy, n, rad] of [[760, 520, 70, 120], [1660, 1420, 90, 150], [400, 1500, 40, 90], [1300, 300, 35, 80], [1650, 520, 45, 90]]) {
+      for (let k = 0; k < n; k++) { const a = r() * 6.28, d = Math.sqrt(r()) * rad; house(cx + Math.cos(a) * d, cy + Math.sin(a) * d, (r() < 0.5 ? 0 : 1.57) + (r() - 0.5) * 0.1); } }
+    for (let k = 0; k < 160; k++) house(768 + (r() - 0.5) * 30 - 60 * (k / 160), (k / 160) * 2048, 0); // ribbon houses along a road
+    // tree clumps + hedgerow dots
+    for (let k = 0; k < 2600; k++) { const x = r() * 2048, y = r() * 2048, s2 = 3 + r() * 6; gg.fillStyle = 'rgba(0,0,0,0.2)'; gg.beginPath(); gg.arc(x + 2, y + 2, s2, 0, 7); gg.fill(); gg.fillStyle = ['#3f6a32', '#4f7a3a', '#2f5a2a'][(r() * 3) | 0]; gg.beginPath(); gg.arc(x, y, s2, 0, 7); gg.fill(); }
+    // a few lakes and quarries
+    for (let k = 0; k < 4; k++) { gg.fillStyle = '#5a92c0'; gg.beginPath(); gg.ellipse(r() * 2048, r() * 2048, 40 + r() * 60, 25 + r() * 30, r() * 3, 0, 7); gg.fill(); }
+  }
+  const gTex = new THREE.CanvasTexture(gc); gTex.colorSpace = THREE.SRGBColorSpace; gTex.wrapS = gTex.wrapT = THREE.RepeatWrapping; gTex.repeat.set(5, 5); gTex.anisotropy = 8;
   const ground = plane(1200, 1200, new THREE.MeshStandardMaterial({ map: gTex, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -90; S.add(ground); api.ground = ground;
   const skySun = new THREE.DirectionalLight('#fff1d8', 0); skySun.position.set(-30, 40, 30); skySun.target = P; S.add(skySun); api.skySun = skySun;
 
@@ -255,7 +286,7 @@ export function buildPlane(scene, X = 2000) {
     const bw = plane(60, 16, HM.wall); at(bw, 0, 8, -12); HG.add(bw);
     for (const sx of [-1, 1]) { const sw = plane(30, 16, HM.wall); at(sw, sx * 26, 8, 3, -sx * Math.PI / 2); HG.add(sw); }
     for (let tx = -24; tx <= 24; tx += 6) { const tr = rbox(0.3, 0.5, 26, M.dark, 0.02); at(tr, tx, 11, 0); HG.add(tr); const cord = cyl(0.01, 0.01, 2.6, M.dark, 4); at(cord, tx, 9.7, 1); HG.add(cord);
-      const shade = cyl(0.12, 0.6, 0.35, M.steel, 16); at(shade, tx, 8.3, 1); HG.add(shade); const pl = new THREE.PointLight('#ffcf90', 9, 16, 1.4); pl.position.set(tx, 7.8, 1); HG.add(pl); }
+      const shade = cyl(0.12, 0.6, 0.35, M.steel, 16); at(shade, tx, 8.3, 1); HG.add(shade); const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 10), new THREE.MeshStandardMaterial({ color: '#fff6dc', emissive: '#ffd890', emissiveIntensity: 2.2 })); at(bulb, tx, 8.08, 1); HG.add(bulb); const pl = new THREE.PointLight('#ffcf90', 9, 16, 1.4); pl.position.set(tx, 7.8, 1); HG.add(pl); }
     // the tank: steel frame + glass walls + water
     const TL = 16, TW = 6, TH = 4.6;
     for (const x of [-TL / 2, -TL / 4, 0, TL / 4, TL / 2]) for (const z of [-TW / 2, TW / 2]) { const post = rbox(0.22, TH, 0.22, HM.rust, 0.02); at(post, x, TH / 2, z); HG.add(post); }
@@ -298,6 +329,28 @@ export function buildPlane(scene, X = 2000) {
     const w4 = ta.wins[4];
     api.tankCrack = makeCrack(ta.grp, new THREE.Vector3(w4.position.x + 0.3, w4.position.y + 0.3, FR + 0.06), 1.4, 77, -0.8);
     const flap = rbox(0.7, 0.5, 0.04, white, 0.01); const hinge = new THREE.Group(); hinge.position.set(w4.position.x + 0.25, w4.position.y + 0.25, FR + 0.02); hinge.add(flap); flap.position.set(0.35, 0.25, 0); ta.grp.add(hinge); api.flap = hinge; hinge.visible = false;
+  }
+  // hangar floor dressing: painted safety lines, hatched zones, oil stains, puddles, drain grates, hoses, cables, tool chest, lockers, wall windows
+  { const r = mulberry32(580);
+    const paint = (w, d, col, x, z, ry = 0, o = 0.85) => { const m = plane(w, d, new THREE.MeshStandardMaterial({ color: col, roughness: 0.8, transparent: o < 1, opacity: o, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.rotation.z = ry; m.position.set(x, 0.012, z); HG.add(m); return m; };
+    for (const z of [4.1, -4.1]) paint(20, 0.16, '#e8b53a', 0, z); for (const x of [-10, 10]) paint(0.16, 8.3, '#e8b53a', x, 0);
+    for (let k = 0; k < 8; k++) paint(0.5, 1.6, k % 2 ? '#1c1c1c' : '#e8b53a', -14.4 + k * 0.5, 2.2, 0.6, 0.9); // hatched pump zone
+    for (let k = 0; k < 14; k++) { const st = new THREE.Mesh(new THREE.CircleGeometry(0.3 + r() * 0.7, 20), new THREE.MeshStandardMaterial({ color: '#2a241e', transparent: true, opacity: 0.25 + r() * 0.25, depthWrite: false, roughness: 0.3 })); st.rotation.x = -Math.PI / 2; st.scale.y = 0.5 + r() * 0.6; st.position.set((r() - 0.5) * 36, 0.014, (r() - 0.5) * 18); HG.add(st); }
+    for (const [x, z] of [[-3, 3.6], [5, 3.8], [8.5, 3.5]]) { const pd = new THREE.Mesh(new THREE.CircleGeometry(0.6, 24), new THREE.MeshStandardMaterial({ color: '#5a7a8a', roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.6, depthWrite: false })); pd.rotation.x = -Math.PI / 2; pd.scale.y = 0.45; pd.position.set(x, 0.016, z); HG.add(pd); }
+    for (const x of [-6, 6]) { const gr = rbox(1.2, 0.03, 0.4, M.dark, 0.005); at(gr, x, 0.015, 5.2); HG.add(gr); for (let k = 0; k < 7; k++) { const sl = rbox(0.06, 0.035, 0.36, M.steel, 0.005); at(sl, x - 0.5 + k * 0.165, 0.02, 5.2); HG.add(sl); } }
+    const hosePts = []; for (let k = 0; k <= 30; k++) hosePts.push(new THREE.Vector3(-12 + k * 0.35, 0.06, 3.2 + Math.sin(k * 0.6) * 0.6));
+    const hose = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hosePts), 80, 0.06, 8), paintedMat({ base: '#c84a2a', dabs: 60, seed: 581 })); HG.add(hose);
+    const cablePts = []; for (let k = 0; k <= 30; k++) cablePts.push(new THREE.Vector3(9 + k * 0.4, 0.03, 4.6 + Math.sin(k * 0.5) * 0.3));
+    HG.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cablePts), 80, 0.03, 6), M.dark));
+    const chest = rbox(1.0, 1.1, 0.55, paintedMat({ base: '#b8352e', dabs: 120, seed: 582 }), 0.04); at(chest, -9.6, 0.55, 5.6); HG.add(chest);
+    for (let k = 0; k < 4; k++) { const dr = rbox(0.9, 0.02, 0.02, M.steel, 0.005); at(dr, -9.6, 0.25 + k * 0.24, 5.88); HG.add(dr); }
+    for (let k = 0; k < 5; k++) { const lk = rbox(0.6, 2.0, 0.5, paintedMat({ base: '#4a6a5a', dabs: 80, seed: 583 + k }), 0.03); at(lk, 18 + k * 0.62, 1.0, -11.6); HG.add(lk); const vent = rbox(0.3, 0.02, 0.01, M.dark, 0.002); at(vent, 18 + k * 0.62, 1.7, -11.34); HG.add(vent); }
+    for (let k = 0; k < 6; k++) { const wn = plane(2.2, 1.4, new THREE.MeshStandardMaterial({ color: '#cfe2f0', emissive: '#bcd8f0', emissiveIntensity: 0.6 })); at(wn, -20 + k * 7.5, 9.6, -11.95); HG.add(wn);
+      for (const [w, h, dx, dy] of [[2.3, 0.08, 0, 0.7], [2.3, 0.08, 0, -0.7], [0.08, 1.5, -1.1, 0], [0.08, 1.5, 1.1, 0], [0.06, 1.4, 0, 0], [2.2, 0.06, 0, 0]]) { const mu = rbox(w, h, 0.05, M.dark, 0.01); at(mu, -20 + k * 7.5 + dx, 9.6 + dy, -11.92); HG.add(mu); } }
+    for (const [x, z] of [[-6, -9], [6, -9]]) { const chain = cyl(0.02, 0.02, 4, M.steel, 4); at(chain, x, 9, z); HG.add(chain); const hook = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.04, 6, 12, 4.5), M.steel); at(hook, x, 6.9, z); HG.add(hook); }
+    const poster = sign(1.4, 1.0, { w: 560, h: 400, bg: '#f2e6c8', fg: '#b8352e', lines: [{ text: 'SAFETY', size: 110, y: 150 }, { text: 'FIRST', size: 110, y: 300 }] }, 0); at(poster, 14, 2.4, -11.9); HG.add(poster);
+    const rugMat = paintedMat({ base: '#7a3a2e', pattern: 'tiles', cells: [8, 4], rep: [1, 1], seed: 585, lineColor: 'rgba(240,200,120,0.35)' }, { roughness: 0.95 });
+    const mat2 = rbox(9.5, 0.02, 3.2, rugMat, 0.005); at(mat2, 14, 0.01, -0.6); HG.add(mat2); // rubber work mat under the stress rig
   }
   // stress-diagram rig (in the hangar, right of the tank): two skin panels, a square and a round window, with animated stress flow
   { const rig = new THREE.Group(); at(rig, 14, 0, -1); HG.add(rig); api.rig = rig;
