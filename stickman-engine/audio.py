@@ -112,11 +112,13 @@ def tap():
 SFX = {'jet': jet, 'cabin': cabin, 'crack': crack, 'tap': tap, 'hum': hum, 'squelch': squelch, 'popcorn': popcorn, 'rattle': rattle, 'splat': splat, 'clang': clang, 'ding': ding, 'chime': chime, 'rumble': rumble, 'whoosh': whoosh, 'whooshDown': lambda: whoosh(0.5, False),
        'beep': beep, 'pop': pop, 'alarm': alarm, 'thud': thud, 'stamp': stamp}
 
-sfx = np.zeros(N)
+sfx = np.zeros(N); beds = np.zeros(N)  # beds = continuous ambience (jet, cabin drone...), mixed under the voice separately
+BEDS = {'jet', 'cabin', 'hum', 'rattle', 'rumble', 'popcorn'}
 for e in film['sfx']:
     s = SFX[e['type']](e['dur']) if 'dur' in e else SFX[e['type']]()
     s = s * e.get('gain', 1.0)
-    o = int(e['at'] * SR); n = min(len(s), N - o); sfx[o:o + n] += s[:n]
+    o = int(e['at'] * SR); n = min(len(s), N - o)
+    (beds if (e['type'] in BEDS and film.get('look') != 'classic') else sfx)[o:o + n] += s[:n]
 
 # Underscore: light pizzicato pluck pattern, 112 BPM, curious minor-ish
 bpm = 112; beat = 60 / bpm
@@ -145,9 +147,33 @@ if film.get('vo') and vo_path.exists():
     vo = np.frombuffer(raw, '<i2').astype(np.float64) / 32768
     vo = vo / (np.max(np.abs(vo)) + 1e-9)
     v = np.zeros(N); v[:min(N, len(vo))] = vo[:N]
-    # narrator on top: music about -20 dB under VO peaks, ducked a further 4 dB under words; SFX about -9 dB
-    bed = sfx * 0.35 + mus * duck * 0.16
-    mix = v * 0.9 + bed
+    if film.get('look') == 'classic':
+        # narrator on top: music about -20 dB under VO peaks, ducked a further 4 dB under words; SFX about -9 dB
+        bed = sfx * 0.35 + mus * duck * 0.16
+        mix = v * 0.9 + bed
+    else:
+        # Voice first. Every layer is set by measured level against the voice during speech, not by peak:
+        #   ambience beds -24 dB (ducked a further 10 dB under words), music -26 dB, effect hits -12 dB (ducked 5 dB under words).
+        def rms(x, m=None): x = x[m] if m is not None else x; return np.sqrt(np.mean(x ** 2)) + 1e-12
+        speech = np.zeros(N, bool)
+        for w in film['words']: speech[int(w['t0'] * SR):int(min(w['t1'], film['duration']) * SR)] = True
+        # even out the voice itself (gentle 3:1 above -20 dBFS RMS, 30 ms window)
+        env_ = np.sqrt(np.convolve(v ** 2, np.ones(int(0.03 * SR)) / int(0.03 * SR), 'same')) + 1e-9
+        thr = 10 ** (-20 / 20) * np.max(env_); g = np.where(env_ > thr, (env_ / thr) ** (1 / 3 - 1), 1.0); v = v * lowpass(g, 30)
+        vr = rms(v, speech)
+        duckB = lowpass(np.where(speech, 10 ** (-10 / 20), 1.0), 8); duckH = lowpass(np.where(speech, 10 ** (-5 / 20), 1.0), 20)
+        # continuous room tone so the mix never falls silent (P127: pause floor 15-19 dB under the voice)
+        room = lowpass(rng.standard_normal(N), 300) + lowpass(rng.standard_normal(N), 1800) * 0.25
+        beds = beds + room * (rms(beds, np.abs(beds) > 1e-6) / rms(room) * 0.5 if np.any(beds) else 1.0)
+        def at_level(x, db, m=None): return x * (vr * 10 ** (db / 20) / rms(x, m if m is not None else np.abs(x) > 1e-6))
+        b = at_level(beds, -17, ~speech) * duckB
+        h = sfx.copy()
+        if np.any(h):  # hits: level by their own peaks so no single hit pokes above the voice
+            pk = np.max(np.abs(v)); h = h / (np.max(np.abs(h)) + 1e-9) * pk * 10 ** (-6 / 20) * duckH
+        mu = at_level(mus, -24) * duck
+        mix = v + b + h + mu
+        on = lambda x: 20 * np.log10(rms(x, speech) / vr)
+        print(f'levels during speech vs voice: ambience {on(b):.1f} dB, effects {on(h):.1f} dB, music {on(mu):.1f} dB; ambience in pauses {20 * np.log10(rms(b, ~speech) / vr):.1f} dB')
 else:
     mix = sfx * 0.9 + mus * duck * 0.55
 mix = mix / (np.max(np.abs(mix)) + 1e-9) * 10 ** (-3 / 20)
@@ -161,9 +187,6 @@ print('wrote', out)
 if film.get('look') != 'classic':
     import subprocess
     norm = out.with_name('mix_norm.wav')
-    comp = out.with_name('mix_comp.wav')  # level the mix first (P126: loudness flat over the running time)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out), '-af', 'acompressor=threshold=-22dB:ratio=4:attack=4:release=90:makeup=2,alimiter=limit=0.9', str(comp)], check=True)
-    out = comp
     import json as _j  # two-pass loudnorm: measure, then apply (single pass undershoots by about 1 LU)
     m = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(out), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
     m = _j.loads(m[m.rindex('{'):m.rindex('}') + 1])

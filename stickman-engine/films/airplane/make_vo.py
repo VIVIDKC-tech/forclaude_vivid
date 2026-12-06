@@ -30,6 +30,13 @@ while i < n:
         while j < n and not quiet[j]: j += 1
         out.append(x[i:j]); i = j
 y = np.concatenate(out)
+# 5 % faster, pitch kept (Rick's Clips narrate at 3.3-3.9 words per second inside shots)
+import tempfile, os
+tmp = tempfile.mktemp(suffix='.wav')
+with wave.open(tmp, 'wb') as w:
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(y, -1, 1) * 32767).astype('<i2').tobytes())
+raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', tmp, '-af', 'atempo=1.05', '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout
+os.remove(tmp); y = np.frombuffer(raw, '<i2').astype(np.float64) / 32768
 with wave.open(str(d / 'vo.wav'), 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(y, -1, 1) * 32767).astype('<i2').tobytes())
 print(f'vo.wav {len(y) / SR:.2f} s (removed {cut:.2f} s of pauses)')

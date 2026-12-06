@@ -78,7 +78,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     const rr = mulberry32(7);
     for (let y = 0; y < 256; y += 4) { dx.fillStyle = `rgba(90,70,55,${0.09 + rr() * 0.06})`; dx.fillRect(0, y, 256, 1); }
     for (let x = 0; x < 256; x += 6) { dx.fillStyle = `rgba(90,70,55,${0.03 + rr() * 0.03})`; dx.fillRect(x, 0, 1, 256); }
-    for (let n = 0; n < 1600; n++) { const a = 0.1 + rr() * 0.2; dx.fillStyle = `rgba(60,45,35,${a})`; dx.fillRect(rr() * 256, rr() * 256, 1 + rr() * 2, 1 + rr() * 2); }
+    for (let n = 0; n < 1600; n++) { const a = 0.14 + rr() * 0.24; dx.fillStyle = `rgba(60,45,35,${a})`; dx.fillRect(rr() * 256, rr() * 256, 1 + rr() * 2, 1 + rr() * 2); }
     for (let n = 0; n < 40; n++) { dx.strokeStyle = `rgba(60,45,35,${0.08 + rr() * 0.08})`; dx.lineWidth = 1; dx.beginPath(); const x0 = rr() * 256, y0 = rr() * 256; dx.moveTo(x0, y0); dx.lineTo(x0 + (rr() - 0.5) * 30, y0 + (rr() - 0.5) * 30); dx.stroke(); }
     const detailTex = new THREE.CanvasTexture(dc); detailTex.colorSpace = THREE.SRGBColorSpace;
     detailTex.wrapS = detailTex.wrapT = THREE.RepeatWrapping; detailTex.repeat.set(3, 3); detailTex.anisotropy = 4;
@@ -257,7 +257,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     sunDir.subVectors(sun.position, sun.target.position).normalize();
     // shot.lightKeys: [{at (shot-local s), k (multiplier)}] light changes within a shot; shot.flicker: 0..1
     let lk = 1;
-    if (!shot.lightKeys && !CLASSIC && film.lightDrift !== false) { const si = film.shots.indexOf(shot), k = easeInOutSine(clamp(local / Math.max(0.5, shot.t1 - shot.t0), 0, 1)); lk = si % 2 ? 1.18 - 0.38 * k : 0.8 + 0.38 * k; }
+    if (!shot.lightKeys && !CLASSIC && film.lightDrift !== false) { const si = film.shots.indexOf(shot), k = easeInOutSine(clamp(local / Math.max(0.5, shot.t1 - shot.t0), 0, 1)); lk = si % 2 ? 1.08 - 0.16 * k : 0.92 + 0.16 * k; }
     if (shot.lightKeys?.length) {
       const ks = shot.lightKeys; lk = ks[0].k;
       for (let j = 0; j < ks.length; j++) { if (local >= ks[j].at) { lk = ks[j].k; const nx = ks[j + 1]; if (nx && local < nx.at) lk = lerp(ks[j].k, nx.k, easeInOutSine((local - ks[j].at) / (nx.at - ks[j].at))); } }
@@ -265,7 +265,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     if (shot.flicker) { const fr = Math.floor(t * 12); lk *= 1 - shot.flicker * 0.35 * (mulberry32(fr * 31 + 5)() > 0.7 ? 1 : 0); }
     hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2] * lk;
     underFill.intensity = L.under * lk; sun.intensity *= lk;
-    renderer.toneMappingExposure = L.exposure * (CLASSIC ? 1 : (film.exposureScale ?? 1.0));
+    renderer.toneMappingExposure = L.exposure * (CLASSIC ? 1 : (film.exposureScale ?? 0.94));
     scene.background = set.skies ? set.skies[L.sky] : scene.background;
     scene.fog.color.set(L.fog); scene.fog.near = L.fogNear ?? 22; scene.fog.far = L.fogFar ?? 60;
     if (extra.rural) { extra.rural.lamp.intensity = L.lamp ?? 0; extra.rural.update(t); }
@@ -328,7 +328,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     u.uShadowTint.value.set(...g.shadowTint); u.uHighTint.value.set(...g.highTint);
     u.uVignette.value = film.post?.vignette ?? (CLASSIC ? g.vignette : 0); u.uGrain.value = film.post?.grain ?? (CLASSIC ? 0.025 : 0); u.uSharpen.value = film.post?.sharpen ?? 0; u.uContrast.value = film.post?.contrast ?? (CLASSIC ? 1 : 1.25); u.uTexel.value.set(1 / W, 1 / H); u.uSeed.value = (i * 7.31) % 100;
     post.bloom.strength = shot.bloom ?? g.bloom;
-    { const iu = post.ink.uniforms, ik = film.post?.ink ?? (CLASSIC ? 0 : 1); iu.uInk.value = shot.ink ?? ik; iu.uWidth.value = film.post?.inkWidth ?? 2.6; iu.uCrease.value = film.post?.inkCrease ?? (CLASSIC ? 0.006 : 0.0045); }
+    { const iu = post.ink.uniforms, ik = film.post?.ink ?? (CLASSIC ? 0 : 1); iu.uInk.value = shot.ink ?? ik; iu.uWidth.value = film.post?.inkWidth ?? 2.6; iu.uCrease.value = film.post?.inkCrease ?? (CLASSIC ? 0.006 : 0.0038); }
 
     // Atmosphere
     set.rayMat.uniforms.uTime.value = t;

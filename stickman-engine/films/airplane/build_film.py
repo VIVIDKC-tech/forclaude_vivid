@@ -67,15 +67,15 @@ RSQ, RRD = [HG + 11.8, 2.6, -1.0], [HG + 16.2, 2.6, -1.0]  # stress rig: square 
 
 # ---- word anchors (from words.json) ----
 t_because, t_tore, t_apart = W('because'), W('tore'), W('apart')
-t_you, t_1952, t_comet, t_it = W('you'), W('1952'), W('comet'), W('it', 8.0)
-t_beautiful, t_square2, t_pass = W('beautiful'), W('square', 12.0), W('passengers')
+t_you, t_1952, t_comet = W('you'), W('1952'), W('comet'); t_it = W('it', t_comet)
+t_beautiful, t_square2, t_pass = W('beautiful'), W('square', t_1952), W('passengers')
 t_but, t_broke, t_so = W('but'), W('broke'), W('so')
 t_they, t_pumped, t_then, t_fake = W('they'), W('pumped'), W('then'), W('fake')
 t_split, t_corner = W('split'), W('corner')
-t_but2, t_why, t_climbs, t_swells = W('but', 31.0), W('why'), W('climbs'), W('swells')
-t_all, t_piles, t_cracks, t_flight = W('all'), W('piles'), W('cracks'), W('flight', 41.0)
-t_a, t_slides, t_and, t_egg = W('a', 42.0), W('slides'), W('and', 45.0), W('egg')
-END = words[-1]['t1'] + 0.5
+t_but2, t_why, t_climbs, t_swells = W('but', t_split), W('why'), W('climbs'), W('swells')
+t_all, t_piles, t_cracks = W('all'), W('piles'), W('cracks'); t_flight = W('flight', t_cracks)
+t_a, t_slides = W('a', t_flight), W('slides'); t_and, t_egg = W('and', t_slides), W('egg')
+END = words[-1]['t1'] + 0.3
 seated = lambda id, x, z, keys: A(id, [x, 0.2, z], [dict(k, sit=True) for k in keys])
 def cabin_cast(kind):  # everyone in their seats; pax at the window seat row 0
     happy = kind == 'happy'
@@ -98,16 +98,16 @@ shot('B-square-crack', t_because + 0.12, t_you,
 
 # C: wide, the Comet over the clouds (orbit + slight crane): 'You see, in 1952, Britain launched the Comet...'
 shot('C-comet-wide', t_you, t_it,
-     G((t_you - LEAD, [SKY - 30, 6.5, 22], [SKY - 1, 0.0, 0], 20),
-       ((t_you + t_it) / 2, [SKY - 16, 4.5, 27], [SKY + 1, 0.3, 0], 21),
-       (t_it + LEAD, [SKY + 2, 3.2, 28], [SKY + 2, 0.4, 0], 22)),
+     G((t_you - LEAD, [SKY + 22, 6.0, 10], [SKY + 6, 0.5, 0], 18),
+       ((t_you + t_it) / 2, [SKY - 2, -6.5, 22], [SKY - 3, 0.0, 0], 22),
+       (t_it + LEAD, [SKY - 15, 1.6, 9], [SKY - 8, 0.6, 0], 27)),
      light='air', windows='square', **DS())
 
 # D (long take): truck along the fuselage to the big square windows: 'It flew higher and faster ... square windows.'
 shot('D-truck-windows', t_it, t_pass,
-     G((t_it - LEAD, [SKY + 9, 1.4, 9.5], [SKY + 6, 0.6, 1.5], 22),
-       ((t_it + t_pass) / 2, [SKY + 2, 1.0, 7.0], [SKY - 0.5, 0.5, 1.5], 23),
-       (t_pass + LEAD, [SKY - 3.0, 0.8, 5.0], [SKY - 3.6, 0.45, 1.5], 25, 1.5)),
+     G((t_it - LEAD, [SKY - 17, 2.6, 5.5], [SKY - 12, 1.0, 0], 20),
+       (t_it + 2.4, [SKY - 9, 3.4, 4.4], [SKY - 4, 0.6, 1.2], 22),
+       (t_pass + LEAD, [SKY - 3.75, 0.55, 2.75], [SKY - 3.95, 0.45, 1.5], 33, 2)),
      light='air', windows='square', **DS())
 
 # E: cabin with square windows, everyone delighted: 'Passengers loved it.'  (pan across)
@@ -119,25 +119,26 @@ shot('E-loved-it', t_pass, t_but,
 
 # F: the breakup (pull back): 'But within two years, two Comets broke apart in the sky.'
 shot('F-breakup', t_but, t_so,
-     G((t_but - LEAD, [J2X - 6, 2.5, 16], [J2X + 1, 0.3, 0], 22),
-       (t_so + LEAD, [J2X - 12, 5.5, 30], [J2X + 3, -2.0, 0], 20)),
+     G((t_but - LEAD, [J2X - 4, 1.8, 16], [J2X - 1, 0.4, 0], 30),
+       (t_broke, [J2X + 1.0, 1.6, 17], [J2X + 1, 0.3, 0], 28),
+       (t_so + LEAD, [J2X - 5, 7.5, 27], [J2X + 4, -3.5, 0], 18)),
      light='air', windows='square', **DS())
 
 # G: hangar, engineers by the tank (push in): 'So engineers did something wild.'
 ENG = [A('eng1', [HG - 2.0, 0.0, 4.6], [K(0, pose='point-up', eyes='wide', brows='raised', mouth='grin-teeth', pop=True)]),
        A('eng2', [HG - 0.8, 0.0, 4.9], [K(0, pose='hand-on-hip', eyes='lid', brows='oneup', mouth='smirk')])]
 shot('G-engineers', t_so, t_they,
-     G((t_so - LEAD, [HG - 0.4, 1.6, 10.5], [HG - 1.4, 1.2, 4.6], 21),
-       (t_they + LEAD, [HG - 0.9, 1.45, 8.6], [HG - 1.4, 1.2, 4.6], 24)),
+     G((t_so - LEAD, [HG - 1.2, 2.6, 13.5], [HG - 1.4, 1.4, 4.6], 18),
+       (t_they + LEAD, [HG - 1.3, 1.5, 7.2], [HG - 1.4, 1.3, 4.7], 29)),
      ENG, light='hangar', **DS())
 
 # H (long take): crane up over the tank as the pump runs: 'They sank a whole Comet into a giant water tank, and pumped...'
 shot('H-tank-wide', t_they, t_then,
-     G((t_they - LEAD, [HG - 6, 1.2, 13], [HG - 1, 2.4, 0], 20),
-       ((t_they + t_then) / 2, [HG - 2, 4.2, 15], [HG, 2.6, 0], 20),
-       (t_then + LEAD, [HG + 3, 6.5, 14], [HG + 0.5, 2.8, 0], 21)),
+     G((t_they - LEAD, [HG - 11, 7.5, 9], [HG - 6, 2.0, 0], 18),
+       ((t_they + t_then) / 2, [HG - 3, 5.2, 7.6], [HG + 0, 2.3, 1], 20),
+       (t_then + LEAD, [HG + 3.6, 3.0, 5.6], [HG + 2.0, 2.4, 1.5], 27)),
      [dict(a, pos=P(HG - 3.0, 4.72, 3.7) if a['id'] == 'eng1' else P(HG + 2.5, 0.0, 4.4)) for a in ENG], light='hangar',
-     lightKeys=[{'at': 0, 'k': 0.42}, {'at': t_then - t_they, 'k': 0.7}])  # the dark shot of the film (P136): pools of bulb light over the tank
+     lightKeys=[{'at': 0, 'k': 0.34}, {'at': t_then - t_they, 'k': 0.55}])  # the dark shot of the film (P136): pools of bulb light over the tank
 
 # I (long take): push from the counter to window 4 as the skin splits: '...three thousand fake flights, the cabin split open. Right at the corner'
 shot('I-split', t_then, t_but2,
@@ -150,26 +151,29 @@ shot('I-split', t_then, t_but2,
 
 # J: the stress rig, engineer at the square panel (pan): 'But why the corner? Well, every time a plane climbs,'
 shot('J-why', t_but2, t_climbs + 0.1,
-     G((t_but2 - LEAD, [HG + 9.5, 1.9, 6.5], [HG + 11.0, 1.9, -1], 20),
-       (t_climbs + 0.1 + LEAD, [HG + 11.0, 1.9, 6.8], [HG + 12.6, 2.0, -1], 20)),
+     G((t_but2 - LEAD, [HG + 10.0, 1.6, 5.2], [HG + 10.4, 1.5, 0.4], 22),
+       (t_climbs + 0.1 + LEAD, [HG + 11.4, 2.7, 5.8], [HG + 11.8, 2.6, -1], 23)),
      [A('eng1', [HG + 10.0, 0.0, 0.4], [K(0, pose='point', eyes='squint', brows='worried', mouth='o')])], light='hangar', **DS())
 
 # K: sky, the jet climbs and its cabin swells like a balloon (tilt up with it)
 shot('K-balloon', t_climbs + 0.1, t_all,
-     G((t_climbs + 0.1 - LEAD, [SKY - 4, -1.5, 14], [SKY - 2, 0.0, 0], 21),
-       (t_all + LEAD, [SKY - 3, 0.5, 13], [SKY - 3, 1.2, 0], 22)),
+     G((t_climbs + 0.1 - LEAD, [SKY - 7, -2.5, 9.5], [SKY - 3, 0.3, 0], 21),
+       (t_all + LEAD, [SKY - 2, 1.6, 6.2], [SKY - 3, 0.8, 0], 27)),
      light='air', windows='square', **DS())
 
 # L (long take): close on the square panel, the stress flows, piles up at the corners and cracks the metal (slow push)
 shot('L-stress-square', t_all, t_a,
-     G((t_all - LEAD, [RSQ[0] - 0.2, 2.7, 5.4], RSQ, 22),
-       (t_a + LEAD, [RSQ[0] + 0.35, 3.0, 3.6], [RSQ[0] + 0.35, 2.9, -1], 24)),
+     G((t_all - LEAD, [RSQ[0] - 2.4, 1.6, 6.5], RSQ, 20),
+       (t_piles, [RSQ[0] - 0.4, 2.8, 3.6], RSQ, 26),
+       (t_cracks, [RSQ[0] + 0.9, 3.35, 2.0], [RSQ[0] + 0.72, 3.32, -1], 35),
+       (t_a + LEAD, [RSQ[0] + 1.4, 3.0, 2.7], [RSQ[0] + 0.5, 3.0, -1], 30, 3)),
      light='hangar', **DS())
 
 # M: truck right to the round panel: 'A round window has no corners, so the stress just slides around it.'
 shot('M-stress-round', t_a, t_and,
-     G((t_a - LEAD, [RSQ[0] + 1.2, 2.7, 4.6], [RSQ[0] + 1.4, 2.6, -1], 22),
-       (t_and + LEAD, [RRD[0] + 0.1, 2.7, 4.4], RRD, 23)),
+     G((t_a - LEAD, [RSQ[0] + 1.4, 2.8, 3.4], [RSQ[0] + 1.8, 2.6, -1], 26),
+       (t_a + 1.3, [RRD[0] - 1.2, 2.6, 4.4], RRD, 22),
+       (t_and + LEAD, [RRD[0] + 0.2, 2.6, 2.7], RRD, 31)),
      light='hangar', **DS())
 
 # N (end): back in the cabin, round windows; the passenger taps his egg-shaped window. Camera arrives and settles (P027)
@@ -187,11 +191,11 @@ fx = [
     {'at': 0.5, 'type': 'bang', 'actor': 'pax', 'dy': 1.25, 'dur': 0.6, 'size': 1.1},
     {'at': t_tore, 'type': 'impact', 'pos': P(W5[0] + 0.25, W5[1] + 0.25, W5[2]), 'dur': 0.5, 'size': 1.5},
     {'at': t_tore + 0.3, 'type': 'ring', 'pos': P(W5[0] + 0.2, W5[1] + 0.22, W5[2]), 'dur': t_you - t_tore - 0.3, 'size': 1.6},
-    {'at': t_1952, 'type': 'label', 'text': '1952', 'pos': P(SKY - 1, 6.5, 0), 'dur': 1.6, 'size': 1.6},
+    {'at': t_1952, 'type': 'label', 'text': '1952', 'dur': 1.6, 'size': 1.6},
     {'at': t_comet, 'type': 'streak', 'pos': P(SKY + 12, 0.5, 0), 'dur': 1.2, 'size': 2.0, 'dir': 3.14159},
     {'at': W('faster'), 'type': 'streak', 'pos': P(SKY + 8, 0.6, 1.5), 'dur': 0.9, 'size': 1.6, 'dir': 3.14159},
-    {'at': t_beautiful, 'type': 'sparkle', 'pos': P(SKY - 2.8, 0.45, 1.5), 'dur': 0.9, 'size': 1.4},
-    {'at': t_square2, 'type': 'ring', 'pos': P(SKY - 3.6, 0.45, 1.5), 'dur': t_pass - t_square2, 'size': 1.3},
+    {'at': t_beautiful, 'type': 'sparkle', 'pos': P(SKY - 3.95, 0.45, 1.5), 'dur': 0.9, 'size': 1.4},
+    {'at': t_square2, 'type': 'ring', 'pos': P(SKY - 3.95, 0.45, 1.5), 'dur': t_pass - t_square2, 'size': 1.3},
     {'at': t_pass + 0.1, 'type': 'sparkle', 'actor': 'gran', 'dy': 1.4, 'dur': 0.8},
     {'at': t_broke, 'type': 'impact', 'pos': P(*J2C), 'dur': 0.5, 'size': 2.2},
     {'at': t_broke + 0.15, 'type': 'puff', 'pos': P(*J2C), 'dur': 1.0, 'size': 1.6, 'color': '#d8d0c4'},
@@ -212,7 +216,7 @@ film = {
     'set': 'station', 'extraSets': ['plane'], 'words': [w for w in words if w['t0'] < dur], 'cast': cast,
     'train': {'x0': -200, 'v': 0, 'a': 0},
     'planeEvents': {'crack': [t_tore, t_apart + 0.2], 'crackHide': t_you, 'speed': 8, 'breakup': t_broke, 'swell': [t_swells - 0.3, t_all + 0.3],
-                    'pump': [t_pumped, t_split], 'counter': [t_pumped, W('flights', 27.0), 0, 3000], 'split': t_split,
+                    'pump': [t_pumped, t_split], 'counter': [t_pumped, W('flights', t_then), 0, 3000], 'split': t_split,
                     'stress': {'square': [t_all, t_and + 1], 'heat': [t_piles, 99], 'round': [t_a - 0.2, 99], 'crack': [t_cracks, t_flight]}},
     'shots': shots, 'fx': [f for f in fx if f['at'] < dur],
     'sfx': [{'at': 0.0, 'type': 'cabin', 'dur': t_because + 0.6, 'gain': 0.8}, {'at': 0.0, 'type': 'ding', 'gain': 0.35},
