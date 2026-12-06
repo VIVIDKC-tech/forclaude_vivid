@@ -71,7 +71,7 @@ export function buildLab(scene, X = 1400) {
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 8), new THREE.MeshStandardMaterial({ color: '#fff2c4', emissive: '#ffd98a', emissiveIntensity: 3 })); at(bulb, lx, 3.47, -0.8); g.add(bulb);
     const pl = new THREE.PointLight('#ffd49a', 9, 9, 1.4); pl.position.set(lx, 3.3, -0.8); pl.castShadow = lx === 0.2; if (pl.castShadow) pl.shadow.mapSize.set(1024, 1024); g.add(pl); api.lamps.push(pl);
   }
-  const daylight = new THREE.PointLight('#bcd6ff', 6, 14, 1.2); daylight.position.set(-1.5, 3, -3.5); g.add(daylight);
+  const daylight = new THREE.PointLight('#8fb8ff', 10, 16, 1.2); daylight.position.set(-1.5, 3, -3.5); g.add(daylight);
 
   // ---------------- Main bench ----------------
   const top = rbox(6.4, 0.08, 1.0, M.wood, 0.02); at(top, 0, 0.88, -1.6); g.add(top);
@@ -184,6 +184,62 @@ export function buildLab(scene, X = 1400) {
   const rrBadge = sign(0.4, 0.09, { w: 400, h: 90, bg: '#b82a22', fg: '#ffffff', lines: [{ text: 'RAYTHEON', size: 60, y: 56 }] }); rrBadge.position.set(0, 0.32, 0.38); rr.add(rrBadge);
   for (let i = 0; i < 3; i++) { const d = cyl(0.05, 0.05, 0.03, M.steelDark, 16); d.rotation.x = Math.PI / 2; d.position.set(-0.2 + i * 0.2, 0.62, 0.39); rr.add(d); }
   for (let i = 0; i < 6; i++) { const v = rbox(0.6, 0.015, 0.02, M.steelDark, 0.005); v.position.set(0, 1.42 + i * 0.035, 0.38); rr.add(v); }
+
+  // ---------------- Set dressing (Rick's Clips: dense, readable sets with joke lettering) ----------------
+  {
+    const rnd = mulberry32(777);
+    const glass = (col) => new THREE.MeshStandardMaterial({ color: col, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.55 });
+    const solid = (col, r = 0.6, m = 0.05) => new THREE.MeshStandardMaterial({ color: col, roughness: r, metalness: m });
+    const JAR = ['#7fb0a8', '#c9a14a', '#8a5aa8', '#b8462e', '#e2d6a8', '#4f7fae'];
+    // low cabinets along the back wall, loaded with jars, bottles and boxes
+    for (const cx of [-6.2, -3.6, -1.0, 1.6, 4.2, 6.6]) {
+      const cab = rbox(2.3, 0.95, 0.6, M.green, 0.02); at(cab, cx, 0.475, -4.62); g.add(cab);
+      for (const dx of [-0.55, 0.55]) { const h = cyl(0.025, 0.025, 0.12, M.steel, 8); h.rotation.z = Math.PI / 2; at(h, cx + dx, 0.75, -4.3); g.add(h); }
+      let x = cx - 1.0;
+      while (x < cx + 1.0) {
+        const k = rnd();
+        if (k < 0.45) { const r = 0.05 + rnd() * 0.05, h = 0.14 + rnd() * 0.22; const j = cyl(r, r, h, glass(JAR[(rnd() * 6) | 0]), 14); at(j, x, 0.95 + h / 2, -4.55 + rnd() * 0.15); g.add(j); x += r * 2 + 0.06; }
+        else if (k < 0.75) { const w = 0.18 + rnd() * 0.2, h = 0.12 + rnd() * 0.25; const b = rbox(w, h, 0.25, solid(['#b9874f', '#8f6a42', '#d8c39a'][(rnd() * 3) | 0], 0.9), 0.01); at(b, x + w / 2, 0.95 + h / 2, -4.55, rnd() * 0.3 - 0.15); g.add(b); x += w + 0.05; }
+        else { const f = cyl(0.03, 0.09, 0.22, glass('#9fd0c8'), 14); at(f, x, 1.06, -4.5); g.add(f); x += 0.22; }
+      }
+    }
+    // bench top: flasks, test-tube rack, toolbox, wire spool, mug, clipboard
+    for (const [fx, col] of [[-3.0, '#6fc1a8'], [-2.85, '#e0a040'], [-1.45, '#b05cc8']]) { const f = cyl(0.025, 0.08, 0.2, glass(col), 16); at(f, fx, 1.02, -1.95); g.add(f); const n = cyl(0.025, 0.025, 0.08, glass(col), 10); at(n, fx, 1.16, -1.95); g.add(n); }
+    const rack = rbox(0.34, 0.06, 0.1, M.wood, 0.01); at(rack, -1.6, 1.0, -1.85); g.add(rack);
+    for (let i = 0; i < 5; i++) { const tt = cyl(0.014, 0.014, 0.16, glass(JAR[i]), 8); at(tt, -1.74 + i * 0.07, 1.04, -1.85); g.add(tt); }
+    const tbox = rbox(0.5, 0.22, 0.24, M.red, 0.02); at(tbox, 1.55, 1.03, -1.9, 0.1); g.add(tbox);
+    const handle = rbox(0.26, 0.04, 0.04, M.steelDark, 0.01); at(handle, 1.55, 1.18, -1.9, 0.1); g.add(handle);
+    const spool = cyl(0.11, 0.11, 0.12, M.copper, 20); spool.rotation.x = Math.PI / 2; at(spool, 2.75, 1.04, -1.95); g.add(spool);
+    const mug = cyl(0.05, 0.045, 0.11, solid('#f0ead8', 0.4), 16); at(mug, 2.6, 0.975, -1.3); g.add(mug);
+    const clip = sign(0.24, 0.32, { w: 240, h: 320, bg: '#f6f1e2', fg: '#2a2420', border: '#6b4a2a', lines: [{ text: 'TEST LOG', size: 34, y: 50 }, { text: 'kernels: ✓', size: 26, y: 130 }, { text: 'egg: ?', size: 26, y: 180 }, { text: 'lunch: ✗', size: 26, y: 230 }] });
+    clip.rotation.x = -Math.PI / 2; clip.rotation.z = 0.25; at(clip, 2.95, 0.935, -1.35); g.add(clip);
+    // posters and boards with legible joke lettering
+    const poster1 = sign(1.0, 1.3, { w: 500, h: 650, bg: '#e8d9b0', fg: '#2a2420', border: '#2a2420', lines: [{ text: 'SAFETY', size: 90, y: 120 }, { text: 'FIRST', size: 90, y: 220 }, { text: '(lunch', size: 60, y: 380 }, { text: 'second)', size: 60, y: 450 }] });
+    at(poster1, -3.25, 2.6, -4.93); g.add(poster1);
+    const incident = sign(1.4, 0.8, { w: 700, h: 400, bg: '#1f3a2a', fg: '#f4efe0', border: '#d9c27a', lines: [{ text: 'DAYS WITHOUT', size: 62, y: 80 }, { text: 'AN INCIDENT', size: 62, y: 150 }, { text: '0', size: 170, y: 300, color: '#ffcf3a' }] });
+    at(incident, 5.2, 2.35, -4.9); g.add(incident);
+    const clockFace = sign(0.5, 0.5, { w: 300, h: 300, bg: '#f4efe0', fg: '#1a1a1a', border: '#1a1a1a', lines: [{ text: '12', size: 50, y: 50 }, { text: '◷', size: 170, y: 160 }] });
+    at(clockFace, 0.25, 4.1, -4.9); g.add(clockFace);
+    const chalk = sign(3.0, 1.5, { w: 900, h: 450, bg: '#2c3a34', fg: '#e8ece4', border: '#7a5a3a', lines: [{ text: 'λ = c / f', size: 70, y: 90 }, { text: 'WAVES + FOOD = ???', size: 62, y: 200 }, { text: 'do NOT stand here →', size: 52, y: 320 }] });
+    at(chalk, 7.95, 2.3, -1.6, -Math.PI / 2); g.add(chalk);
+    // pegboard of tools on the left wall
+    const peg = rbox(0.06, 1.1, 2.2, solid('#b89a6e', 0.9), 0.01); at(peg, -7.94, 1.9, -1.4); g.add(peg);
+    for (let i = 0; i < 7; i++) { const t = rbox(0.04, 0.3 + rnd() * 0.25, 0.06, i % 3 ? M.steelDark : M.red, 0.01); at(t, -7.88, 1.9 + (rnd() - 0.5) * 0.4, -2.3 + i * 0.3); g.add(t); }
+    // floor: crates, extinguisher, stool, bucket, filing cabinet, cables
+    for (const [x, z, y, r] of [[-7.0, -0.9, 0.3, 0.2], [-7.0, -0.9, 0.9, -0.1], [-6.3, -1.0, 0.3, 0.05], [6.9, -3.4, 0.3, 0.3], [6.9, -3.4, 0.9, 0.1]]) { const c = rbox(0.6, 0.6, 0.6, M.wood, 0.02); at(c, x, y, z, r); g.add(c); }
+    const ext = cyl(0.1, 0.1, 0.5, M.red, 16); at(ext, 3.7, 0.25, -2.3); g.add(ext);
+    const extTop = cyl(0.03, 0.05, 0.1, M.steelDark, 10); at(extTop, 3.7, 0.55, -2.3); g.add(extTop);
+    const stool = cyl(0.2, 0.2, 0.05, M.wood, 20); at(stool, 1.7, 0.62, -0.7); g.add(stool);
+    for (const a of [0, 2.1, 4.2]) { const l = cyl(0.018, 0.018, 0.62, M.steelDark, 6); at(l, 1.7 + Math.cos(a) * 0.14, 0.31, -0.7 + Math.sin(a) * 0.14); l.rotation.z = Math.cos(a) * 0.12; l.rotation.x = -Math.sin(a) * 0.12; g.add(l); }
+    const bucket = cyl(0.17, 0.13, 0.3, M.steel, 18); at(bucket, -3.5, 0.15, -0.3); g.add(bucket);
+    const filing = rbox(0.6, 1.3, 0.7, M.steel, 0.02); at(filing, 7.3, 0.65, 0.4); g.add(filing);
+    for (let i = 0; i < 3; i++) { const dr = rbox(0.5, 0.03, 0.02, M.steelDark, 0.005); at(dr, 7.0, 0.35 + i * 0.4, 0.4, Math.PI / 2); g.add(dr); }
+    const cableMat = solid('#1c1c1c', 0.5);
+    for (const pts of [[[2.6, 0.02, -2.0], [1.8, 0.02, -1.0], [0.6, 0.02, -0.15], [-1.2, 0.02, 0.4], [-2.6, 0.02, 0.2]], [[2.4, 0.02, -2.1], [3.4, 0.02, -0.6], [3.0, 0.02, 0.8], [4.4, 0.02, 1.2]]]) {
+      const curve = new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(...q)));
+      const cab = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.022, 6, false), cableMat); cab.castShadow = cab.receiveShadow = true; g.add(cab);
+    }
+  }
 
   // ---------------- Molecule zone (local x = 40): dark void with water molecules ----------------
   const mz = new THREE.Group(); at(mz, 40, 1.5, 0); g.add(mz); api.mz = mz;

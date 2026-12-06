@@ -80,6 +80,11 @@ function drawEyes(ctx, cx, cy, kind) {
         ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x - 17, cy - 3); ctx.lineTo(x + 17, cy - 3); ctx.stroke();
         ctx.fillStyle = HEAD; ctx.fillRect(x - 16, cy - 16, 32, 12); ctx.fillStyle = INK;
         break;
+      case 'lid':
+        ctx.beginPath(); ctx.ellipse(x, cy + 2, 10, 12, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = HEAD; ctx.fillRect(x - 17, cy - 16, 34, 13); ctx.fillStyle = INK;
+        ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x - 16, cy - 3); ctx.lineTo(x + 16, cy - 3); ctx.stroke(); ctx.lineWidth = 7;
+        break;
       case 'side':
         ctx.beginPath(); ctx.ellipse(x + 8, cy, 9, 12, 0, 0, 7); ctx.fill(); break;
       default:
@@ -89,7 +94,7 @@ function drawEyes(ctx, cx, cy, kind) {
 }
 
 function drawBrows(ctx, cx, cy, kind) {
-  ctx.strokeStyle = INK; ctx.lineWidth = 9; ctx.lineCap = 'round';
+  ctx.strokeStyle = INK; ctx.lineWidth = 13; ctx.lineCap = 'round';
   const y = cy - 36;
   const seg = (x0, y0, x1, y1) => { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); };
   switch (kind) {
@@ -226,7 +231,7 @@ export class Character {
     for (const sgn of [-1, 1]) {
       const root = [cx + sgn * bw * 0.17, hipY - 4];
       const lg = P.legs ? P.legs[sgn > 0 ? 'R' : 'L'] : null;
-      const foot = lg ? [cx + lg[0] * U, FEET_Y - 10 + lg[1] * U] : [cx + sgn * U * 0.2, FEET_Y - 10];
+      const foot = lg ? [cx + lg[0] * U, FEET_Y - 10 + lg[1] * U] : [cx + sgn * U * (st.stance ?? s.stance ?? 0.2), FEET_Y - 10];
       limb(ctx, root, [root[0] + sgn * 6, (root[1] + foot[1]) / 2], foot);
       ctx.fillStyle = INK;
       ctx.beginPath(); ctx.ellipse(foot[0] + sgn * 14, FEET_Y - 8, 24, 11, 0, 0, 7); ctx.fill();
@@ -315,14 +320,16 @@ export class Character {
       if (P.choc && side === 'R') {
         // melted chocolate smeared over the palm, with drips
         ctx.save(); ctx.fillStyle = '#5a321c'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.ellipse(e[0], e[1] + 2, 26, 22, 0.3, 0, 7); ctx.fill(); ctx.stroke();
-        for (const [dx, len] of [[-12, 30], [6, 44], [18, 22]]) { ctx.beginPath(); ctx.roundRect(e[0] + dx - 5, e[1] + 10, 10, len, 5); ctx.fill(); ctx.beginPath(); ctx.arc(e[0] + dx, e[1] + 10 + len, 7, 0, 7); ctx.fill(); }
-        ctx.fillStyle = 'rgba(255,230,200,0.55)'; ctx.beginPath(); ctx.ellipse(e[0] - 8, e[1] - 6, 8, 4, -0.4, 0, 7); ctx.fill();
+        ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(e[0] - 40, e[1] - 74, 80, 96, 10); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 4; for (const gy of [-42, -10]) { ctx.beginPath(); ctx.moveTo(e[0] - 36, e[1] + gy); ctx.lineTo(e[0] + 36, e[1] + gy); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(e[0], e[1] - 72); ctx.lineTo(e[0], e[1] + 20); ctx.stroke(); ctx.strokeStyle = INK; ctx.lineWidth = 4;
+        for (const [dx, len] of [[-26, 46], [4, 70], [28, 34]]) { ctx.beginPath(); ctx.roundRect(e[0] + dx - 8, e[1] + 10, 16, len, 8); ctx.fill(); ctx.beginPath(); ctx.arc(e[0] + dx, e[1] + 10 + len, 11, 0, 7); ctx.fill(); }
+        ctx.fillStyle = 'rgba(255,230,200,0.55)'; ctx.beginPath(); ctx.ellipse(e[0] - 18, e[1] - 56, 14, 6, -0.4, 0, 7); ctx.fill();
         ctx.restore();
       }
       if (P.egg && side === 'R') {
         ctx.save(); ctx.fillStyle = '#fbf3e4'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
-        ctx.beginPath(); ctx.ellipse(e[0], e[1] - 30, 22, 29, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore();
+        ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(e[0], e[1] - 62, 50, 66, 0, 0, 7); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.ellipse(e[0] - 18, e[1] - 92, 12, 18, -0.3, 0, 7); ctx.fill(); ctx.restore();
         dot(ctx, e[0], e[1], 12);
       }
       if (P.phone && side === 'R') {

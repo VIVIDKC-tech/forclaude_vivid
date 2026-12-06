@@ -80,7 +80,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     'pipe': { origin: [800, 0, 0], sun: '#ffffff', sunI: 0.0, dir: [0, 10, 0], sky: 'black', hemi: ['#9fb0c0', '#101010', 0.5], under: 0, exposure: 1.0, fog: '#05070a', fogNear: 3, fogFar: 26, sub: 'pipe' },
     'surface': { origin: [1100, 0, 0], sun: '#fff1dc', sunI: 2.4, dir: [8, 12, 6], sky: 'storm', hemi: ['#c8d4e0', '#304050', 1.0], under: 0, exposure: 0.95, fog: '#9aa8b8', fogNear: 30, fogFar: 160, sub: 'surface' },
     'surface-dusk': { origin: [1100, 0, 0], sun: '#ff8a50', sunI: 2.0, dir: [-12, 4, 6], sky: 'dusk', hemi: ['#7a6a98', '#20202c', 0.8], under: 0, exposure: 0.95, fog: '#6a5a78', fogNear: 30, fogFar: 160, sub: 'surface' },
-    'lab': { origin: [1400, 0, -1], sun: '#fff1dc', sunI: 0.9, dir: [-3, 8, 6], sky: 'lab', hemi: ['#ffe6c4', '#3a3028', 0.75], under: 0, exposure: 1.0, fog: '#2a241e', fogNear: 14, fogFar: 40, lab: 'lab' },
+    'lab': { origin: [1400, 0, -1], sun: '#fff1dc', sunI: 0.9, dir: [-3, 8, 6], sky: 'lab', hemi: ['#ffe6c4', '#2c3a52', 0.75], under: 0, exposure: 1.0, fog: '#2a241e', fogNear: 14, fogFar: 40, lab: 'lab' },
     'lab-dim': { origin: [1400, 0, -1], sun: '#9ab8d8', sunI: 0.3, dir: [-3, 8, 6], sky: 'lab', hemi: ['#9ab0c8', '#1a1612', 0.4], under: 0, exposure: 1.0, fog: '#1a1612', fogNear: 10, fogFar: 30, lab: 'lab-dim' },
     'void': { origin: [1440, 1.5, 0], sun: '#bfe8ff', sunI: 0.6, dir: [2, 6, 8], sky: 'void', hemi: ['#4a7aa8', '#02060c', 0.6], under: 0, exposure: 1.0, fog: '#02060c', fogNear: 12, fogFar: 40, lab: 'void' },
     'cab-day': { origin: [400, 0, -4], sun: '#fff1dc', sunI: 3.0, dir: [6, 10, -4], sky: 'day', hemi: ['#cfe0ff', '#5a6a40', 1.0], under: 0, exposure: 0.95, fog: '#cfe0f0' },
@@ -179,7 +179,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     let popAt = null, talk = null;
     for (const k of actor.keys) {
       if (k.at > local) break;
-      for (const f of ['pose', 'eyes', 'brows', 'mouth', 'extras', 'slip']) if (k[f] !== undefined) st[f] = k[f];
+      for (const f of ['pose', 'eyes', 'brows', 'mouth', 'extras', 'slip', 'lean', 'stance']) if (k[f] !== undefined) st[f] = k[f];
       if (k.pop) popAt = k.at;
       if (k.talk) talk = k.talk;
     }
@@ -201,6 +201,12 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
       if (f < 2) squash *= 0.82;
       else if (f < 8) squash *= 1 + 0.08 * Math.sin(((f - 2) / 6) * Math.PI) ;
     }
+    // idle sway (Rick's Clips P081): a slow body sway and head bob, never fully still
+    if (film.idleSway) {
+      const ph = t * 2 * Math.PI;
+      st.tilt = +((st.lean || 0) + Math.sin(ph * 0.33 + seed) * film.idleSway).toFixed(2);
+      st.headTilt = +(Math.sin(ph * 0.27 + seed * 1.7) * film.idleSway * 1.6).toFixed(2);
+    } else if (st.lean) st.tilt = st.lean;
     st.squash = +squash.toFixed(4);
     st.blink = blink;
     if (st.extras.includes('sweat')) st.sweatY = Math.round(((local * fps) % 20) * 2);
