@@ -6,6 +6,7 @@
 Writes: voiceover-trimmed.wav (48k mono, used by the video), voiceover-trimmed.mp3 (for CapCut), cuts.json"""
 import subprocess, re, json, sys, os
 src, out = sys.argv[1], sys.argv[2]
+TIGHT = '--tight' in sys.argv  # user rule: every pause >=0.20s becomes a 0.12s breath
 os.makedirs(out, exist_ok=True)
 dur = float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',src]))
 log = subprocess.run(['ffmpeg','-hide_banner','-i',src,'-af','silencedetect=noise=-38dB:d=0.12','-f','null','-'],capture_output=True,text=True).stderr
@@ -20,7 +21,7 @@ for s,e in zip(st,en):
     elif e>=dur-0.01: # trailing
         keep_len=0.05
     elif p<0.20: continue
-    else: keep_len=0.10+0.30*(p-0.10)
+    else: keep_len=0.12 if TIGHT else 0.10+0.30*(p-0.10)
     if p-keep_len<0.02: continue
     a=s+keep_len/2; b=e-keep_len/2
     keep.append((cur,a)); cur=b

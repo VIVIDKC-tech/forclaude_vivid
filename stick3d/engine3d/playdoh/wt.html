@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#000;width:720px;height:1280px;overflow:hidden}</style><div id="stage"></div>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three"; import { buildWorld } from "/playdohWorld.js";
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(360, 640); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; document.getElementById("stage").appendChild(r.domElement);
+const s = new THREE.Scene(); const W = buildWorld(s); const c = new THREE.PerspectiveCamera(55, 9 / 16, 0.05, 300);
+window.shot = (p, l, fov, sx) => { c.position.set(...p); c.lookAt(...l); c.fov = fov; c.updateProjectionMatrix(); W.sun.position.set(sx - 4, 9, 6); W.sun.target.position.set(sx, 0, 0); W.sky.position.copy(c.position); r.render(s, c); };
+window.__ready = true;
+</script>

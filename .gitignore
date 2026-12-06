@@ -1,3 +1,5 @@
 node_modules/
 stick3d/engine3d/out/
 __pycache__/
+stick3d/engine3d/playdoh/out/
+stick3d/engine3d/playdoh/audio/

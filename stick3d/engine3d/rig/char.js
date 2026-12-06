@@ -100,7 +100,7 @@ export function buildCharacter(P, uid = "c") {
     const e = [sxp + A.e[0] * W, sy + A.e[1] * W], h = [sxp + A.h[0] * W, sy + A.h[1] * W]; handPts[key] = Tpt(h);
     return `<path d="${spline([[sxp, sy], e, h], false)}" fill="none" stroke="${INK}" stroke-width="${f(lwLimb * 0.92)}" stroke-linecap="round" stroke-linejoin="round"/>` +
       `<circle cx="${f(e[0])}" cy="${f(e[1])}" r="${f(lwLimb * 0.62)}" fill="${INK}"/>` +
-      `<circle cx="${f(h[0])}" cy="${f(h[1])}" r="${f(lwLimb * (A.hr ?? 1.5))}" fill="${INK}"/>`;
+      `<circle cx="${f(h[0])}" cy="${f(h[1])}" r="${f(lwLimb * (A.hr ?? 1.5))}" fill="${A.hc ?? INK}" stroke="${INK}" stroke-width="${f(A.hc ? lwLimb * 0.35 : 0)}"/>`;
   };
   const arms = pose.arms ?? P.arms ?? { L: { e: [-0.12, 0.42], h: [-0.1, 0.8] }, R: { e: [0.12, 0.42], h: [0.1, 0.8] } };
   const armBack = [], armFront = [];

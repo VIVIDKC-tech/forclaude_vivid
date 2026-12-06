@@ -1,0 +1,767 @@
+[
+ {
+  "word": "Kay",
+  "start": 0.0,
+  "end": 0.23
+ },
+ {
+  "word": "Zufall",
+  "start": 0.23,
+  "end": 0.72
+ },
+ {
+  "word": "rolls",
+  "start": 0.72,
+  "end": 1.04
+ },
+ {
+  "word": "a",
+  "start": 1.04,
+  "end": 1.11
+ },
+ {
+  "word": "gray",
+  "start": 1.11,
+  "end": 1.5
+ },
+ {
+  "word": "lump",
+  "start": 1.5,
+  "end": 1.76
+ },
+ {
+  "word": "of",
+  "start": 1.76,
+  "end": 1.87
+ },
+ {
+  "word": "putty",
+  "start": 1.87,
+  "end": 2.2
+ },
+ {
+  "word": "between",
+  "start": 2.2,
+  "end": 2.48
+ },
+ {
+  "word": "her",
+  "start": 2.48,
+  "end": 2.55
+ },
+ {
+  "word": "fingers",
+  "start": 2.55,
+  "end": 3.01
+ },
+ {
+  "word": "while",
+  "start": 3.01,
+  "end": 3.16
+ },
+ {
+  "word": "her",
+  "start": 3.16,
+  "end": 3.26
+ },
+ {
+  "word": "nursery",
+  "start": 3.26,
+  "end": 3.68
+ },
+ {
+  "word": "school",
+  "start": 3.68,
+  "end": 3.93
+ },
+ {
+  "word": "class",
+  "start": 3.93,
+  "end": 4.28
+ },
+ {
+  "word": "goes",
+  "start": 4.28,
+  "end": 4.5
+ },
+ {
+  "word": "quiet",
+  "start": 4.5,
+  "end": 5.0
+ },
+ {
+  "word": "This",
+  "start": 5.0,
+  "end": 5.14
+ },
+ {
+  "word": "stuff",
+  "start": 5.14,
+  "end": 5.4
+ },
+ {
+  "word": "was",
+  "start": 5.4,
+  "end": 5.54
+ },
+ {
+  "word": "never",
+  "start": 5.54,
+  "end": 5.91
+ },
+ {
+  "word": "meant",
+  "start": 5.91,
+  "end": 6.12
+ },
+ {
+  "word": "for",
+  "start": 6.12,
+  "end": 6.22
+ },
+ {
+  "word": "children",
+  "start": 6.22,
+  "end": 6.63
+ },
+ {
+  "word": "It",
+  "start": 6.63,
+  "end": 6.73
+ },
+ {
+  "word": "was",
+  "start": 6.73,
+  "end": 6.86
+ },
+ {
+  "word": "made",
+  "start": 6.86,
+  "end": 7.01
+ },
+ {
+  "word": "to",
+  "start": 7.01,
+  "end": 7.07
+ },
+ {
+  "word": "scrub",
+  "start": 7.07,
+  "end": 7.45
+ },
+ {
+  "word": "soot",
+  "start": 7.45,
+  "end": 7.86
+ },
+ {
+  "word": "off",
+  "start": 7.86,
+  "end": 8.07
+ },
+ {
+  "word": "wallpaper",
+  "start": 8.07,
+  "end": 8.8
+ },
+ {
+  "word": "For",
+  "start": 8.8,
+  "end": 8.91
+ },
+ {
+  "word": "years",
+  "start": 8.91,
+  "end": 9.38
+ },
+ {
+  "word": "coal",
+  "start": 9.38,
+  "end": 9.73
+ },
+ {
+  "word": "furnaces",
+  "start": 9.73,
+  "end": 10.31
+ },
+ {
+  "word": "coated",
+  "start": 10.31,
+  "end": 10.77
+ },
+ {
+  "word": "American",
+  "start": 10.77,
+  "end": 11.17
+ },
+ {
+  "word": "walls",
+  "start": 11.17,
+  "end": 11.53
+ },
+ {
+  "word": "in",
+  "start": 11.53,
+  "end": 11.64
+ },
+ {
+  "word": "black",
+  "start": 11.64,
+  "end": 12.03
+ },
+ {
+  "word": "grime",
+  "start": 12.03,
+  "end": 12.47
+ },
+ {
+  "word": "and",
+  "start": 12.47,
+  "end": 12.68
+ },
+ {
+  "word": "the",
+  "start": 12.68,
+  "end": 12.74
+ },
+ {
+  "word": "McVicker",
+  "start": 12.74,
+  "end": 13.2
+ },
+ {
+  "word": "family",
+  "start": 13.2,
+  "end": 13.53
+ },
+ {
+  "word": "company",
+  "start": 13.53,
+  "end": 13.91
+ },
+ {
+  "word": "in",
+  "start": 13.91,
+  "end": 13.99
+ },
+ {
+  "word": "Cincinnati",
+  "start": 13.99,
+  "end": 14.61
+ },
+ {
+  "word": "sold",
+  "start": 14.61,
+  "end": 14.93
+ },
+ {
+  "word": "the",
+  "start": 14.93,
+  "end": 15.0
+ },
+ {
+  "word": "putty",
+  "start": 15.0,
+  "end": 15.32
+ },
+ {
+  "word": "to",
+  "start": 15.32,
+  "end": 15.4
+ },
+ {
+  "word": "wipe",
+  "start": 15.4,
+  "end": 15.66
+ },
+ {
+  "word": "it",
+  "start": 15.66,
+  "end": 15.74
+ },
+ {
+  "word": "clean",
+  "start": 15.74,
+  "end": 16.23
+ },
+ {
+  "word": "Then",
+  "start": 16.23,
+  "end": 16.54
+ },
+ {
+  "word": "homes",
+  "start": 16.54,
+  "end": 16.96
+ },
+ {
+  "word": "switched",
+  "start": 16.96,
+  "end": 17.34
+ },
+ {
+  "word": "to",
+  "start": 17.34,
+  "end": 17.43
+ },
+ {
+  "word": "cleaner",
+  "start": 17.43,
+  "end": 17.85
+ },
+ {
+  "word": "heat",
+  "start": 17.85,
+  "end": 18.19
+ },
+ {
+  "word": "The",
+  "start": 18.19,
+  "end": 18.34
+ },
+ {
+  "word": "soot",
+  "start": 18.34,
+  "end": 18.71
+ },
+ {
+  "word": "vanished",
+  "start": 18.71,
+  "end": 19.32
+ },
+ {
+  "word": "So",
+  "start": 19.32,
+  "end": 19.53
+ },
+ {
+  "word": "did",
+  "start": 19.53,
+  "end": 19.64
+ },
+ {
+  "word": "the",
+  "start": 19.64,
+  "end": 19.7
+ },
+ {
+  "word": "customers",
+  "start": 19.7,
+  "end": 20.36
+ },
+ {
+  "word": "and",
+  "start": 20.5,
+  "end": 20.64
+ },
+ {
+  "word": "the",
+  "start": 20.64,
+  "end": 20.7
+ },
+ {
+  "word": "business",
+  "start": 20.7,
+  "end": 21.13
+ },
+ {
+  "word": "started",
+  "start": 21.13,
+  "end": 21.48
+ },
+ {
+  "word": "sinking",
+  "start": 21.48,
+  "end": 22.08
+ },
+ {
+  "word": "Zufall",
+  "start": 22.08,
+  "end": 22.44
+ },
+ {
+  "word": "had",
+  "start": 22.44,
+  "end": 22.55
+ },
+ {
+  "word": "read",
+  "start": 22.55,
+  "end": 22.87
+ },
+ {
+  "word": "that",
+  "start": 22.87,
+  "end": 22.99
+ },
+ {
+  "word": "kids",
+  "start": 22.99,
+  "end": 23.3
+ },
+ {
+  "word": "could",
+  "start": 23.3,
+  "end": 23.46
+ },
+ {
+  "word": "shape",
+  "start": 23.46,
+  "end": 23.85
+ },
+ {
+  "word": "the",
+  "start": 23.85,
+  "end": 23.93
+ },
+ {
+  "word": "putty",
+  "start": 23.93,
+  "end": 24.26
+ },
+ {
+  "word": "into",
+  "start": 24.26,
+  "end": 24.41
+ },
+ {
+  "word": "Christmas",
+  "start": 24.41,
+  "end": 24.85
+ },
+ {
+  "word": "ornaments",
+  "start": 24.85,
+  "end": 25.39
+ },
+ {
+  "word": "So",
+  "start": 25.39,
+  "end": 25.54
+ },
+ {
+  "word": "she",
+  "start": 25.54,
+  "end": 25.68
+ },
+ {
+  "word": "tried",
+  "start": 25.68,
+  "end": 25.95
+ },
+ {
+  "word": "it",
+  "start": 25.95,
+  "end": 26.12
+ },
+ {
+  "word": "Her",
+  "start": 26.12,
+  "end": 26.24
+ },
+ {
+  "word": "students",
+  "start": 26.24,
+  "end": 26.63
+ },
+ {
+  "word": "molded",
+  "start": 26.63,
+  "end": 27.04
+ },
+ {
+  "word": "stars",
+  "start": 27.04,
+  "end": 27.61
+ },
+ {
+  "word": "and",
+  "start": 27.61,
+  "end": 27.71
+ },
+ {
+  "word": "snowmen",
+  "start": 27.71,
+  "end": 28.29
+ },
+ {
+  "word": "from",
+  "start": 28.29,
+  "end": 28.45
+ },
+ {
+  "word": "the",
+  "start": 28.45,
+  "end": 28.51
+ },
+ {
+  "word": "same",
+  "start": 28.51,
+  "end": 28.9
+ },
+ {
+  "word": "gray",
+  "start": 28.9,
+  "end": 29.21
+ },
+ {
+  "word": "lump",
+  "start": 29.21,
+  "end": 29.58
+ },
+ {
+  "word": "meant",
+  "start": 29.58,
+  "end": 29.8
+ },
+ {
+  "word": "for",
+  "start": 29.8,
+  "end": 29.94
+ },
+ {
+  "word": "dirty",
+  "start": 29.94,
+  "end": 30.24
+ },
+ {
+  "word": "walls",
+  "start": 30.24,
+  "end": 30.76
+ },
+ {
+  "word": "She",
+  "start": 30.98,
+  "end": 31.13
+ },
+ {
+  "word": "told",
+  "start": 31.13,
+  "end": 31.33
+ },
+ {
+  "word": "her",
+  "start": 31.33,
+  "end": 31.39
+ },
+ {
+  "word": "brother-in-law",
+  "start": 31.39,
+  "end": 31.91
+ },
+ {
+  "word": "to",
+  "start": 31.91,
+  "end": 31.98
+ },
+ {
+  "word": "stop",
+  "start": 31.98,
+  "end": 32.39
+ },
+ {
+  "word": "selling",
+  "start": 32.39,
+  "end": 32.77
+ },
+ {
+  "word": "it",
+  "start": 32.77,
+  "end": 32.83
+ },
+ {
+  "word": "as",
+  "start": 32.83,
+  "end": 32.92
+ },
+ {
+  "word": "a",
+  "start": 32.92,
+  "end": 32.96
+ },
+ {
+  "word": "cleaner",
+  "start": 32.96,
+  "end": 33.45
+ },
+ {
+  "word": "He",
+  "start": 33.45,
+  "end": 33.55
+ },
+ {
+  "word": "pulled",
+  "start": 33.55,
+  "end": 33.9
+ },
+ {
+  "word": "out",
+  "start": 33.9,
+  "end": 34.03
+ },
+ {
+  "word": "the",
+  "start": 34.03,
+  "end": 34.1
+ },
+ {
+  "word": "cleaning",
+  "start": 34.1,
+  "end": 34.43
+ },
+ {
+  "word": "ingredients",
+  "start": 34.43,
+  "end": 34.97
+ },
+ {
+  "word": "added",
+  "start": 34.97,
+  "end": 35.33
+ },
+ {
+  "word": "color",
+  "start": 35.33,
+  "end": 35.75
+ },
+ {
+  "word": "and",
+  "start": 35.75,
+  "end": 35.94
+ },
+ {
+  "word": "renamed",
+  "start": 35.94,
+  "end": 36.37
+ },
+ {
+  "word": "it",
+  "start": 36.37,
+  "end": 36.5
+ },
+ {
+  "word": "Play-Doh",
+  "start": 36.5,
+  "end": 37.14
+ },
+ {
+  "word": "By",
+  "start": 37.14,
+  "end": 37.31
+ },
+ {
+  "word": "1956",
+  "start": 37.31,
+  "end": 38.28
+ },
+ {
+  "word": "it",
+  "start": 38.28,
+  "end": 38.38
+ },
+ {
+  "word": "was",
+  "start": 38.38,
+  "end": 38.53
+ },
+ {
+  "word": "on",
+  "start": 38.53,
+  "end": 38.66
+ },
+ {
+  "word": "store",
+  "start": 38.66,
+  "end": 39.04
+ },
+ {
+  "word": "shelves",
+  "start": 39.04,
+  "end": 39.65
+ },
+ {
+  "word": "A",
+  "start": 39.65,
+  "end": 39.69
+ },
+ {
+  "word": "product",
+  "start": 39.69,
+  "end": 40.1
+ },
+ {
+  "word": "built",
+  "start": 40.1,
+  "end": 40.31
+ },
+ {
+  "word": "to",
+  "start": 40.31,
+  "end": 40.41
+ },
+ {
+  "word": "fight",
+  "start": 40.41,
+  "end": 40.7
+ },
+ {
+  "word": "dirt",
+  "start": 40.7,
+  "end": 41.05
+ },
+ {
+  "word": "became",
+  "start": 41.05,
+  "end": 41.42
+ },
+ {
+  "word": "the",
+  "start": 41.42,
+  "end": 41.48
+ },
+ {
+  "word": "thing",
+  "start": 41.48,
+  "end": 41.76
+ },
+ {
+  "word": "children",
+  "start": 41.76,
+  "end": 42.19
+ },
+ {
+  "word": "love",
+  "start": 42.19,
+  "end": 42.57
+ },
+ {
+  "word": "to",
+  "start": 42.57,
+  "end": 42.66
+ },
+ {
+  "word": "get",
+  "start": 42.66,
+  "end": 42.81
+ },
+ {
+  "word": "their",
+  "start": 42.81,
+  "end": 42.94
+ },
+ {
+  "word": "hands",
+  "start": 42.94,
+  "end": 43.25
+ },
+ {
+  "word": "dirty",
+  "start": 43.25,
+  "end": 43.56
+ },
+ {
+  "word": "with",
+  "start": 43.56,
+  "end": 43.9
+ }
+]

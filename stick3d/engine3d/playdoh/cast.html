@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#d9cbb0"><div id="s"></div>
+<script type="module">
+import { buildCharacter } from "/rig/char.js"; import { CAST } from "/rig/defs4.js";
+const moods = ["smile","shock","happy","worry"]; let html = "";
+for (const [n, P] of Object.entries(CAST)) { html += `<div style="display:flex;align-items:flex-end">`; for (const m of moods) { const r = buildCharacter({ ...P, mood: m, pose: m==="happy"?{arms:{L:{e:[-0.4,0.0],h:[-0.5,-0.4],front:true,hc:"#e8433a"},R:{e:[0.4,0.0],h:[0.5,-0.4],front:true,hc:"#2f6fe0"}}}:undefined }, n+m); const Bs = 900; html += `<svg width="230" height="300" viewBox="${-Bs/2} ${-Bs*0.95} ${Bs} ${Bs*1.0}"><defs>${r.defs}</defs>${r.body}</svg>`; } html += `<b style="font:20px Arial">${n}</b></div>`; }
+document.getElementById("s").innerHTML = html; window.__ready = true;
+</script>
