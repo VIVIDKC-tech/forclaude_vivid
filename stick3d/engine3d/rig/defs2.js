@@ -1,0 +1,23 @@
+// Two NEW train passengers (own head shapes / faces / clothing). Static seated figures.
+import { INK, spline, f, lighten } from "./char.js";
+const J = (s1, s2) => s1 + s2.replace(/^M/, " L") + "Z";
+export const okoye = {
+  name: "Mrs Okoye", headW: 214, headH: 226, chinTaper: 0.05, chinDrop: 0.02, overlap: 0.14, faceShift: -0.02,
+  torsoProfile: [0.66, 0.9, 1.0, 1.02, 0.94, 0.66], torsoH: 215, leg: 150, stance: 0.2, knee: 0.01,
+  skin: "#a56b47", cloth: "#7a3f9d", shoe: "#3a2a4a", sole: "#e8dfcf",
+  eyes: { style: "ring", rx: 0.05, pr: 0.024, lid: 0.28, sp: 0.16, y: 0.55, browY: 0.43, browLen: 0.15, browT: 0.026, browCol: "#8a8a98", mw: 0.14, mt: 0.034 },
+  glasses: { color: "#3a2a4a" },
+  hairBack: ({ a, b, hx, hy, spline, lwHead, INK, lighten, f }) => { const cx = hx, cy = hy - b - 0.3 * a, r = 0.5 * a, pts = []; for (let i = 0; i < 16; i++) { const t = (i / 16) * Math.PI * 2; pts.push([cx + r * Math.cos(t) * (1 + (i % 2 ? 0.04 : -0.01)), cy + r * Math.sin(t) * 0.9]); } return `<path d="${spline(pts, true)}" fill="#cfd2de" stroke="${INK}" stroke-width="${f(lwHead * 0.9)}" stroke-linejoin="round"/>`; },
+  hairFront: ({ a, b, hx, hy, ph, rad, spline, lwHead, INK, f }) => { const outer = spline([ph(rad(198), 1.04), ph(rad(230), 1.06), ph(rad(270), 1.07), ph(rad(310), 1.06), ph(rad(342), 1.04)], false); const line = [[hx + a * 0.97, hy - b * 0.2], [hx + a * 0.5, hy - b * 0.55], [hx, hy - b * 0.5], [hx - a * 0.5, hy - b * 0.55], [hx - a * 0.97, hy - b * 0.2]]; return `<path d="${J(outer, spline(line, false))}" fill="#cfd2de" stroke="${INK}" stroke-width="${f(lwHead * 0.9)}" stroke-linejoin="round"/>`; },
+  clothing: ({ W, torsoTop, torsoBottom, torsoH, lwBody, INK, f, darken, P }) => { let s = `<path d="M${f(-0.14 * W)},${f(torsoTop)} L0,${f(torsoTop + 0.28 * torsoH)} L${f(0.14 * W)},${f(torsoTop)}Z" fill="#f2e7d5" stroke="${INK}" stroke-width="${f(lwBody * 0.6)}"/>`; for (const k of [0.45, 0.62, 0.79]) s += `<circle cx="0" cy="${f(torsoTop + k * torsoH)}" r="${f(0.028 * W)}" fill="#e8b830" stroke="${INK}" stroke-width="${f(lwBody * 0.4)}"/>`; s += `<path d="M0,${f(torsoTop + 0.28 * torsoH)} L0,${f(torsoBottom + 20)}" stroke="${INK}" stroke-width="${f(lwBody * 0.6)}"/>`; return s; },
+};
+export const danny = {
+  name: "Danny", headW: 236, headH: 240, chinTaper: 0.02, chinDrop: 0.0, overlap: 0.14, faceShift: 0.03,
+  torsoProfile: [0.64, 0.82, 0.88, 0.86, 0.78, 0.56], torsoH: 215, leg: 190, stance: 0.18, knee: 0.01,
+  skin: "#dfae86", cloth: "#5b6f8f", shoe: "#f4f1ea", sole: "#d9cdb8",
+  eyes: { style: "solid", sp: 0.15, y: 0.55, browY: 0.42, browLen: 0.15, browT: 0.034, browCol: "#2a1f1a", mw: 0.15, mt: 0.036 },
+  hairFront: ({ a, b, hx, hy, ph, rad, spline, lwHead, INK, f }) => { const outer = spline([ph(rad(190), 1.06), ph(rad(220), 1.12), ph(rad(250), 1.15), ph(rad(290), 1.15), ph(rad(320), 1.12), ph(rad(350), 1.06)], false); const line = [[hx + a * 1.0, hy - b * 0.2], [hx + a * 0.5, hy - b * 0.3], [hx, hy - b * 0.34], [hx - a * 0.5, hy - b * 0.3], [hx - a * 1.0, hy - b * 0.2]];
+    const band = line.map((p) => [p[0], p[1] + b * 0.12]); const cap = `<path d="${J(outer, spline(line, false))}" fill="#e8734a" stroke="${INK}" stroke-width="${f(lwHead * 0.9)}" stroke-linejoin="round"/>`; const bd = `<path d="${spline(line, false)} L${band.slice().reverse().map((p) => f(p[0]) + "," + f(p[1])).join(" L")}Z" fill="#c75a34" stroke="${INK}" stroke-width="${f(lwHead * 0.6)}" stroke-linejoin="round"/>`;
+    const hp = `<path d="${spline([ph(rad(178), 1.04), ph(rad(215), 1.2), ph(rad(270), 1.26), ph(rad(325), 1.2), ph(rad(2), 1.04)], false)}" fill="none" stroke="#14172a" stroke-width="${f(lwHead * 1.2)}" stroke-linecap="round"/><ellipse cx="${f(hx - a * 1.04)}" cy="${f(hy + b * 0.12)}" rx="${f(a * 0.17)}" ry="${f(b * 0.26)}" fill="#1d2140" stroke="${INK}" stroke-width="${f(lwHead * 0.6)}"/><ellipse cx="${f(hx + a * 1.04)}" cy="${f(hy + b * 0.12)}" rx="${f(a * 0.17)}" ry="${f(b * 0.26)}" fill="#1d2140" stroke="${INK}" stroke-width="${f(lwHead * 0.6)}"/>`; return cap + bd + hp; },
+  clothing: ({ W, torsoTop, torsoBottom, torsoH, lwBody, INK, f, darken, P }) => `<path d="M${f(-0.3 * W)},${f(torsoBottom - 0.38 * torsoH)} L${f(0.3 * W)},${f(torsoBottom - 0.38 * torsoH)} L${f(0.36 * W)},${f(torsoBottom - 0.05 * torsoH)} L${f(-0.36 * W)},${f(torsoBottom - 0.05 * torsoH)}Z" fill="${darken(P.cloth, 0.12)}" stroke="${INK}" stroke-width="${f(lwBody * 0.7)}"/><path d="M${f(-0.07 * W)},${f(torsoTop + 0.1 * torsoH)} l0,${f(0.3 * torsoH)} M${f(0.07 * W)},${f(torsoTop + 0.1 * torsoH)} l0,${f(0.3 * torsoH)}" stroke="#fff" stroke-width="${f(lwBody * 0.5)}" stroke-linecap="round"/>`,
+};
