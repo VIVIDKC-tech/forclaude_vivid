@@ -56,67 +56,69 @@ t_grinning = W('grinning'); t_invisible = W('the', 31.0); t_they2 = W('they', 33
 t_box = W('box'); t_trap = W('trap'); t_and2 = W('and', 38.6); t_1945 = W('1945'); t_patent = W('patent'); t_first = W('the', 41.2)
 t_weighs = W('weighs'); t_750 = W('750'); t_they3 = W('they', 46); t_radarange = W('radarange')
 
-# 01 hook: Percy pulls his hand from his pocket (medium, magnetron glowing behind)
-shot('s01-pocket', 0.0, t_freezes, cam('pushIn', [0.0, 1.25, 1.9], [0.05, 1.2, 1.45], [0.3, 1.0, -0.55], 32), [
-    A('percy', PX, [K(0, pose='pocket', eyes='dot', brows='flat', mouth='smile'), K(t_pocket + 0.15, pose='show-choc', eyes='dot', brows='flat', mouth='line', pop=True)])])
-# 02 freeze: snap zoom onto the face + chocolate hand
-shot('s02-freeze', t_freezes, t_the1, cam('snapZoom', [0.32, 1.3, 1.1], [0.32, 1.25, 0.55], [0.32, 1.1, -0.55], 34, 0.02), [
-    A('percy', PX, [K(0, pose='show-choc', eyes='wide', brows='raised', mouth='o', extras=['sweat'])])])
-# 03 the chocolate bar melts (insert on the side table)
-shot('s03-choc', t_the1, t_he1, cam('pushIn', [-4.62, 1.42, 1.95], [-4.72, 1.25, 1.72], [-4.9, 0.92, 1.35], 30, 0.03))
-# 04 standing in front of an active magnetron (wide, push)
-shot('s04-magnetron', t_he1, t_tube, cam('pushIn', [2.6, 1.6, 2.6], [2.0, 1.45, 1.8], [0.3, 1.0, -1.2], 26), [
-    A('percy', PX, [K(0, pose='stand', eyes='dot', brows='flat', mouth='line')])])
-# 05 the tube that powers Raytheon's radar: the radar dish
-shot('s05-radar', t_tube, t_and1, cam('pushIn', [-4.6, 1.3, 1.2], [-4.9, 1.4, 0.6], [-6.0, 2.3, -3.5], 30, 0.05, lookTo=[-6.0, 2.5, -3.5]))
-# 06 nothing in the room is hot: Percy looks around, puzzled
-shot('s06-nothing-hot', t_and1, t_no1, cam('pushIn', [0.35, 1.3, 1.6], [0.35, 1.28, 1.3], [0.3, 1.05, -0.55], 32), [
-    A('percy', PX, [K(0, pose='shrug', eyes='squint', brows='raised', mouth='frown')])])
-# 07-09 No fire. No stove. Just a hum.
-shot('s07-no-fire', t_no1, t_no2, cam('static', [-2.2, 1.35, 0.4], [-2.2, 1.35, 0.4], [-2.6, 1.0, -1.6], 30, 0.02))
-shot('s08-no-stove', t_no2, t_just, cam('static', [1.9, 1.3, 0.2], [1.9, 1.3, 0.2], [2.6, 1.0, -1.8], 30, 0.02))
-shot('s09-hum', t_just, t_spencer1, cam('pushIn', [0.05, 1.32, -0.6], [0.15, 1.27, -0.95], MAG, 32, 0.01))
-# 10 never finished grammar school: Percy holds up a card
-shot('s10-school', t_spencer1, t_but, cam('pushIn', [0.3, 1.25, 1.55], [0.3, 1.22, 1.3], [0.3, 1.05, -0.55], 32), [
-    A('percy', PX, [K(0, pose='show-slip', eyes='dot', brows='flat', mouth='smile', slip={'title': 'SCHOOL', 'big': 'QUIT 12', 'stamp': 'X', 'stampColor': '#d9342b'}, pop=True)])], tr='dissolve', dissolve=0.25)
-# 11 but he knows something is wrong with this picture: over-the-shoulder to the tube, point on 'picture'
-shot('s11-wrong', t_but, t_next, cam('pushIn', [0.55, 1.35, 1.5], [0.5, 1.32, 1.15], [0.1, 1.05, -1.0], 30), [
-    A('percy', [-0.35, 0, -0.6], [K(0, pose='stand', eyes='squint', brows='angry', mouth='line'), K(t_picture, pose='point', eyes='smug', brows='oneup', mouth='smirk', pop=True)])])
-# 12 the next day: a bag of popcorn kernels (dissolve = time jump)
-shot('s12-popcorn-bag', t_next, t_sets, cam('pushIn', [-0.55, 1.35, -0.45], [-0.62, 1.28, -0.75], [-0.75, 1.0, -1.5], 30, 0.03), [
-    A('percy', [-1.45, 0, -0.85], [K(0, pose='hand-on-hip', eyes='happy', brows='raised', mouth='smile')])], tr='dissolve', dissolve=0.35)
-# 13 sets them near the tube: side angle, horn aimed at the kernels
-shot('s13-near-tube', t_sets, t_they1, cam('pushIn', [-0.2, 1.22, -0.6], [-0.3, 1.2, -0.75], [-0.55, 1.05, -1.55], 28, 0.03))
-# 14 popcorn erupts
-shot('s14-popping', t_they1, t_then, cam('pushIn', [-0.62, 1.2, -0.2], [-0.66, 1.18, -0.42], [-0.7, 1.08, -1.45], 30, 0.18))
-# 15 then he tries an egg
-shot('s15-egg', t_then, t_it, cam('pushIn', [0.0, 1.3, 1.4], [0.0, 1.28, 1.15], [0.0, 1.05, -0.55], 32), [
-    A('percy', [0.0, 0, -0.55], [K(0, pose='hold-egg', eyes='happy', brows='raised', mouth='grin-teeth', pop=True)])])
-# 16 trembles, swells, bursts (egg close-up, holds 0.3 s after the burst)
-shot('s16-egg-swell', t_it, t_coworker - 0.2, cam('pushIn', [-0.3, 1.12, -0.72], [-0.32, 1.1, -0.85], [-0.35, 1.04, -1.25], 32, 0.04))
-# 17 in a coworker's face
-shot('s17-egg-face', t_coworker - 0.2, t_spencer2, cam('pushIn', [0.2, 1.32, 1.55], [0.2, 1.3, 1.35], [0.2, 1.1, 0.35], 34, 0.25), [
+# ---- Rick's Clips pass: 15 gliding long takes, dissolve joins, picture lags the sentence start ----
+LAG, D = 0.12, 0.25
+def G(*keys, **kw):  # glide camera; keys: (t, pos, look, lens[, roll])
+    c = {'move': 'glide', 'keys': [{'t': round(k[0], 3), 'pos': P(*k[1]), 'look': P(*k[2]), 'lens': k[3], 'roll': (k[4] if len(k) > 4 else 0)} for k in keys], 'shake': 0}
+    c.update(kw); return c
+def DS(**kw): return {'tr': 'dissolve', 'dissolve': D, **kw}
+PH = [0.3, 1.05, -0.55]  # Percy's head
+b1, b2, b3, b4 = t_the1 + LAG, t_he1 + LAG, t_and1 + LAG, t_spencer1 + LAG
+b5, b6, b7, b8 = t_but + LAG, t_next + LAG, t_then + LAG, t_it + LAG
+b9, b10, b11, b12 = t_coworker - 0.2, t_spencer2 + LAG, t_invisible + LAG, t_they2 + LAG
+b13, b14 = t_he2 + LAG, t_first + LAG
+
+# A pocket -> freeze: slow drift in, crash in on 'freezes'
+shot('A-pocket-freeze', 0.0, b1, G((0, [0.0, 1.25, 2.05], [0.3, 1.0, -0.55], 30), (t_pocket, [0.12, 1.23, 1.6], [0.3, 1.02, -0.55], 32, -1),
+    (t_freezes, [0.24, 1.25, 1.3], [0.32, 1.06, -0.55], 33, -1), (t_freezes + 0.28, [0.32, 1.27, 0.6], [0.32, 1.1, -0.55], 34, 1.5), (b1, [0.35, 1.26, 0.48], [0.32, 1.1, -0.55], 34, 1)), [
+    A('percy', PX, [K(0, pose='pocket', eyes='dot', brows='flat', mouth='smile'), K(t_pocket + 0.15, pose='show-choc', eyes='dot', brows='flat', mouth='line', pop=True),
+                    K(t_freezes, pose='show-choc', eyes='wide', brows='raised', mouth='o', extras=['sweat'], pop=True)])])
+# B the chocolate melts: drift across the side table, settle on the puddle
+shot('B-choc', b1, b2, G((b1, [-4.35, 1.5, 2.15], [-4.85, 0.92, 1.35], 28, 2), (b1 + 1.6, [-4.62, 1.36, 1.85], [-4.9, 0.92, 1.35], 30, 0), (b2, [-4.72, 1.3, 1.78], [-4.92, 0.92, 1.35], 30, -2)), **DS())
+# C wide on the magnetron, then travel left to the radar dish on 'tube'
+shot('C-magnetron-radar', b2, b3, G((b2, [2.8, 1.6, 2.8], [0.3, 1.0, -1.2], 26), (t_tube - 0.3, [1.8, 1.45, 1.9], [0.3, 1.05, -1.2], 28, 1),
+    (t_tube + 0.4, [-3.0, 1.38, 1.3], [-5.5, 2.0, -3.0], 30, -3), (b3, [-4.85, 1.42, 0.7], [-6.0, 2.45, -3.5], 30, -1)), [
+    A('percy', PX, [K(0, pose='stand', eyes='dot', brows='flat', mouth='line')])], **DS())
+# D nothing is hot -> whip left 'No fire' -> whip right 'No stove' -> push to the humming tube
+shot('D-no-fire-hum', b3, b4, G((b3, [0.35, 1.3, 1.75], PH, 30), (t_no1 - 0.1, [0.35, 1.28, 1.3], PH, 32),
+    (t_no1 + 0.25, [-1.6, 1.35, 0.5], [-2.6, 1.0, -1.6], 30, -3), (t_no2 + 0.25, [1.4, 1.3, 0.4], [2.6, 1.0, -1.8], 30, 3),
+    (t_just + 0.35, [1.0, 1.3, -0.3], MAG, 32, 1), (b4, [1.05, 1.3, -0.4], MAG, 32, 0)), [
+    A('percy', PX, [K(0, pose='shrug', eyes='squint', brows='raised', mouth='frown')])], **DS())
+# E1 never finished grammar school (card)
+shot('E1-school', b4, b5, G((b4, [0.1, 1.26, 1.75], PH, 30), (b5, [0.42, 1.22, 1.22], PH, 33, 1)), [
+    A('percy', PX, [K(0, pose='show-slip', eyes='dot', brows='flat', mouth='smile', slip={'title': 'SCHOOL', 'big': 'QUIT 12', 'stamp': 'X', 'stampColor': '#d9342b'}, pop=True)])], **DS())
+# E2 something is wrong with this picture: over the shoulder, quick push on 'picture'
+shot('E2-wrong', b5, b6, G((b5, [0.75, 1.36, 1.65], [0.1, 1.05, -1.0], 30), (t_picture, [0.5, 1.32, 1.15], [0.1, 1.05, -1.0], 30, -1), (t_picture + 0.3, [0.4, 1.3, 0.92], [0.05, 1.08, -1.0], 32, 0), (b6, [0.37, 1.3, 0.86], [0.05, 1.08, -1.0], 32, 0)), [
+    A('percy', [-0.35, 0, -0.6], [K(0, pose='stand', eyes='squint', brows='angry', mouth='line'), K(t_picture, pose='point', eyes='smug', brows='oneup', mouth='smirk', pop=True)])], **DS())
+# F the next day: bag -> side angle on the horn -> pull back as the kernels erupt (one long take)
+shot('F-popcorn', b6, b7, G((b6, [-0.4, 1.42, -0.25], [-0.75, 1.0, -1.5], 28), (t_sets, [-0.6, 1.28, -0.7], [-0.75, 1.0, -1.5], 30, -1),
+    (t_sets + 0.8, [-0.2, 1.22, -0.6], [-0.55, 1.05, -1.55], 28, 1), (t_they1, [-0.3, 1.2, -0.75], [-0.55, 1.05, -1.55], 30, 1),
+    (t_they1 + 0.4, [-0.62, 1.22, -0.18], [-0.7, 1.08, -1.45], 29, -2), (b7, [-0.66, 1.18, -0.4], [-0.7, 1.08, -1.45], 31, -1)), [
+    A('percy', [-1.45, 0, -0.85], [K(0, pose='hand-on-hip', eyes='happy', brows='raised', mouth='smile')])], **DS(dissolve=0.35))
+# G1 then he tries an egg
+shot('G1-egg', b7, b8, G((b7, [-0.15, 1.3, 1.55], [0.0, 1.05, -0.55], 30), (b8, [0.05, 1.28, 1.12], [0.0, 1.07, -0.55], 32, 1)), [
+    A('percy', [0.0, 0, -0.55], [K(0, pose='hold-egg', eyes='happy', brows='raised', mouth='grin-teeth', pop=True)])], **DS())
+# G2 trembles, swells, bursts: creep, then a push on 'bursts'
+shot('G2-egg-swell', b8, b9, G((b8, [-0.2, 1.15, -0.6], [-0.35, 1.04, -1.25], 30), (t_bursts - 0.05, [-0.3, 1.12, -0.8], [-0.35, 1.04, -1.25], 32, 1), (b9, [-0.33, 1.1, -0.9], [-0.35, 1.04, -1.25], 33, -1)), **DS())
+# H in a coworker's face: hard cut on the burst, start close, fast pull-out reveal
+shot('H-egg-face', b9, b10, G((b9, [0.2, 1.28, 1.0], [0.2, 1.12, 0.35], 34, -2), (b9 + 0.35, [0.2, 1.31, 1.45], [0.2, 1.1, 0.35], 34, 1), (b10, [0.25, 1.31, 1.58], [0.2, 1.1, 0.35], 34, 0)), [
     A('cw', [0.2, 0, 0.35], [K(0, pose='hands-up-shield', eyes='squint', brows='angry', mouth='grimace', extras=['egg'], pop=True)])])
-# 18 Spencer is grinning
-shot('s18-grin', t_spencer2, t_invisible, cam('snapZoom', [0.3, 1.32, 1.3], [0.3, 1.3, 0.75], [0.3, 1.15, -0.55], 34, 0.02), [
-    A('percy', PX, [K(0, pose='stand', eyes='happy', brows='raised', mouth='grin-teeth'), K(t_grinning, pose='cheer', eyes='happy', brows='raised', mouth='grin-teeth', pop=True)])])
-# 19 the invisible waves aren't heating the air: waves pulse out of the horn (dimmed lab)
-shot('s19-waves', t_invisible, t_they2, cam('pushIn', [-1.1, 1.35, 0.1], [-1.05, 1.32, -0.2], [-0.75, 1.12, -1.6], 30, 0.03), **DIM)
-# 20 shaking the water inside the food: molecule zone
-shot('s20-molecules', t_they2, t_he2, cam('pushIn', [40, 1.5, 7.0], [40, 1.5, 5.0], [40, 1.5, 0], 30, 0.04), tr='dissolve', dissolve=0.3, **VOID)
-# 21 builds a metal box to trap the waves: door slams on 'trap'
-shot('s21-box', t_he2, t_and2, cam('pushIn', [-1.3, 1.4, 0.75], [-1.4, 1.36, 0.45], [-1.85, 1.0, -1.2], 30, 0.04), [
-    A('percy', [-1.35, 0, -0.95], [K(0, pose='point', eyes='dot', brows='flat', mouth='smile'), K(t_trap, pose='cheer', eyes='happy', brows='raised', mouth='grin-teeth', pop=True)])], tr='dissolve', dissolve=0.3)
-# 22 in 1945 files a patent: top-down, FILED stamp on 'patent'
-shot('s22-patent', t_and2, t_first, cam('pushIn', [-4.2, 2.0, 1.55], [-4.22, 1.65, 1.42], [-4.25, 0.9, 1.25], 30, 0.02))
-# 23 the first oven stands over five feet tall: tilt up the Radarange
-shot('s23-radarange', t_first, t_weighs, cam('pushIn', [3.3, 0.7, 4.0], [3.4, 0.8, 3.7], [4.85, 0.6, 1.6], 28, 0.03, lookTo=[5.0, 1.75, 1.5]), [
-    A('percy', [4.4, 0, 1.8], [K(0, pose='stand', eyes='wide', brows='raised', mouth='o')])], tr='dissolve', dissolve=0.3)
-# 24 weighs about 750 pounds: Percy shows the card
-shot('s24-750', t_weighs, t_they3, cam('pushIn', [3.6, 1.3, 4.5], [3.75, 1.28, 4.1], [4.75, 1.1, 1.6], 28), [
-    A('percy', [4.25, 0, 2.0], [K(0, pose='show-slip', eyes='happy', brows='raised', mouth='grin-teeth', slip={'title': 'WEIGHT', 'big': '750 LB', 'stamp': '!'}, pop=True)])])
-# 25 they call it the Radarange: push to the nameplate
-shot('s25-name', t_they3, DUR, cam('pushIn', [4.6, 1.75, 3.0], [4.85, 1.72, 2.2], [5.05, 1.68, 1.45], 30, 0.02))
+# I1 Spencer is grinning: crash in on 'grinning'
+shot('I1-grin', b10, b11, G((b10, [0.3, 1.32, 1.4], [0.3, 1.15, -0.55], 32), (t_grinning, [0.3, 1.31, 1.15], [0.3, 1.15, -0.55], 32), (t_grinning + 0.22, [0.3, 1.3, 0.78], [0.3, 1.15, -0.55], 34, 2), (b11, [0.32, 1.29, 0.7], [0.3, 1.15, -0.55], 34, 1)), [
+    A('percy', PX, [K(0, pose='stand', eyes='happy', brows='raised', mouth='grin-teeth'), K(t_grinning, pose='cheer', eyes='happy', brows='raised', mouth='grin-teeth', pop=True)])], **DS())
+# I2 the waves (dimmed lab): drift toward the horn
+shot('I2-waves', b11, b12, G((b11, [-1.25, 1.4, 0.35], [-0.75, 1.12, -1.6], 30, -1), (b12, [-0.95, 1.3, -0.35], [-0.75, 1.12, -1.6], 32, 2)), **DS(**DIM))
+# J molecules: push and roll through the water
+shot('J-molecules', b12, b13, G((b12, [40.6, 1.7, 7.3], [40, 1.5, 0], 30, 0), (b12 + 2.0, [40.1, 1.5, 5.4], [40, 1.5, 0], 30, 3), (b13, [39.8, 1.45, 4.6], [40, 1.5, 0], 31, 5)), **DS(**VOID))
+# K builds a metal box (door on 'trap') -> travel to the patent, FILED on 'patent'
+shot('K-box-patent', b13, b14, G((b13, [-1.15, 1.42, 0.85], [-1.85, 1.0, -1.2], 30), (t_trap, [-1.4, 1.36, 0.45], [-1.85, 1.0, -1.2], 30, 1),
+    (t_and2 + 0.2, [-3.5, 1.9, 1.75], [-4.25, 0.9, 1.25], 30, -2), (t_patent, [-4.18, 1.75, 1.5], [-4.25, 0.9, 1.25], 30, 0), (b14, [-4.22, 1.62, 1.42], [-4.25, 0.9, 1.25], 30, 0)), [
+    A('percy', [-1.35, 0, -0.95], [K(0, pose='point', eyes='dot', brows='flat', mouth='smile'), K(t_trap, pose='cheer', eyes='happy', brows='raised', mouth='grin-teeth', pop=True)])], **DS())
+# L the Radarange: tilt up its height -> Percy's 750 LB card -> push to the nameplate, settle
+shot('L-radarange', b14, DUR, G((b14, [3.3, 0.7, 4.0], [4.85, 0.6, 1.6], 28), (t_weighs - 0.2, [3.4, 0.82, 3.7], [5.0, 1.75, 1.5], 28, 1),
+    (t_weighs + 0.35, [3.6, 1.3, 4.45], [4.6, 1.1, 1.7], 28, -1), (t_they3, [3.72, 1.28, 4.15], [4.6, 1.1, 1.7], 28, 0),
+    (t_they3 + 0.6, [4.6, 1.75, 3.0], [5.05, 1.68, 1.45], 30, 1), (DUR, [4.75, 1.73, 2.62], [5.05, 1.68, 1.45], 30, 0), settle=0.25), [
+    A('percy', [4.1, 0, 2.0], [K(0, pose='stand', eyes='wide', brows='raised', mouth='o'), K(t_weighs, pose='show-slip', eyes='happy', brows='raised', mouth='grin-teeth', slip={'title': 'WEIGHT', 'big': '750 LB', 'stamp': '!'}, pop=True)])], **DS())
 
 lab_events = {
     'magOn': [0, 99], 'chocMelt': [t_the1 + 0.3, t_he1 - 0.2],
@@ -139,7 +141,7 @@ sfx = [
 film = {'slug': 'microwave', 'title': 'The Chocolate Bar That Invented the Microwave', 'fps': 30, 'width': 1080, 'height': 1920, 'duration': DUR,
         'set': 'station', 'extraSets': ['lab'], 'words': words, 'cast': cast, 'labEvents': lab_events,
         'train': {'x0': -200, 'v': 0, 'a': 0}, 'screens': {}, 'shots': shots, 'sfx': sfx,
-        'vo': 'vo.wav', 'musicSwellAt': t_first, 'musicEndAt': DUR - 0.2}
+        'vo': 'vo.wav', 'camShake': 0, 'post': {'grain': 0, 'vignette': 0}, 'dissolveLinear': True, 'musicSwellAt': t_first, 'musicEndAt': DUR - 0.2}
 (here / 'film.json').write_text(json.dumps(film, indent=1))
 lens = [s['t1'] - s['t0'] for s in shots]
 print(len(shots), 'shots; avg', round(sum(lens) / len(lens), 2), 'max', round(max(lens), 2), 'min', round(min(lens), 2))

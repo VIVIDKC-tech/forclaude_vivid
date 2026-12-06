@@ -110,6 +110,34 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     if (c.move === 'snapZoom') e = 0.82 * easeOutExpo(Math.min(u / 0.12, 1)) + 0.18 * easeInOutSine(u);
     else e = easeInOutSine(u);
     let pos;
+    if (c.move === 'glide') {
+      // Chained camera travel through timed keys {t, pos, look, lens, roll} (absolute times).
+      // Time -> key index via a monotone cubic (Fritsch-Carlson): moves chain without stopping,
+      // the shot starts in motion and settles (slows, does not stop) at its end.
+      if (!c._g) {
+        const K = c.keys, n = K.length, T = K.map((k) => k.t);
+        const d = []; for (let k = 0; k < n - 1; k++) d.push(1 / (T[k + 1] - T[k]));
+        const m = [d[0]];
+        for (let k = 1; k < n - 1; k++) m.push(d[k - 1] * d[k] > 0 ? (2 * d[k - 1] * d[k]) / (d[k - 1] + d[k]) : 0);
+        m.push(d[n - 2] * (c.settle ?? 0.35));
+        m[0] = d[0] * (c.launch ?? 1.0);
+        c._g = { T, m, pos: new THREE.CatmullRomCurve3(K.map((k) => v3(k.pos)), false, 'centripetal'), look: new THREE.CatmullRomCurve3(K.map((k) => v3(k.look)), false, 'centripetal') };
+      }
+      const { T, m } = c._g, K = c.keys, n = K.length;
+      const tt = clamp(t, T[0], T[n - 1]);
+      let k = 0; while (k < n - 2 && tt > T[k + 1]) k++;
+      const h = T[k + 1] - T[k], s = (tt - T[k]) / h;
+      const h00 = 2 * s ** 3 - 3 * s ** 2 + 1, h10 = s ** 3 - 2 * s ** 2 + s, h01 = -2 * s ** 3 + 3 * s ** 2, h11 = s ** 3 - s ** 2;
+      const idx = clamp(h00 * k + h10 * h * m[k] + h01 * (k + 1) + h11 * h * m[k + 1], 0, n - 1);
+      const w = idx / (n - 1), k0 = Math.min(Math.floor(idx), n - 2), f = idx - k0;
+      camera.position.copy(c._g.pos.getPoint(w));
+      camera.fov = lensToFov(lerp(K[k0].lens ?? 30, K[k0 + 1].lens ?? 30, f)); camera.updateProjectionMatrix();
+      camera.lookAt(c._g.look.getPoint(w));
+      camera.rotateZ(lerp(K[k0].roll ?? 0, K[k0 + 1].roll ?? 0, f) * Math.PI / 180);
+      const shg = (c.shake ?? film.camShake ?? 0) * (Math.PI / 180);
+      if (shg) { camera.rotateX(noise1(t * 1.3, 3) * shg); camera.rotateY(noise1(t * 1.1, 7) * shg); }
+      return;
+    }
     if (c.move === 'path') {
       // Catmull-Rom fly-through; optional absolute window [c.t0, c.t1] for the motion itself
       if (!c._curve) { c._curve = new THREE.CatmullRomCurve3(c.path.map(v3), false, 'centripetal'); c._look = new THREE.CatmullRomCurve3((c.looks || [c.lookAt, c.lookAt]).map(v3), false, 'centripetal'); }
@@ -120,7 +148,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
       camera.position.copy(pos);
       camera.fov = lensToFov(c.lens || 40); camera.updateProjectionMatrix();
       camera.lookAt(c._look.getPoint(ee));
-      const shp = (c.shake ?? 0.1) * (Math.PI / 180);
+      const shp = (c.shake ?? film.camShake ?? 0.1) * (Math.PI / 180);
       camera.rotateX(noise1(t * 1.3, 3) * shp); camera.rotateY(noise1(t * 1.1, 7) * shp);
       if (c.roll) camera.rotateZ(lerp(c.roll[0], c.roll[1], ee) * Math.PI / 180);
       return;
@@ -139,7 +167,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     camera.updateProjectionMatrix();
     camera.lookAt(look);
     // handheld drift (deterministic noise), in degrees
-    const sh = (c.shake ?? 0.15) * (Math.PI / 180);
+    const sh = (c.shake ?? film.camShake ?? 0.15) * (Math.PI / 180);
     camera.rotateX(noise1(t * 1.3, 3) * sh);
     camera.rotateY(noise1(t * 1.1, 7) * sh);
     camera.rotateZ(noise1(t * 0.9, 11) * sh * 0.6);
@@ -253,7 +281,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     const u = post.grade.uniforms;
     u.uLift.value.set(...g.lift); u.uGain.value.set(...g.gain); u.uSat.value = g.sat;
     u.uShadowTint.value.set(...g.shadowTint); u.uHighTint.value.set(...g.highTint);
-    u.uVignette.value = g.vignette; u.uSeed.value = (i * 7.31) % 100;
+    u.uVignette.value = film.post?.vignette ?? g.vignette; u.uGrain.value = film.post?.grain ?? 0.025; u.uSeed.value = (i * 7.31) % 100;
     post.bloom.strength = shot.bloom ?? g.bloom;
 
     // Atmosphere
@@ -308,7 +336,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     } else renderScene(shot, t, i);
     if (shot.transitionIn === 'dissolve' && si > 0 && local < D) {
       const k = clamp(local / D, 0, 1);
-      under.push({ img: bufPrev, alpha: 1 - easeInOutSine(k) });
+      under.push({ img: bufPrev, alpha: 1 - (film.dissolveLinear ? k : easeInOutSine(k)) });
     }
 
     // Overlay FX
