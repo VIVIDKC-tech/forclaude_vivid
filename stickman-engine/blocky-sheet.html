@@ -1,0 +1,138 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>blocky sheet</title>
+<style>
+@font-face { font-family: 'Nunito'; src: url('assets/fonts/nunito-latin-900-normal.woff2') format('woff2'); font-weight: 900; }
+@font-face { font-family: 'Open Sans'; src: url('assets/fonts/open-sans-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+html, body { margin: 0; background: #000; } #stage { position: relative; width: 1080px; height: 1920px; } canvas { position: absolute; left: 0; top: 0; }
+</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+</head><body>
+<div id="stage"><canvas id="gl"></canvas><canvas id="ui" width="1080" height="1920"></canvas></div>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { Avatar, poseAt, makeDog, U } from './engine/blocky/avatar.js';
+import { buildTown, buildTruck } from './engine/blocky/town.js';
+
+const q = new URLSearchParams(location.search);
+const VIEW = q.get('view') || 'wide';
+await document.fonts.load('900 40px Nunito'); await document.fonts.load('700 40px "Open Sans"');
+const W = 1080, H = 1920;
+const T = {
+  L: { name: 'LEFTY', color: '#D93A3A', chant: '#FF6B6B', shop1: 'LEFT MART', shop2: 'LEFT PIZZA', shop3: 'LEFT SHOES' },
+  R: { name: 'RIGHTY', color: '#1FA7B5', chant: '#4FE0EC', shop1: 'RIGHT FOODS', shop2: 'RIGHT CAFE', shop3: 'RIGHT TOYS' },
+  M: { name: 'MIDDLY', color: '#F2C230', chant: '#FFD84A' },
+  sign: [{ text: 'MIDDLETON', size: 170, y: 215 }, { text: 'POP. 2 SIDES', size: 72, y: 365, color: '#6b7480' }],
+};
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0; renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 300);
+const town = buildTown(scene, T); scene.background = town.skies.day; scene.fog = new THREE.Fog('#8FAFBD', 40, 130);
+// lights: DAY preset
+const hemi = new THREE.HemisphereLight('#BFD9EA', '#5E7A4C', 0.9); scene.add(hemi);
+const key = new THREE.DirectionalLight('#FFF4E5', 2.2); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 4; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
+scene.add(key, key.target);
+const aimKey = (target, span = 14) => { key.target.position.copy(target); key.position.copy(target).add(new THREE.Vector3(-14, 18, 12)); Object.assign(key.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: 1, far: 80 }); key.shadow.camera.updateProjectionMatrix(); };
+
+// cast
+const SPECS = {
+  max: { shirt: '#8A929C', pants: '#3a3f48', shoes: '#F2C230', hair: 'spiky', hairColor: '#5a3a22', top: 'hoodie', face: 'smile' },
+  lefty: { shirt: T.L.color, pants: '#22262E', shoes: T.L.color, hair: 'flat', hairColor: '#2B2D30', top: 'hoodie', face: 'angry_shout' },
+  righty: { shirt: T.R.color, pants: '#22262E', shoes: T.R.color, hair: 'bun', hairColor: '#4a2e1c', top: 'jacket', stripe: '#ffffff', face: 'angry_shout' },
+  driver: { shirt: '#3a4250', pants: '#2a3a5a', shoes: '#22262E', hair: 'cap', capColor: T.M.color, badgeColor: '#ffffff', hairColor: '#7a7f88', top: 'vest', vest: T.M.color, face: 'neutral' },
+};
+const crowdSpec = (team, i) => {
+  const r = (n) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
+  const hairs = ['spiky', 'flat', 'bun', 'side', 'spiky'], hc = ['#2B2D30', '#5a3a22', '#8a5a2a', '#1d1d1d', '#c08a3a'];
+  const sk = ['#D6C8B8', '#C9B29C', '#B08E72', '#E3D3C2'];
+  const t = T[team];
+  return { shirt: t.color, pants: '#22262E', shoes: t.color, hair: hairs[Math.floor(r(1) * 5)], hairColor: hc[Math.floor(r(2) * 5)], skin: sk[Math.floor(r(3) * 4)], top: r(4) > 0.5 ? 'hoodie' : 'jacket', face: 'angry_shout' };
+};
+
+// post: Render -> GTAO -> (Bokeh) -> Bloom -> Output -> dim 3D layer (x0.82) + vignette
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 }));
+composer.setPixelRatio(1); composer.setSize(W, H);
+composer.addPass(new RenderPass(scene, camera));
+
+const bokeh = new BokehPass(scene, camera, { focus: 2.0, aperture: 0.004, maxblur: 0.008 }); bokeh.enabled = false; composer.addPass(bokeh);
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.25, 0.4, 0.9));
+composer.addPass(new OutputPass());
+const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uDim: { value: 0.82 } }, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader: 'uniform sampler2D tDiffuse; uniform float uDim; varying vec2 vUv; void main(){ vec3 c=texture2D(tDiffuse,vUv).rgb*uDim; vec2 d=vUv-0.5; c*=1.0-0.22*smoothstep(0.3,0.75,length(d*vec2(0.9,1.0))); gl_FragColor=vec4(c,1.0);}' });
+composer.addPass(grade);
+
+// captions: boxed, karaoke-yellow current word, centre at 69% height
+const ui = document.getElementById('ui').getContext('2d');
+function caption(words, cur, colors = {}) {
+  ui.font = '700 52px "Open Sans"'; const sp = ui.measureText(' ').width;
+  const ws = words.map((w) => ui.measureText(w).width), tw = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+  const bw = tw + 36, bh = 76, x = (W - bw) / 2, y = H * 0.69 - bh / 2;
+  ui.fillStyle = 'rgba(20,22,25,0.92)'; ui.beginPath(); ui.roundRect(x, y, bw, bh, 12); ui.fill();
+  let cx = x + 18; ui.textBaseline = 'middle';
+  words.forEach((w, i) => { ui.fillStyle = colors[i] || (i === cur ? '#F8F30C' : '#FCFFFF'); ui.fillText(w, cx, y + bh / 2 + 2); cx += ws[i] + sp; });
+}
+function label(text, x, y, color = '#fff', size = 44) { ui.font = `900 ${size}px Nunito`; ui.textAlign = 'center'; ui.lineWidth = 10; ui.strokeStyle = '#141619'; ui.strokeText(text, x, y); ui.fillStyle = color; ui.fillText(text, x, y); ui.textAlign = 'left'; }
+
+const add = (a, x, z, ry = 0, y = 0) => { a.root.position.set(x, y, z); a.root.rotation.y = ry; scene.add(a.root); return a; };
+town.update(0); if (q.get('nosplat')) town.splats.forEach((m) => (m.visible = false));
+
+if (VIEW === 'wide') {
+  // HOME_WIDE: one-point down the road to the sign, teams on their sidewalks
+  for (let i = 0; i < 12; i++) { const a = add(new Avatar('L' + i, crowdSpec('L', i)), -3.2 - (i % 3) * 0.8, -4 - i * 1.3, 0.5 + (i % 3) * 0.2); a.setFace(i % 4 ? 'stern' : 'angry_shout'); a.setPose(poseAt(i % 4 ? 'idle' : 'point', i)); }
+  for (let i = 0; i < 12; i++) { const a = add(new Avatar('R' + i, crowdSpec('R', i + 20)), 3.2 + (i % 3) * 0.8, -4.5 - i * 1.3, -0.5 - (i % 3) * 0.2); a.setFace(i % 4 ? 'stern' : 'angry_shout'); a.setPose(poseAt(i % 4 ? 'idle' : 'point', i)); }
+  camera.position.set(0, 3.8, 6.5); camera.fov = 42; camera.updateProjectionMatrix(); camera.lookAt(0, 0.6, -26);
+  aimKey(new THREE.Vector3(0, 0, -6), 22);
+  composer.render(); caption(['In', 'this', 'town,'], 1);
+} else if (VIEW === 'lineup') {
+  const order = ['lefty', 'max', 'righty', 'driver'];
+  const xs = [-2.1, -0.7, 0.7, 2.1];
+  order.forEach((k, i) => { const a = add(new Avatar(k, SPECS[k]), xs[i], 0, 0); a.setFace(k === 'max' ? 'smile' : k === 'driver' ? 'smug' : 'angry_shout'); a.setPose(k === 'max' ? poseAt('wave', 0.1) : k === 'driver' ? poseAt('stern') : poseAt('chant', 0.05)); });
+  const d1 = makeDog('#c89a6a', T.L.color); d1.position.set(-1.5, 0, 1.4); d1.rotation.y = 0.5; scene.add(d1);
+  const d2 = makeDog('#e8e2d8', T.R.color); d2.position.set(1.5, 0, 1.4); d2.rotation.y = -0.5; scene.add(d2);
+  camera.position.set(0, 1.25, 6.6); camera.fov = 40; camera.updateProjectionMatrix(); camera.lookAt(0, 1.05, 0);
+  aimKey(new THREE.Vector3(0, 0, 0), 6);
+  composer.render();
+  ui.font = '900 64px Nunito'; label('CAST', W / 2, 150, '#ffffff', 80);
+  const px = (x) => { const v = new THREE.Vector3(x, 2.25, 0).project(camera); return (v.x * 0.5 + 0.5) * W; };
+  label('LEFTY', px(-2.1), 640, T.L.chant); label('MAX', px(-0.7), 560, '#F8F30C'); label('RIGHTY', px(0.7), 640, T.R.chant); label('DRIVER', px(2.1), 560, T.M.chant);
+  label('(new kid)', px(-0.7), 610, '#ffffff', 34); label('(Middly)', px(2.1), 610, '#ffffff', 34);
+  caption(['Even', 'the', 'dogs'], 2);
+} else if (VIEW === 'solo') {
+  const who = q.get('who') || 'max';
+  const a = add(new Avatar(who, SPECS[who]), 0, 0, 0.25); a.setFace(q.get('f') || 'smile'); a.setPose(poseAt(q.get('p') || 'idle', 0.1));
+  camera.position.set(0.5, 1.2, 6.4); camera.fov = 34; camera.updateProjectionMatrix(); camera.lookAt(0, 1.2, 0);
+  aimKey(new THREE.Vector3(0, 0, 0), 5); bokeh.enabled = true; bokeh.uniforms.focus.value = 6.4; bokeh.uniforms.aperture.value = 0.0012;
+  composer.render(); label(q.get('name') || who.toUpperCase(), W / 2, 200, q.get('c') || '#ffffff', 110); label(q.get('sub') || '', W / 2, 275, '#ffffff', 48);
+} else if (VIEW === 'dogs') {
+  const d1 = makeDog('#c89a6a', T.L.color); d1.position.set(-0.55, 0, 0); d1.rotation.y = 0.55; scene.add(d1);
+  const d2 = makeDog('#e8e2d8', T.R.color); d2.position.set(0.55, 0, 0); d2.rotation.y = -0.55; scene.add(d2);
+  camera.position.set(0, 0.75, 3.0); camera.fov = 34; camera.updateProjectionMatrix(); camera.lookAt(0, 0.45, 0);
+  aimKey(new THREE.Vector3(0, 0, 0), 4);
+  composer.render(); label('DOGS', W / 2, 260, '#ffffff', 110); label('they pick sides too', W / 2, 340, '#ffffff', 48);
+} else if (VIEW === 'face') {
+  const who = q.get('who') || 'max', f = q.get('f') || 'smile';
+  const a = add(new Avatar(who, SPECS[who]), 0, 0, 0); a.setFace(f); a.setPose(poseAt('idle', 0));
+  camera.position.set(0.05, 1.68, 1.25); camera.fov = 38; camera.updateProjectionMatrix(); camera.lookAt(0, 1.66, 0);
+  aimKey(new THREE.Vector3(0, 1, 0), 4); bokeh.enabled = true; bokeh.uniforms.focus.value = 1.05;
+  composer.render(); label(f.toUpperCase().replace('_', ' '), W / 2, 1750, '#ffffff', 90);
+} else if (VIEW === 'street') {
+  // reveal setup: Max in the middle of the road, truck stopped in front of him
+  const m = add(new Avatar('max', SPECS.max), 0, -8.6, -2.3); m.setFace('sweat_shock'); m.setPose({ armL: 20, armR: 20, armLz: 30, armRz: 30 });
+  const tr = buildTruck(T.M.color); tr.g.position.set(0, 0, -13.6); scene.add(tr.g); tr.setWindow(1); tr.setLights(true);
+  for (let i = 0; i < 5; i++) { const a = add(new Avatar('L' + i, crowdSpec('L', i)), -4.6, -4 - i * 1.6, 1.2); a.setFace('o_mouth'); }
+  for (let i = 0; i < 5; i++) { const a = add(new Avatar('R' + i, crowdSpec('R', i + 20)), 4.6, -4.5 - i * 1.6, -1.2); a.setFace('o_mouth'); }
+  camera.position.set(-4.6, 1.7, -5.6); camera.fov = 42; camera.updateProjectionMatrix(); camera.lookAt(-0.2, 1.5, -11);
+  aimKey(new THREE.Vector3(0, 0, -9), 12);
+  composer.render(); caption(['Middly?'], 0, { 0: T.M.chant });
+}
+window.done = true;
+</script></body></html>
