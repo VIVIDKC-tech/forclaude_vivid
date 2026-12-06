@@ -1,5 +1,7 @@
 # Default look: Rick's Clips style
 
+The full saved workflow (script → voiceover → plan → render → check → deliver) is the project skill `.claude/skills/rc-short/SKILL.md`. New films start from `films/_template/`; the voiceover and timing tools are in `tools/`.
+
 Every new film gets this look automatically. Set `"look": "classic"` in a film to get the engine's original look back; the six pre-December films are pinned to it.
 
 ## Built into the engine (no settings needed)
@@ -34,3 +36,11 @@ Every new film gets this look automatically. Set `"look": "classic"` in a film t
 - **Script:** "You see…" turns, plus sentences that open with So / But / Then.
 - **Check before rendering:** `check_plan(shots, kinds)`.
 - **Check after rendering:** run the ricks-clips-check skill. Report its three counts, never one percentage.
+
+## Camera and sound targets (approved on the airplane video, 2026-12-06)
+- **Camera speed:** about 27 % of frame width per second (reference median). Zoom about 10 %/s. Use fly-arounds, crane swoops and push-ins with a lens change.
+- **Frames:** nothing empty. A character, a working prop or an effect mark in every second.
+- **Sound, measured against the voice:**
+  - During speech: ambience about −27 dB, effects about −24 dB, music about −28 dB.
+  - In pauses: bed about −17 dB. The mix never goes silent.
+- **Mastering:** no compressor on the full mix; two-pass loudnorm to −14 LUFS.
