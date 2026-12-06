@@ -4,6 +4,7 @@ import { buildStation } from './sets/station.js';
 import { buildOffice, buildCab } from './sets/extra.js';
 import { buildRural } from './sets/rural.js';
 import { buildSub } from './sets/sub.js';
+import { buildLab } from './sets/lab.js';
 import { makeCast } from './character.js';
 import { makePost, GRADES } from './post.js';
 import { Overlay } from './overlay.js';
@@ -61,6 +62,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
   if ((film.extraSets || []).includes('office')) extra.office = buildOffice(scene, 200, { monitor: film.officeMonitor });
   if ((film.extraSets || []).includes('cab')) extra.cab = buildCab(scene, 400);
   if ((film.extraSets || []).includes('sub')) { extra.sub = buildSub(scene, 800); Object.assign(set.skies, extra.sub.skies); }
+  if ((film.extraSets || []).includes('lab')) { extra.lab = buildLab(scene, 1400); Object.assign(set.skies, extra.lab.skies); }
   if ((film.extraSets || []).includes('rural')) { extra.rural = buildRural(scene, 600); Object.assign(set.skies, extra.rural.skies); }
 
   // Lighting presets: sun follows the active set (shadow camera re-centred per shot).
@@ -78,6 +80,9 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     'pipe': { origin: [800, 0, 0], sun: '#ffffff', sunI: 0.0, dir: [0, 10, 0], sky: 'black', hemi: ['#9fb0c0', '#101010', 0.5], under: 0, exposure: 1.0, fog: '#05070a', fogNear: 3, fogFar: 26, sub: 'pipe' },
     'surface': { origin: [1100, 0, 0], sun: '#fff1dc', sunI: 2.4, dir: [8, 12, 6], sky: 'storm', hemi: ['#c8d4e0', '#304050', 1.0], under: 0, exposure: 0.95, fog: '#9aa8b8', fogNear: 30, fogFar: 160, sub: 'surface' },
     'surface-dusk': { origin: [1100, 0, 0], sun: '#ff8a50', sunI: 2.0, dir: [-12, 4, 6], sky: 'dusk', hemi: ['#7a6a98', '#20202c', 0.8], under: 0, exposure: 0.95, fog: '#6a5a78', fogNear: 30, fogFar: 160, sub: 'surface' },
+    'lab': { origin: [1400, 0, -1], sun: '#fff1dc', sunI: 0.9, dir: [-3, 8, 6], sky: 'lab', hemi: ['#ffe6c4', '#3a3028', 0.75], under: 0, exposure: 1.0, fog: '#2a241e', fogNear: 14, fogFar: 40, lab: 'lab' },
+    'lab-dim': { origin: [1400, 0, -1], sun: '#9ab8d8', sunI: 0.3, dir: [-3, 8, 6], sky: 'lab', hemi: ['#9ab0c8', '#1a1612', 0.4], under: 0, exposure: 1.0, fog: '#1a1612', fogNear: 10, fogFar: 30, lab: 'lab-dim' },
+    'void': { origin: [1440, 1.5, 0], sun: '#bfe8ff', sunI: 0.6, dir: [2, 6, 8], sky: 'void', hemi: ['#4a7aa8', '#02060c', 0.6], under: 0, exposure: 1.0, fog: '#02060c', fogNear: 12, fogFar: 40, lab: 'void' },
     'cab-day': { origin: [400, 0, -4], sun: '#fff1dc', sunI: 3.0, dir: [6, 10, -4], sky: 'day', hemi: ['#cfe0ff', '#5a6a40', 1.0], under: 0, exposure: 0.95, fog: '#cfe0f0' },
   };
   const cast = makeCast(film.cast);
@@ -193,6 +198,7 @@ export async function boot({ filmUrl, glCanvas, overlayCanvas, captions = true }
     scene.fog.color.set(L.fog); scene.fog.near = L.fogNear ?? 22; scene.fog.far = L.fogFar ?? 60;
     if (extra.rural) { extra.rural.lamp.intensity = L.lamp ?? 0; extra.rural.update(t); }
     if (extra.sub) extra.sub.update(t, film, L, shot);
+    if (extra.lab) extra.lab.update(t, film, L, shot);
     const lightSide = clamp(sunDir.dot(camRight) * 1.6, -1, 1);
 
     // Train(s): each entry {from, depart}; the latest one whose 'from' has passed drives the train.

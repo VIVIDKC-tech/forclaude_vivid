@@ -65,5 +65,7 @@ export const GRADES = {
   'sub-gas': { lift: [0.0, 0.02, 0.0], gain: [0.98, 1.04, 0.95], sat: 1.12, shadowTint: [0, 0.03, 0.02], highTint: [0.02, 0.04, 0], vignette: 0.42, bloom: 0.38 },
   'ocean': { lift: [0.0, 0.015, 0.04], gain: [0.95, 1.0, 1.05], sat: 1.12, shadowTint: [0, 0.01, 0.05], highTint: [0.0, 0.02, 0.03], vignette: 0.38, bloom: 0.35 },
   'surface': { lift: [0.01, 0.015, 0.03], gain: [1.0, 1.0, 1.02], sat: 1.05, shadowTint: [0, 0.01, 0.04], highTint: [0.02, 0.02, 0.01], vignette: 0.3, bloom: 0.28 },
+  'lab': { lift: [0.02, 0.015, 0.0], gain: [1.05, 1.0, 0.9], sat: 1.05, shadowTint: [0.02, 0.01, 0.03], highTint: [0.05, 0.03, 0.0], vignette: 0.4, bloom: 0.32 },
+  'void': { lift: [0.0, 0.01, 0.03], gain: [0.98, 1.02, 1.08], sat: 1.15, shadowTint: [0.0, 0.01, 0.05], highTint: [0.0, 0.02, 0.04], vignette: 0.45, bloom: 0.5 },
   'dusk': { lift: [0.02, 0.0, 0.03], gain: [1.05, 0.97, 0.92], sat: 1.15, shadowTint: [0.02, 0, 0.05], highTint: [0.06, 0.02, 0], vignette: 0.38, bloom: 0.38 },
 };
