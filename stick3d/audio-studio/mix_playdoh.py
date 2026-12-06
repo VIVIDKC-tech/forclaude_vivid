@@ -29,7 +29,7 @@ def wr(p, st):
     w = wave.open(p, "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(st, -1, 1).T * 32767).astype(np.int16).tobytes()); w.close()
 tmp = outp + ".pre.wav"; mix /= np.max(np.abs(mix)) * 1.05; wr(tmp, mix)
 I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-hide_banner", "-i", tmp, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr)[-1])
-gain = -14.0 - I
+gain = -13.3 - I  # limiter shaves ~0.5 dB on peaks
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:attack=2:release=60:level=false", "-ar", str(SR), outp], check=True)
 rep = subprocess.run(["ffmpeg", "-hide_banner", "-i", outp, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
 print("voice RMS in speech: %.1f dBFS (pre-gain)" % vdb)
