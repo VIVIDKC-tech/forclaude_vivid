@@ -63,12 +63,39 @@ def thud():
 def stamp():
     t = t_(0.6); return np.sin(2 * np.pi * 55 * t) * np.exp(-6 * t) * 0.8 + lowpass(noise(0.6), 500) * np.exp(-18 * t) * 3
 
-SFX = {'chime': chime, 'rumble': rumble, 'whoosh': whoosh, 'whooshDown': lambda: whoosh(0.5, False),
+def hum(d=2.0):
+    t = t_(d); s = np.sin(2 * np.pi * 120 * t) * 0.6 + np.sin(2 * np.pi * 240 * t) * 0.25 + np.sin(2 * np.pi * 360 * t) * 0.1
+    s *= 0.8 + 0.2 * np.sin(2 * np.pi * 7.5 * t)
+    e = np.minimum(t / 0.3, 1) * np.clip((d - t) / 0.4, 0, 1)
+    return s * e * 0.16
+def squelch():
+    t = t_(0.35); f = 260 * np.exp(-5 * t) + 90
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.6 + lowpass(noise(0.35), 900) * 1.5) * np.exp(-9 * t) * 0.45
+def popcorn(d=2.0):
+    out = np.zeros(int(d * SR)); r = np.random.default_rng(5); tt = 0.05
+    while tt < d - 0.1:
+        p = pop() * r.uniform(0.4, 1.0); i = int(tt * SR); n = min(len(p), len(out) - i); out[i:i + n] += p[:n]
+        tt += r.exponential(0.07 if tt > 0.3 else 0.15)
+    return out * 0.8
+def rattle(d=1.2):
+    t = t_(d); clicks = (np.sin(2 * np.pi * 28 * t * (1 + t)) > 0.92).astype(float)
+    return lowpass(clicks * noise(d), 3000) * 3 * np.minimum(t / d + 0.3, 1) * 0.35
+def splat():
+    t = t_(0.5); return (lowpass(noise(0.5), 1400) * 3 * np.exp(-14 * t) + np.sin(2 * np.pi * (180 * np.exp(-8 * t) + 60) * t) * np.exp(-10 * t)) * 0.6
+def clang():
+    t = t_(1.2); s = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-k * t) for f, a, k in [(420, 1, 5), (1130, .6, 7), (2210, .35, 9), (3170, .2, 12)])
+    return (s + lowpass(noise(1.2), 4000) * np.exp(-40 * t) * 2) * 0.35
+def ding():
+    t = t_(1.8); s = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-k * t) for f, a, k in [(1568, 1, 2.2), (3136, .3, 4), (4704, .12, 6)])
+    return s * 0.45
+
+SFX = {'hum': hum, 'squelch': squelch, 'popcorn': popcorn, 'rattle': rattle, 'splat': splat, 'clang': clang, 'ding': ding, 'chime': chime, 'rumble': rumble, 'whoosh': whoosh, 'whooshDown': lambda: whoosh(0.5, False),
        'beep': beep, 'pop': pop, 'alarm': alarm, 'thud': thud, 'stamp': stamp}
 
 sfx = np.zeros(N)
 for e in film['sfx']:
     s = SFX[e['type']](e['dur']) if 'dur' in e else SFX[e['type']]()
+    s = s * e.get('gain', 1.0)
     o = int(e['at'] * SR); n = min(len(s), N - o); sfx[o:o + n] += s[:n]
 
 # Underscore: light pizzicato pluck pattern, 112 BPM, curious minor-ish

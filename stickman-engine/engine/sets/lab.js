@@ -113,9 +113,11 @@ export function buildLab(scene, X = 1400) {
   }
 
   // radar dish in the back corner
-  const dish = new THREE.Mesh(new THREE.SphereGeometry(1.1, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.3), M.steel);
-  dish.material = dish.material.clone(); dish.material.side = THREE.DoubleSide; dish.rotation.x = -Math.PI / 2 + 0.6; at(dish, -6.0, 2.4, -3.6); dish.rotation.z = 0.4; dish.castShadow = true; g.add(dish);
-  const stand = cyl(0.08, 0.14, 2.0, M.steelDark, 12); at(stand, -6.0, 1.0, -3.9); g.add(stand);
+  const dpts = []; for (let k = 0; k <= 16; k++) { const r = (k / 16) * 1.1; dpts.push(new THREE.Vector2(r, (r * r) / 1.6)); }
+  const dishMat = paintedMat({ base: '#b8c0c6', dabs: 120, seed: 411, grime: 0.3 }, { roughness: 0.45, metalness: 0.4, side: THREE.DoubleSide });
+  const dish = new THREE.Mesh(new THREE.LatheGeometry(dpts, 40), dishMat); dish.rotation.x = Math.PI / 2 - 0.55; at(dish, -6.0, 2.4, -3.6); dish.rotation.z = 0.35; dish.castShadow = true; g.add(dish); inkOutline(dish, 1.02, 0.8);
+  const feed = cyl(0.03, 0.03, 0.75, M.steelDark, 8); feed.rotation.x = Math.PI / 2 - 0.55; at(feed, -6.0 - 0.12, 2.4 + 0.27, -3.6 + 0.38); feed.rotation.z = 0.35; g.add(feed);
+  const stand = cyl(0.08, 0.14, 2.3, M.steelDark, 12); at(stand, -6.0, 1.15, -3.75); g.add(stand);
 
   // ---------------- Popcorn + egg ----------------
   const bag = rbox(0.2, 0.26, 0.14, M.paper, 0.02); at(bag, -0.75, 1.05, -1.5, 0.2); g.add(bag); inkOutline(bag, 1.04, 0.8);
@@ -148,9 +150,9 @@ export function buildLab(scene, X = 1400) {
   const yolk = spray(60, '#ffc21a', 0.07, 81), white = spray(80, '#fbf6ea', 0.06, 82);
 
   // ---------------- Waves (invisible made visible) ----------------
-  const waveMat = new THREE.MeshBasicMaterial({ color: '#8fe8ff', transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+  const waveMat = new THREE.MeshBasicMaterial({ color: '#5fe0ff', transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
   const waves = [];
-  for (let i = 0; i < 6; i++) { const w = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 6, 48), waveMat.clone()); w.rotation.y = Math.PI / 2; w.visible = false; g.add(w); waves.push(w); }
+  for (let i = 0; i < 7; i++) { const w = new THREE.Mesh(new THREE.TorusGeometry(1, 0.035, 8, 48), waveMat.clone()); w.rotation.y = Math.PI / 2; w.visible = false; g.add(w); waves.push(w); }
   const HORN = new THREE.Vector3(0.4 - 0.9, 1.12, -1.6);
 
   // ---------------- Chocolate bar insert + patent + metal box (side table) ----------------
@@ -158,7 +160,7 @@ export function buildLab(scene, X = 1400) {
   for (const [lx, lz] of [[-5.3, 0.8], [-3.7, 0.8], [-5.3, 1.6], [-3.7, 1.6]]) { const l = rbox(0.06, 0.84, 0.06, M.steelDark, 0.01); at(l, lx, 0.42, lz); g.add(l); }
   const choc = new THREE.Group(); at(choc, -4.9, 0.9, 1.35, 0.25); g.add(choc); api.choc = choc;
   const bar = rbox(0.26, 0.03, 0.1, new THREE.MeshStandardMaterial({ color: '#4e2a16', roughness: 0.35 }), 0.008); bar.position.y = 0.02; choc.add(bar);
-  const wrap = rbox(0.14, 0.036, 0.106, new THREE.MeshStandardMaterial({ color: '#c2281e', roughness: 0.5 }), 0.008); wrap.position.set(0.07, 0.02, 0); choc.add(wrap);
+  const wrap = rbox(0.09, 0.036, 0.106, new THREE.MeshStandardMaterial({ color: '#c2281e', roughness: 0.5 }), 0.008); wrap.position.set(0.1, 0.02, 0); choc.add(wrap);
   const pool = new THREE.Mesh(new THREE.CircleGeometry(0.16, 24), new THREE.MeshStandardMaterial({ color: '#5a321c', roughness: 0.15, metalness: 0.1 })); pool.rotation.x = -Math.PI / 2; pool.position.set(-0.03, 0.004, 0); pool.scale.setScalar(0.01); choc.add(pool);
   const patent = sign(0.62, 0.8, { w: 620, h: 800, bg: '#f3ecd8', fg: '#2a2420', lines: [
     { text: 'UNITED STATES PATENT OFFICE', size: 34, y: 70 }, { text: 'METHOD OF TREATING', size: 50, y: 170 }, { text: 'FOODSTUFFS', size: 50, y: 230 },
@@ -220,7 +222,7 @@ export function buildLab(scene, X = 1400) {
     for (let i = 0; i < waves.length; i++) {
       const w = waves[i]; w.visible = wOn; if (!wOn) continue;
       const a = ((t - E.waves[0]) * 1.1 + i / waves.length) % 1;
-      w.position.set(HORN.x - a * 1.4, HORN.y, HORN.z); w.scale.setScalar(0.08 + a * 0.55); w.material.opacity = 0.65 * (1 - a) * clamp((t - E.waves[0]) / 0.3, 0, 1);
+      w.position.set(HORN.x - a * 1.4, HORN.y, HORN.z); w.scale.setScalar(0.08 + a * 0.55); w.material.opacity = 0.95 * (1 - a) * clamp((t - E.waves[0]) / 0.3, 0, 1);
     }
     // popcorn: kernels hop, then pop (swap to white puff, scale up) and fly across the bench
     const P0 = E.popcorn ? E.popcorn[0] : 1e9;
@@ -245,7 +247,9 @@ export function buildLab(scene, X = 1400) {
     yolk.update(t, bu, from, dir); white.update(t, bu, from, dir);
     // chocolate melt
     const cm = E.chocMelt ? clamp((t - E.chocMelt[0]) / (E.chocMelt[1] - E.chocMelt[0]), 0, 1) : 0;
-    bar.scale.set(1 + 0.25 * cm, 1 - 0.7 * cm, 1 + 0.3 * cm); bar.position.y = 0.02 - 0.01 * cm; pool.scale.setScalar(0.01 + cm);
+    bar.scale.set(1 + 0.2 * cm, 1 - 0.45 * cm, 1 + 0.25 * cm); bar.position.y = 0.02 - 0.01 * cm; pool.scale.setScalar(0.01 + 1.25 * cm);
+    patent.visible = stamp.visible = t >= (E.patentShow ?? 0);
+    box.visible = t >= (E.boxShow ?? 0);
     // box door + patent stamp
     doorPiv.rotation.y = E.boxClose != null ? -1.6 * (1 - easeInOutSine(clamp((t - E.boxClose) / 0.35, 0, 1))) : -1.6;
     const st = E.stamp != null ? clamp((t - E.stamp) / 0.12, 0, 1) : 0;
