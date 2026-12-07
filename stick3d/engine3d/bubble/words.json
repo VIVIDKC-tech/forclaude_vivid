@@ -1,0 +1,607 @@
+[
+ {
+  "word": "In",
+  "start": 0.0,
+  "end": 0.09
+ },
+ {
+  "word": "a",
+  "start": 0.09,
+  "end": 0.13
+ },
+ {
+  "word": "New",
+  "start": 0.13,
+  "end": 0.36
+ },
+ {
+  "word": "Jersey",
+  "start": 0.36,
+  "end": 0.71
+ },
+ {
+  "word": "garage",
+  "start": 0.71,
+  "end": 1.3
+ },
+ {
+  "word": "in",
+  "start": 1.3,
+  "end": 1.47
+ },
+ {
+  "word": "1957",
+  "start": 1.47,
+  "end": 2.63
+ },
+ {
+  "word": "two",
+  "start": 2.69,
+  "end": 2.96
+ },
+ {
+  "word": "engineers",
+  "start": 2.96,
+  "end": 3.71
+ },
+ {
+  "word": "sealed",
+  "start": 3.71,
+  "end": 4.15
+ },
+ {
+  "word": "two",
+  "start": 4.15,
+  "end": 4.44
+ },
+ {
+  "word": "shower",
+  "start": 4.44,
+  "end": 4.85
+ },
+ {
+  "word": "curtains",
+  "start": 4.85,
+  "end": 5.26
+ },
+ {
+  "word": "together",
+  "start": 5.26,
+  "end": 5.66
+ },
+ {
+  "word": "and",
+  "start": 5.66,
+  "end": 5.84
+ },
+ {
+  "word": "trapped",
+  "start": 5.84,
+  "end": 6.29
+ },
+ {
+  "word": "tiny",
+  "start": 6.29,
+  "end": 6.72
+ },
+ {
+  "word": "pockets",
+  "start": 6.72,
+  "end": 7.14
+ },
+ {
+  "word": "of",
+  "start": 7.14,
+  "end": 7.23
+ },
+ {
+  "word": "air",
+  "start": 7.23,
+  "end": 7.47
+ },
+ {
+  "word": "inside",
+  "start": 7.47,
+  "end": 7.99
+ },
+ {
+  "word": "They",
+  "start": 7.99,
+  "end": 8.15
+ },
+ {
+  "word": "weren't",
+  "start": 8.15,
+  "end": 8.38
+ },
+ {
+  "word": "inventing",
+  "start": 8.38,
+  "end": 8.75
+ },
+ {
+  "word": "packaging",
+  "start": 8.75,
+  "end": 9.52
+ },
+ {
+  "word": "They",
+  "start": 9.52,
+  "end": 9.61
+ },
+ {
+  "word": "were",
+  "start": 9.61,
+  "end": 9.75
+ },
+ {
+  "word": "inventing",
+  "start": 9.75,
+  "end": 10.27
+ },
+ {
+  "word": "wallpaper",
+  "start": 10.27,
+  "end": 10.94
+ },
+ {
+  "word": "Bumpy",
+  "start": 10.94,
+  "end": 11.47
+ },
+ {
+  "word": "bubbly",
+  "start": 11.47,
+  "end": 12.11
+ },
+ {
+  "word": "modern",
+  "start": 12.11,
+  "end": 12.77
+ },
+ {
+  "word": "wallpaper",
+  "start": 12.77,
+  "end": 13.46
+ },
+ {
+  "word": "Nobody",
+  "start": 13.46,
+  "end": 13.77
+ },
+ {
+  "word": "wanted",
+  "start": 13.77,
+  "end": 14.11
+ },
+ {
+  "word": "it",
+  "start": 14.11,
+  "end": 14.33
+ },
+ {
+  "word": "So",
+  "start": 14.33,
+  "end": 14.54
+ },
+ {
+  "word": "they",
+  "start": 14.54,
+  "end": 14.71
+ },
+ {
+  "word": "tried",
+  "start": 14.71,
+  "end": 14.94
+ },
+ {
+  "word": "again",
+  "start": 14.94,
+  "end": 15.25
+ },
+ {
+  "word": "Greenhouse",
+  "start": 15.35,
+  "end": 15.95
+ },
+ {
+  "word": "insulation",
+  "start": 15.95,
+  "end": 16.73
+ },
+ {
+  "word": "Wrap",
+  "start": 16.73,
+  "end": 16.95
+ },
+ {
+  "word": "the",
+  "start": 16.95,
+  "end": 17.05
+ },
+ {
+  "word": "glass",
+  "start": 17.05,
+  "end": 17.55
+ },
+ {
+  "word": "keep",
+  "start": 17.55,
+  "end": 17.8
+ },
+ {
+  "word": "the",
+  "start": 17.8,
+  "end": 17.89
+ },
+ {
+  "word": "plants",
+  "start": 17.89,
+  "end": 18.26
+ },
+ {
+  "word": "warm",
+  "start": 18.26,
+  "end": 18.78
+ },
+ {
+  "word": "Nobody",
+  "start": 18.78,
+  "end": 19.09
+ },
+ {
+  "word": "wanted",
+  "start": 19.09,
+  "end": 19.41
+ },
+ {
+  "word": "that",
+  "start": 19.41,
+  "end": 19.61
+ },
+ {
+  "word": "either",
+  "start": 19.61,
+  "end": 19.91
+ },
+ {
+  "word": "Years",
+  "start": 20.04,
+  "end": 20.63
+ },
+ {
+  "word": "of",
+  "start": 20.63,
+  "end": 20.74
+ },
+ {
+  "word": "bubbles",
+  "start": 20.74,
+  "end": 21.25
+ },
+ {
+  "word": "and",
+  "start": 21.25,
+  "end": 21.41
+ },
+ {
+  "word": "almost",
+  "start": 21.41,
+  "end": 21.82
+ },
+ {
+  "word": "no",
+  "start": 21.82,
+  "end": 22.11
+ },
+ {
+  "word": "buyers",
+  "start": 22.11,
+  "end": 22.64
+ },
+ {
+  "word": "Then",
+  "start": 22.86,
+  "end": 23.11
+ },
+ {
+  "word": "IBM",
+  "start": 23.11,
+  "end": 23.68
+ },
+ {
+  "word": "had",
+  "start": 23.68,
+  "end": 23.8
+ },
+ {
+  "word": "a",
+  "start": 23.8,
+  "end": 23.83
+ },
+ {
+  "word": "problem",
+  "start": 23.83,
+  "end": 24.28
+ },
+ {
+  "word": "It",
+  "start": 24.28,
+  "end": 24.39
+ },
+ {
+  "word": "had",
+  "start": 24.39,
+  "end": 24.56
+ },
+ {
+  "word": "built",
+  "start": 24.56,
+  "end": 24.75
+ },
+ {
+  "word": "a",
+  "start": 24.75,
+  "end": 24.79
+ },
+ {
+  "word": "brand-new",
+  "start": 24.79,
+  "end": 25.33
+ },
+ {
+  "word": "computer",
+  "start": 25.33,
+  "end": 26.03
+ },
+ {
+  "word": "the",
+  "start": 26.03,
+  "end": 26.1
+ },
+ {
+  "word": "1401",
+  "start": 26.1,
+  "end": 26.99
+ },
+ {
+  "word": "and",
+  "start": 26.99,
+  "end": 27.41
+ },
+ {
+  "word": "needed",
+  "start": 27.41,
+  "end": 27.68
+ },
+ {
+  "word": "a",
+  "start": 27.68,
+  "end": 27.71
+ },
+ {
+  "word": "way",
+  "start": 27.71,
+  "end": 27.94
+ },
+ {
+  "word": "to",
+  "start": 27.94,
+  "end": 28.0
+ },
+ {
+  "word": "ship",
+  "start": 28.0,
+  "end": 28.35
+ },
+ {
+  "word": "it",
+  "start": 28.35,
+  "end": 28.54
+ },
+ {
+  "word": "without",
+  "start": 28.54,
+  "end": 28.87
+ },
+ {
+  "word": "breaking",
+  "start": 28.87,
+  "end": 29.25
+ },
+ {
+  "word": "it",
+  "start": 29.25,
+  "end": 29.42
+ },
+ {
+  "word": "Alfred",
+  "start": 29.42,
+  "end": 29.79
+ },
+ {
+  "word": "Fielding",
+  "start": 29.79,
+  "end": 30.32
+ },
+ {
+  "word": "and",
+  "start": 30.32,
+  "end": 30.49
+ },
+ {
+  "word": "Marc",
+  "start": 30.49,
+  "end": 30.76
+ },
+ {
+  "word": "Chavannes",
+  "start": 30.76,
+  "end": 31.42
+ },
+ {
+  "word": "rolled",
+  "start": 31.42,
+  "end": 31.86
+ },
+ {
+  "word": "out",
+  "start": 31.86,
+  "end": 32.06
+ },
+ {
+  "word": "their",
+  "start": 32.06,
+  "end": 32.18
+ },
+ {
+  "word": "failed",
+  "start": 32.18,
+  "end": 32.6
+ },
+ {
+  "word": "wallpaper",
+  "start": 32.6,
+  "end": 33.38
+ },
+ {
+  "word": "and",
+  "start": 33.38,
+  "end": 33.57
+ },
+ {
+  "word": "wrapped",
+  "start": 33.57,
+  "end": 33.84
+ },
+ {
+  "word": "the",
+  "start": 33.84,
+  "end": 33.91
+ },
+ {
+  "word": "machine",
+  "start": 33.91,
+  "end": 34.33
+ },
+ {
+  "word": "It",
+  "start": 34.33,
+  "end": 34.51
+ },
+ {
+  "word": "worked",
+  "start": 34.51,
+  "end": 34.92
+ },
+ {
+  "word": "Their",
+  "start": 34.92,
+  "end": 35.11
+ },
+ {
+  "word": "company",
+  "start": 35.11,
+  "end": 35.54
+ },
+ {
+  "word": "Sealed",
+  "start": 35.54,
+  "end": 36.0
+ },
+ {
+  "word": "Air",
+  "start": 36.0,
+  "end": 36.37
+ },
+ {
+  "word": "grew",
+  "start": 36.37,
+  "end": 36.74
+ },
+ {
+  "word": "into",
+  "start": 36.74,
+  "end": 36.96
+ },
+ {
+  "word": "a",
+  "start": 36.96,
+  "end": 36.99
+ },
+ {
+  "word": "business",
+  "start": 36.99,
+  "end": 37.44
+ },
+ {
+  "word": "worth",
+  "start": 37.44,
+  "end": 37.71
+ },
+ {
+  "word": "billions",
+  "start": 37.71,
+  "end": 38.34
+ },
+ {
+  "word": "And",
+  "start": 38.61,
+  "end": 38.72
+ },
+ {
+  "word": "the",
+  "start": 38.72,
+  "end": 38.78
+ },
+ {
+  "word": "wallpaper",
+  "start": 38.78,
+  "end": 39.34
+ },
+ {
+  "word": "nobody",
+  "start": 39.34,
+  "end": 39.72
+ },
+ {
+  "word": "wanted",
+  "start": 39.72,
+  "end": 40.22
+ },
+ {
+  "word": "became",
+  "start": 40.22,
+  "end": 40.53
+ },
+ {
+  "word": "the",
+  "start": 40.53,
+  "end": 40.59
+ },
+ {
+  "word": "thing",
+  "start": 40.59,
+  "end": 40.95
+ },
+ {
+  "word": "everybody",
+  "start": 40.95,
+  "end": 41.68
+ },
+ {
+  "word": "loves",
+  "start": 41.68,
+  "end": 41.97
+ },
+ {
+  "word": "to",
+  "start": 41.97,
+  "end": 42.05
+ },
+ {
+  "word": "pop",
+  "start": 42.05,
+  "end": 42.45
+ }
+]

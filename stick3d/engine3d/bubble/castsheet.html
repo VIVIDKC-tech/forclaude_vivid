@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#d9cbb0"><div id="s" style="display:flex;flex-wrap:wrap;width:1400px"></div>
+<script type="module">
+import { buildCharacter } from "/rig/char.js"; import { CAST as C } from "/bubble/cast.js";
+
+
+let html = ""; for (const [n, P] of Object.entries(C)) for (const m of ["smile", "happy", "worry", "deadpan"]) { const r = buildCharacter({ ...P, mood: m }, n + m); const Bs = 900; html += `<div style="text-align:center"><svg width="170" height="230" viewBox="${-Bs/2} ${-Bs*0.95} ${Bs} ${Bs}"><defs>${r.defs}</defs>${r.body}</svg><br><b style="font:13px Arial">${n} ${m} ${P.remixOf?.join(",")||""}</b></div>`; }
+document.getElementById("s").innerHTML = html; window.__ready = true;
+</script>

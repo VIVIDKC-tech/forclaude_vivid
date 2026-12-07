@@ -47,32 +47,34 @@ function recolor(fn, to) {
   };
 }
 
-export function remix(seed, { role = "adult", name = "Extra", exclude = [] } = {}) {
+export function remix(seed, { role = "adult", name = "Extra", exclude = [], parts = {}, colors = {}, glasses } = {}) {
   const r = rng(`${seed}|${name}|${role}`);
   const pool = POOL.filter((p) => p.role === role && !exclude.includes(p.id));
   if (pool.length < 2) throw new Error(`remix: not enough ${role} sources`);
   // choose distinct sources for body / hair / clothing / eyes (reuse only if the pool is too small)
   const order = [...pool].sort(() => r() - 0.5);
   const at = (i) => order[i % order.length].c;
-  const body = at(0), hair = at(1), clothes = at(2), face = at(3);
-  const hairCol = pick(r, HAIR), j = () => 1 + (r() - 0.5) * 0.16;
+  const src = (k, i) => (parts[k] ? RECURRING[parts[k]] : at(i));
+  const body = src("body", 0), hair = src("hair", 1), clothes = src("clothes", 2), face = src("face", 3);
+  const hairCol = colors.hair || pick(r, HAIR), j = () => 1 + (r() - 0.5) * 0.16;
   return {
     name, remixOf: [0, 1, 2, 3].map((i) => order[i % order.length].id),
     headW: Math.round(body.headW * j()), headH: Math.round(body.headH * j()),
     chinTaper: body.chinTaper, chinDrop: body.chinDrop, overlap: body.overlap, faceShift: (r() - 0.5) * 0.06,
     torsoProfile: body.torsoProfile, torsoH: body.torsoH, leg: body.leg, stance: body.stance, knee: body.knee,
-    skin: pick(r, SKIN), cloth: pick(r, CLOTH), shoe: pick(r, SHOE), sole: clothes.sole || "#f1e6d0",
+    skin: colors.skin || pick(r, SKIN), cloth: colors.cloth || pick(r, CLOTH), shoe: colors.shoe || pick(r, SHOE), sole: clothes.sole || "#f1e6d0",
     eyes: { ...face.eyes, browCol: hairCol },
-    glasses: r() < 0.25 ? { color: pick(r, ["#2a2230", "#c9a24a", "#8a2a2a"]) } : undefined,
+    glasses: glasses !== undefined ? glasses : r() < 0.25 ? { color: pick(r, ["#2a2230", "#c9a24a", "#8a2a2a"]) } : undefined,
     arms: body.arms,
     hairBack: recolor(hair.hairBack, hairCol), hairFront: recolor(hair.hairFront, hairCol),
     faceExtra: face.faceExtra, clothing: clothes.clothing,
   };
 }
 
-// cast a video: spec = [{ name, role, use?: "v4.kay" }]. Entries with `use` are recurring, the rest are remixed.
+// cast a video: spec = [{ name, role, use?: "v4.kay", parts?: {body,hair,clothes,face: "<id>"}, colors?: {skin,cloth,hair,shoe}, glasses? }].
+// Entries with `use` are recurring, the rest are remixed (parts/colors pin a role-appropriate look).
 export function castFor(seed, spec) {
   const out = {};
-  for (const s of spec) out[s.name.toLowerCase()] = s.use ? { ...RECURRING[s.use], name: s.name } : remix(seed, { role: s.role || "adult", name: s.name });
+  for (const s of spec) out[s.name.toLowerCase()] = s.use ? { ...RECURRING[s.use], name: s.name } : remix(seed, { role: s.role || "adult", name: s.name, parts: s.parts, colors: s.colors, glasses: s.glasses });
   return out;
 }
