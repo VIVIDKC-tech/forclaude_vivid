@@ -25,9 +25,13 @@ If nothing is unclear, ask nothing and start.
 - **Video driver template** — copy `bubbleVideo.js` / `bubbleCam.js` / `bubbleAnim.js` / `bubble.html` (newest: small
   punctuated hard-swap captions, `?nocap` clean frames); older equivalent `playdoh*` (shot list
   with in-motion dissolves, captions, overlay canvas, audit hooks). Render tools take `PAGE=<video>.html`.
-- **Look (since 2026-12-08, genre default)** — `castFor(seed, [{name, job}])` gives every character the reference look
-  (egg head, brown ink, dot eyes, one body plan) + the hat/outfit for `job` (engineer, rival, banker, boss, soldier,
-  officer, pilot, worker, guard, kid, civilian; `rig/wardrobe.js` ROLE_WEAR). Override with `wear: {...}`; old look: 3rd arg `{genre:false}`.
+- **Look (user decision 2026-12-08, final): the PLAY-DOH way.** 2D rig cards (`castFor` default, Play-Doh faces/bodies)
+  as billboards in a 3D world, glide cameras with in-motion dissolves, CSS whip blur — template `pirate/pd.html`
+  (newest) or `bubble*`. Hats/outfits via `wear: { hat, outfit, ... }` (wardrobe.js: tricorn, bandana, engineer, kepi,
+  tophat, boater, helmet, flatcap, aviator; outfits coat, tunic, overalls, stripes, sailor).
+  **Kept from the rejected 3D test:** the LIGHTING (`world/genreLook.js`: HDRI sky light, GTAO, bloom, DoF, warm grade;
+  dark scenes stay readable, then warm up on the reveal) and the SCRIPT PATTERN (`rules/VIRAL-FORMULA.md`).
+  **Rejected (do not use):** the 3D egg rig `rig3d/` and the egg-head genre card look (`{genre:true}` opt-in only).
 - **World dressing** — `engine3d/world/genreProps.js`: signBoard, waterTower, barrier, sentryBox, flag, bulbString,
   sack, clothesline (rags), barbedWire, ticketBooth, storefront, telegraphLine; `updateAll(scene,t)` animates them.
   On-screen devices: `engine3d/fx/genreFx.js` (label pills, HUD, x-ray, glint+flash, sparks, falling leaves, watermark, end card).

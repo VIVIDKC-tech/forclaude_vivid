@@ -1,0 +1,140 @@
+<!doctype html><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden;width:720px;height:1280px}#stage{position:absolute;left:0;top:0;width:720px;height:1280px}canvas{display:block}#over,#hud{position:absolute;left:0;top:0;width:720px;height:1280px;pointer-events:none}
+#cap{position:absolute;z-index:4;left:50%;top:850px;width:640px;transform:translate(-50%,0);text-align:center;font-family:Inter,"Arial Black",Arial,sans-serif;font-weight:800;font-size:46px;line-height:1.1;color:#fff;paint-order:stroke fill;-webkit-text-stroke:5px #101018;text-shadow:0 3px 8px rgba(0,0,0,.55)}</style>
+<div id="stage"></div><canvas id="over" width="720" height="1280" style="opacity:0"></canvas><canvas id="hud" width="720" height="1280"></canvas><div id="cap"></div>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// PIRATE DEMO, Play-Doh pipeline (2D rig cards in a 3D world, glide cameras, in-motion dissolves, CSS whip blur)
+// + kept from the 3D test: HDRI/AO/bloom/grade lighting (world/genreLook.js), formula script, pills, glint flash.
+import * as THREE from "three";
+import { genreLook } from "/world/genreLook.js"; import { buildDeck, buildHold } from "/pirate/pirateWorld.js";
+import { buildCharacter } from "/rig/char.js"; import { idlePose, gaitPose, GAITS } from "/rig/motion.js";
+import { PIP_DOWN, PIP_UP, BARNABY } from "/pirate/pd_cast.js";
+import { labelPill, glint, drawEndCard } from "/fx/genreFx.js"; import { updateAll } from "/world/genreProps.js";
+const FPS = 30, DUR = 15.0, W = 720, H = 1280, K = 0.0016; window.NF = Math.round(DUR * FPS);
+const words = await (await fetch("/pirate/words.json")).json(); const wt = (w, n = 0) => words.filter((x) => x.word.toLowerCase().replace(/[^a-z0-9]/g, "") === w)[n].start;
+const T = { fine: wt("fine"), see: wt("see"), twenty: wt("20"), so: wt("so"), kept: wt("kept"), dropped: wt("dropped"), flipped: wt("flipped"), patch: wt("patch", 1), everything: wt("everything"), sorry: wt("sorry") };
+window.__T = T; const END = words[words.length - 1].end;
+const cl = (x) => Math.max(0, Math.min(1, x)), ease = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, lerp = (a, b, u) => a + (b - a) * u;
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(1); R.setSize(W, H); document.getElementById("stage").appendChild(R.domElement);
+const cam = new THREE.PerspectiveCamera(44, W / H, 0.03, 600);
+const deck = new THREE.Scene(); deck.fog = new THREE.Fog("#cfe3f2", 60, 260); const hold = new THREE.Scene(); hold.background = new THREE.Color("#07070c");
+const LA = await genreLook(R, deck, cam, { hdr: "/assets/hdri/sky_partly_cloudy_2k.hdr", sun: [-14, 20, 16], W, H }); const LB = await genreLook(R, hold, cam, { W, H, sunI: 0 }); LB.sun.castShadow = false;
+const DK = buildDeck(deck), HD = buildHold(hold); const SC = { deck, hold }, LK = { deck: LA, hold: LB };
+
+// ---------------------------------------------------------------- 2D actors as billboards (Play-Doh/bubble machinery)
+async function makeActor(P, px) {
+  const Wd = P.headW; const probe = buildCharacter({ ...P, mood: "smile" }, "pr"); const Bs = Math.max((-probe.top + 0.9 * Wd) * 1.22, 3.6 * Wd), yBot = 0.18 * Wd;
+  const canvas = document.createElement("canvas"); canvas.width = canvas.height = px; const ctx = canvas.getContext("2d"); const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(Bs * K, Bs * K), new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.02, fog: false, toneMapped: false })); mesh.position.y = (Bs / 2 - yBot) * K + 0.035;
+  const g = new THREE.Group(); const tilt = new THREE.Group(); tilt.add(mesh); g.add(tilt);
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(1, 32), new THREE.MeshBasicMaterial({ color: 0x140c08, transparent: true, opacity: 0.32, depthWrite: false })); shadow.rotation.x = -Math.PI / 2;
+  const img = new Image(); let last = "";
+  return { g, tilt, shadow, mesh, async draw(Pv, pose, o) {
+    const key = JSON.stringify([Pv === PIP_UP, pose, o]); if (key === last) return; last = key;
+    const r = buildCharacter({ ...Pv, mood: o.mood, look: o.look, blink: o.blink, sweat: o.sweat, noShadow: true, pose }, "a");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="${-Bs / 2} ${yBot - Bs} ${Bs} ${Bs}"><defs>${r.defs}</defs>${r.body}</svg>`;
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); await img.decode(); ctx.clearRect(0, 0, px, px); ctx.drawImage(img, 0, 0, px, px); tex.needsUpdate = true; } };
+}
+const pip = await makeActor(PIP_DOWN, 1280), bar = await makeActor(BARNABY, 1280);
+const arm = (e, h, front = true, hr = 1.5) => ({ e, h, front, hr });
+
+// ---------------------------------------------------------------- overlays kept from the genre kit
+const pills = { eyes: labelPill("BOTH EYES", { icon: "check", rim: "green", iconAfter: true, t0: T.fine + 0.05, t1: T.see - 0.1, h: 0.2 }),
+  twenty: labelPill("20 MIN", { icon: "clock", rim: "yellow", t0: T.twenty, t1: T.so - 0.2, h: 0.22 }),
+  all: labelPill("SEES ALL", { icon: "eye", rim: "green", t0: T.everything, t1: T.sorry - 0.05, h: 0.38 }) };
+pills.eyes.position.set(-0.05, 1.72, 1.0); deck.add(pills.eyes); hold.add(pills.twenty, pills.all);
+const gl = glint(new THREE.Vector3(0.12, 1.12, 1.05), new THREE.Vector3(0.55, 1.12, 1.05), { t0: T.fine + 0.08, slide: 0.3, burst: 0.22, size: 0.06, bigSize: 1.4 }); deck.add(gl.obj);
+const SWAP = T.see - 0.08;
+
+// ---------------------------------------------------------------- camera: glide shots, Catmull-Rom keys [t, pos, look, fov, roll]
+const PIP_DECK = [0.3, 0, 1.0], BAR0 = [-1.9, 0, 2.0], BAR1 = [0.05, 0, -0.65], PIP_HOLD = [1.6, 0, 1.4];
+const SHOTS = [
+  { sc: "deck", t0: 0, t1: SWAP, keys: [ // "This pirate wore an eye patch, and both of his eyes were perfectly fine."
+    [0.0, [1.5, 1.9, 4.2], [0.3, 1.1, 0.8], 46, 0.02], [1.24, [1.0, 1.5, 3.1], [0.3, 1.0, 1.0], 42, 0], [2.18, [0.62, 1.22, 2.45], [0.3, 0.95, 1.0], 38, 0],
+    [3.06, [0.5, 1.2, 2.45], [0.3, 1.0, 1.0], 32, 0], [SWAP, [0.46, 1.18, 2.3], [0.3, 1.02, 1.0], 30, 0]] },
+  { sc: "hold", t0: SWAP, t1: T.so + 0.1, keys: [ // "You see, below deck, it was pitch black, and eyes need 20 minutes to adjust."
+    [SWAP, [-0.2, 1.6, 0.6], [-1.85, 0.75, 2.0], 50, 0], [5.0, [-0.35, 1.35, -0.1], [-1.55, 0.75, 1.6], 44, 0], [6.26, [-0.4, 1.2, -0.45], [-1.3, 0.85, 1.2], 38, 0.01], [T.so + 0.1, [-0.35, 1.15, -0.6], [-1.15, 0.85, 0.95], 34, 0]] },
+  { sc: "deck", t0: T.so - 0.12, t1: T.dropped - 0.05, keys: [ // "So he kept one eye in the dark,"
+    [T.so - 0.12, [1.6, 1.35, 2.9], [0.3, 1.0, 1.0], 42, 0], [8.3, [0.75, 1.18, 2.2], [0.32, 1.02, 1.0], 34, 0], [T.dropped - 0.05, [0.5, 1.15, 2.15], [0.32, 1.02, 1.0], 30, 0]] },
+  { sc: "hold", t0: T.dropped - 0.2, t1: T.everything + 0.08, keys: [ // "he dropped below, flipped the patch and see everything."
+    [T.dropped - 0.2, [0.7, 1.1, 3.9], [1.6, 1.9, 1.4], 50, 0], [10.1, [0.85, 1.0, 3.5], [1.6, 0.8, 1.4], 44, 0], [10.6, [1.25, 1.05, 2.55], [1.6, 0.95, 1.4], 34, 0],
+    [T.everything - 0.05, [1.15, 1.05, 2.4], [1.6, 0.98, 1.4], 32, 0]] },
+  { sc: "hold", t0: T.everything - 0.12, t1: DUR, keys: [ // "...see everything. Sorry, Barnaby."
+    [T.everything - 0.12, [-1.9, 2.0, -3.3], [0.7, 0.6, 0.6], 50, 0], [T.sorry, [-1.75, 1.9, -3.1], [0.5, 0.5, 0.75], 48, 0], [13.0, [-1.65, 1.85, -2.95], [0.45, 0.48, 0.8], 47, 0], [DUR, [-1.55, 1.8, -2.8], [0.45, 0.48, 0.82], 46, 0]] },
+];
+function cr(a, b, c, d, u) { return [0, 1, 2].map((i) => 0.5 * (2 * b[i] + (-a[i] + c[i]) * u + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * u * u + (-a[i] + 3 * b[i] - 3 * c[i] + d[i]) * u * u * u)); }
+const cs = (a, b, c, d, u) => 0.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (-a + 3 * b - 3 * c + d) * u * u * u);
+function shotCam(S, t) { const Kk = S.keys, KK = [Kk[0], ...Kk, Kk[Kk.length - 1]]; t = Math.max(Kk[0][0], Math.min(Kk[Kk.length - 1][0], t)); let i = 1; while (i < KK.length - 2 && t >= KK[i + 1][0]) i++;
+  const k0 = KK[i - 1], k1 = KK[i], k2 = KK[i + 1], k3 = KK[Math.min(KK.length - 1, i + 2)]; const u = k2[0] > k1[0] ? cl((t - k1[0]) / (k2[0] - k1[0])) : 0;
+  return { pos: cr(k0[1], k1[1], k2[1], k3[1], u), look: cr(k0[2], k1[2], k2[2], k3[2], u), fov: cs(k0[3], k1[3], k2[3], k3[3], u), roll: cs(k0[4], k1[4], k2[4], k3[4], u), sc: S.sc }; }
+function camAt(t) { let j = 0; for (let i = 0; i < SHOTS.length; i++) if (t >= SHOTS[i].t0) j = i; const main = shotCam(SHOTS[j], t); let prev = null, mix = 0;
+  if (j > 0 && t < SHOTS[j - 1].t1) { const ov = SHOTS[j - 1].t1 - SHOTS[j].t0; mix = 1 - (t - SHOTS[j].t0) / ov; mix = mix * mix * (3 - 2 * mix); prev = shotCam(SHOTS[j - 1], t); } return { main, prev, mix }; }
+
+// ---------------------------------------------------------------- acting (keyed to VO words)
+const blinkAt = (t, off) => ((t + off) % 3.3) < 0.1;
+function pipAct(t, sc) { const P = PIP_DOWN; let pose = idlePose(P, t, 1), mood = "smile", look = 0.3, Pv = PIP_DOWN, x = PIP_DECK[0], y = 0, z = PIP_DECK[2], tilt = 0;
+  const toPatch = (u) => { pose.arms.R = arm([lerp(0.12, 0.36, u), lerp(0.42, 0.12, u)], [lerp(0.1, 0.16, u), lerp(0.8, -0.36, u)], true, 1.4); };
+  if (sc === "deck") {
+    if (t < 1.0) { const w = Math.sin(t * 16); pose.arms.L = arm([-0.4, 0.0], [-0.52 + 0.06 * w, -0.42]); mood = "happy"; } // waves hello on "This pirate"
+    else if (t < T.so - 0.12) { const lift = ease((t - (T.fine - 0.45)) / 0.3); if (lift > 0 && t < T.so - 0.2) toPatch(lift); if (t > 1.24 && t < 2.0) { mood = "smirk"; toPatch(ease((t - 1.24) / 0.25) * (1 - ease((t - 1.8) / 0.2))); } // taps it on "patch"
+      if (t > T.fine - 0.15) { Pv = PIP_UP; mood = "smile"; look = 0; } pose.arms.L = arm([-0.36, 0.3], [-0.12, 0.55]); }
+    else { mood = "smirk"; look = -0.6; const tap = ease((t - (T.kept - 0.15)) / 0.25); toPatch(tap); const knock = t > 8.3 && t < 8.9 ? 0.04 * Math.sin((t - 8.3) * 30) : 0; pose.arms.R.h[1] += knock; pose.arms.L = arm([-0.36, 0.3], [-0.12, 0.55]); }
+  } else {
+    x = PIP_HOLD[0]; z = PIP_HOLD[2]; const td = t - T.dropped; const tl = Math.sqrt(1.75 / 4.9); y = td < 0 ? 9 : Math.max(0, 1.75 - 4.9 * td * td); const land = td - tl;
+    if (td > 0 && land < 0) { pose.arms = { L: arm([-0.4, -0.05], [-0.5, -0.55]), R: arm([0.4, -0.05], [0.5, -0.55]) }; mood = "shock"; }
+    if (land > 0 && land < 0.3) { pose.sy = 1 - 0.14 * Math.sin((land / 0.3) * Math.PI); pose.sx = 1 / Math.sqrt(pose.sy); }
+    const fl = ease((t - (T.flipped - 0.15)) / 0.25), back = ease((t - (T.patch + 0.2)) / 0.3); if (fl > 0 && back < 1) toPatch(fl * (1 - back));
+    if (land > 0 && t < T.patch) { mood = "worry"; look = -0.5; }
+    if (t > T.patch) { Pv = PIP_UP; mood = t > T.everything ? "smirk" : "smile"; look = -0.8; }
+    if (t > T.sorry) { mood = "laugh"; const b = Math.abs(Math.sin((t - T.sorry) * 9)); pose.arms = { L: arm([-0.36, 0.3], [-0.2, 0.62]), R: arm([0.36, 0.3], [0.2, 0.62]) }; pose.sy = 1 + 0.035 * b; tilt = 0.05 * Math.sin((t - T.sorry) * 9); }
+  }
+  return { Pv, pose, o: { mood, look, blink: blinkAt(t, 0.4) && mood !== "laugh" && Pv !== PIP_UP }, x, y, z, tilt }; }
+function barAct(t) { const P = BARNABY; const u = cl((t - SWAP) / (T.sorry + 0.1 - SWAP)); const x = lerp(BAR0[0], BAR1[0], u), z = lerp(BAR0[2], BAR1[2], u); const moving = u > 0 && u < 1;
+  let pose = moving ? gaitPose(P, GAITS.walk, (t * 1.3) % 1, 1.6, 1, 0.55, 1) : idlePose(P, t, 1); let mood = "worry", look = Math.sin(t * 2.3), tilt = 0;
+  const g = Math.sin(t * 3); pose.arms = { L: arm([-0.36, 0.12], [-0.62, 0.06 + 0.06 * g]), R: arm([0.36, 0.12], [0.62, 0.06 - 0.06 * g]) }; // feeling around in the dark
+  if (t > T.twenty - 0.1 && t < T.so) { mood = "deadpan"; }
+  if (t > T.everything) mood = "shock";
+  const fall = ease((t - (T.sorry + 0.1)) / 0.38); if (fall > 0) { tilt = -1.35 * fall; mood = "shock"; pose.arms = { L: arm([-0.4, -0.05], [-0.5, -0.55]), R: arm([0.4, -0.05], [0.5, -0.55]) }; }
+  return { pose, o: { mood, look, blink: blinkAt(t, 1.7) }, x, y: 0, z, tilt }; }
+
+// ---------------------------------------------------------------- world state
+function setWorld(t, sc) {
+  DK.uT.value = t; const fp = DK.flag.geometry.attributes.position; for (let i = 0; i < fp.count; i++) { const xx = DK.flagBase[i * 3] + 0.5; fp.array[i * 3 + 2] = Math.sin(xx * 6 - t * 7) * 0.08 * xx; } fp.needsUpdate = true;
+  const adapt = ease((t - T.patch) / 0.45); const open = t > T.dropped - 0.3;
+  HD.amb.intensity = lerp(1.5, 1.4, adapt); HD.fill.intensity = lerp(1.3, 0.8, adapt); HD.warm.intensity = lerp(0, 9, adapt); HD.moon.intensity = open ? lerp(6, 10, adapt) : 0; HD.shaft.visible = open;
+  HD.lantern.traverse((m) => { if (m.isSprite && m.material) m.material.opacity = 0.15 + 0.5 * adapt; });
+  LB.grade.uniforms.sat.value = lerp(0.5, 1.08, adapt); LB.grade.uniforms.warm.value = lerp(-0.05, 0.04, adapt); LB.grade.uniforms.vig.value = lerp(0.5, 0.38, adapt);
+  pills.twenty.position.set(barAct(t).x, 1.75, barAct(t).z); pills.all.position.set(1.15, 1.72, 1.4); Object.values(pills).forEach((p) => p.update(t)); updateAll(SC[sc], t);
+  return adapt;
+}
+const tintHold = (adapt, lit) => { const a = lerp(lit ? 0.85 : 0.5, 1.0, adapt); return [a * lerp(0.85, 1.0, adapt), a * lerp(0.9, 0.95, adapt), a * lerp(1.15, 0.88, adapt)]; };
+async function place(t, sc, c) { const cp = new THREE.Vector3(...c.pos); const adapt = setWorld(t, sc);
+  const items = [[pip, pipAct(t, sc)]]; if (sc === "hold") items.push([bar, barAct(t)]);
+  pip.g.visible = bar.g.visible = pip.shadow.visible = bar.shadow.visible = false;
+  for (const [a, k] of items) { await a.draw(k.Pv || BARNABY, k.pose, k.o); SC[sc].add(a.g, a.shadow); a.g.visible = a.shadow.visible = true; a.g.position.set(k.x, k.y, k.z); a.g.rotation.set(0, Math.atan2(cp.x - k.x, cp.z - k.z), 0); a.tilt.rotation.z = k.tilt;
+    a.shadow.position.set(k.x, 0.015, k.z); const sh = 1 / (1 + k.y * 1.5); a.shadow.scale.set(0.3 * sh, 0.3 * sh, 1); a.shadow.material.opacity = 0.32 * sh;
+    const tn = sc === "deck" ? [1, 1, 1] : tintHold(adapt, a === pip && t > T.dropped); a.mesh.material.color.setRGB(...tn); } }
+function applyCam(c) { cam.position.set(...c.pos); cam.lookAt(...c.look); cam.rotation.z += c.roll; cam.fov = c.fov; cam.updateProjectionMatrix(); }
+
+// ---------------------------------------------------------------- captions: 1-2 words, punctuation breaks, hard swap
+const groups = []; { let cur = []; words.forEach((w, i) => { cur.push(w); if (/[.,!?]$/.test(w.word) || cur.length >= 2 || i === words.length - 1) { groups.push({ a: cur[0].start, text: cur.map((x) => x.word).join(" ") }); cur = []; } }); }
+const capEl = document.getElementById("cap"); if (new URLSearchParams(location.search).has("nocap")) capEl.style.display = "none";
+const over = document.getElementById("over"), octx = over.getContext("2d"), hud = document.getElementById("hud").getContext("2d");
+
+window.renderFrame = async (f) => {
+  const t = f / FPS; const C = camAt(t); const m = C.main;
+  const shoot = async (c) => { await place(t, c.sc, c); applyCam(c); LK[c.sc].focus(Math.hypot(c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2])); LK[c.sc].composer.render(); };
+  if (C.prev && C.mix > 0.01) { await shoot(C.prev); octx.clearRect(0, 0, W, H); octx.drawImage(R.domElement, 0, 0, W, H); over.style.opacity = C.mix.toFixed(3); } else over.style.opacity = "0";
+  await shoot(m);
+  // whip blur on fast glides (Play-Doh way: CSS blur scaled by look-point speed)
+  let blur = 0; if (!C.prev && t > 0) { const pc = camAt(t - 1 / FPS).main; if (pc.sc === m.sc) { const dist = Math.hypot(m.look[0] - m.pos[0], m.look[1] - m.pos[1], m.look[2] - m.pos[2]); const dl = Math.hypot(...[0, 1, 2].map((i) => m.look[i] - pc.look[i])) + 0.35 * Math.hypot(...[0, 1, 2].map((i) => m.pos[i] - pc.pos[i])); blur = cl((dl * FPS / Math.max(2, dist * 2.4) - 2.6) * 2.4 / 7) * 7; } }
+  R.domElement.style.filter = blur > 0.4 ? `blur(${blur.toFixed(1)}px)` : "none";
+  const fl = gl.update(t); const flash = t < SWAP ? fl : cl(1 - (t - SWAP) / 0.18);
+  hud.clearRect(0, 0, W, H); if (flash > 0.01) { hud.fillStyle = `rgba(255,255,255,${Math.min(1, flash).toFixed(3)})`; hud.fillRect(0, 0, W, H); }
+  drawEndCard(hud, W, H, t, END + 0.35);
+  let g = null; for (const x of groups) if (t >= x.a - 0.03) g = x; capEl.textContent = g && t < END + 0.3 ? g.text : "";
+  return { t: +t.toFixed(2), sc: m.sc, mix: +C.mix.toFixed(2), blur: +blur.toFixed(1) };
+};
+window.__ready = true;
+</script>

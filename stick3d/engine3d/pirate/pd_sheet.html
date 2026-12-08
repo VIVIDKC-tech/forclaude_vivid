@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#e9dcc4"><div id="s" style="display:flex"></div>
+<script type="module">
+import { buildCharacter } from "/rig/char.js"; import { idlePose } from "/rig/motion.js"; import { PIP_DOWN, PIP_UP, BARNABY } from "/pirate/pd_cast.js";
+const row = [[PIP_DOWN, "smile"], [PIP_UP, "happy"], [PIP_DOWN, "laugh"], [BARNABY, "worry"], [BARNABY, "shock"]];
+for (const [P, mood] of row) { const Wd = P.headW; const Bs = 3.6 * Wd * 1.25, yBot = 0.18 * Wd; const r = buildCharacter({ ...P, mood, pose: idlePose(P, 0, 1) }, "x" + Math.random().toString(36).slice(2, 6));
+  document.getElementById("s").insertAdjacentHTML("beforeend", `<svg width="300" height="420" viewBox="${-Bs / 2} ${yBot - Bs} ${Bs} ${Bs * 1.4}"><defs>${r.defs}</defs>${r.body}</svg>`); }
+window.__ready = true;
+</script>

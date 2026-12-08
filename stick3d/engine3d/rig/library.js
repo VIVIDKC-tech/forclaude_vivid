@@ -75,10 +75,11 @@ export function remix(seed, { role = "adult", name = "Extra", exclude = [], part
 
 // cast a video: spec = [{ name, role, wear?: {hat, outfit, face, egg, ...} (rig/wardrobe.js), use?: "v4.kay", parts?: {body,hair,clothes,face: "<id>"}, colors?: {skin,cloth,hair,shoe}, glasses? }].
 // Entries with `use` are recurring, the rest are remixed (parts/colors pin a role-appropriate look).
-// GENRE DEFAULT (user decision 2026-12-08): every cast member gets the reference-channel look (wardrobe.js GENRE:
+// DEFAULT = PLAY-DOH LOOK again (user decision 2026-12-08, later: the egg-head genre look and the 3D rig were rejected).
+// Opt-in genre look ({ genre: true }): every cast member gets the reference-channel look (wardrobe.js GENRE:
 // egg head, brown ink, dot eyes) plus the hat/outfit preset for s.job (ROLE_WEAR: engineer, rival, banker, boss,
-// soldier, officer, pilot, worker, guard, kid, civilian). Pass { genre: false } as 3rd arg for the old look.
-export function castFor(seed, spec, { genre = true } = {}) {
+// soldier, officer, pilot, worker, guard, kid, civilian). Hats/outfits still work in the Play-Doh look via `wear`.
+export function castFor(seed, spec, { genre = false } = {}) {
   const out = {};
   for (const s of spec) {
     const wear = genre ? { genre: true, role: s.job || (s.role === "kid" ? "kid" : undefined), ...(s.wear || {}) } : s.wear;

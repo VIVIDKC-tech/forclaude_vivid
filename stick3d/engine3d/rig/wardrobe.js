@@ -9,6 +9,17 @@ const F = (n) => (Math.round(n * 10) / 10).toString();
 const brim = (c, x0, x1, y, th, col) => `<path d="M${F(x0)},${F(y)} Q${F((x0 + x1) / 2)},${F(y + th * 1.6)} ${F(x1)},${F(y)} L${F(x1)},${F(y + th)} Q${F((x0 + x1) / 2)},${F(y + th * 2.6)} ${F(x0)},${F(y + th)}Z" fill="${col}" stroke="${c.INK}" stroke-width="${F(c.lwHead * 0.8)}" stroke-linejoin="round"/>`;
 const goggles = (c, y, col = "#c9a24a") => { const { hx, a, lwHead, INK } = c; let s = ""; for (const sd of [-1, 1]) s += `<circle cx="${F(hx + sd * a * 0.3)}" cy="${F(y)}" r="${F(a * 0.2)}" fill="#bfe3ea" stroke="${col}" stroke-width="${F(lwHead * 1.3)}"/><circle cx="${F(hx + sd * a * 0.3)}" cy="${F(y)}" r="${F(a * 0.2)}" fill="none" stroke="${INK}" stroke-width="${F(lwHead * 0.5)}"/><path d="M${F(hx + sd * a * 0.24)},${F(y - a * 0.08)} l${F(a * 0.06)},${F(-a * 0.04)}" stroke="#fff" stroke-width="${F(lwHead * 0.5)}" stroke-linecap="round"/>`; return s + `<path d="M${F(hx - a * 0.1)},${F(y)} h${F(a * 0.2)}" stroke="${col}" stroke-width="${F(lwHead)}"/>`; };
 export const HATS = {
+  // pirate tricorn: three upturned brim points, gold trim, white skull dot
+  tricorn: (c, o = {}) => { const { hx, hy, a, b, INK, lwHead } = c; const col = o.col || "#2a2024", y = hy - b * 0.52;
+    return `<path d="M${F(hx - a * 1.42)},${F(y + b * 0.02)} Q${F(hx - a * 1.2)},${F(hy - b * 1.3)} ${F(hx - a * 0.35)},${F(hy - b * 1.12)} Q${F(hx)},${F(hy - b * 1.42)} ${F(hx + a * 0.35)},${F(hy - b * 1.12)} Q${F(hx + a * 1.2)},${F(hy - b * 1.3)} ${F(hx + a * 1.42)},${F(y + b * 0.02)} Q${F(hx + a * 0.6)},${F(y - b * 0.22)} ${F(hx)},${F(y - b * 0.08)} Q${F(hx - a * 0.6)},${F(y - b * 0.22)} ${F(hx - a * 1.42)},${F(y + b * 0.02)}Z" fill="${col}" stroke="${INK}" stroke-width="${F(lwHead)}" stroke-linejoin="round"/>` +
+      `<path d="M${F(hx - a * 1.3)},${F(y - b * 0.04)} Q${F(hx - a * 0.6)},${F(y - b * 0.26)} ${F(hx)},${F(y - b * 0.13)} Q${F(hx + a * 0.6)},${F(y - b * 0.26)} ${F(hx + a * 1.3)},${F(y - b * 0.04)}" fill="none" stroke="#d9b45a" stroke-width="${F(lwHead * 0.7)}" stroke-linecap="round"/>` +
+      `<circle cx="${F(hx)}" cy="${F(hy - b * 0.86)}" r="${F(a * 0.13)}" fill="#f4efe6" stroke="${INK}" stroke-width="${F(lwHead * 0.45)}"/><circle cx="${F(hx - a * 0.045)}" cy="${F(hy - b * 0.87)}" r="${F(a * 0.03)}" fill="${INK}"/><circle cx="${F(hx + a * 0.045)}" cy="${F(hy - b * 0.87)}" r="${F(a * 0.03)}" fill="${INK}"/>`; },
+  // sailor bandana: red with white dots, knot + tails on one side
+  bandana: (c, o = {}) => { const { hx, hy, a, b, INK, lwHead } = c; const col = o.col || "#c8283a", y = hy - b * 0.32; let s = "";
+    s += `<path d="M${F(hx - a * 1.04)},${F(y)} C${F(hx - a * 1.08)},${F(hy - b * 1.2)} ${F(hx + a * 1.08)},${F(hy - b * 1.2)} ${F(hx + a * 1.04)},${F(y)} Q${F(hx)},${F(y - b * 0.14)} ${F(hx - a * 1.04)},${F(y)}Z" fill="${col}" stroke="${INK}" stroke-width="${F(lwHead)}" stroke-linejoin="round"/>`;
+    for (let i = 0; i < 9; i++) { const u = (i % 3) - 1, v = Math.floor(i / 3); s += `<circle cx="${F(hx + u * a * 0.55 + (v % 2) * a * 0.27)}" cy="${F(hy - b * (0.55 + v * 0.18))}" r="${F(a * 0.055)}" fill="#fff"/>`; }
+    s += `<path d="M${F(hx + a * 0.98)},${F(y - b * 0.06)} l${F(a * 0.36)},${F(b * 0.1)} l${F(-a * 0.08)},${F(b * 0.24)}Z M${F(hx + a * 0.98)},${F(y - b * 0.06)} l${F(a * 0.3)},${F(-b * 0.18)} l${F(a * 0.1)},${F(b * 0.12)}Z" fill="${col}" stroke="${INK}" stroke-width="${F(lwHead * 0.8)}" stroke-linejoin="round"/>`;
+    return s; },
   // railway engineer / driver cap: soft crown, short peak, optional goggles on the crown
   engineer: (c, o = {}) => { const { hx, hy, a, b, INK, lwHead } = c; const col = o.col || "#2c3e5c", y = hy - b * 0.55;
     return `<path d="M${F(hx - a * 1.02)},${F(y)} C${F(hx - a * 1.05)},${F(hy - b * 1.25)} ${F(hx + a * 1.05)},${F(hy - b * 1.25)} ${F(hx + a * 1.02)},${F(y)}Z" fill="${col}" stroke="${INK}" stroke-width="${F(lwHead)}" stroke-linejoin="round"/>` +
@@ -50,6 +61,8 @@ export const FACE = {
 // ---------------------------------------------------------------- outfits (`clothing`, clipped to the torso)
 const band = (c, y0, y1, col) => `<rect x="${F(-c.W)}" y="${F(y0)}" width="${F(2 * c.W)}" height="${F(y1 - y0)}" fill="${col}"/>`;
 export const OUTFITS = {
+  // horizontal sailor stripes (navy on white)
+  sailor: (c, o = {}) => { let s = band(c, c.torsoTop - 20, c.torsoBottom + 10, o.base || "#f4efe6"); for (let i = 0; i < 9; i++) s += `<rect x="${F(-c.W)}" y="${F(c.torsoTop + i * 0.13 * c.torsoH)}" width="${F(2 * c.W)}" height="${F(0.065 * c.torsoH)}" fill="${o.col || "#26386a"}"/>`; return s; },
   // vertical red/white stripes (the showman / rival in a blazer)
   stripes: (c, o = {}) => { let s = band(c, c.torsoTop - 20, c.torsoBottom + 10, o.base || "#f4efe6"); for (let i = -6; i <= 6; i++) s += `<rect x="${F(i * 0.12 * c.W - 0.03 * c.W)}" y="${F(c.torsoTop - 20)}" width="${F(0.06 * c.W)}" height="${F(c.torsoH + 40)}" fill="${o.col || "#c8283a"}"/>`; return s + `<path d="M${F(-0.1 * c.W)},${F(c.torsoTop + 2)} l${F(0.1 * c.W)},${F(0.12 * c.torsoH)} l${F(0.1 * c.W)},${F(-0.12 * c.torsoH)}" fill="#1e1b24"/>`; },
   // military tunic: belt, 2 chest pockets, buttons, optional flag patch on the chest
