@@ -57,8 +57,8 @@ let panKey = -1; function drawPanel(t, sparkOn) { const k = Math.floor(t * 8); i
   c.fillStyle = "#9aa0aa"; for (let i = 0; i < 6; i++) c.fillRect(14 + i * 40, 128, 26, 18); WD.panelTex.needsUpdate = true; }
 // ---------------------------------------------------------------- captions (2-word chunks)
 const words = await (await fetch("/bubble/words.json")).json(); const script = (await (await fetch("/bubble/script.txt")).text()).trim().split(/\s+/);
-const groups = (() => { const g = []; let cur = []; const flush = () => { if (cur.length) { g.push({ text: cur.map((i) => script[i].replace(/[.,!?;:]$/, "")).join(" "), a: words[cur[0]].start }); cur = []; } }; words.forEach((_, i) => { cur.push(i); if (cur.length === 2 || /[.,!?;:]$/.test(script[i])) flush(); }); flush(); return g; })();
-const capEl = document.getElementById("cap");
+const groups = (() => { const g = []; let cur = []; const flush = () => { if (cur.length) { g.push({ text: cur.map((i) => script[i]).join(" "), a: words[cur[0]].start }); cur = []; } }; words.forEach((_, i) => { cur.push(i); if (cur.length === 2 || /[.,!?;:]$/.test(script[i])) flush(); }); flush(); return g; })();
+const capEl = document.getElementById("cap"); if (new URLSearchParams(location.search).has("nocap")) capEl.style.display = "none"; // clean frames for covers
 
 // ---------------------------------------------------------------- finale pops: nearest wall bubbles to fixed points (wall-local x,y)
 const wallPts = WD.wallBubbles.userData.pts; const POPPTS = [[0.0, -0.8], [-0.05, -0.7], [0.05, -0.72], [0.1, -0.8]];
@@ -123,7 +123,7 @@ window.renderFrame = async (f) => {
   renderer.domElement.style.filter = blur > 0.4 ? `blur(${blur.toFixed(1)}px)` : "none";
   grade.uniforms.flash.value = (t > T.billions && t < T.billions + 0.2 ? 0.22 * (1 - (t - T.billions) / 0.2) : 0) + (t > T.sealed && t < T.sealed + 0.12 ? 0.15 * (1 - (t - T.sealed) / 0.12) : 0);
   grade.uniforms.warm.value = main.zone === "night" ? -0.02 : 0.03;
-  let gi = -1; for (let i = 0; i < groups.length; i++) if (t >= groups[i].a - 0.03) gi = i; const gc = groups[Math.max(0, gi)]; const age = t - gc.a; capEl.textContent = gc.text; capEl.style.transform = `translate(-50%,0) scale(${(0.8 + 0.2 * Math.min(1, Math.max(0, age) / 0.1)).toFixed(3)})`; capEl.style.opacity = t > words[words.length - 1].end + 0.35 ? "0" : "1";
+  let gi = -1; for (let i = 0; i < groups.length; i++) if (t >= groups[i].a - 0.03) gi = i; const gc = groups[Math.max(0, gi)]; const age = t - gc.a; capEl.textContent = gc.text; capEl.style.transform = "translate(-50%,0)"; /* hard swap per word, no pop (reference measured) */ capEl.style.opacity = t > words[words.length - 1].end + 0.35 ? "0" : "1";
   return { t };
 };
 
