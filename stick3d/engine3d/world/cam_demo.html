@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{position:absolute;left:0;top:0}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three"; import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js"; import { RenderPass } from "three/addons/postprocessing/RenderPass.js"; import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import * as G from "/world/genreProps.js"; import { planShots, sample, imageSpeed, motionBlur } from "/camGrammar.js";
+const R = new THREE.WebGLRenderer({ antialias: true }); R.setSize(720, 1280); document.body.prepend(R.domElement); R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = true;
+const S = new THREE.Scene(); S.background = new THREE.Color("#8cc0ec"); S.fog = new THREE.Fog("#a9cfee", 25, 70);
+const cam = new THREE.PerspectiveCamera(40, 720 / 1280, 0.05, 200);
+S.add(new THREE.HemisphereLight("#fff4e0", "#5a6a3a", 1.3)); const sun = new THREE.DirectionalLight("#fff0d2", 2.4); sun.position.set(6, 10, 8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15 }); S.add(sun);
+const gr = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: "#6aa84f" })); gr.rotation.x = -Math.PI / 2; gr.receiveShadow = true; S.add(gr);
+const add = (o, x, z, ry = 0) => { o.position.set(x, 0, z); o.rotation.y = ry; S.add(o); return o; };
+add(G.storefront("SAND CO", { sub: "PAID BY THE TON" }), -3.2, -5); add(G.waterTower({ label: "No. 2", col: "#9a3a2a" }), 4.5, -9);
+add(G.signBoard("No. 2", { bg: "#2f6a3a" }), 1.2, -2.5, -0.2); add(G.ticketBooth("HILL LINE"), 3.6, -3.6, -0.3);
+add(G.barrier(), -2.6, 0.2).userData.setOpen(0.15); add(G.sentryBox(), -4.4, 0.3, 0.3); add(G.flag(["#ffffff", "#d7141a"]), 0.2, -6);
+add(G.sack({ label: "SAND" }), 0.4, -1.0); add(G.clothesline(2.6), 6.0, -2.2, -0.5); add(G.barbedWire(10), -1, -12); add(G.telegraphLine(40), 0, -16);
+const comp = new EffectComposer(R); comp.addPass(new RenderPass(S, cam)); comp.addPass(new OutputPass());
+const beats = [ { t0: 0, t1: 1.5, subject: [-3.2, 3.2, -3.4], emphasis: "place" }, { t0: 1.5, t1: 2.9, subject: [0.4, 0.4, -1.0], emphasis: "number" },
+  { t0: 2.9, t1: 4.4, subject: [4.5, 4.4, -9] }, { t0: 4.4, t1: 5.4, subject: [1.2, 1.7, -2.5] }, { t0: 5.4, t1: 7, subject: [0.8, 3.4, -6] } ];
+const plan = planShots(beats, { seed: 3 }); window.__plan = plan.map((p) => ({ t0: p.t0, move: p.move, entry: p.entry }));
+const keysAt = (t) => (plan.find((p) => t >= p.t0 && t < p.t1) || plan[plan.length - 1]).keys;
+const setAt = (t) => { const c = sample(keysAt(t), t); cam.position.set(...c.pos); cam.up.set(Math.sin(c.roll), Math.cos(c.roll), 0); cam.lookAt(...c.look); cam.fov = c.fov; cam.updateProjectionMatrix(); G.updateAll(S, t); };
+const mb = motionBlur(R, comp, THREE);
+window.renderFrame = (f) => { const t = f / 30; const k = keysAt(t); const sp = t - 1 / 30 >= 0 && keysAt(t - 1 / 30) === k ? imageSpeed(k, t) : 0;
+  if (sp > 6) mb.render(setAt, t, { n: 10, shutter: 0.6 }); else { setAt(t); comp.render(); } return sp; };
+window.__ready = true;
+</script>

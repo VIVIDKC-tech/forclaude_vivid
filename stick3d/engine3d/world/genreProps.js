@@ -38,7 +38,7 @@ export function waterTower({ col = "#8a5a3a", h = 5.5, r = 1.3, label = "" } = {
   const tank = rcyl(r, r, tankH, col, { map: label ? null : plankTex("#9a6a44", "#7a5232", "#4a3020", 6, 1) }); tank.position.y = legH + tankH / 2; g.add(tank);
   for (const y of [0.2, 0.5, 0.8]) g.add(at(new THREE.Mesh(new THREE.TorusGeometry(r * 1.01, 0.03, 6, 40), new THREE.MeshStandardMaterial({ color: "#3a3030", metalness: 0.4 })), 0, legH + tankH * y, 0, 0, Math.PI / 2));
   const roof = mk(new THREE.ConeGeometry(r * 1.12, h * 0.16, 32), "#5a3a2a"); roof.position.y = legH + tankH + h * 0.08; g.add(roof);
-  for (let y = 0.2; y < legH + tankH; y += 0.3) g.add(at(box(0.36, 0.03, 0.03, "#3a3030", { out: false }), 0, y, r * 1.02));
+  for (let y = 0.2; y < legH + tankH; y += 0.3) g.add(at(box(0.03, 0.03, 0.36, "#3a3030", { out: false }), r * 1.02, y, 0));  // ladder on the side, label stays clean
   if (label) { const s = mk(new THREE.PlaneGeometry(r * 1.0, tankH * 0.45), "#fff", { map: signTex(label, { bg: col, fg: "#f4ecd2", border: col }), out: false }); s.position.set(0, legH + tankH / 2, r + 0.01); g.add(s); }
   return g;
 }

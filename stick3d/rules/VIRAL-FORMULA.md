@@ -68,6 +68,12 @@ Learn the PATTERN. Never copy their stories, lines, characters, channel name or 
 - **Camera:** 80 % of frames are a slow creeping push-in (never a dead hold ≥ 4 frames); moves are ease-out bursts;
   place changes are **continuous moves** (follow an object, whip pan with motion blur, fly through a window/porthole)
   or a 6–8 frame dissolve; hard cuts only on punch lines. Low camera heights, 4–5° dutch tilt on drama.
+- **Measured camera grammar** (`tools/camtrack.py` on all 5 references, 110 shots; use `engine3d/camGrammar.js`):
+  shots last median 1.4 s (0.5–3.1 s) → ~20 shot changes a minute. **48 % of shots open with a 7-frame motion-blurred
+  WHIP-PAN** (~260 %w/s) that brakes hard into the shot; 35 % leave with a whip-out. The camera holds its spot during a
+  whip (it pans, it doesn't fly). Shot bodies: push-in 32 % (~6 %/s zoom), hold/creep 31 % (~0.6 %/s, the SUBJECT
+  carries the motion), orbit/dolly 14 % (~15 %w/s), pull-out 5 %, crane 2 %. Only 4 % of frames are fully still. No
+  handheld shake. `planShots(beats)` builds this automatically; `motionBlur()` renders true streak blur on whips.
 - **Shot vocabulary per video:** wide establishing with a sign, rival close-up laughing, **extreme face/eye macro on
   the realisation beat**, prop macro (coal bunker, sand pipe, gauge), POV/cockpit shot, aerial of the "race".
 - **Light tells the story:** bright noon for the setup, golden/sunset for the test, night-blue or dim for the
