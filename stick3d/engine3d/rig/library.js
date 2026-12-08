@@ -75,8 +75,15 @@ export function remix(seed, { role = "adult", name = "Extra", exclude = [], part
 
 // cast a video: spec = [{ name, role, wear?: {hat, outfit, face, egg, ...} (rig/wardrobe.js), use?: "v4.kay", parts?: {body,hair,clothes,face: "<id>"}, colors?: {skin,cloth,hair,shoe}, glasses? }].
 // Entries with `use` are recurring, the rest are remixed (parts/colors pin a role-appropriate look).
-export function castFor(seed, spec) {
+// GENRE DEFAULT (user decision 2026-12-08): every cast member gets the reference-channel look (wardrobe.js GENRE:
+// egg head, brown ink, dot eyes) plus the hat/outfit preset for s.job (ROLE_WEAR: engineer, rival, banker, boss,
+// soldier, officer, pilot, worker, guard, kid, civilian). Pass { genre: false } as 3rd arg for the old look.
+export function castFor(seed, spec, { genre = true } = {}) {
   const out = {};
-  for (const s of spec) out[s.name.toLowerCase()] = s.use ? { ...RECURRING[s.use], name: s.name } : remix(seed, { role: s.role || "adult", name: s.name, parts: s.parts, colors: s.colors, glasses: s.glasses, wear: s.wear });
+  for (const s of spec) {
+    const wear = genre ? { genre: true, role: s.job || (s.role === "kid" ? "kid" : undefined), ...(s.wear || {}) } : s.wear;
+    const base = s.use ? { ...RECURRING[s.use], name: s.name } : remix(seed, { role: s.role || "adult", name: s.name, parts: s.parts, colors: s.colors, glasses: s.glasses });
+    out[s.name.toLowerCase()] = wear ? dress(base, wear) : base;
+  }
   return out;
 }

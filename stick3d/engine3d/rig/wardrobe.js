@@ -73,12 +73,38 @@ export const OUTFITS = {
 export const PATCH = {
   flag: (cols) => (c, x, y, w) => { const hh = w * 0.66; return `<g><rect x="${F(x - w / 2)}" y="${F(y)}" width="${F(w)}" height="${F(hh)}" fill="${cols[0]}"/><rect x="${F(x - w / 2)}" y="${F(y + hh / 2)}" width="${F(w)}" height="${F(hh / 2)}" fill="${cols[1]}"/>${cols[2] ? `<path d="M${F(x - w / 2)},${F(y)} L${F(x)},${F(y + hh / 2)} L${F(x - w / 2)},${F(y + hh)}Z" fill="${cols[2]}"/>` : ""}<rect x="${F(x - w / 2)}" y="${F(y)}" width="${F(w)}" height="${F(hh)}" fill="none" stroke="${c.INK}" stroke-width="${F(c.lwBody * 0.3)}"/></g>`; },
 };
-export const GENRE = { eggSkin: "#f4eee2" };
+export const GENRE = { eggSkin: "#f4eee2", ink: "#3b2a22", headTall: 1.22, browCol: "#3b2a22", mouthCol: "#3b2a22" };
+
+// Role presets measured from the reference channel: one readable hat + outfit (+ face prop) per job.
+export const ROLE_WEAR = {
+  engineer: { hat: "engineer", hatCol: "#2c3e5c", goggles: true, outfit: "overalls", outfitCol: "#3a5a8a" },
+  rival:    { hat: "boater", outfit: "stripes", outfitCol: "#c8283a", face: ["handlebar"] },
+  banker:   { hat: "tophat", outfit: "coat", outfitCol: "#2a2230", face: ["monocle", "handlebar"] },
+  boss:     { hat: "tophat", outfit: "coat", outfitCol: "#3a2a1a", face: ["handlebar"] },
+  soldier:  { hat: "helmet", outfit: "tunic", outfitCol: "#5a6248" },
+  officer:  { hat: "kepi", hatCol: "#4a5a3a", outfit: "tunic", outfitCol: "#4a5a3a", face: ["handlebar"] },
+  pilot:    { hat: "aviator", goggles: true, outfit: "coat", outfitCol: "#7a5a3a", shirt: "#e9e2d2", tie: "#3a2a1a" },
+  worker:   { hat: "flatcap", outfit: "overalls", outfitCol: "#6a4a2a", face: ["stubble"] },
+  guard:    { hat: "kepi", hatCol: "#2c3e5c", hatBand: "#2c3e5c", outfit: "coat", outfitCol: "#2c3e5c" },
+  kid:      { hat: "flatcap", hatCol: "#8a5a2e", outfit: "stripes", outfitCol: "#2f6fc0" },
+  civilian: {},
+};
 
 // apply wardrobe options to a character def (used by remix)
 export function dress(P, o = {}) {
+  if (o.role && ROLE_WEAR[o.role]) o = { ...ROLE_WEAR[o.role], ...o };
   const out = { ...P };
-  if (o.egg) out.skin = GENRE.eggSkin;
+  if (o.egg || o.genre) out.skin = GENRE.eggSkin;
+  if (o.genre) {  // the reference look: tall egg head, warm-brown ink, small dot eyes, brown brows/mouth
+    // one body plan for the whole cast (his characters all share it): tall egg head, short potato torso, short legs.
+    // a tiny per-name jitter keeps people from being clones; kids are ~75 % scale.
+    let h = 7; for (const ch of String(P.name || "")) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const j = (k) => 1 + (((h >>> k) & 255) / 255 - 0.5) * 0.12;
+    const kid = (P.torsoH ?? 220) < 210 || o.role === "kid"; const W = (kid ? 200 : 238) * j(0);
+    Object.assign(out, { ink: GENRE.ink, headW: W, headH: W * GENRE.headTall * j(3), chinTaper: -0.03, chinDrop: 0.02, overlap: 0.16, faceShift: 0,
+      torsoProfile: [0.72, 0.94, 1.04, 1.06, 1.0, 0.8], torsoH: W * (kid ? 0.82 : 0.96) * j(6), leg: W * (kid ? 0.56 : 0.7) * j(9), stance: 0.19, knee: 0.01 });
+    if (!o.keepGlasses) out.glasses = undefined;
+    out.eyes = { ...P.eyes, style: "solid", rx: 0.1, pr: 0.032, sp: 0.155, y: 0.5, browY: 0.39, line: GENRE.ink, browCol: GENRE.browCol, mouthCol: GENRE.mouthCol, lash: false };
+  }
   if (o.hat && HATS[o.hat]) { const opt = { col: o.hatCol, band: o.hatBand, goggles: o.goggles, patch: o.hatPatch }; out.hairOver = (c) => HATS[o.hat](c, opt); if (o.hat !== "boater") out.hairFront = undefined; if (!o.keepHair) out.hairBack = undefined; }
   if (o.outfit && OUTFITS[o.outfit]) { const opt = { col: o.outfitCol, base: o.outfitBase, shirt: o.shirt, tie: o.tie, patch: o.patch ? PATCH.flag(o.patch) : undefined }; out.clothing = (c) => OUTFITS[o.outfit](c, opt); }
   if (o.face?.length) { const prev = P.faceExtra; out.faceExtra = (c) => (prev && !o.replaceFace ? prev(c) : "") + o.face.map((k) => FACE[k]?.(c) ?? "").join(""); }

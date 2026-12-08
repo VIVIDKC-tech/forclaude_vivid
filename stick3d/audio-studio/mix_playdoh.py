@@ -1,6 +1,6 @@
 """Voice-first mix (user rule: voice clearly over everything, NO full-mix compressor).
 usage: python3 -I mix_playdoh.py <audioDir> <vo.wav> <words.json> <out.wav> [dur]
-Stem levels are set from measured RMS *while words are spoken*: ambience -34 dB, effects -24 dB, music -30 dB vs the voice.
+Stem levels are set from measured RMS *while words are spoken*: ambience -30 dB, effects -18 dB, music -24 dB vs the voice (his measured bed: 15-19 dB under).
 Then one linear gain to -14 LUFS integrated and a true-peak limiter (-1.5 dBTP) — the limiter only catches peaks."""
 import sys, json, subprocess, re, wave, numpy as np
 from scipy.signal import butter, sosfiltfilt
@@ -20,7 +20,8 @@ def active(x, thr_db=-45):  # 50 ms windows where a stem actually sounds
 vdb = rms_db(v, speech)
 # music ducks 4 dB under words (smoothed 120 ms), fills the gaps
 duck = np.where(speech, 10 ** (-4 / 20), 1.0); sm = int(0.12 * SR); duck = np.convolve(duck, np.ones(sm) / sm, "same")
-target = {"amb": -34, "fx": -24, "mus": -30}; stems = {"amb": amb, "fx": fx, "mus": mus * duck}; gains = {}
+# genre levels (VIRAL-FORMULA §5), user-approved 2026-12-08
+target = {"amb": -30, "fx": -18, "mus": -24}; stems = {"amb": amb, "fx": fx, "mus": mus * duck}; gains = {}
 for k, x in stems.items():
     msk = speech & active(x); msk = msk if msk.sum() > SR * 0.3 else active(x)
     g = vdb + target[k] - rms_db(x, msk); gains[k] = g; stems[k] = x * 10 ** (g / 20)

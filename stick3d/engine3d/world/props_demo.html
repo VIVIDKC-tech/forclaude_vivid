@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{position:absolute;left:0;top:0}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<canvas id="hud" width="720" height="1280" style="z-index:2"></canvas>
+<script type="module">
+import * as THREE from "three"; import * as G from "/world/genreProps.js"; import { fallingLeaves, drawWatermark, drawEndCard } from "/fx/genreFx.js";
+const R = new THREE.WebGLRenderer({ antialias: true }); R.setSize(720, 1280); document.body.prepend(R.domElement); R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = true;
+const S = new THREE.Scene(); S.background = new THREE.Color("#8cc0ec"); S.fog = new THREE.Fog("#a9cfee", 25, 70);
+const cam = new THREE.PerspectiveCamera(55, 720 / 1280, 0.1, 200);
+S.add(new THREE.HemisphereLight("#fff4e0", "#5a6a3a", 1.3)); const sun = new THREE.DirectionalLight("#fff0d2", 2.4); sun.position.set(6, 10, 8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15 }); S.add(sun);
+const gr = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: "#6aa84f" })); gr.rotation.x = -Math.PI / 2; gr.receiveShadow = true; S.add(gr);
+const add = (o, x, z, ry = 0) => { o.position.set(x, 0, z); o.rotation.y = ry; S.add(o); return o; };
+add(G.storefront("SAND CO", { sub: "PAID BY THE TON" }), -3.2, -5);
+add(G.waterTower({ label: "No. 2", col: "#9a3a2a" }), 4.5, -9);
+add(G.signBoard("No. 2", { bg: "#2f6a3a" }), 1.2, -2.5, -0.2);
+add(G.ticketBooth("HILL LINE"), 3.6, -3.6, -0.3);
+add(G.barrier(), -2.6, 0.2).userData.setOpen(0.15);
+add(G.sentryBox(), -4.4, 0.3, 0.3);
+add(G.flag(["#ffffff", "#d7141a"]), 0.2, -6);
+add(G.sack({ label: "SAND" }), 0.4, -1.0); add(G.sack({ col: "#b8925a", s: 0.8 }), 0.95, -1.1, 0.6);
+add(G.clothesline(2.6), 6.0, -2.2, -0.5);
+add(G.barbedWire(10), -1, -12);
+add(G.telegraphLine(40), 0, -16);
+S.add(G.bulbString([-1.5, 3.2, -2.5], [2.5, 3.0, -2.0]));
+const lv = fallingLeaves({ n: 80, area: [12, 6, 8] }); lv.obj.position.set(0, 0, -3); S.add(lv.obj);
+const hc = document.getElementById("hud").getContext("2d");
+window.renderFrame = (t) => { G.updateAll(S, t); lv.update(t);
+  const a = -0.35 + t * 0.12; cam.position.set(Math.sin(a) * 11, 3.2, Math.cos(a) * 11 - 3); cam.lookAt(0.5, 1.8, -4);
+  R.render(S, cam); hc.clearRect(0, 0, 720, 1280); drawWatermark(hc, 720, "your brand"); drawEndCard(hc, 720, 1280, t, 1.8); };
+window.__ready = true;
+</script>

@@ -1,6 +1,6 @@
 // Parametric 2D "premium stick" character builder -> SVG string.
 // Units: everything relative to head width W. y grows DOWN, ground line is y=0 (feet), body goes to negative y.
-const INK = "#1d1418";
+const INK0 = "#1d1418"; let INK = INK0;  // per-character ink: P.ink (genre look uses warm brown)
 const f = (n) => (Math.round(n * 10) / 10).toString();
 
 // ---------- colour helpers ----------
@@ -28,6 +28,7 @@ const poly = (pts) => "M" + pts.map((p) => `${f(p[0])},${f(p[1])}`).join(" L") +
 
 // ---------- main builder ----------
 export function buildCharacter(P, uid = "c") {
+  INK = P.ink ?? INK0;
   const W = P.headW, H = P.headH, a = W / 2, b = H / 2;
   const lwHead = 0.034 * W, lwBody = 0.028 * W, lwLimb = 0.03 * W;
   const skin = P.skin, skinLit = lighten(skin, 0.1), skinShade = mix(darken(skin, 0.12), "#8a5fa8", 0.28);

@@ -25,12 +25,20 @@ If nothing is unclear, ask nothing and start.
 - **Video driver template** — copy `bubbleVideo.js` / `bubbleCam.js` / `bubbleAnim.js` / `bubble.html` (newest: small
   punctuated hard-swap captions, `?nocap` clean frames); older equivalent `playdoh*` (shot list
   with in-motion dissolves, captions, overlay canvas, audit hooks). Render tools take `PAGE=<video>.html`.
-- **Sound** — copy `audio-studio/sfx_playdoh.py` (cue list tied to beats) and `audio-studio/mix_playdoh.py`
-  (voice-first: amb −34 / fx −24 / music −30 dB vs voice in speech, music ducks under words, −14.0 LUFS, no compressor).
+- **Look (since 2026-12-08, genre default)** — `castFor(seed, [{name, job}])` gives every character the reference look
+  (egg head, brown ink, dot eyes, one body plan) + the hat/outfit for `job` (engineer, rival, banker, boss, soldier,
+  officer, pilot, worker, guard, kid, civilian; `rig/wardrobe.js` ROLE_WEAR). Override with `wear: {...}`; old look: 3rd arg `{genre:false}`.
+- **World dressing** — `engine3d/world/genreProps.js`: signBoard, waterTower, barrier, sentryBox, flag, bulbString,
+  sack, clothesline (rags), barbedWire, ticketBooth, storefront, telegraphLine; `updateAll(scene,t)` animates them.
+  On-screen devices: `engine3d/fx/genreFx.js` (label pills, HUD, x-ray, glint+flash, sparks, falling leaves, watermark, end card).
+- **Sound** — SFX: `audio-studio/genre_sfx.py` cue JSON (tonal pops/twinkles on word starts, 20–35/min).
+  Music: `audio-studio/lofi.py out.wav <dur> --seed <video> --hits <glint times>` (fresh royalty-free lo-fi, 106–120 BPM).
+  Mix: `audio-studio/mix_playdoh.py` (genre levels, user-approved 2026-12-08: amb −30 / fx −18 / music −24 dB vs voice in
+  speech, music ducks under words, −14.0 LUFS, no compressor).
 
 ## Run order (no user stops)
 1. Align VO (`tools/voice/align.py`, `spoken.json` for names) → trim pauses `tools/voice/trim.py --tight`.
-2. Cast with `castFor(seed, spec)`; render a cast sheet and look at it.
+2. Cast with `castFor(seed, spec)` (genre look + `job` presets); render a cast sheet (`rig/wardrobe_sheet.html` pattern) and look at it.
 3. Build NEW sets for this story; write anim + camera keyed to word times (strong motion, no static/empty frames).
 4. Audit (`audit.mjs`, 4 workers) → fix subject-missing runs → full render (4 workers, ~5 min for 45 s).
 5. 0.5 s contact sheet → look at every frame → re-render only fixed ranges.

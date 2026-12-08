@@ -114,3 +114,32 @@ export function flowLine(points, { col = "#fff6d0", r = 0.02 } = {}) {
   const m = new THREE.Mesh(geo, mat); m.renderOrder = 45; const total = geo.index.count;
   m.grow = (u) => { geo.setDrawRange(0, Math.floor(total * Math.min(1, Math.max(0, u)) / 3) * 3); m.visible = u > 0; }; m.grow(0); return m;
 }
+
+// ---------------------------------------------------------------- falling leaves (autumn beats) / snow
+// instanced flat leaves drifting down and tumbling inside a box; deterministic in t. update(t)
+export function fallingLeaves({ n = 60, area = [8, 6, 6], cols = ["#d9631f", "#e3a124", "#b3262f", "#c98f3a"], speed = 0.6, size = 0.09, seed = 5 } = {}) {
+  let s = seed; const r = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+  const geo = new THREE.PlaneGeometry(size, size * 0.6); const mat = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 1 });
+  const im = new THREE.InstancedMesh(geo, mat, n); const P = [];
+  for (let i = 0; i < n; i++) { P.push([r() * area[0] - area[0] / 2, r() * area[1], r() * area[2] - area[2] / 2, r() * 6.28, 0.6 + r() * 0.8]); im.setColorAt(i, new THREE.Color(cols[i % cols.length])); }
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
+  const update = (t) => { P.forEach(([x, y, z, ph, sp], i) => { const yy = ((y - t * speed * sp) % area[1] + area[1]) % area[1];
+    v.set(x + Math.sin(t * 1.3 + ph) * 0.35, yy, z + Math.cos(t * 0.9 + ph) * 0.2); e.set(t * 2 * sp + ph, t * 1.4 + ph, Math.sin(t * 3 + ph)); q.setFromEuler(e); m4.compose(v, q, one); im.setMatrixAt(i, m4); });
+    im.instanceMatrix.needsUpdate = true; };
+  update(0); return { obj: im, update };
+}
+
+// ---------------------------------------------------------------- end card + watermark (2D overlay canvas)
+// watermark: small faded brand text, top-left (he keeps it on the whole video). endCard: red "Subscribe for more" pill
+// pops in over the last ~1.5 s. Call both from renderFrame on the HUD canvas.
+export function drawWatermark(ctx, W, text, { alpha = 0.55 } = {}) {
+  ctx.save(); ctx.globalAlpha = alpha; ctx.font = `700 ${W * 0.022}px Inter, Arial`; ctx.fillStyle = "#ffffff"; ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 4;
+  ctx.textBaseline = "top"; ctx.fillText("◎ " + text.toUpperCase().split("").join(" "), W * 0.05, W * 0.11); ctx.restore();
+}
+export function drawEndCard(ctx, W, H, t, tStart, { text = "Subscribe for more" } = {}) {
+  const u = (t - tStart) / 0.35; if (u <= 0) return; const s = popScale(u);
+  ctx.save(); ctx.translate(W / 2, H * 0.80); ctx.scale(s, s); ctx.font = `800 ${W * 0.05}px Inter, Arial`;
+  const tw = ctx.measureText(text).width, ph = W * 0.1, pw = tw + ph * 1.6;
+  ctx.fillStyle = "#e0262b"; ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 14; ctx.beginPath(); ctx.roundRect(-pw / 2, -ph / 2, pw, ph, ph / 2); ctx.fill();
+  ctx.shadowBlur = 0; ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, 0, 2); ctx.restore();
+}
