@@ -54,7 +54,17 @@ Learn the PATTERN. Never copy their stories, lines, characters, channel name or 
 - **Captions:** 1–2 words, sentence case with punctuation kept, white Inter ExtraBold ~46 px at 720 w, thin dark
   stroke + soft shadow, top ≈ 66 % of height, **hard swap per chunk (no pop/scale)**. (Template: `bubble.html` #cap.)
 - **Diegetic text carries the facts:** painted signs, labels and boards in the world ("No. 2", "HILL LINE /
-  FLAT LINE", "1 RATION / DAY", "10 STATIONS"). A map insert for geography. No floating infographic text.
+  FLAT LINE", "1 RATION / DAY", "10 STATIONS"). A map insert for geography.
+- **Floating label pills DO exist (correction):** dark-navy rounded pill, coloured rim, icon + 1–2 words ("1 TON",
+  "$ PAID", "GRIP ✗", "HILL 2"). Attached to the object in 3D (whips with the camera), pop in with overshoot on the
+  word, stack upward on number/money words. Max 2–3 on screen. `engine3d/fx/genreFx.js` → `labelPill`, `numberChip`.
+- **Progress HUD** for any race/route/countdown: small dark card top-centre, route profile, numbered stops, yellow
+  fill + marker. `ProgressHud`.
+- **X-ray cutaway** for the mechanism beat: object turns cyan hologram (fresnel + grid + scan line), the key part
+  glows yellow, yellow flow lines grow along the path. `toXray`, `flowLine`.
+- **Glint transition** (his signature place change): 4-point star slides along metal → starburst → white flash →
+  next scene opens on "You see,". `glint` (+ white flash on the HUD canvas). Spark burst on frame 0 of the hook.
+- **Analogy cutaway** ("Ever…?"): a totally different small set (checkerboard kitchen, bedroom at night), 3–5 s.
 - **Camera:** 80 % of frames are a slow creeping push-in (never a dead hold ≥ 4 frames); moves are ease-out bursts;
   place changes are **continuous moves** (follow an object, whip pan with motion blur, fly through a window/porthole)
   or a 6–8 frame dissolve; hard cuts only on punch lines. Low camera heights, 4–5° dutch tilt on drama.
@@ -64,16 +74,33 @@ Learn the PATTERN. Never copy their stories, lines, characters, channel name or 
   explanation, back to warm for the payoff.
 - **Effects are flat 2D cards in 3D:** sparks, dust puffs, speed lines, steam, stars, flashes on impacts.
 - Detail details: dense set dressing (grass, flowers, barrels, posts), DoF on close-ups only, wides sharp.
+  World kit he repeats: painted company signs ("SAND CO", "PAID BY THE TON"), water tower, striped border barriers +
+  sentry box, flags, barbed wire, hanging bulbs, rags/sacks, autumn trees + falling leaves, steam. Season/light shifts.
+- **Characters (wardrobe):** pale egg heads (#f4eee2), costume fills the body, thin stick limbs. One readable HAT per
+  role (engineer cap + goggles, kepi, helmet, boater, top hat, aviator, flat cap) + one face prop (handlebar
+  mustache, monocle, stubble) + one outfit (stripes, tunic + flag patch, overalls, coat). Use
+  `remix(..., {egg:true, hat:'kepi', outfit:'tunic', patch:[...], face:['handlebar']})` (`engine3d/rig/wardrobe.js`;
+  preview `rig/wardrobe_sheet.html`). End card: red "Subscribe for more" pill + small brand watermark.
 - Deeper measured look values (ink thickness, colour stats, DoF px, motion px/frame): `.claude/skills/cartoon-3d-short/`
   `SKILL.md` "Final look values" + `references/reports/*.md`.
 
 ## 5. Sound
-- Voice from frame 0, steady, fast (4 words/s). Music is a light march/pizzicato bed. SFX on every physical action
-  (sparks, shovel scrape, brakes, crowd laugh). Keep our user rule: voice clearly on top (mix_playdoh targets).
+Measured with Demucs (voice/bed split) + CLAP tagging + spectral stats on all 5 references:
+- Voice from frame 0, steady, fast (4 words/s), −14 LUFS master.
+- **Hits are tonal and bright**: plinks, bubbly pops, glockenspiel dings, shimmer twinkles (flatness ≈ 0, centroid
+  1.7–8 kHz, pitch 700–2800 Hz). Very little noisy foley. **70–90 % of hits land on the start of the word they
+  illustrate** (±0.12 s). Rising pop runs (5 pops in 0.8 s) on number/money words = pills/coins stacking.
+- **Density 20–35 hits/min** in his best ones (one video ran 124/min — too busy, don't copy).
+- Music: light electronic / lo-fi bed, 106–137 BPM, not orchestral.
+- Bed level: his music+SFX sits **15–19 dB under the voice**; ours sat ~23 dB under. New targets (still voice-first):
+  fx −18, music −24, amb −30 relative to a −14 LUFS voice.
+- Palette: `audio-studio/genre_sfx.py` (pill, stack, twinkle, glint, flash, whoosh, swish, sparks, coin, ding,
+  boing, slide_up/down, plink, thud, riser, buzz_wrong, check_right) — driven by a cue JSON keyed to word times.
 
 ## 6. Checklist before delivery
 - [ ] 220–250 words, 4.0 w/s, 55–62 s, first word at frame 0
 - [ ] beats 1–11 present; "Is that a X or a Y?" line; "Ever…?" analogy; deadpan last line
-- [ ] every sentence has a drawable action; numbers on signs
+- [ ] every sentence has a drawable action; numbers on signs or label pills (≤ 3 on screen)
+- [ ] SFX: 20–35 tonal hits/min, each on its word start; glint+flash on the main place change; bed 15–19 dB under VO
 - [ ] eye-macro on the realisation beat; no static hold; ≤ 13 hard cuts
 - [ ] title from the 3 templates; cover with 1–3 word yellow/white text + red ring; description + 3–5 hashtags

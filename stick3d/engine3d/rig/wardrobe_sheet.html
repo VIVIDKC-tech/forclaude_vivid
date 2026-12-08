@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#cfe0ee"><div id="s" style="display:flex;flex-wrap:wrap;width:1360px"></div>
+<script type="module">
+import { buildCharacter } from "/rig/char.js"; import { castFor } from "/rig/library.js";
+const C = castFor("wardrobe-test", [
+  { name: "Engineer", parts: { body: "v1.rashid", face: "v4.benny" }, wear: { egg: true, hat: "engineer", hatCol: "#2c3e5c", goggles: true, outfit: "overalls", face: [] }, colors: { cloth: "#3a5a8a" } },
+  { name: "Rival", parts: { body: "v3.sam", face: "v4.joe" }, wear: { egg: true, hat: "boater", outfit: "stripes", face: ["handlebar"] }, colors: { cloth: "#c8283a" } },
+  { name: "Banker", parts: { body: "v1.amara", face: "v3.amara" }, wear: { egg: true, hat: "tophat", outfit: "coat", outfitCol: "#2a2230", face: ["monocle", "handlebar"] }, colors: { cloth: "#2a2230" } },
+  { name: "Soldier", parts: { body: "v3.rashid", face: "v1.rashid" }, wear: { egg: true, hat: "helmet", outfit: "tunic", outfitCol: "#5a6248", patch: ["#ffffff", "#d7141a", "#11457e"] }, colors: { cloth: "#5a6248" } },
+  { name: "Officer", parts: { body: "v2.okoye", face: "v4.joe" }, wear: { egg: true, hat: "kepi", hatCol: "#4a5a3a", outfit: "tunic", outfitCol: "#4a5a3a", face: ["handlebar"] }, colors: { cloth: "#4a5a3a" } },
+  { name: "Pilot", parts: { body: "v4.joe", face: "v4.benny" }, wear: { egg: true, hat: "aviator", outfit: "coat", outfitCol: "#7a5a3a", shirt: "#e9e2d2", tie: "#3a2a1a" }, colors: { cloth: "#7a5a3a" } },
+  { name: "Worker", parts: { body: "v1.rashid", face: "v1.rashid" }, wear: { egg: true, hat: "flatcap", outfit: "overalls", outfitCol: "#6a4a2a", face: ["stubble"] }, colors: { cloth: "#6a4a2a" } },
+  { name: "Guard", parts: { body: "v3.sam", face: "v3.amara" }, wear: { egg: true, hat: "kepi", hatCol: "#2c3e5c", hatBand: "#2c3e5c", outfit: "coat", outfitCol: "#2c3e5c" }, colors: { cloth: "#2c3e5c" } },
+]);
+let html = ""; for (const [n, P] of Object.entries(C)) for (const m of ["smile", "laugh"]) { const r = buildCharacter({ ...P, mood: m }, n + m); const Bs = 900; html += `<div style="text-align:center"><svg width="170" height="240" viewBox="${-Bs/2} ${-Bs*0.98} ${Bs} ${Bs}"><defs>${r.defs}</defs>${r.body}</svg><br><b style="font:13px Arial">${n} ${m}</b></div>`; }
+document.getElementById("s").innerHTML = html; window.__ready = true;
+</script>

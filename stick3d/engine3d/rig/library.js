@@ -12,6 +12,7 @@ import * as d1 from "./defs.js";
 import * as d2 from "./defs2.js";
 import * as d3 from "./defs3.js";
 import * as d4 from "./defs4.js";
+import { dress } from "./wardrobe.js";
 
 const SOURCES = { v1: d1, v2: d2, v3: d3, v4: d4 };
 const isChar = (o) => o && typeof o === "object" && typeof o.headW === "number" && typeof o.name === "string";
@@ -47,7 +48,8 @@ function recolor(fn, to) {
   };
 }
 
-export function remix(seed, { role = "adult", name = "Extra", exclude = [], parts = {}, colors = {}, glasses } = {}) {
+export function remix(seed, { role = "adult", name = "Extra", exclude = [], parts = {}, colors = {}, glasses, wear } = {}) {
+  if (wear) return dress(remix(seed, { role, name, exclude, parts, colors, glasses }), wear);
   const r = rng(`${seed}|${name}|${role}`);
   const pool = POOL.filter((p) => p.role === role && !exclude.includes(p.id));
   if (pool.length < 2) throw new Error(`remix: not enough ${role} sources`);
@@ -71,10 +73,10 @@ export function remix(seed, { role = "adult", name = "Extra", exclude = [], part
   };
 }
 
-// cast a video: spec = [{ name, role, use?: "v4.kay", parts?: {body,hair,clothes,face: "<id>"}, colors?: {skin,cloth,hair,shoe}, glasses? }].
+// cast a video: spec = [{ name, role, wear?: {hat, outfit, face, egg, ...} (rig/wardrobe.js), use?: "v4.kay", parts?: {body,hair,clothes,face: "<id>"}, colors?: {skin,cloth,hair,shoe}, glasses? }].
 // Entries with `use` are recurring, the rest are remixed (parts/colors pin a role-appropriate look).
 export function castFor(seed, spec) {
   const out = {};
-  for (const s of spec) out[s.name.toLowerCase()] = s.use ? { ...RECURRING[s.use], name: s.name } : remix(seed, { role: s.role || "adult", name: s.name, parts: s.parts, colors: s.colors, glasses: s.glasses });
+  for (const s of spec) out[s.name.toLowerCase()] = s.use ? { ...RECURRING[s.use], name: s.name } : remix(seed, { role: s.role || "adult", name: s.name, parts: s.parts, colors: s.colors, glasses: s.glasses, wear: s.wear });
   return out;
 }
