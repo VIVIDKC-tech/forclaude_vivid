@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three"; import * as G from "/world/genreProps.js"; import { genreLook, terrain, grass, flowers, characterCard } from "/world/genreLook.js";
+import { buildCharacter } from "/rig/char.js"; import { castFor } from "/rig/library.js";
+const R = new THREE.WebGLRenderer({ antialias: true }); R.setPixelRatio(1); R.setSize(720, 1280); document.body.append(R.domElement);
+const S = new THREE.Scene(); S.fog = new THREE.Fog("#cfe2f0", 30, 120); const cam = new THREE.PerspectiveCamera(38, 720 / 1280, 0.05, 400);
+const L = await genreLook(R, S, cam, { hdr: "/assets/hdri/sky_partly_cloudy_2k.hdr" });
+const hill = (x, z) => (z < -6 ? Math.pow(Math.max(0, -6 - z), 1.35) * 0.55 : 0) + 0.25 * Math.sin(x * 0.18) * Math.cos(z * 0.21);
+const T = terrain({ w: 140, d: 140, seg: 220, height: hill }); S.add(T);
+const avoid = (x, z) => (x > -6.5 && x < 0.2 && z > -8 && z < -2.5) || (Math.abs(z + 0.4) < 0.9 && x > -4 && x < 4);
+const gr = grass({ n: 110000, area: [36, 34], center: [0, -8], height: hill, avoid }); S.add(gr);
+S.add(flowers({ n: 2400, area: [36, 30], center: [0, -6], height: hill, avoid }));
+const path = new THREE.Mesh(new THREE.PlaneGeometry(9, 1.6, 40, 4), new THREE.MeshStandardMaterial({ color: "#a98a62", roughness: 1 })); path.rotation.x = -Math.PI / 2; path.position.set(0, 0.02, -0.4); path.receiveShadow = true; S.add(path);
+const put = (o, x, z, ry = 0) => { o.position.set(x, hill(x, z), z); o.rotation.y = ry; o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); S.add(o); return o; };
+put(G.storefront("SAND CO", { sub: "PAID BY THE TON" }), -3.4, -5.2, 0.15); put(G.waterTower({ label: "No. 2", col: "#9a3a2a" }), 5.5, -14);
+put(G.ticketBooth("HILL LINE"), 2.6, -4.2, -0.35); put(G.flag(["#ffffff", "#d7141a"]), 0.6, -7.5); put(G.sack({ label: "SAND" }), -1.0, -1.7); put(G.sack({ col: "#b8925a", s: 0.8 }), -0.5, -1.9, 0.6);
+put(G.telegraphLine(60), 0, -24); put(G.bulbString([-6, 3.4, -2.4], [-1, 3.2, -2.6]), 0, 0);
+const C = castFor("lookdev", [{ name: "Rival", job: "rival" }, { name: "Engineer", job: "engineer" }]);
+const c1 = await characterCard(buildCharacter, C.rival, { mood: "laugh" }); c1.position.set(0.3, 0, -0.5); S.add(c1);
+const c2 = await characterCard(buildCharacter, C.engineer, { mood: "worry" }); c2.position.set(-1.3, 0, -0.1); S.add(c2);
+cam.position.set(-0.2, 1.25, 4.2); cam.lookAt(-0.4, 1.15, -1.5); [c1, c2].forEach((c) => c.userData.face(cam));
+window.renderFrame = (t) => { G.updateAll(S, t); L.focus(cam.position.distanceTo(c1.position)); L.composer.render(); };
+window.renderFrame(0.5); window.__ready = true;
+</script>
