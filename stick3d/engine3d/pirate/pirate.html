@@ -1,0 +1,103 @@
+<!doctype html><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden;width:720px;height:1280px}canvas{position:absolute;left:0;top:0}#hud{z-index:3}
+#cap{position:absolute;z-index:4;left:50%;top:850px;width:640px;transform:translate(-50%,0);text-align:center;font-family:Inter,"Arial Black",Arial,sans-serif;font-weight:800;font-size:46px;line-height:1.1;color:#fff;paint-order:stroke fill;-webkit-text-stroke:5px #101018;text-shadow:0 3px 8px rgba(0,0,0,.55)}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<canvas id="hud" width="720" height="1280"></canvas><div id="cap"></div>
+<script type="module">
+// PIRATE DEMO (15 s) — "Why pirates wore an eye patch". Driver: renderFrame(f) is frame-exact (30 fps).
+import * as THREE from "three";
+import { genreLook } from "/world/genreLook.js"; import { buildDeck, buildHold } from "/pirate/pirateWorld.js"; import { makeCast } from "/rig3d/cast3d.js";
+import { shot, sample, imageSpeed, motionBlur } from "/camGrammar.js"; import { labelPill, glint, drawEndCard } from "/fx/genreFx.js"; import { updateAll } from "/world/genreProps.js";
+const FPS = 30, DUR = 15.0, W = 720, H = 1280; window.NF = Math.round(DUR * FPS);
+const words = await (await fetch("/pirate/words.json")).json(); const wt = (w, n = 0) => words.filter((x) => x.word.toLowerCase().replace(/[^a-z0-9]/g, "") === w)[n].start;
+const T = { fine: wt("fine"), see: wt("see"), black: wt("black"), twenty: wt("20"), so: wt("so"), dropped: wt("dropped"), flipped: wt("flipped"), patch: wt("patch", 1), everything: wt("everything"), sorry: wt("sorry") };
+window.__T = T;
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(1); R.setSize(W, H); document.body.prepend(R.domElement);
+const cam = new THREE.PerspectiveCamera(40, W / H, 0.03, 600);
+const deck = new THREE.Scene(); deck.fog = new THREE.Fog("#cfe3f2", 60, 260); const hold = new THREE.Scene(); hold.background = new THREE.Color("#020203");
+const LA = await genreLook(R, deck, cam, { hdr: "/assets/hdri/sky_partly_cloudy_2k.hdr", sun: [-14, 20, 16], W, H }); const LB = await genreLook(R, hold, cam, { W, H, sunI: 0 }); LB.sun.castShadow = false;
+const DK = buildDeck(deck), HD = buildHold(hold);
+const C = makeCast([{ use: "pip" }, { use: "barnaby" }]); const pip = C.pip, bar = C.barnaby;
+// ---------------------------------------------------------------- overlays
+const pills = { eyes: labelPill("BOTH EYES", { icon: "check", rim: "green", iconAfter: true, t0: T.fine + 0.05, t1: T.see - 0.1, h: 0.2 }),
+  twenty: labelPill("20 MIN", { icon: "clock", rim: "yellow", t0: T.twenty, t1: T.so - 0.15, h: 0.22 }),
+  all: labelPill("SEES ALL", { icon: "eye", rim: "green", t0: T.everything, t1: T.sorry - 0.05, h: 0.2 }) };
+pills.eyes.position.set(-0.25, 1.62, 1.0); deck.add(pills.eyes); hold.add(pills.twenty, pills.all);
+const gl = glint(new THREE.Vector3(0.02, 1.33, 1.22), new THREE.Vector3(0.6, 1.33, 1.22), { t0: T.fine + 0.08, slide: 0.3, burst: 0.22, size: 0.07, bigSize: 1.6 }); deck.add(gl.obj);
+const SWAP = T.see - 0.08;  // white flash peak -> deck becomes hold
+// ---------------------------------------------------------------- shots (house key format via camGrammar.shot)
+const PIP_DECK = [0.3, 0, 1.0], BAR0 = [-1.9, 0, 2.0], TRIP = [0.2, 0, -1.2];
+const SH = [
+  { sc: "deck", keys: shot({ t0: 0, t1: SWAP, subject: [0.3, 1.05, 1.0], move: "push", dist: 2.5, height: 0.1, side: 0.18, entry: "cut", fov: 38 }) },
+  { sc: "hold", keys: shot({ t0: SWAP, t1: T.so - 0.02, subject: [-1.0, 0.9, 1.1], move: "creep", dist: 2.6, height: 0.25, side: 0.55, entry: "cut", fov: 40 }) },
+  { sc: "deck", keys: shot({ t0: T.so - 0.02, t1: T.dropped - 0.12, subject: [0.395, 1.15, 1.17], move: "eye", dist: 1.05, height: 0.02, side: 0.1, fov: 26, entry: "whip", whipDir: -1 }) },
+  { sc: "hold", keys: shot({ t0: T.dropped - 0.12, t1: T.sorry - 0.12, subject: [1.5, 1.0, 1.4], move: "orbit", dist: 2.7, height: 0.2, side: -0.5, orbitDir: 1, entry: "whip", whipDir: 1, fov: 44 }) },
+  { sc: "hold", keys: shot({ t0: T.sorry - 0.12, t1: DUR, subject: [1.0, 0.8, 0.6], move: "push", dist: 3.5, height: 0.6, side: -2.5, entry: "whip", whipDir: -1, fov: 44 }) },
+];
+const shotAt = (t) => SH.find((s) => t >= s.keys[0][0] - 1e-6 && t < s.keys[s.keys.length - 1][0] - 1e-6) || SH[SH.length - 1];
+window.__shots = SH.map((s) => [s.sc, s.keys[0][0].toFixed(2), s.keys[s.keys.length - 1][0].toFixed(2)]);
+const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x)); const cl = (x) => Math.max(0, Math.min(1, x)); const lerp = (a, b, u) => a + (b - a) * u;
+// ---------------------------------------------------------------- acting
+function actPip(t, sc) {
+  const o = pip.object; const st = { mood: "smirk", patch: "down" };
+  if (sc === "deck") { o.position.set(...PIP_DECK); o.rotation.set(0, 0.12, 0);
+    const lift = cl((t - (T.fine - 0.45)) / 0.3), drop = cl((t - (T.fine + 0.45)) / 0.35);
+    st.handL = lift > 0 && drop < 1 ? [lerp(0.3, 0.13, ease(lift) * (1 - ease(drop))), lerp(0.42, 1.28, ease(lift) * (1 - ease(drop))), lerp(0.04, 0.22, ease(lift) * (1 - ease(drop)))] : null;
+    st.handR = [-0.27, 0.5, 0.14]; // hand on hip
+    if (t > T.fine - 0.1 && t < T.so - 0.1) { st.patch = "up"; st.mood = "smile"; }
+    if (t >= T.so - 0.1) { st.patch = "down"; st.mood = "smirk"; st.look = -1; }
+  } else {
+    const td = t - T.dropped; let y = 2.7; if (td > 0) y = Math.max(0, 2.7 - 0.5 * 9.8 * td * td); const land = t - (T.dropped + Math.sqrt(2.7 / 4.9));
+    o.position.set(1.6, td < 0 ? 9 : y, 1.4); o.rotation.set(0, -0.6, 0); st.squash = land > 0 && land < 0.3 ? 1 - 0.22 * Math.sin((land / 0.3) * Math.PI) : 1; st.hop = 0;
+    if (td > 0 && land < 0) { st.handL = [0.32, 1.1, 0]; st.handR = [-0.32, 1.1, 0]; st.mood = "shock"; }
+    const fl = cl((t - (T.flipped - 0.15)) / 0.25), back = cl((t - (T.patch + 0.2)) / 0.3);
+    if (fl > 0) st.handL = back < 1 ? [lerp(0.3, 0.13, ease(fl) * (1 - ease(back))), lerp(0.42, 1.28, ease(fl) * (1 - ease(back))), lerp(0.04, 0.22, ease(fl) * (1 - ease(back)))] : null;
+    if (t > T.patch) { st.patch = "up"; st.mood = t > T.everything ? "smirk" : "smile"; st.look = -1; }
+    if (t > T.sorry) { o.rotation.set(0, -2.49, 0); st.mood = "laugh"; st.handR = [-0.27, 0.5, 0.14]; st.handL = [0.27, 0.5, 0.14]; }
+  }
+  pip.update(t, st);
+}
+function actBar(t) {
+  const o = bar.object; const st = { mood: "worry", look: Math.sin(t * 2.3) };
+  const walkU = cl((t - SWAP) / (T.sorry + 0.1 - SWAP)); const P0 = new THREE.Vector3(...BAR0), P1 = new THREE.Vector3(TRIP[0] - 0.15, 0, TRIP[2] + 0.55);
+  const p = P0.clone().lerp(P1, walkU); const dir = P1.clone().sub(P0); o.position.copy(p); o.rotation.set(0, Math.atan2(dir.x, dir.z), 0);
+  const ph = t * 6.5; const moving = walkU > 0 && walkU < 1; const stp = moving ? 0.09 : 0;
+  st.footL = [0.1, 0.045 + Math.max(0, Math.sin(ph)) * 0.06 * (stp > 0), Math.sin(ph) * stp]; st.footR = [-0.1, 0.045 + Math.max(0, -Math.sin(ph)) * 0.06 * (stp > 0), -Math.sin(ph) * stp];
+  st.handL = [0.16, 0.86 + Math.sin(t * 3) * 0.04, 0.36]; st.handR = [-0.16, 0.86 + Math.cos(t * 3) * 0.04, 0.36];  // feeling around in the dark
+  if (t > T.twenty - 0.1 && t < T.so) st.mood = "squint";
+  if (t > T.everything) st.mood = "shock";
+  const fall = cl((t - (T.sorry + 0.1)) / 0.38); if (fall > 0) { o.rotateX(ease(fall) * 1.45); st.mood = "shock"; st.handL = [0.3, 1.2, 0.1]; st.handR = [-0.3, 1.2, 0.1]; }
+  bar.update(t, st);
+}
+// ---------------------------------------------------------------- per-scene state
+function setWorld(t, sc) {
+  DK.uT.value = t; const fp = DK.flag.geometry.attributes.position; for (let i = 0; i < fp.count; i++) { const x = DK.flagBase[i * 3] + 0.5; fp.array[i * 3 + 2] = Math.sin(x * 6 - t * 7) * 0.08 * x; } fp.needsUpdate = true;
+  const adapt = ease(cl((t - T.patch) / 0.45)); const open = t > T.dropped - 0.3;
+  HD.amb.intensity = lerp(1.5, 1.4, adapt); HD.fill.intensity = lerp(1.3, 0.8, adapt); HD.warm.intensity = lerp(0, 9, adapt); HD.moon.intensity = open ? lerp(6, 10, adapt) : 0; HD.shaft.visible = open;
+  HD.lantern.traverse((m) => { if (m.material && m.material.opacity !== undefined && m.isSprite) m.material.opacity = 0.15 + 0.5 * adapt; });
+  LB.grade.uniforms.sat.value = lerp(0.45, 1.08, adapt); LB.grade.uniforms.warm.value = lerp(-0.05, 0.04, adapt); LB.grade.uniforms.vig.value = lerp(0.5, 0.38, adapt);
+  pills.twenty.position.set(bar.object.position.x - 0.1, 1.7, bar.object.position.z); pills.all.position.set(1.15, 1.72, 1.4);
+  Object.values(pills).forEach((p) => p.update(t));
+  const scene = sc === "deck" ? deck : hold; scene.add(pip.object); if (sc === "hold") hold.add(bar.object);
+  actPip(t, sc); actBar(t); updateAll(scene, t);
+}
+function setCam(keys, t) { const c = sample(keys, t); cam.position.set(...c.pos); cam.up.set(Math.sin(c.roll), Math.cos(c.roll), 0); cam.lookAt(...c.look); cam.fov = c.fov; cam.updateProjectionMatrix(); return c; }
+const MB = { deck: motionBlur(R, LA.composer, THREE), hold: motionBlur(R, LB.composer, THREE) };
+// captions: 1-2 words, break after punctuation, hard swap
+const groups = []; { let cur = []; words.forEach((w, i) => { cur.push(w); const end = /[.,!?]$/.test(w.word) || cur.length >= 2 || i === words.length - 1; if (end) { groups.push({ a: cur[0].start, text: cur.map((x) => x.word).join(" ") }); cur = []; } }); }
+const capEl = document.getElementById("cap"); const hud = document.getElementById("hud").getContext("2d");
+window.renderFrame = async (f) => {
+  const t = f / FPS; const S = shotAt(t); const sc = S.sc; const L = sc === "deck" ? LA : LB;
+  setWorld(t, sc); const c = setCam(S.keys, t);
+  L.focus(Math.hypot(c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]));
+  const sp = t - 1 / FPS >= S.keys[0][0] ? imageSpeed(S.keys, t) : 0;
+  if (sp > 6) MB[sc].render((ts) => { setWorld(ts, sc); setCam(S.keys, ts); }, t, { n: 10, shutter: 0.6 }); else L.composer.render();
+  // glint -> white flash across the deck->hold swap
+  const fl = gl.update(t); const flash = t < SWAP ? fl : cl(1 - (t - SWAP) / 0.18);
+  hud.clearRect(0, 0, W, H); if (flash > 0.01) { hud.fillStyle = `rgba(255,255,255,${Math.min(1, flash).toFixed(3)})`; hud.fillRect(0, 0, W, H); }
+  drawEndCard(hud, W, H, t, words[words.length - 1].end + 0.35);
+  let g = null; for (const x of groups) if (t >= x.a - 0.03) g = x; capEl.textContent = g && t < words[words.length - 1].end + 0.3 ? g.text : "";
+  return { t, sc, sp: +sp.toFixed(1), cam: cam.position.toArray().map((v) => +v.toFixed(2)), look: c.look.map((v) => +v.toFixed(2)), pip: pip.object.position.toArray().map((v) => +v.toFixed(2)), pipScale: pip.object.scale.x, headW: (() => { const b = new THREE.Box3().setFromObject(pip.object); return b.min.toArray().concat(b.max.toArray()).map((v) => +v.toFixed(2)); })() };
+};
+window.__ready = true;
+</script>

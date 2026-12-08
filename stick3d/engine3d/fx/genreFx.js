@@ -13,6 +13,8 @@ export const popScale = (u) => { u = Math.min(1, Math.max(0, u)); const s = 1.70
 
 // ---------------------------------------------------------------- label pill
 const ICON = {
+  clock: (c, x, y, r) => { c.fillStyle = "#ffffff"; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.strokeStyle = "#101628"; c.lineWidth = r * 0.2; c.lineCap = "round"; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - r * 0.6); c.moveTo(x, y); c.lineTo(x + r * 0.45, y + r * 0.2); c.stroke(); },
+  eye: (c, x, y, r) => { c.fillStyle = "#ffffff"; c.beginPath(); c.ellipse(x, y, r, r * 0.62, 0, 0, 7); c.fill(); c.fillStyle = "#3a8ad9"; c.beginPath(); c.arc(x, y, r * 0.42, 0, 7); c.fill(); c.fillStyle = "#101628"; c.beginPath(); c.arc(x, y, r * 0.2, 0, 7); c.fill(); },
   coin: (c, x, y, r) => { c.fillStyle = "#f2b630"; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.fillStyle = "#7a4a08"; c.font = `900 ${r * 1.4}px Inter, Arial`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("$", x, y + r * 0.05); },
   x: (c, x, y, r) => { c.strokeStyle = "#ff3b3b"; c.lineWidth = r * 0.5; c.lineCap = "round"; c.beginPath(); c.moveTo(x - r * 0.7, y - r * 0.7); c.lineTo(x + r * 0.7, y + r * 0.7); c.moveTo(x + r * 0.7, y - r * 0.7); c.lineTo(x - r * 0.7, y + r * 0.7); c.stroke(); },
   check: (c, x, y, r) => { c.strokeStyle = "#5fe08a"; c.lineWidth = r * 0.5; c.lineCap = "round"; c.beginPath(); c.moveTo(x - r * 0.75, y); c.lineTo(x - r * 0.2, y + r * 0.6); c.lineTo(x + r * 0.8, y - r * 0.6); c.stroke(); },

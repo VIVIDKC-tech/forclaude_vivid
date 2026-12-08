@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three"; import { genreLook } from "/world/genreLook.js"; import { makeCast } from "/rig3d/cast3d.js";
+const W = 1600, H = 900; const R = new THREE.WebGLRenderer({ antialias: true }); R.setPixelRatio(1); R.setSize(W, H); document.body.append(R.domElement);
+const S = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(30, W / H, 0.05, 200);
+const L = await genreLook(R, S, cam, { hdr: "/assets/hdri/sky_partly_cloudy_2k.hdr", W, H, sun: [6, 10, 12] }); L.bokeh.enabled = false;
+const fl = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshStandardMaterial({ color: "#7fb05a" })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; S.add(fl);
+const ids = ["pip", "barnaby"].map((u) => ({ use: u })).concat(["engineer", "rival", "banker", "soldier", "officer", "pilot", "worker"].map((j) => ({ name: j, job: j })));
+const C = makeCast(ids); const list = Object.values(C); const moods = ["smile", "laugh", "shock", "worry", "angry", "smirk", "squint", "smile", "laugh"];
+list.forEach((c, i) => { const o = c.object; o.position.set((i - (list.length - 1) / 2) * 0.78, 0, 0); o.rotation.y = (i % 3 - 1) * 0.35; S.add(o);
+  c.update(0.5, { mood: moods[i], handL: i === 0 ? [0.12, 1.2, 0.2] : null, handR: i === 3 ? [-0.32, 0.95, 0.15] : null }); });
+cam.position.set(0, 1.05, 8.4); cam.lookAt(0, 0.8, 0); L.composer.render(); window.__ready = true;
+</script>

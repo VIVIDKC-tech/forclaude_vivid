@@ -18,7 +18,7 @@ import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
 export async function genreLook(renderer, scene, camera, { hdr, sun = [18, 22, 10], sunCol = "#fff1d6", sunI = 2.6, envI = 0.9, bg = true, W = 720, H = 1280 } = {}) {
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   if (hdr) {
     const tex = await new RGBELoader().loadAsync(hdr); tex.mapping = THREE.EquirectangularReflectionMapping;
@@ -31,7 +31,7 @@ export async function genreLook(renderer, scene, camera, { hdr, sun = [18, 22, 1
   const composer = new EffectComposer(renderer); composer.setSize(W, H);
   composer.addPass(new RenderPass(scene, camera));
   const ao = new GTAOPass(scene, camera, W, H); ao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.5, thickness: 1.0, scale: 1.2 }); ao.blendIntensity = 0.9; composer.addPass(ao);
-  const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.28, 0.6, 0.86); composer.addPass(bloom);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.18, 0.5, 1.05); composer.addPass(bloom);
   const bokeh = new BokehPass(scene, camera, { focus: 6, aperture: 0.0006, maxblur: 0.009 }); composer.addPass(bokeh);
   composer.addPass(new OutputPass());
   const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, sat: { value: 1.12 }, warm: { value: 0.035 }, vig: { value: 0.38 }, flash: { value: 0 } },
