@@ -55,6 +55,11 @@ def best_url(it):
     return None, None, None
 
 
+def dims(it, size, fmt):
+    f = ((it.get("file") or it.get("files") or {}).get(size) or {}).get(fmt)
+    return f"{f.get('width')}x{f.get('height')}" if isinstance(f, dict) and f.get("width") else "?"
+
+
 def search(q, n, kind):
     resp = call(f"{kind}/search", q=q, per_page=n, customer_id="vividkc", locale="en")
     res = items(resp)
@@ -65,7 +70,7 @@ def search(q, n, kind):
     CACHE.write_text(json.dumps(res))
     for i, it in enumerate(res, 1):
         u, fmt, size = best_url(it)
-        print(f"{i:2d}. id={it.get('id')} slug={it.get('slug','')}  [{fmt}/{size}]  {it.get('title','')}\n    {u}")
+        print(f"{i:2d}. {it.get('title','')}  [{fmt} {dims(it, size, fmt)}]  id={it.get('id')}\n    {u}")
 
 
 def get(ref, name):
@@ -80,7 +85,14 @@ def get(ref, name):
         sys.exit("No downloadable file in that result:\n" + json.dumps(it, indent=1)[:1200])
     name = name or (it.get("slug") or str(it.get("id")))[:60]
     raw = OUT / f"{name}.{fmt}"
-    urllib.request.urlretrieve(u, raw)
+    req = urllib.request.Request(u, headers={"User-Agent": "vividkc-kit/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            raw.write_bytes(r.read())
+    except urllib.error.URLError as e:
+        host = urllib.parse.urlparse(u).hostname
+        sys.exit(f"Download from {host} failed: {getattr(e, 'reason', e)}\n"
+                 f"If this says 403/blocked, allow {host} in the environment's network settings.")
     mp4 = OUT / f"{name}.mp4"
     if fmt != "mp4":  # normalise to MP4 for HyperFrames <video> cards
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-movflags", "faststart",
