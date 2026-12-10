@@ -34,7 +34,7 @@ SHOTS:   (anchor word in quotes; t = estimated VO time)
  13.20       "terminated" → glitch cut to termination notice, stamp, −1 CHANNEL, HP 4→3     | glitch
  15.00       "paid people" → DM window, bubbles at 15.3 / 16.3 / 17.3                        | click ×3
  18.60–19.10 half a second of nothing (the beat before "scammed")
- 19.10       "scammed" → SCAMMED. slam over grey DMs, −$???, HP 3→1                          | impact-2 + glitch
+ 19.10       "scammed" → SCAMMED. slam over grey DMs, −20K NAIRA, HP 3→1                          | impact-2 + glitch
  20.60       "Lol." → chat-alert window with the smile-in-pain meme (2 s); chat column roasts | notification
  22.20       "But" → respawn: hard white flash 2 frames; BUT THE ONE THING / THAT ACTUALLY WORKED (WORKED lime)
  25.50       "It wasn't" → quest log: A CHANNEL / A COURSE / A STRATEGY each struck on its word (25.8 / 26.6 / 27.4)

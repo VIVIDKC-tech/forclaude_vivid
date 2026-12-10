@@ -1,6 +1,6 @@
 # Vivid KC #01 "Last Year Broke": shot list
 
-Style: `../VIVIDKC-EDIT-STYLE.md` ("Life is the run"). Script: the final VO script KC sent on 2026-12-10.
+Style: `../VIVIDKC-EDIT-STYLE.md` ("Life is the run"). Script: the UPDATED VO script KC sent on 2026-12-10 (placeholders filled).
 Times are **estimates at ~167 wpm (≈ 3:55 total)**. Every beat gets retimed to the real VO once it's transcribed.
 
 **How to read this:** 🎙 = the VO line that triggers the shot · 🖥 = what's on screen · HUD = state changes · 🔊 = sound · 📦 = what YOU must capture or provide.
@@ -28,7 +28,7 @@ Times are **estimates at ~167 wpm (≈ 3:55 total)**. Every beat gets retimed to
 | 4 | 0:10 | "This year I lost a monetized channel." | Channel card, MONETIZED → DEMONETIZED, −1 CHANNEL, HP 5→4 |
 | 5 | 0:13 | "Got another one terminated." | Glitch cut, termination notice + stamp, HP 4→3 |
 | 6 | 0:15 | "Then I paid people…" | DM window, three bubbles (names blurred) |
-| 7 | 0:19 | "…and they scammed me." | ½ s silence → SCAMMED. −$[AMOUNT], HP 3→1 |
+| 7 | 0:19 | "…and they scammed me." | ½ s silence → SCAMMED. −20K NAIRA, HP 3→1 (the font has no ₦ glyph, so it's spelled out) |
 | 8 | 0:20 | "Lol." | Music out. Chat-alert meme (smile in pain) + chat roasting |
 | 9 | 0:22 | "But the one thing that actually worked…" | White respawn flash, colour back, …ACTUALLY **WORKED** |
 | 10 | 0:25 | "It wasn't a channel, a course or a strategy." | Quest log: three items struck as you say them |
@@ -42,10 +42,10 @@ Times are **estimates at ~167 wpm (≈ 3:55 total)**. Every beat gets retimed to
 | # | Time | 🎙 | 🖥 | HUD / 🔊 |
 |---|---|---|---|---|
 | 13 | 0:35 | "I'm KC. I stream, I make videos…" | **Player card** window `PLAYER_01`: your photo or stream-cam still, name `VIVID KC`, three class tags pop in on the words: `STREAMER` · `CREATOR` · `BROKE (TEMP)` | pop per tag |
-| 14 | 0:40 | "…for [TIME] I've tried basically every way to make money online." | Behind the card, a fast wall of "make money online" thumbnails/titles **you recreate as plain text tiles** (no real channels): `DROPSHIPPING`, `CRYPTO`, `AUTOMATION`, `AFFILIATE`… scrolling, all stamped greyed `TRIED` | quick ticks |
+| 14 | 0:40 | "…for 2 years now, I've tried basically every way to make money online." | Behind the card, a fast wall of "make money online" thumbnails/titles **you recreate as plain text tiles** (no real channels): `DROPSHIPPING`, `CRYPTO`, `AUTOMATION`, `AFFILIATE`… scrolling, all stamped greyed `TRIED`; a mono counter `2 YEARS` ticks up in the corner | quick ticks |
 | 15 | 0:44 | "Here's where I actually am." | Scrubber snaps on: `REPLAY · 2026`, playhead at JAN | whoosh |
 
-📦 **A photo or stream-cam still of you** for the player card. Fill **[TIME]**.
+📦 **A photo or stream-cam still of you** for the player card.
 
 ## 3. THE AUTOMATION BET (0:45–1:05)
 
@@ -54,29 +54,30 @@ Times are **estimates at ~167 wpm (≈ 3:55 total)**. Every beat gets retimed to
 | 16 | 0:45 | "Start with YouTube automation: faceless channels…" | Key term slam `YOUTUBE AUTOMATION` → shrinks to a label; a grid of faceless thumbnail **silhouettes** (generic shapes, no real thumbnails) | item-pickup sound on the term |
 | 17 | 0:50 | "…two partnerships." | Two `CHANNEL_0X` windows side by side, a handshake line connecting them to `PARTNER (blurred)` | |
 | 18 | 0:53 | "One channel was already monetized." | Left window: lime `MONETIZED` badge (same object as the hook) | |
-| 19 | 0:55 | "The other was really close, like [NUMBER] watch hours away." | Right window: a watch-hours bar at ~95%, a counter showing `[NUMBER] TO GO` | counter ticks |
+| 19 | 0:55 | "The other was really close, in terms of subscriber count." | Right window: a subscriber bar racing toward a goal line, stopping just short (~90%), label `SO CLOSE` | counter ticks |
 | 20 | 1:00 | "I genuinely thought this is it. This is the year." | Both windows glow **lime-edged** (the only "hope" moment); quiet line `THIS IS THE YEAR.` | music lifts slightly |
 
-📦 Fill **[NUMBER]**. No partner or channel names anywhere (legal).
+📦 No partner or channel names anywhere (legal). Optional: the real sub count and target, if you want it to hit harder.
 
 ## 4. HEAD FAKE 1 (1:05–1:17)
 
 | # | Time | 🎙 | 🖥 | HUD / 🔊 |
 |---|---|---|---|---|
 | 21 | 1:05 | (pause) "But one got demonetized." | Left badge dies to grey `DEMONETIZED` (replayed, quicker than the hook) | low hit |
-| 22 | 1:08 | "And the other got terminated. Not demonetized. Terminated." | Right window **freezes**, then the watch-hours bar drains to 0; on the second "Terminated." a **fast zoom** into the word `TERMINATED` until it fills the frame | glitch on the second one |
+| 22 | 1:08 | "And the other got terminated. Not demonetized. Terminated." | Right window **freezes**, then the subscriber bar drains to 0; on the second "Terminated." a **fast zoom** into the word `TERMINATED` until it fills the frame | glitch on the second one |
 | 23 | 1:12 | "Every video, every sub, gone overnight." | A subscriber counter ticks **down to 0**; the video grid tiles disappear one by one (fast stagger) | soft ticks, then silence at 0 |
 
-## 5. THE LOW (1:17–1:32)
+## 5. THE LOW (1:17–1:34)
 
 | # | Time | 🎙 | 🖥 | HUD / 🔊 |
 |---|---|---|---|---|
 | 24 | 1:17 | "That broke me a bit, not gonna lie." | Whole frame **desaturates**, grid dims to 2%, HUD fades to 30%. The quietest frame of the video | music thins to one pad |
 | 25 | 1:21 | "…you start asking if you're just not built for this." | Typed line (no slam, slow): `am i just not built for this?` lowercase, muted grey | soft key ticks |
-| 26 | 1:26 | "[ONE REAL DETAIL]." | Depends on the detail: one real object/screenshot in an `EVIDENCE` window | |
-| 27 | 1:29 | "Most of the first half of the year…" | Scrubber crawls JAN → JUN slowly; the months pass greyed out | |
+| 26 | 1:25 | "Whether it's better to…" | Second typed line starts under it: `whether it's better to` … the cursor **blinks twice**. Hold 0.4 s | ticks stop. Silence |
+| **26A** | **1:27** | **"QUIT."** | ⭐ **THE QUIT SHOT.** Everything else vanishes. `QUIT.` slams **full-frame** (≈ 420 px, the hook's exact typeface and slam) and gets **highlighted**: a solid white marker bar wipes left→right behind it in 4 frames, so it reads as black text on a white bar, the only inverted frame in the video. On screen 1.2 s, dead still. Then the loop's `QUIT` node from the hook ghosts in faintly behind it and the RUN counter **almost** ticks (#07 → flickers #08 → back to #07): he didn't quit this time | music **cuts** on the word, one deep hit, 1 s of silence after |
+| 27 | 1:30 | "Most of the first half of the year, I was in a really bad headspace." | Hard cut back to the grey replay. Scrubber crawls JAN → JUN slowly; the months pass greyed out | the pad comes back |
 
-📦 Fill **[ONE REAL DETAIL]**, plus one visual that proves it (a screenshot, a photo, anything real).
+Why the highlight is white and not lime: lime means a win. QUIT is a loss, but it's also the word the whole video is built on (the hook's QUIT, the loop's QUIT, this QUIT). So it gets its own treatment, inverted, used **once**, and nowhere else in the video.
 
 ## 6. THE CLUE (1:32–1:42)
 
@@ -116,11 +117,12 @@ Times are **estimates at ~167 wpm (≈ 3:55 total)**. Every beat gets retimed to
 | 40 | 2:15 | "And that's when it got embarrassing." | Hard cut to black for 0.3 s, then a mono label `CHAPTER: EMBARRASSING` | **music turns tense** |
 | 41 | 2:18 | "I was so demotivated I started looking for shortcuts." | Key term `SHORTCUTS` slams, then gets a little `?` | item-pickup sound |
 | 42 | 2:21 | "The kind of stuff that shows up in your DMs." | DM inbox window fills with generic spam previews (all invented): `make 10k/mo 💸`, `dm me "START"`, `only 3 spots left` | notification spam, 3 quick |
-| 43 | 2:26 | "I found some people who said they'd teach me. I paid them [AMOUNT]." | Payment-sent window (generic, no app branding) `SENT: [AMOUNT]` with a progress tick; names blurred | one click |
+| 43 | 2:26 | "I found some people who said they'd teach me. I paid them 20k in Naira for tools…" | Payment-sent window (generic, no app branding) `SENT: ₦20,000`, `FOR: "TOOLS"` (the quotes do the joke); names blurred | one click |
+| 43A | 2:30 | "…that's about $14." | A small conversion tag snaps under it: `≈ $14`. Hold 0.6 s, no SFX: the smallness is the punchline | — |
 | 44 | 2:31 | "And they scammed me." | ½ s silence, then the DM thread **disappears**: `USER NOT FOUND` | low hit, silence after |
 | 45 | 2:34 | "The people who were supposed to teach me how to make money… took my money." | Split line: `TEACH ME MONEY` → the word `MONEY` slides out of the sentence and **off the frame** | whoosh |
 
-📦 Fill **[AMOUNT]**. NO real names, handles or payment screenshots. Everything gets recreated and blurred.
+📦 NO real names, handles or payment screenshots. Everything gets recreated and blurred.
 
 ## 10. THE PAYOFF (2:40–3:05): the most important 25 seconds
 
@@ -162,18 +164,18 @@ Times are **estimates at ~167 wpm (≈ 3:55 total)**. Every beat gets retimed to
 | 60 | 3:42 | "I'm joining a team right now. Our first project is looking like a horror game." | Party window `PARTY (4/5)` with blurred member avatars; the frame darkens and the grid flickers once (horror hint) | low drone, 1 s |
 | 61 | 3:48 | "And we're not making slop. Too many Roblox games look rushed and cheap." | Generic "slop" tiles (drawn, not real games) get a grey `✗` | |
 | 62 | 3:53 | "We want ours to feel like someone actually cared." | One tile in lime, a real screenshot or concept art of YOUR game, if you have one | |
-| 63 | 3:56 | "My job on the team: [YOUR ROLE]." | Your player card gains a class tag: `[YOUR ROLE]` | pop |
+| 63 | 3:56 | "My job on the team: the Lead Game Dev." | Your player card gains a gold-rank class tag: `LEAD GAME DEV`, the biggest tag on the card | impact (small) |
 
-📦 Team Discord/Studio screenshot (**blur names unless they agree**), any concept art or early screenshot. Fill **[YOUR ROLE]**.
+📦 Team Discord/Studio screenshot (**blur names unless they agree**), any concept art or early screenshot.
 
 ## 14. THE CLOCK (4:00–4:08)
 
 | # | Time | 🎙 | 🖥 | HUD / 🔊 |
 |---|---|---|---|---|
-| 64 | 4:00 | "Here's my deadline: by [DATE], I show you something playable." | New quest added: `SHIP A PLAYABLE BUILD` with a **countdown** `[DATE]` ticking in the HUD (stays there in future videos) | quest-added sound |
+| 64 | 4:00 | "Here's my deadline: by December 15th, I show you something with progress." | New quest added: `SHOW PROGRESS` with a **countdown** `DEC 15` ticking in the HUD (stays there in future videos) | quest-added sound |
 | 65 | 4:05 | "If I miss it, you'll see that too." | Quiet line, dead still | |
 
-📦 Fill **[DATE]**. A real one. If you miss it, video #0X is about missing it.
+📦 ⚠ Read the note at the bottom about this date.
 
 ## 15. OUT (4:08–4:30)
 
@@ -194,7 +196,9 @@ Times are **estimates at ~167 wpm (≈ 3:55 total)**. Every beat gets retimed to
 3. **Laptop + setup footage**, 6–10 clips.
 4. **Roblox Studio screen recording**, 30–60 s.
 5. Team/game screenshots or concept art (blur other people unless they say yes).
-6. Optional: blurred savings-app screenshot; your [ONE REAL DETAIL] proof.
+6. Optional: a blurred savings-app screenshot.
+7. Your TikTok handle (shot 67).
 
-## Placeholders still empty: fill them before recording past 0:35
-`[TIME]` · `[NUMBER]` · `[ONE REAL DETAIL]` · `[AMOUNT]` · `[YOUR ROLE]` · `[DATE]` · your TikTok handle.
+## ⚠ Two script problems before you record past 0:35
+1. **December 15th is 5 days from today (Dec 10).** If this video goes up on the 14th, your "clock" has one day on it, and if it goes up after the 15th, it's already expired. Either upload by Dec 12 at the latest, or move the date to something real (e.g. Dec 31 / Jan 15).
+2. **"Something with progress" is a soft promise.** Nobody can hold you to "progress". "Something playable", "a playable room" or "the first monster in-game" can be checked, and that's what makes people come back to check. Pick one concrete thing.
