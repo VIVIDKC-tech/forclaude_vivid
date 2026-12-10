@@ -10,6 +10,7 @@ constant camera push + drift, whip-pans with render motion blur between scenes.
 **Media:** 7 KLIPY reaction clips, all checked on 4 frames each for burned-in captions (KC: no GIFs with text).
 Recreated UIs are generic (no platform logos): monetization toggle, termination notice, DM thread, live chat.
 
+**Voice:** natural speed (v3). v1–v2 were sped to 1.18x to hit 30 s; KC heard it and it sounded rushed.
 **Rebuild:** `python3 tools/build_hook.py` regenerates all three scenes from `assets/voice/vo_hook.words.json`.
 
 **Checked:** `hyperframes check` 0 errors. Frames of the actual MP4 looked at. Mix -14.5 LUFS, -1.4 dBTP (measured, not heard).

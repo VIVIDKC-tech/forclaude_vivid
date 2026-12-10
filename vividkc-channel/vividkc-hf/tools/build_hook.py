@@ -16,7 +16,10 @@ T = [w["s"] for w in W]  # absolute start time of each word
 
 RED = "#C92A20"
 INK = "#141414"
-SCENES = {"s1": (0.0, 10.25), "s2": (10.25, 19.66), "s3": (19.66, 33.5)}
+END = round(W[-1]["e"] + 2.2, 2)                     # final card holds ~2 s after the last word
+S1_END = round(T[30] - 0.07, 2)                      # cut to scene 2 just before "This year"
+S2_END = round(T[57], 2)                             # whip into scene 3 on "But"
+SCENES = {"s1": (0.0, S1_END), "s2": (S1_END, S2_END), "s3": (S2_END, END)}
 
 
 def r(x):
@@ -160,14 +163,14 @@ class Scene:
 s = Scene("s1")
 s.camera(whip_in=False, whip_out=True)
 s.line("s1-l1", [("If", 0, 0), ("you've", 1, 0), ("ever", 2, 0), ("gone", 3, 0), ("all", 4, 1), ("in", 5, 1), ("on", 6, 0), ("something,", 7, 0)])
-s.card("s1-c-allin", 240, 150, 560, 386, -4, T[4], 4.62, "allin.mp4")
+s.card("s1-c-allin", 240, 150, 560, 386, -4, T[4], T[13] - 0.12, "allin.mp4")
 s.line("s1-l2", [("gotten", 8, 0), ("hyped,", 9, 1), ("grinded,", 10, 0)])
-s.card("s1-c-hyped", 760, 110, 430, 430, 3, T[9], 4.62, "hyped.mp4")
-s.card("s1-c-grind", 1180, 190, 540, 334, -2.5, T[10], 4.62, "grind.mp4", rate=0.95)
+s.card("s1-c-hyped", 760, 110, 430, 430, 3, T[9], T[13] - 0.12, "hyped.mp4")
+s.card("s1-c-grind", 1180, 190, 540, 334, -2.5, T[10], T[13] - 0.12, "grind.mp4", rate=round(min(1.0, 0.78 / (T[13] - 0.12 - T[10])), 2))
 s.line("s1-l3", [("and", 11, 0), ("then", 12, 0), ("quit", 13, 1), ("right", 14, 0), ("before", 15, 0), ("it", 16, 0), ("worked,", 17, 0)], circle="quit")
-s.card("s1-c-quit", 430, 90, 1060, 600, 1.5, T[13], 6.42, "ragequit.mp4", hard=True, tilt3d=-6)
+s.card("s1-c-quit", 430, 90, 1060, 600, 1.5, T[13], T[18] - 0.1, "ragequit.mp4", hard=True, tilt3d=-6)
 s.line("s1-l4", [("this", 18, 0), ("video", 19, 0), ("is", 20, 0), ("about", 21, 0), ("you.", 22, 1)])
-s.card("s1-c-you", 700, 80, 500, 512, -2, T[18], 7.5, "pointyou.mp4", media_start=1.6)
+s.card("s1-c-you", 700, 80, 500, 512, -2, T[18], T[23] - 0.1, "pointyou.mp4", media_start=1.6)
 # the symbol: a "Try again" button the cursor keeps pressing; the counter is the number of runs
 s.css.append(f"""
     #s1-sym {{ position: absolute; left: 0; right: 0; top: 70px; height: 560px; }}
@@ -192,7 +195,8 @@ s.js.append(f'tl.fromTo("#s1-sym", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.
 s.js.append(f'tl.fromTo("#s1-btn", {{ scale: 0.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }}, {a});')
 s.js.append(f'tl.fromTo("#s1-cursor", {{ x: 260, y: 160, opacity: 0 }}, {{ x: 0, y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, {r(a + 0.2)});')
 s.js.append(f'tl.fromTo("#s1-count-label", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2 }}, {r(a + 0.3)});')
-clicks = [8.4, 8.73, 9.06, 9.39, 9.72]
+_c0, _c1 = T[24] + 0.3, S1_END - 0.5               # five presses between "I've" and the cut
+clicks = [r(_c0 + k * (_c1 - _c0) / 4) for k in range(5)]
 s.js.append(f'tl.set("#s1-n1", {{ opacity: 1 }}, {a});')
 s.js.append(f'tl.fromTo("#s1-n2", {{ opacity: 1, scale: 1.25 }}, {{ opacity: 1, scale: 1, duration: 0.2, ease: "expo.out", immediateRender: false }}, {r(a + 0.4)});')
 s.js.append(f'tl.set("#s1-n1", {{ opacity: 0 }}, {r(a + 0.4)});')
@@ -245,7 +249,7 @@ mon = ('<div id="s2-mon" class="ui" style="position:absolute;inset:0">'
        f'<div id="s2-mon-status"><span class="s2-st" id="s2-st-on" style="color:#6b6b6b">Earning</span>'
        f'<span class="s2-st" id="s2-st-off" style="color:{RED};opacity:0;font-weight:700">Demonetized</span></div></div>'
        '<div id="s2-toggle"><div id="s2-knob"></div></div></div></div>')
-s.card("s2-c-mon", 560, 130, 800, 470, -1.5, T[30], 12.62, inner=mon, tilt3d=8)
+s.card("s2-c-mon", 560, 130, 800, 470, -1.5, T[30], T[37] - 0.1, inner=mon, tilt3d=8)
 off = s.L(T[36])
 s.js.append(f'tl.fromTo("#s2-knob", {{ x: 0 }}, {{ x: -54, duration: 0.25, ease: "power3.inOut", immediateRender: false }}, {off});')
 s.js.append(f'tl.fromTo("#s2-toggle", {{ backgroundColor: "{INK}" }}, {{ backgroundColor: "#d6d6d2", duration: 0.25, immediateRender: false }}, {off});')
@@ -256,8 +260,8 @@ s.line("s2-l2", [("got", 37, 0), ("another", 38, 0), ("one", 39, 0), ("terminate
 mail = ('<div id="s2-mail" class="ui" style="position:absolute;inset:0"><div style="font-size:28px;color:#6f6f6b;letter-spacing:0.1em">NOTICE</div>'
         '<div style="font-weight:700;font-size:50px;line-height:1.15;margin-top:18px">Your channel has been terminated.</div>'
         '<div class="s2-mail-line" style="width:92%;margin-top:34px"></div><div class="s2-mail-line" style="width:84%"></div><div class="s2-mail-line" style="width:60%"></div></div>')
-s.card("s2-c-mail", 300, 150, 760, 400, -3, T[37], 14.0, inner=mail, tilt3d=10)
-s.card("s2-c-term", 1060, 120, 620, 418, 4, T[40], 14.0, "terminated.mp4", hard=True, tilt3d=-8)
+s.card("s2-c-mail", 300, 150, 760, 400, -3, T[37], T[41] - 0.1, inner=mail, tilt3d=10)
+s.card("s2-c-term", 1060, 120, 620, 418, 4, T[40], T[41] - 0.1, "terminated.mp4", hard=True, tilt3d=-8)
 s.line("s2-l3", [("then", 41, 0), ("I", 42, 0), ("paid", 43, 0), ("people", 44, 0), ("to", 45, 0), ("teach", 46, 0), ("me", 47, 0),
                  ("how", 48, 0), ("to", 49, 0), ("make", 50, 0), ("money,", 51, 1)])
 dm = ('<div id="s2-dm" class="ui" style="position:absolute;inset:0;border-radius:20px">'
@@ -265,7 +269,7 @@ dm = ('<div id="s2-dm" class="ui" style="position:absolute;inset:0;border-radius
       '<div><div class="s2-blur" style="width:220px;height:28px"></div><div style="font-size:28px;color:#6f6f6b;margin-top:8px">Active now</div></div></div>'
       '<div id="s2-dm-body"><div class="s2-b" id="s2-b1">bro i can teach u how to make 10k a month</div>'
       '<div class="s2-b" id="s2-b2">send 20k first for the tools</div><div class="s2-b" id="s2-b3">trust me bro</div></div></div>')
-s.card("s2-c-dm", 610, 70, 700, 600, 0, T[41], 17.36, inner=dm, tilt3d=-12)
+s.card("s2-c-dm", 610, 70, 700, 600, 0, T[41], T[54] - 0.1, inner=dm, tilt3d=-12)
 for i, wi in enumerate((43, 46, 51)):
     s.js.append(f'tl.fromTo("#s2-b{i + 1}", {{ opacity: 0, y: 24, scale: 0.9 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)" }}, {s.L(T[wi])});')
 s.line("s2-l4", [("and", 52, 0), ("they", 53, 0), ("scammed", 54, 1), ("me.", 55, 0)])
@@ -284,7 +288,7 @@ msgs = [("kayo_88", "LMAOOO"), ("midnightrun", "bro paid for TOOLS"), ("tobi.exe
 rows = "".join(f'<div class="s2-m" id="s2-m{i}"><div class="s2-u">{u}</div><div class="s2-t">{t}</div></div>' for i, (u, t) in enumerate(msgs))
 chat = (f'<div id="s2-chat" class="ui" style="position:absolute;inset:0;border-radius:20px"><div id="s2-chat-head">Live chat<span id="s2-live">● LIVE</span></div>'
         f'<div id="s2-chat-win" data-layout-allow-overflow><div id="s2-chat-list">{rows}</div></div></div>')
-s.card("s2-c-chat", 1150, 70, 600, 640, 2, T[54], 19.66, inner=chat, tilt3d=-10)
+s.card("s2-c-chat", 1150, 70, 600, 640, 2, T[54], S2_END, inner=chat, tilt3d=-10)
 c0 = s.L(T[54] + 0.15)
 for i in range(len(msgs)):
     t = r(c0 + i * 0.19)
@@ -293,7 +297,7 @@ for i in range(len(msgs)):
         s.js.append(f'tl.fromTo("#s2-chat-list", {{ y: {-(i - 7) * 86 if i > 6 else 0} }}, {{ y: {-(i - 6) * 86}, duration: 0.14, ease: "power2.out", immediateRender: false }}, {t});')
 # "Lol.": hard cut to the forced smile
 s.line("s2-l5", [("lol.", 56, 1)], size=110)
-s.card("s2-c-lol", 430, 90, 600, 600, -2, T[56], 19.66, "smile_in_pain.mp4", hard=True)
+s.card("s2-c-lol", 430, 90, 600, 600, -2, T[56], S2_END, "smile_in_pain.mp4", hard=True)
 s.write("s2-damage.html")
 
 # ======================================================================= S3
@@ -330,7 +334,7 @@ s.css.append(f"""
                 font-weight: 500; font-size: 330px; line-height: 1; color: {RED}; }}
     .s3-y {{ position: absolute; left: 0; right: 0; top: 0; opacity: 0; }}
 """)
-chips = [("01", "a channel", 69, -2), ("02", "a course", 71, 1.5), ("03", "a strategy", 74, -1), ("04", "the boring one", 76, 2)]
+chips = [("01", "a channel", 69, -2), ("02", "a course", 71, 1.5), ("03", "a strategy", 74, -1), ("04", "the boring one", 77, 2)]
 for i, (no, tx, wi, rot) in enumerate(chips):
     x = 90 + i * 445
     blur = ' style="filter: blur(11px)"' if i == 3 else ""
@@ -342,13 +346,13 @@ for i, (no, tx, wi, rot) in enumerate(chips):
     if i < 3:
         s.js.append(f'tl.fromTo("#s3-st{i}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.2, ease: "power3.out" }}, {r(t + 0.35)});')
         s.js.append(f'tl.fromTo("#s3-chip{i} .s3-tx", {{ color: "{INK}" }}, {{ color: "#a9a7a2", duration: 0.2, immediateRender: false }}, {r(t + 0.35)});')
-    s.js.append(f'tl.to("#s3-chip{i}", {{ opacity: 0, y: -30, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }}, {r(s.L(T[80]) - 0.2)});')
+    s.js.append(f'tl.to("#s3-chip{i}", {{ opacity: 0, y: -30, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }}, {r(s.L(T[81]) - 0.2)});')
 s.line("s3-l2", [("It", 66, 0), ("wasn't", 67, 0), ("a", 68, 0), ("channel,", 69, 0), ("a", 70, 0), ("course,", 71, 0), ("or", 72, 0), ("a", 73, 0), ("strategy.", 74, 0)])
-s.line("s3-l3", [("It", 75, 0), ("was", T[75] + 0.03, 0), ("something", 76, 0), ("way", 77, 0), ("more", 78, 0), ("boring.", 79, 1)], circle="boring.")
-s.line("s3-l4", [("And", 80, 0), ("it's", 81, 0), ("the", 82, 0), ("reason", 83, 0)])
+s.line("s3-l3", [("It", 75, 0), ("was", 76, 0), ("something", 77, 0), ("way", 78, 0), ("more", 79, 0), ("boring.", 80, 1)], circle="boring.")
+s.line("s3-l4", [("And", 81, 0), ("it's", 82, 0), ("the", 83, 0), ("reason", 84, 0)])
 years = "".join(f'<div class="s3-y" id="s3-y{y}">{y}</div>' for y in (2023, 2024, 2025, 2026))
 s.html.append(f'<div id="s3-year" data-layout-allow-overlap>{years}</div>')
-y0 = s.L(T[84])
+y0 = s.L(T[85])
 for k, y in enumerate((2023, 2024, 2025, 2026)):
     t = r(y0 + k * 0.09)
     if k:
@@ -357,6 +361,23 @@ for k, y in enumerate((2023, 2024, 2025, 2026)):
         s.js.append(f'tl.fromTo("#s3-y{y}", {{ opacity: 1, scale: 1.12, filter: "blur(6px)" }}, {{ opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out", immediateRender: false }}, {t});')
     else:
         s.js.append(f'tl.fromTo("#s3-y{y}", {{ opacity: 1, y: 40 }}, {{ opacity: 1, y: 0, duration: 0.08, immediateRender: false }}, {t});')
-s.line("s3-l5", [("is", 85, 0), ("my", 86, 0), ("last", 87, 0), ("year", 88, 0), ("being", 89, 0), ("broke.", 90, 1)], circle="broke.")
+s.line("s3-l5", [("is", 86, 0), ("my", 87, 0), ("last", 88, 0), ("year", 89, 0), ("being", 90, 0), ("broke.", 91, 1)], circle="broke.")
 s.write("s3-turn.html")
-print("built s1-hook.html, s2-damage.html, s3-turn.html")
+
+import re
+ONSET = {"pop": 0.11, "impact-bass-1": 0.045, "impact-bass-2": 0.015, "whoosh-short": 0.065, "click": 0.045}
+SFX = {"sfx-pop1": T[4], "sfx-quit": T[13], "sfx-whip1": S1_END - 0.14, "sfx-term": T[40], "sfx-dm1": T[43], "sfx-dm2": T[46],
+       "sfx-dm3": T[51], "sfx-scam": T[54], "sfx-whip2": S2_END - 0.03, "sfx-2026": T[85] + 0.27}
+idx = (ROOT / "index.html").read_text()
+for sid, (a, b) in SCENES.items():
+    idx = re.sub(rf'(id="{sid}" data-composition-id="{sid}" data-composition-src="[^"]+" data-start=")[^"]+(" data-duration=")[^"]+"',
+                 rf'\g<1>{a}\g<2>{r(b - a)}"', idx)
+idx = re.sub(r'(data-composition-id="main"\s+data-start="0"\s+data-duration=")[^"]+"', rf'\g<1>{END}"', idx)
+vo_len = round(W[-1]["e"] + 0.4, 2)
+idx = re.sub(r'(id="vo" class="clip" src="assets/voice/vo_hook.wav" data-start="0" data-duration=")[^"]+"', rf'\g<1>{vo_len}"', idx)
+for k, t in SFX.items():
+    m = re.search(rf'id="{k}" class="clip" src="assets/sfx/([a-z0-9-]+)\.mp3" data-start="[^"]+"', idx)
+    idx = idx.replace(m.group(0), m.group(0).rsplit('data-start="', 1)[0] + f'data-start="{r(t + 0.033 - ONSET[m.group(1)])}"')
+idx = re.sub(r'duration: 33\.5,', f'duration: {END},', idx)
+(ROOT / "index.html").write_text(idx)
+print(f"built scenes + retimed index: s1 0-{S1_END}, s2 -{S2_END}, s3 -{END}")
