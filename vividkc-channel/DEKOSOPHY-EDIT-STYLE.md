@@ -82,6 +82,8 @@ This is his **"now" style** from the Method guide: *UI and motion design in Afte
 
 ## 4. Replication recipe for Vivid KC
 
+> **Superseded for the look:** keep the mechanics below, but the Vivid KC surface (canvas, colour, type, symbols, memes) is defined in `VIVIDKC-EDIT-STYLE.md`. Don't copy his look.
+
 1. **Canvas:** off-white + vignette + a diagonal window-light overlay. Pick **one accent colour** and never use a second.
 2. **Type:** one elegant serif for kinetic captions, word-synced to the VO from Whisper timestamps; key words in the accent colour.
 3. **One symbol per video** (his red loop icon) that opens, returns at each chapter and closes the video.
