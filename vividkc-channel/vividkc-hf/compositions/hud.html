@@ -1,0 +1,152 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Inter Tight";
+      font-weight: 900;
+      src: url("assets/fonts/inter-tight-latin-900-normal.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      color: #f2f2f0;
+    }
+    .hud-label {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 500;
+      font-size: 26px;
+      letter-spacing: 0.08em;
+      color: #7c818b;
+      text-transform: uppercase;
+    }
+    /* RUN counter, top-left */
+    #hud-run {
+      position: absolute;
+      left: 112px;
+      top: 72px;
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+    }
+    #hud-run-num {
+      position: relative;
+      width: 150px;
+      height: 64px;
+    }
+    .hud-run-n {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 900;
+      font-size: 64px;
+      line-height: 64px;
+      letter-spacing: -0.02em;
+      opacity: 0;
+    }
+    /* HP, top-right */
+    #hud-hp {
+      position: absolute;
+      right: 112px;
+      top: 84px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    #hud-hp-cells {
+      display: flex;
+      gap: 8px;
+    }
+    .hud-cell {
+      width: 34px;
+      height: 22px;
+      border: 2px solid #f2f2f0;
+      background: #f2f2f0;
+    }
+    /* XP, bottom */
+    #hud-xp {
+      position: absolute;
+      left: 112px;
+      right: 112px;
+      bottom: 80px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    #hud-xp-track {
+      position: relative;
+      flex: 1;
+      height: 12px;
+      background: #2a2d34;
+    }
+    #hud-xp-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      background: var(--accent, #c8ff3d);
+      transform-origin: left center;
+    }
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1920" data-height="1080">
+    <div id="hud-run" class="clip" data-start="0.3" data-duration="34.7">
+      <span class="hud-label">Run</span>
+      <div id="hud-run-num">
+        <span class="hud-run-n" id="hud-run-1">#01</span>
+        <span class="hud-run-n" id="hud-run-2">#02</span>
+        <span class="hud-run-n" id="hud-run-3">#03</span>
+        <span class="hud-run-n" id="hud-run-4">#04</span>
+        <span class="hud-run-n" id="hud-run-5">#05</span>
+        <span class="hud-run-n" id="hud-run-6">#06</span>
+        <span class="hud-run-n" id="hud-run-7">#07</span>
+      </div>
+    </div>
+
+    <div id="hud-hp" class="clip" data-start="10.6" data-duration="24.4">
+      <span class="hud-label">HP</span>
+      <div id="hud-hp-cells">
+        <div class="hud-cell" id="hud-hp-1"></div>
+        <div class="hud-cell" id="hud-hp-2"></div>
+        <div class="hud-cell" id="hud-hp-3"></div>
+        <div class="hud-cell" id="hud-hp-4"></div>
+        <div class="hud-cell" id="hud-hp-5"></div>
+      </div>
+    </div>
+
+    <div id="hud-xp" class="clip" data-start="32.3" data-duration="2.7">
+      <span class="hud-label">LVL 01</span>
+      <div id="hud-xp-track"><div id="hud-xp-fill"></div></div>
+      <span class="hud-label">XP 0 / 100</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // RUN counter: #01 at 0.3, #02 on "quit" (4.6), then one per lap of the loop (8.7 → 10.3).
+    const runTimes = [0.3, 4.6, 8.7, 9.1, 9.5, 9.9, 10.3];
+    runTimes.forEach((t, i) => {
+      const el = "#hud-run-" + (i + 1);
+      if (i > 0) tl.set("#hud-run-" + i, { opacity: 0 }, t);
+      tl.fromTo(el, { opacity: 1, scale: 1.3, transformOrigin: "left center" }, { opacity: 1, scale: 1, duration: 0.15, ease: "expo.out", immediateRender: false }, t);
+    });
+    tl.fromTo("#hud-run .hud-label", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.3);
+
+    // HP arrives full with the first loss, then takes hits.
+    tl.fromTo("#hud-hp", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 10.6);
+    const hit = (cells, t) => {
+      cells.forEach((c) => {
+        tl.fromTo(c, { backgroundColor: "#f2f2f0", scale: 1 }, { backgroundColor: "rgba(242,242,240,0)", scale: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, t);
+      });
+      tl.fromTo("#hud-hp-cells", { x: -10 }, { x: 0, duration: 0.3, ease: "elastic.out(1, 0.4)", immediateRender: false }, t);
+    };
+    hit(["#hud-hp-5"], 12.1);
+    hit(["#hud-hp-4"], 13.4);
+    hit(["#hud-hp-3", "#hud-hp-2"], 19.1);
+
+    // XP bar: the new run starts at zero. A 1% sliver so the empty bar reads as a bar.
+    tl.fromTo("#hud-xp", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 32.3);
+    tl.fromTo("#hud-xp-fill", { scaleX: 0 }, { scaleX: 0.01, duration: 0.4, ease: "power2.out" }, 32.5);
+
+    window.__timelines["hud"] = tl;
+  </script>
+</template>

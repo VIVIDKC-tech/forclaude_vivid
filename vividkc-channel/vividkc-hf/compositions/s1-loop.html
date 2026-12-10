@@ -1,0 +1,172 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Inter Tight";
+      font-weight: 900;
+      src: url("assets/fonts/inter-tight-latin-900-normal.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      color: #f2f2f0;
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+    .s1-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .s1-quiet {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 44px;
+      letter-spacing: 0.02em;
+      color: #7c818b;
+    }
+    .s1-slam {
+      font-size: 250px;
+      line-height: 0.9;
+    }
+    .s1-slam span {
+      display: inline-block;
+    }
+    #s1-lead {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 300px;
+      text-align: center;
+    }
+    #s1-sub {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 700px;
+      text-align: center;
+    }
+    #s1-you-a {
+      font-size: 110px;
+      line-height: 1;
+    }
+    #s1-you-b {
+      font-size: 300px;
+      line-height: 0.9;
+      color: var(--accent, #c8ff3d);
+    }
+    /* The loop diagram */
+    #s1-ring {
+      position: absolute;
+      left: 960px;
+      top: 560px;
+      width: 0;
+      height: 0;
+    }
+    #s1-ring-line {
+      position: absolute;
+      left: -300px;
+      top: -300px;
+      width: 600px;
+      height: 600px;
+      border: 4px solid #2a2d34;
+      border-radius: 50%;
+    }
+    #s1-runner {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+    }
+    #s1-runner-dot {
+      position: absolute;
+      left: -16px;
+      top: -316px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent, #c8ff3d);
+    }
+    .s1-node {
+      position: absolute;
+      font-size: 76px;
+      line-height: 1;
+      white-space: nowrap;
+      background: #0e0f12;
+      padding: 6px 18px;
+    }
+    #s1-n-hype { left: 0; top: -300px; transform: translate(-50%, -50%); }
+    #s1-n-grind { left: 300px; top: 0; transform: translate(-50%, -50%); }
+    #s1-n-nothing { left: 0; top: 300px; transform: translate(-50%, -50%); }
+    #s1-n-quit { left: -300px; top: 0; transform: translate(-50%, -50%); }
+    #s1-every {
+      position: absolute;
+      left: -300px;
+      width: 600px;
+      top: -30px;
+      text-align: center;
+    }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <!-- 0.2: topic in second 1 -->
+    <div id="s1-lead" class="clip s1-quiet" data-start="0.2" data-duration="4.4">If you've ever gone</div>
+
+    <div id="s1-w1" class="clip s1-stage" data-start="0.95" data-duration="1.35"><div class="s1-slam"><span>All in</span></div></div>
+    <div id="s1-w2" class="clip s1-stage" data-start="2.3" data-duration="1.0"><div class="s1-slam"><span>Hyped</span></div></div>
+    <div id="s1-w3" class="clip s1-stage" data-start="3.3" data-duration="1.3"><div class="s1-slam"><span>Grinded</span></div></div>
+    <div id="s1-w4" class="clip s1-stage" data-start="4.6" data-duration="2.0"><div class="s1-slam"><span id="s1-quit">Quit.</span></div></div>
+    <div id="s1-sub" class="clip s1-quiet" data-start="5.2" data-duration="1.4">right before it worked</div>
+
+    <!-- 6.6: "this video's about you" -->
+    <div id="s1-you" class="clip s1-stage" data-start="6.6" data-duration="1.4">
+      <div id="s1-you-a"><span>This video's about</span></div>
+      <div id="s1-you-b"><span>You.</span></div>
+    </div>
+
+    <!-- 8.0: the loop. The runner laps it once per restart; the HUD counts the runs. -->
+    <div id="s1-loop" class="clip" data-start="8.0" data-duration="2.4" style="position: absolute; inset: 0">
+      <div id="s1-ring">
+        <div id="s1-ring-line"></div>
+        <div id="s1-runner"><div id="s1-runner-dot"></div></div>
+        <div class="s1-node" id="s1-n-hype">Hype</div>
+        <div class="s1-node" id="s1-n-grind">Grind</div>
+        <div class="s1-node" id="s1-n-nothing">Nothing</div>
+        <div class="s1-node" id="s1-n-quit">Quit</div>
+        <div id="s1-every" class="s1-quiet">every single time</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const slam = (sel, t) =>
+      tl.fromTo(sel, { scale: 1.18, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "expo.out" }, t);
+
+    tl.fromTo("#s1-lead", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out" }, 0.2);
+    slam("#s1-w1 span", 0.95);
+    slam("#s1-w2 span", 2.3);
+    slam("#s1-w3 span", 3.3);
+    slam("#s1-w4 span", 4.6);
+    // QUIT. drops and greys: the run dies.
+    tl.fromTo("#s1-quit", { y: 0, color: "#f2f2f0" }, { y: 30, color: "#7c818b", duration: 0.35, ease: "power3.out", immediateRender: false }, 4.8);
+    tl.fromTo("#s1-sub", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 5.2);
+
+    slam("#s1-you-a span", 6.6);
+    slam("#s1-you-b span", 6.85);
+
+    // Loop: ring and nodes arrive staggered, then the runner laps five times (8.3 → 10.3).
+    tl.fromTo("#s1-ring-line", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, 8.0);
+    ["#s1-n-hype", "#s1-n-grind", "#s1-n-nothing", "#s1-n-quit"].forEach((n, i) => {
+      tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: 0.1 }, 8.0 + i * 0.06);
+    });
+    tl.fromTo("#s1-runner", { rotation: 0 }, { rotation: 1800, duration: 2.0, ease: "none" }, 8.3);
+    tl.fromTo("#s1-runner-dot", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 8.3);
+    tl.fromTo("#s1-every", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 9.0);
+
+    window.__timelines["s1"] = tl;
+  </script>
+</template>
