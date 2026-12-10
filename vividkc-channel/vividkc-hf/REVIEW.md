@@ -1,18 +1,19 @@
-# REVIEW: #01 hook (33.5 s), first cut on KC's real VO
+# REVIEW: #01 hook v2 (33.5 s), Dekosophy-look rebuild
 
-**VO:** take 2 of the opening line used (take 1 dropped "right"). Denoised from a sample of the room noise, 12 dead-air gaps
-tightened, 1.18x tempo with pitch and formants kept (rubberband), HPF 90 Hz, −4 dB at 280 Hz (mud), +4 dB at 4.2 kHz (clarity),
-+2 dB shelf at 10 kHz, 3:1 compression, de-ess, −14.8 LUFS / −1.5 dBTP. Pauses kept on purpose: 0.39 s before "and they scammed me",
-0.63 s before "Lol.", 0.45 s before "and it's the reason". Re-transcribed after processing: every word intact.
-Measured, not heard: nobody has listened to it yet.
+**Look (KC chose "very close to his look"):** warm off-white set, diagonal window light, blurred depth shapes, grain, vignette;
+Bodoni Moda serif typing on word by word from the VO timestamps, previous line shrinking above, red only on key words,
+hand-drawn red circles (quit, terminated, worked, boring, broke); white-bordered cards with layered shadows, tilt and 3D;
+constant camera push + drift, whip-pans with render motion blur between scenes.
+**Never copied from him:** his loop icon, his memes or clips, his footage. KC's symbol is a "Try again" button + attempt counter
+(7 attempts -> 1 thing that worked).
 
-**Checked:** `hyperframes check` passes (0 errors). Frames at every beat, both scene seams and the phone-width set were looked at.
-Fixed after the first look: the loop's centre text hit QUIT/GRIND (ring widened 300 → 380), the runner dot was hidden under the
-labels, damage numbers collided with the HP bar (moved under their windows).
+**Media:** 7 KLIPY reaction clips, all checked on 4 frames each for burned-in captions (KC: no GIFs with text).
+Recreated UIs are generic (no platform logos): monetization toggle, termination notice, DM thread, live chat.
 
-**Known and accepted (6 warnings):**
-- "Your channel has been terminated." is on screen 0.96 s for a 1.5 s read floor: the VO moves on, and the TERMINATED stamp carries it.
-- "LMAOOO" is on screen 1.0 s for a 1.05 s floor: the "Lol." beat is 1 s long. The chat roast was cut from 4 lines to 1 for this reason.
-- Three "dense timeline" notes and one nested-media note: informational.
+**Rebuild:** `python3 tools/build_hook.py` regenerates all three scenes from `assets/voice/vo_hook.words.json`.
 
-**Still missing:** music (no source; the Gemini key is blocked), and Beethoven moments if KC wants them.
+**Checked:** `hyperframes check` 0 errors. Frames of the actual MP4 looked at. Mix -14.5 LUFS, -1.4 dBTP (measured, not heard).
+**Accepted warnings:** chat roast lines and the year roll flash faster than a full read (stream/slot gag, on purpose);
+struck chips go grey (intended low contrast).
+
+**Missing:** music. Beethoven 5 mvt 1 (public-domain recording on Wikimedia Commons) is rate-limited (HTTP 429) from this machine.

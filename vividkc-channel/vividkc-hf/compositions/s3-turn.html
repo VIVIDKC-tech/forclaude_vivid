@@ -1,0 +1,137 @@
+<template>
+  <style>
+    @font-face { font-family: "Bodoni Moda"; font-weight: 500; src: url("assets/fonts/bodoni-moda-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Bodoni Moda"; font-weight: 400; font-style: italic; src: url("assets/fonts/bodoni-moda-latin-400-italic.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; color: #141414; font-family: "Inter", sans-serif; }
+    .cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    /* kinetic lines: the current line sits low and centred, the previous one shrinks above it */
+    .ln { position: absolute; left: 80px; right: 80px; top: 790px; text-align: center; white-space: nowrap;
+           font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 84px; line-height: 1.1;
+           letter-spacing: -0.01em; transform-origin: 50% 100%; }
+    .w { display: inline-block; margin: 0 0.12em; opacity: 0; }
+    .acc { color: #C92A20; }
+    .circ { position: relative; }
+    .circ svg { position: absolute; left: -16%; top: -22%; width: 132%; height: 144%; overflow: visible; }
+    /* media cards: white border, layered shadow, rounded */
+    .cp { position: absolute; }
+    .ci { position: absolute; inset: 0; background: #fff; padding: 12px; border-radius: 30px;
+           box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 14px 28px rgba(0,0,0,0.10), 0 40px 80px rgba(0,0,0,0.16); opacity: 0; }
+    .ci video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+    .ui { font-family: "Inter", sans-serif; }
+    .naira { position: relative; display: inline-block; }
+    .naira::before, .naira::after { content: ""; position: absolute; left: -0.06em; right: -0.06em; height: 0.055em; background: currentColor; }
+    .naira::before { top: 0.42em; }
+    .naira::after { top: 0.58em; }
+
+    #s3-sym { position: absolute; left: 0; right: 0; top: 120px; height: 420px; opacity: 0; }
+    #s3-count { position: absolute; left: 0; right: 0; top: 0; height: 240px; text-align: center; font-family: "Bodoni Moda", serif;
+                 font-weight: 500; font-size: 260px; line-height: 1; color: #C92A20; }
+    .s3-n { position: absolute; left: 0; right: 0; top: 0; }
+    .s3-lab { position: absolute; left: 0; right: 0; top: 290px; text-align: center; font-family: "Bodoni Moda", serif;
+               font-style: italic; font-weight: 400; font-size: 52px; color: #5e5e5a; }
+
+    .s3-chip { position: absolute; top: 300px; width: 405px; height: 180px; }
+    .s3-ci { position: absolute; inset: 0; background: #fbf9f3; border-radius: 16px; padding: 22px 30px;
+              box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 16px 34px rgba(0,0,0,0.12); opacity: 0; }
+    .s3-no { font-size: 28px; font-weight: 700; color: #75736e; letter-spacing: 0.08em; }
+    .s3-tx { position: relative; display: inline-block; font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 68px;
+              line-height: 1.1; margin-top: 10px; white-space: nowrap; }
+    .s3-strike { position: absolute; left: -8px; right: -8px; top: 52%; height: 6px; background: #C92A20; border-radius: 3px; transform-origin: left center; }
+    #s3-year { position: absolute; left: 0; right: 0; top: 150px; height: 330px; text-align: center; font-family: "Bodoni Moda", serif;
+                font-weight: 500; font-size: 330px; line-height: 1; color: #C92A20; }
+    .s3-y { position: absolute; left: 0; right: 0; top: 0; opacity: 0; }
+
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div class="cam" id="s3-cam"><div class="cam" id="s3-whip" data-layout-allow-overflow>
+        <div class="ln" id="s3-l1" data-layout-allow-overlap style="font-size: 67px"><span class="w" id="s3-l1-w0">But</span><span class="w" id="s3-l1-w1">the</span><span class="w" id="s3-l1-w2">one</span><span class="w" id="s3-l1-w3">thing</span><span class="w" id="s3-l1-w4">that</span><span class="w" id="s3-l1-w5">actually</span><span class="w acc" id="s3-l1-w6"><span class="circ" id="s3-l1-c">worked<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="circ-path" pathLength="100" d="M22 58 C14 22 92 6 152 13 C200 20 204 72 150 88 C96 103 18 94 11 62 C7 41 40 22 74 17" fill="none" stroke="#C92A20" stroke-width="6" stroke-linecap="butt" vector-effect="non-scaling-stroke" stroke-dasharray="100" stroke-dashoffset="100"/></svg></span></span><span class="w" id="s3-l1-w7">this</span><span class="w" id="s3-l1-w8">year?</span></div>
+        <div id="s3-sym" data-layout-allow-overlap><div id="s3-count"><div class="s3-n" id="s3-n7">7</div><div class="s3-n" id="s3-n1" style="opacity:0">1</div></div><div class="s3-lab" id="s3-lab7">attempts this year</div><div class="s3-lab" id="s3-lab1" style="opacity:0">thing actually worked</div></div>
+        <div class="s3-chip" style="left: 90px; transform: rotate(-2deg)"><div class="s3-ci ui" id="s3-chip0"><div class="s3-no">01</div><div class="s3-tx">a channel<div class="s3-strike" id="s3-st0"></div></div></div></div>
+        <div class="s3-chip" style="left: 535px; transform: rotate(1.5deg)"><div class="s3-ci ui" id="s3-chip1"><div class="s3-no">02</div><div class="s3-tx">a course<div class="s3-strike" id="s3-st1"></div></div></div></div>
+        <div class="s3-chip" style="left: 980px; transform: rotate(-1deg)"><div class="s3-ci ui" id="s3-chip2"><div class="s3-no">03</div><div class="s3-tx">a strategy<div class="s3-strike" id="s3-st2"></div></div></div></div>
+        <div class="s3-chip" style="left: 1425px; transform: rotate(2deg)"><div class="s3-ci ui" id="s3-chip3"><div class="s3-no">04</div><div class="s3-tx" style="filter: blur(11px)">the boring one</div></div></div>
+        <div class="ln" id="s3-l2" data-layout-allow-overlap style="font-size: 73px"><span class="w" id="s3-l2-w0">It</span><span class="w" id="s3-l2-w1">wasn't</span><span class="w" id="s3-l2-w2">a</span><span class="w" id="s3-l2-w3">channel,</span><span class="w" id="s3-l2-w4">a</span><span class="w" id="s3-l2-w5">course,</span><span class="w" id="s3-l2-w6">or</span><span class="w" id="s3-l2-w7">a</span><span class="w" id="s3-l2-w8">strategy.</span></div>
+        <div class="ln" id="s3-l3" data-layout-allow-overlap><span class="w" id="s3-l3-w0">It</span><span class="w" id="s3-l3-w1">was</span><span class="w" id="s3-l3-w2">something</span><span class="w" id="s3-l3-w3">way</span><span class="w" id="s3-l3-w4">more</span><span class="w acc" id="s3-l3-w5"><span class="circ" id="s3-l3-c">boring.<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="circ-path" pathLength="100" d="M22 58 C14 22 92 6 152 13 C200 20 204 72 150 88 C96 103 18 94 11 62 C7 41 40 22 74 17" fill="none" stroke="#C92A20" stroke-width="6" stroke-linecap="butt" vector-effect="non-scaling-stroke" stroke-dasharray="100" stroke-dashoffset="100"/></svg></span></span></div>
+        <div class="ln" id="s3-l4" data-layout-allow-overlap><span class="w" id="s3-l4-w0">And</span><span class="w" id="s3-l4-w1">it's</span><span class="w" id="s3-l4-w2">the</span><span class="w" id="s3-l4-w3">reason</span></div>
+        <div id="s3-year" data-layout-allow-overlap><div class="s3-y" id="s3-y2023">2023</div><div class="s3-y" id="s3-y2024">2024</div><div class="s3-y" id="s3-y2025">2025</div><div class="s3-y" id="s3-y2026">2026</div></div>
+        <div class="ln" id="s3-l5" data-layout-allow-overlap><span class="w" id="s3-l5-w0">is</span><span class="w" id="s3-l5-w1">my</span><span class="w" id="s3-l5-w2">last</span><span class="w" id="s3-l5-w3">year</span><span class="w" id="s3-l5-w4">being</span><span class="w acc" id="s3-l5-w5"><span class="circ" id="s3-l5-c">broke.<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="circ-path" pathLength="100" d="M22 58 C14 22 92 6 152 13 C200 20 204 72 150 88 C96 103 18 94 11 62 C7 41 40 22 74 17" fill="none" stroke="#C92A20" stroke-width="6" stroke-linecap="butt" vector-effect="non-scaling-stroke" stroke-dasharray="100" stroke-dashoffset="100"/></svg></span></span></div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-cam", { scale: 1 }, { scale: 1.07, duration: 13.84, ease: "none" }, 0);
+    tl.fromTo("#s3-cam", { x: 0 }, { x: -30, duration: 13.84, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s3-whip", { x: 380, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }, 0);
+    tl.set("#s3-l1-w0", { opacity: 1 }, 0);
+    tl.fromTo("#s3-l1-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.26);
+    tl.fromTo("#s3-l1-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.36);
+    tl.fromTo("#s3-l1-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.5);
+    tl.fromTo("#s3-l1-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.8);
+    tl.fromTo("#s3-l1-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 1.14);
+    tl.fromTo("#s3-l1-c .circ-path", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut" }, 1.76);
+    tl.fromTo("#s3-l1-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 1.46);
+    tl.fromTo("#s3-l1-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 1.86);
+    tl.fromTo("#s3-l1-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.34);
+    tl.fromTo("#s3-sym", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.12);
+    tl.set(["#s3-n7", "#s3-lab7"], { opacity: 0 }, 1.46);
+    tl.fromTo("#s3-n1", { opacity: 1, scale: 1.3, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out", immediateRender: false }, 1.46);
+    tl.fromTo("#s3-lab1", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 1.51);
+    tl.to("#s3-sym", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 2.87);
+    tl.fromTo("#s3-chip0", { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 3.38);
+    tl.fromTo("#s3-st0", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out" }, 3.73);
+    tl.fromTo("#s3-chip0 .s3-tx", { color: "#141414" }, { color: "#a9a7a2", duration: 0.2, immediateRender: false }, 3.73);
+    tl.to("#s3-chip0", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 8.26);
+    tl.fromTo("#s3-chip1", { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 4.14);
+    tl.fromTo("#s3-st1", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out" }, 4.49);
+    tl.fromTo("#s3-chip1 .s3-tx", { color: "#141414" }, { color: "#a9a7a2", duration: 0.2, immediateRender: false }, 4.49);
+    tl.to("#s3-chip1", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 8.26);
+    tl.fromTo("#s3-chip2", { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 5.14);
+    tl.fromTo("#s3-st2", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out" }, 5.49);
+    tl.fromTo("#s3-chip2 .s3-tx", { color: "#141414" }, { color: "#a9a7a2", duration: 0.2, immediateRender: false }, 5.49);
+    tl.to("#s3-chip2", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 8.26);
+    tl.fromTo("#s3-chip3", { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 6.02);
+    tl.to("#s3-chip3", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 8.26);
+    tl.fromTo("#s3-l2-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.92);
+    tl.fromTo("#s3-l2-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.98);
+    tl.fromTo("#s3-l2-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.2);
+    tl.fromTo("#s3-l2-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.38);
+    tl.fromTo("#s3-l2-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.94);
+    tl.fromTo("#s3-l2-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.14);
+    tl.fromTo("#s3-l2-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.36);
+    tl.fromTo("#s3-l2-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.74);
+    tl.fromTo("#s3-l2-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.14);
+    tl.fromTo("#s3-l1", { y: 0, scale: 1, opacity: 1 }, { y: -112, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 2.92);
+    tl.fromTo("#s3-l3-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.96);
+    tl.fromTo("#s3-l3-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.99);
+    tl.fromTo("#s3-l3-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.02);
+    tl.fromTo("#s3-l3-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.3);
+    tl.fromTo("#s3-l3-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.68);
+    tl.fromTo("#s3-l3-c .circ-path", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut" }, 7.58);
+    tl.fromTo("#s3-l3-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 7.28);
+    tl.fromTo("#s3-l2", { y: 0, scale: 1, opacity: 1 }, { y: -112, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 5.96);
+    tl.to("#s3-l1", { opacity: 0, duration: 0.1, ease: "power2.in" }, 5.91);
+    tl.fromTo("#s3-l4-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.46);
+    tl.fromTo("#s3-l4-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.46);
+    tl.fromTo("#s3-l4-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.72);
+    tl.fromTo("#s3-l4-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.94);
+    tl.fromTo("#s3-l3", { y: 0, scale: 1, opacity: 1 }, { y: -112, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 8.46);
+    tl.to("#s3-l2", { opacity: 0, duration: 0.1, ease: "power2.in" }, 8.41);
+    tl.fromTo("#s3-y2023", { opacity: 1, y: 40 }, { opacity: 1, y: 0, duration: 0.08, immediateRender: false }, 9.12);
+    tl.set("#s3-y2023", { opacity: 0 }, 9.21);
+    tl.fromTo("#s3-y2024", { opacity: 1, y: 40 }, { opacity: 1, y: 0, duration: 0.08, immediateRender: false }, 9.21);
+    tl.set("#s3-y2024", { opacity: 0 }, 9.3);
+    tl.fromTo("#s3-y2025", { opacity: 1, y: 40 }, { opacity: 1, y: 0, duration: 0.08, immediateRender: false }, 9.3);
+    tl.set("#s3-y2025", { opacity: 0 }, 9.39);
+    tl.fromTo("#s3-y2026", { opacity: 1, scale: 1.12, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out", immediateRender: false }, 9.39);
+    tl.fromTo("#s3-l5-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 9.6);
+    tl.fromTo("#s3-l5-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 10.26);
+    tl.fromTo("#s3-l5-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 10.44);
+    tl.fromTo("#s3-l5-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 10.68);
+    tl.fromTo("#s3-l5-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 10.94);
+    tl.fromTo("#s3-l5-c .circ-path", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut" }, 11.66);
+    tl.fromTo("#s3-l5-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 11.36);
+    tl.fromTo("#s3-l4", { y: 0, scale: 1, opacity: 1 }, { y: -112, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 9.6);
+    tl.to("#s3-l3", { opacity: 0, duration: 0.1, ease: "power2.in" }, 9.55);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>
