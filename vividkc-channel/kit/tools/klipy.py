@@ -10,7 +10,7 @@ environment's settings, never in the repo or chat).
 Search prints a numbered list with ids and preview URLs; `get` saves the best
 MP4 (falls back to GIF/WebP) plus a 1-frame PNG poster for HyperFrames cards.
 """
-import argparse, json, os, subprocess, sys, urllib.parse, urllib.request
+import argparse, json, os, subprocess, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 API = "https://api.klipy.com/api/v1"
@@ -28,8 +28,12 @@ def key():
 def call(path, **params):
     url = f"{API}/{key()}/{path}?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": "vividkc-kit/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")[:500]
+        sys.exit(f"KLIPY refused the request (HTTP {e.code}): {body}")
 
 
 def items(resp):
