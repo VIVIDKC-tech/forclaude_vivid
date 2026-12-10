@@ -20,7 +20,7 @@
     .s2-mono {
       font-family: "JetBrains Mono", monospace;
       font-weight: 500;
-      font-size: 26px;
+      font-size: 28px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #7c818b;
@@ -54,7 +54,7 @@
     /* Channel card */
     #s2-card {
       left: 410px;
-      top: 250px;
+      top: 220px;
       width: 1100px;
       height: 560px;
     }
@@ -104,7 +104,7 @@
     #s2-notice {
       position: absolute;
       left: 460px;
-      top: 230px;
+      top: 200px;
       width: 1000px;
       height: 600px;
       background: #f2f2f0;
@@ -124,16 +124,18 @@
       border-radius: 6px;
       margin-bottom: 18px;
     }
-    #s2-stamp {
+    #s2-stamp-rot {
       position: absolute;
       left: 250px;
       top: 330px;
+      transform: rotate(-8deg);
+    }
+    #s2-stamp {
       padding: 10px 30px;
       border: 8px solid #0e0f12;
       font-size: 110px;
       line-height: 1;
       color: #0e0f12;
-      transform: rotate(-8deg);
     }
     /* DMs */
     #s2-dms {
@@ -179,16 +181,23 @@
       line-height: 1;
     }
     /* Lol: chat alert + chat column */
-    #s2-alert {
+    #s2-alert-frame {
       left: 1060px;
       top: 200px;
       width: 680px;
       height: 732px;
     }
+    #s2-meme-wrap {
+      position: absolute;
+      left: 1080px;
+      top: 272px;
+      width: 640px;
+      height: 640px;
+    }
     #s2-meme {
       position: absolute;
-      left: 20px;
-      top: 72px;
+      left: 0;
+      top: 0;
       width: 640px;
       height: 640px;
       object-fit: cover;
@@ -222,7 +231,7 @@
     data-composition-variables='[{"id":"scamAmount","type":"string","label":"Scam amount (no ₦ glyph in the font: write NAIRA)","default":"20K NAIRA"}]'
   >
     <!-- 0.2 – 2.8: the monetized channel dies -->
-    <div id="s2-card" class="clip s2-win" data-start="0.2" data-duration="2.6">
+    <div id="s2-card" class="clip s2-win" data-start="0.07" data-duration="3.08">
       <div class="s2-win-head s2-mono">Channel_01</div>
       <div id="s2-card-body">
         <div id="s2-avatar"></div>
@@ -236,52 +245,51 @@
         </div>
       </div>
     </div>
-    <div id="s2-dmg1" class="clip s2-dmg" data-start="1.7" data-duration="1.1" style="left: 1180px; top: 170px">−1 CHANNEL</div>
+    <div id="s2-dmg1" class="clip s2-dmg" data-layout-allow-overlap data-layout-allow-occlusion data-start="1.85" data-duration="1.1" style="left: 600px; top: 860px">−1 CHANNEL</div>
 
     <!-- 2.8 – 4.6: the second one gets terminated -->
-    <div id="s2-notice" class="clip" data-start="2.8" data-duration="1.8">
+    <div id="s2-notice" class="clip" data-start="3.15" data-duration="0.94">
       <div class="s2-mono" style="color: #6a6f78">Notice</div>
       <div id="s2-notice-h">Your channel has been terminated.</div>
       <div class="s2-line" style="width: 92%"></div>
       <div class="s2-line" style="width: 80%"></div>
       <div class="s2-line" style="width: 64%"></div>
-      <div id="s2-stamp" class="s2-big">Terminated</div>
+      <div id="s2-stamp-rot"><div id="s2-stamp" class="s2-big">Terminated</div></div>
     </div>
-    <div id="s2-dmg2" class="clip s2-dmg" data-start="3.0" data-duration="1.1" style="left: 1240px; top: 120px">−1 CHANNEL</div>
+    <div id="s2-dmg2" class="clip s2-dmg" data-layout-allow-overlap data-layout-allow-occlusion data-start="3.35" data-duration="0.74" style="left: 640px; top: 870px">−1 CHANNEL</div>
 
     <!-- 4.6 – 10.2: the DMs, the silence, SCAMMED -->
-    <div id="s2-dms" class="clip s2-win" data-start="4.6" data-duration="5.6">
+    <div id="s2-dms" class="clip s2-win" data-start="4.09" data-duration="4.32">
       <div class="s2-win-head s2-mono">DMs</div>
       <div id="s2-dms-body">
         <div class="s2-msg" id="s2-m1">
           <div class="s2-msg-av s2-blur"></div>
-          <div class="s2-msg-bubble">bro i can teach u how to make 10k a month</div>
+          <div class="s2-msg-bubble" data-layout-allow-overlap>bro i can teach u how to make 10k a month</div>
         </div>
         <div class="s2-msg" id="s2-m2">
           <div class="s2-msg-av s2-blur"></div>
-          <div class="s2-msg-bubble">send 20k first for the tools</div>
+          <div class="s2-msg-bubble" data-layout-allow-overlap>send 20k first for the tools</div>
         </div>
         <div class="s2-msg" id="s2-m3">
           <div class="s2-msg-av s2-blur"></div>
-          <div class="s2-msg-bubble">trust me bro</div>
+          <div class="s2-msg-bubble" data-layout-allow-overlap>trust me bro</div>
         </div>
       </div>
     </div>
-    <div id="s2-scammed-wrap" class="clip" data-start="8.7" data-duration="1.5">
+    <div id="s2-scammed-wrap" class="clip" data-layout-allow-occlusion data-start="7.21" data-duration="1.2">
       <div id="s2-scammed" class="s2-big">Scammed.</div>
     </div>
-    <div id="s2-dmg3" class="clip s2-dmg" data-start="8.8" data-duration="1.2" style="left: 760px; top: 720px">−<span data-var-text="scamAmount">20K NAIRA</span></div>
+    <div id="s2-dmg3" class="clip s2-dmg" data-layout-allow-overlap data-layout-allow-occlusion data-start="7.3" data-duration="1.11" style="left: 760px; top: 720px">−<span data-var-text="scamAmount">20K NAIRA</span></div>
 
     <!-- 10.2 – 11.8: "Lol." chat reacts -->
-    <div id="s2-alert" class="clip s2-win" data-start="10.2" data-duration="1.6">
-      <div class="s2-win-head s2-mono">Incoming: chat reaction</div>
-      <video id="s2-meme" class="clip" src="assets/memes/smile_in_pain.mp4" data-start="10.2" data-duration="1.6" muted playsinline></video>
+    <div id="s2-alert" class="clip" data-start="8.41" data-duration="1.0" style="position: absolute; inset: 0">
+      <div id="s2-alert-frame" class="s2-win"><div class="s2-win-head s2-mono">Chat</div></div>
     </div>
-    <div id="s2-chat" class="clip" data-start="10.25" data-duration="1.55">
-      <div class="s2-chat-line"><span class="s2-chat-user">viewer_81:</span>LMAOOO</div>
-      <div class="s2-chat-line"><span class="s2-chat-user">nullrun:</span>bro got scammed learning how to not be broke</div>
-      <div class="s2-chat-line"><span class="s2-chat-user">kc_fan_02:</span>the "lol" at the end</div>
-      <div class="s2-chat-line"><span class="s2-chat-user">late_night:</span>W honesty tho</div>
+    <div id="s2-meme-wrap" data-layout-allow-overflow>
+      <video id="s2-meme" class="clip" src="assets/memes/smile_in_pain.mp4" data-start="8.41" data-duration="1.0" muted playsinline></video>
+    </div>
+    <div id="s2-chat" class="clip" data-start="8.41" data-duration="1.0">
+      <div class="s2-chat-line" style="font-size: 96px"><span class="s2-chat-user" style="font-size: 40px">viewer_81:</span><br />LMAOOO</div>
     </div>
   </div>
   <script>
@@ -289,7 +297,7 @@
     const arrive = (sel, t) =>
       tl.fromTo(sel, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.33, ease: "expo.out" }, t);
     const dmg = (sel, t) =>
-      tl.fromTo(sel, { y: 0, opacity: 1 }, { y: -70, duration: 0.8, ease: "power2.out" }, t).fromTo(
+      tl.fromTo(sel, { y: 0, opacity: 1 }, { y: -50, duration: 0.8, ease: "power2.out" }, t).fromTo(
         sel,
         { opacity: 1 },
         { opacity: 0, duration: 0.27, ease: "power1.in", immediateRender: false },
@@ -300,34 +308,34 @@
       tl.fromTo(sel, { x: 0 }, { x: 28, duration: 0.033, ease: "none", immediateRender: false }, t)
         .to(sel, { x: -20, duration: 0.033, ease: "none" }, t + 0.033);
 
-    // Card
-    tl.fromTo("#s2-card-body", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.33, ease: "expo.out" }, 0.2);
-    tl.fromTo("#s2-card .s2-win-head", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.2);
-    tl.fromTo("#s2-badge-on", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 1.7);
-    tl.fromTo("#s2-badge-off", { opacity: 0 }, { opacity: 1, duration: 0.05, immediateRender: false }, 1.7);
-    tl.fromTo("#s2-badge", { x: -12 }, { x: 0, duration: 0.35, ease: "elastic.out(1, 0.4)", immediateRender: false }, 1.7);
-    dmg("#s2-dmg1", 1.7);
-    glitchOut("#s2-card-body", 2.73);
+    // Card: "This year I lost a monetized channel."
+    tl.fromTo("#s2-card-body", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.33, ease: "expo.out" }, 0.07);
+    tl.fromTo("#s2-card .s2-win-head", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.07);
+    tl.fromTo("#s2-badge-on", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 1.85);
+    tl.fromTo("#s2-badge-off", { opacity: 0 }, { opacity: 1, duration: 0.05, immediateRender: false }, 1.85);
+    tl.fromTo("#s2-badge", { x: -12 }, { x: 0, duration: 0.35, ease: "elastic.out(1, 0.4)", immediateRender: false }, 1.85);
+    dmg("#s2-dmg1", 1.85);
+    glitchOut("#s2-card-body", 3.08);
 
-    // Termination notice: lands with a jolt, the stamp slams 0.2 s later.
-    tl.fromTo("#s2-notice-h", { x: -24 }, { x: 0, duration: 0.1, ease: "power2.out" }, 2.8);
-    tl.fromTo("#s2-stamp", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.15, ease: "expo.out" }, 3.0);
-    dmg("#s2-dmg2", 3.0);
+    // "Got another one terminated." Notice lands with a jolt, the stamp slams 0.2 s later.
+    tl.fromTo("#s2-notice-h", { x: -24 }, { x: 0, duration: 0.1, ease: "power2.out" }, 3.15);
+    tl.fromTo("#s2-stamp", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.15, ease: "expo.out" }, 3.35);
+    dmg("#s2-dmg2", 3.35);
 
-    // DMs: three bubbles on their words, then everything goes grey under SCAMMED.
-    tl.fromTo("#s2-dms .s2-win-head", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 4.6);
-    arrive("#s2-m1", 4.9);
-    arrive("#s2-m2", 5.9);
-    arrive("#s2-m3", 6.9);
-    tl.fromTo("#s2-dms-body", { opacity: 1 }, { opacity: 0.25, duration: 0.05, immediateRender: false }, 8.7);
-    tl.fromTo("#s2-scammed", { scale: 1.18, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "expo.out" }, 8.7);
-    dmg("#s2-dmg3", 8.8);
+    // "Then I paid people to teach me how to make money": a bubble on paid / teach / money.
+    tl.fromTo("#s2-dms .s2-win-head", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 4.09);
+    arrive("#s2-m1", 4.09);
+    arrive("#s2-m2", 5.39);
+    arrive("#s2-m3", 6.15);
+    // "...and they scammed me."
+    tl.fromTo("#s2-dms-body", { opacity: 1 }, { opacity: 0.25, duration: 0.05, immediateRender: false }, 7.21);
+    tl.fromTo("#s2-scammed", { scale: 1.18, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "expo.out" }, 7.21);
+    dmg("#s2-dmg3", 7.3);
 
-    // Lol: the alert slides in from the right, chat lines stagger.
-    tl.fromTo("#s2-alert .s2-win-head", { x: 700 }, { x: 0, duration: 0.3, ease: "expo.out" }, 10.2);
-    tl.fromTo("#s2-meme", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 10.25);
+    // "Lol.": the alert slides in from the right with the meme, chat lines stagger.
+    tl.fromTo(["#s2-alert-frame", "#s2-meme-wrap"], { x: 760 }, { x: 0, duration: 0.25, ease: "expo.out" }, 8.41);
     gsap.utils.toArray("#s2-chat .s2-chat-line").forEach((el, i) => {
-      tl.fromTo(el, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2, ease: "expo.out" }, 10.3 + i * 0.22);
+      tl.fromTo(el, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.15, ease: "expo.out" }, 8.41 + i * 0.12);
     });
 
     window.__timelines["s2"] = tl;
