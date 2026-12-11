@@ -9,6 +9,12 @@
 - Music sits ~8 dB under the voice (KC's choice), ducked under speech and rising in pauses; public domain or licensed only.
 - Final mix −14 LUFS, peaks ≤ −1 dBTP (Dekosophy's guide).
 
+## Every video delivery (always)
+- When a video is delivered, also deliver its upload kit: title, full description with chapters (timestamps from the
+  final edit, first at 0:00, 3+ chapters, each ≥10 s), and tags. Save it as `vividkc-channel/scripts/NN-upload.md`.
+- KC's link (use in every description): https://linktr.ee/vivid_kc
+- Credit music in the description (e.g. public-domain recordings with their source).
+
 ## Video
 - Edit style: Dekosophy's look (KC chose "very close"): off-white set, window light, Montserrat with occasional italic
   highlights, red accent, cards with shadows, constant camera push, whip-pans. Never copy his assets (loop icon, his memes, his footage).
