@@ -73,9 +73,9 @@ def main():
     vo = ROOT / "assets/voice/vo_full.wav"
     dst = ROOT / "assets/music/score.mp3"
     # even out the orchestra, duck it under the voice, set the bed ~14 dB under the VO
-    fc = ("[0:a]acompressor=threshold=-30dB:ratio=3:attack=20:release=250:makeup=6,loudnorm=I=-21:TP=-2:LRA=9[m];"
+    fc = ("[0:a]acompressor=threshold=-30dB:ratio=3:attack=20:release=250:makeup=6,loudnorm=I=-16:TP=-1.5:LRA=9[m];"
           "[1:a]aformat=channel_layouts=stereo,volume=1.5[sc];"
-          "[m][sc]sidechaincompress=threshold=0.05:ratio=3:attack=30:release=350[out]")
+          "[m][sc]sidechaincompress=threshold=0.08:ratio=2:attack=30:release=350[out]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-i", str(vo), "-filter_complex", fc, "-map", "[out]",
                     "-ar", "48000", "-c:a", "libmp3lame", "-b:a", "256k", str(dst)], check=True)
     raw.unlink()
