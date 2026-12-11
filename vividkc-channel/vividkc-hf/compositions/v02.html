@@ -1,0 +1,141 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #141414; font-family: "Montserrat", sans-serif; }
+    .cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .ln { position: absolute; left: 80px; right: 80px; top: 800px; text-align: center; white-space: nowrap;
+           font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 72px; line-height: 1.15;
+           letter-spacing: -0.02em; transform-origin: 50% 100%; }
+    .w { display: inline-block; margin: 0 0.12em; opacity: 0; }
+    .acc { color: #C92A20; }
+    .it { font-style: italic; font-weight: 700; }
+    .circ { position: relative; }
+    .circ svg { position: absolute; left: -14%; top: -20%; width: 128%; height: 140%; overflow: visible; }
+    .cp { position: absolute; }
+    .ci { position: absolute; inset: 0; background: #fff; padding: 12px; border-radius: 30px; opacity: 0;
+           box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 14px 28px rgba(0,0,0,0.10), 0 40px 80px rgba(0,0,0,0.16); }
+    .ci video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+    .ui { font-family: "Montserrat", sans-serif; }
+    .pane { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; }
+    .blurbar { background: #d9d9d5; border-radius: 10px; filter: blur(4px); }
+    .naira { position: relative; display: inline-block; }
+    .naira::before, .naira::after { content: ""; position: absolute; left: -0.06em; right: -0.06em; height: 0.055em; background: currentColor; }
+    .naira::before { top: 0.42em; } .naira::after { top: 0.58em; }
+    .big { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -0.03em; opacity: 0; }
+    .lab { position: absolute; left: 0; right: 0; text-align: center; font-style: italic; font-weight: 500; font-size: 46px; color: #6f6f6b; opacity: 0; }
+    .pill { position: absolute; padding: 18px 34px; border-radius: 60px; background: #fff; font-weight: 700; font-size: 40px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 14px 30px rgba(0,0,0,0.12); opacity: 0; white-space: nowrap; }
+    .chip { position: absolute; width: 405px; height: 180px; }
+    .chipi { position: absolute; inset: 0; background: #fbf9f3; border-radius: 16px; padding: 22px 30px; opacity: 0;
+              box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 16px 34px rgba(0,0,0,0.12); }
+    .chipno { font-size: 28px; font-weight: 700; color: #75736e; letter-spacing: 0.08em; }
+    .chiptx { position: relative; display: inline-block; font-weight: 600; font-size: 56px; line-height: 1.1; margin-top: 10px; white-space: nowrap; }
+    .strike { position: absolute; left: -8px; right: -8px; top: 52%; height: 6px; background: #C92A20; border-radius: 3px; transform-origin: left center; }
+
+  </style>
+  <div id="root" data-composition-id="v02" data-width="1920" data-height="1080">
+    <div class="cam" id="v02-cam"><div class="cam" id="v02-whip" data-layout-allow-overflow>
+        <div class="ln" id="v02-h6" data-layout-allow-overlap><span class="w" id="v02-h6-w0">This</span><span class="w" id="v02-h6-w1">year,</span><span class="w" id="v02-h6-w2">I</span><span class="w" id="v02-h6-w3">lost</span><span class="w" id="v02-h6-w4">a</span><span class="w acc" id="v02-h6-w5">monetized</span><span class="w" id="v02-h6-w6">channel,</span></div>
+        <div class="cp" style="left: 560px; top: 130px; width: 800px; height: 470px; transform: rotate(-1.5deg);"><div class="ci" id="v02-c1"><div class="pane ui" style="padding:46px 54px"><div style="display:flex;align-items:center;gap:26px;margin-bottom:44px"><div class="blurbar" style="width:96px;height:96px;border-radius:50%"></div><div><div class="blurbar" style="width:300px;height:34px"></div><div class="blurbar" style="width:190px;height:22px;margin-top:14px"></div></div></div><div style="display:flex;align-items:center;justify-content:space-between;border-top:2px solid #ececea;padding-top:34px"><div><div style="font-weight:700;font-size:40px">Monetization</div><div style="position:relative;height:40px;width:320px;font-size:32px;margin-top:8px"><span id="v02-on" style="position:absolute;color:#6f6f6b">Earning</span><span id="v02-off" style="position:absolute;color:#C92A20;opacity:0;font-weight:700">Demonetized</span></div></div><div id="v02-tg" style="position:relative;width:120px;height:66px;border-radius:33px;background:#141414"><div id="v02-kn" style="position:absolute;left:60px;top:6px;width:54px;height:54px;border-radius:50%;background:#fff"></div></div></div></div></div></div>
+        <div class="ln" id="v02-h7" data-layout-allow-overlap><span class="w" id="v02-h7-w0">got</span><span class="w" id="v02-h7-w1">another</span><span class="w" id="v02-h7-w2">one</span><span class="w acc" id="v02-h7-w3"><span class="circ" id="v02-h7-w3-c">terminated,<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="circ-path" pathLength="100" d="M22 58 C14 22 92 6 152 13 C200 20 204 72 150 88 C96 103 18 94 11 62 C7 41 40 22 74 17" fill="none" stroke="#C92A20" stroke-width="6" stroke-linecap="butt" vector-effect="non-scaling-stroke" stroke-dasharray="100" stroke-dashoffset="100"/></svg></span></span></div>
+        <div class="cp" style="left: 300px; top: 150px; width: 760px; height: 400px; transform: rotate(-3deg);"><div class="ci" id="v02-c2"><div class="pane ui" style="padding:48px 56px"><div style="font-size:28px;color:#6f6f6b;letter-spacing:0.1em">NOTICE</div><div style="font-weight:700;font-size:50px;line-height:1.15;margin-top:18px">Your channel has been terminated.</div><div style="height:18px;background:#e3e3df;border-radius:6px;margin-top:34px;width:92%"></div><div style="height:18px;background:#e3e3df;border-radius:6px;margin-top:16px;width:70%"></div></div></div></div>
+        <div class="cp" style="left: 1060px; top: 120px; width: 620px; height: 418px; transform: rotate(4deg);"><div class="ci" id="v02-c3"><video id="v02-c3-v" class="clip" src="assets/memes/terminated.mp4" data-start="3.77" data-duration="0.6" muted playsinline></video></div></div>
+        <div class="ln" id="v02-h8" data-layout-allow-overlap style="font-size: 63px"><span class="w" id="v02-h8-w0">then</span><span class="w" id="v02-h8-w1">I</span><span class="w" id="v02-h8-w2">paid</span><span class="w" id="v02-h8-w3">people</span><span class="w" id="v02-h8-w4">to</span><span class="w" id="v02-h8-w5">teach</span><span class="w" id="v02-h8-w6">me</span><span class="w" id="v02-h8-w7">how</span><span class="w" id="v02-h8-w8">to</span><span class="w" id="v02-h8-w9">make</span><span class="w acc" id="v02-h8-w10">money,</span></div>
+        <div class="cp" style="left: 610px; top: 70px; width: 700px; height: 600px; transform: rotate(0deg);"><div class="ci" id="v02-c4"><div class="pane ui"><div style="display:flex;align-items:center;gap:20px;padding:26px 34px;border-bottom:2px solid #efefec"><div class="blurbar" style="width:72px;height:72px;border-radius:50%"></div><div><div class="blurbar" style="width:220px;height:28px"></div><div style="font-size:28px;color:#6f6f6b;margin-top:8px">Active now</div></div></div><div style="padding:30px 34px;display:flex;flex-direction:column;gap:22px"><div id="v02-b0" style="align-self:flex-start;background:#efefec;border-radius:28px 28px 28px 8px;padding:20px 28px;font-size:34px;font-weight:500;line-height:1.25;max-width:560px">bro i can teach u how to make 10k a month</div><div id="v02-b1" style="align-self:flex-start;background:#efefec;border-radius:28px 28px 28px 8px;padding:20px 28px;font-size:34px;font-weight:500;line-height:1.25;max-width:560px">send 20k first for the tools</div><div id="v02-b2" style="align-self:flex-start;background:#efefec;border-radius:28px 28px 28px 8px;padding:20px 28px;font-size:34px;font-weight:500;line-height:1.25;max-width:560px">trust me bro</div></div></div></div></div>
+        <div class="ln" id="v02-h9" data-layout-allow-overlap><span class="w" id="v02-h9-w0">and</span><span class="w" id="v02-h9-w1">they</span><span class="w acc" id="v02-h9-w2">scammed</span><span class="w" id="v02-h9-w3">me.</span></div>
+        <div class="cp" style="left: 150px; top: 100px; width: 560px; height: 418px; transform: rotate(-3deg);"><div class="ci" id="v02-c5"><video id="v02-c5-v" class="clip" src="assets/memes/scam.mp4" data-start="8.45" data-duration="1.41" muted playsinline></video></div></div>
+        <div class="big" id="v02-num" style="top: 540px; left: 150px; right: auto; font-size: 150px; color: #C92A20; white-space: nowrap" data-layout-allow-overlap>&minus;<span class="naira">N</span><span id="v02-nv">0</span></div>
+        <div class="cp" style="left: 1150px; top: 70px; width: 600px; height: 640px; transform: rotate(2deg);"><div class="ci" id="v02-c6"><div class="pane ui"><div style="display:flex;align-items:center;justify-content:space-between;padding:24px 32px;border-bottom:2px solid #efefec;font-weight:700;font-size:30px">Live chat<span style="color:#C92A20;font-size:28px;letter-spacing:0.08em">&#9679; LIVE</span></div><div style="position:absolute;left:0;right:0;top:84px;bottom:0;overflow:hidden" data-layout-allow-overflow><div id="v02-cl" style="position:absolute;left:0;right:0;top:0;padding:12px 32px"><div id="v02-m0" style="height:86px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:28px;font-weight:700;color:#6f6f6b">kayo_88</div><div style="font-size:29px;font-weight:500;white-space:nowrap">LMAOOO</div></div><div id="v02-m1" style="height:86px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:28px;font-weight:700;color:#6f6f6b">midnightrun</div><div style="font-size:29px;font-weight:500;white-space:nowrap">bro paid for TOOLS</div></div><div id="v02-m2" style="height:86px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:28px;font-weight:700;color:#6f6f6b">tobi.exe</div><div style="font-size:29px;font-weight:500;white-space:nowrap">the tools were the friends we made</div></div><div id="v02-m3" style="height:86px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:28px;font-weight:700;color:#6f6f6b">notabot</div><div style="font-size:29px;font-weight:500;white-space:nowrap">20k naira is crazy</div></div><div id="v02-m4" style="height:86px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:28px;font-weight:700;color:#6f6f6b">lagosgamer</div><div style="font-size:29px;font-weight:500;white-space:nowrap">he really said lol</div></div><div id="v02-m5" style="height:86px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:28px;font-weight:700;color:#6f6f6b">zee</div><div style="font-size:29px;font-weight:500;white-space:nowrap">Ls in 4K</div></div><div id="v02-m6" style="height:86px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:28px;font-weight:700;color:#6f6f6b">rx_04</div><div style="font-size:29px;font-weight:500;white-space:nowrap">W honesty tho</div></div><div id="v02-m7" style="height:86px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:28px;font-weight:700;color:#6f6f6b">pixelpapi</div><div style="font-size:29px;font-weight:500;white-space:nowrap">scammed by the scammers</div></div><div id="v02-m8" style="height:86px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:28px;font-weight:700;color:#6f6f6b">ayo</div><div style="font-size:29px;font-weight:500;white-space:nowrap">nah this is cinema</div></div><div id="v02-m9" style="height:86px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:28px;font-weight:700;color:#6f6f6b">f_bot</div><div style="font-size:29px;font-weight:500;white-space:nowrap">F</div></div><div id="v02-m10" style="height:86px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:28px;font-weight:700;color:#6f6f6b">kayo_88</div><div style="font-size:29px;font-weight:500;white-space:nowrap">F in chat</div></div></div></div></div></div></div>
+        <div class="ln" id="v02-h10" data-layout-allow-overlap style="font-size: 110px"><span class="w acc it" id="v02-h10-w0">lol.</span></div>
+        <div class="cp" style="left: 430px; top: 90px; width: 600px; height: 600px; transform: rotate(-2deg);"><div class="ci" id="v02-c7"><video id="v02-c7-v" class="clip" src="assets/memes/smile_in_pain.mp4" data-start="9.86" data-duration="0.96" muted playsinline></video></div></div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#v02-cam", { scale: 1, x: 0 }, { scale: 1.05, x: 30, duration: 10.82, ease: "none" }, 0);
+    tl.fromTo("#v02-h6-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.07);
+    tl.fromTo("#v02-h6-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.31);
+    tl.fromTo("#v02-h6-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.87);
+    tl.fromTo("#v02-h6-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 1.17);
+    tl.fromTo("#v02-h6-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 1.35);
+    tl.fromTo("#v02-h6-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 1.61);
+    tl.fromTo("#v02-h6-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.13);
+    tl.fromTo("#v02-c1", { opacity: 0, scale: 0.8, y: 50, rotationY: 16, transformPerspective: 1400, filter: "blur(14px)" }, { opacity: 1, scale: 1, y: 0, rotationY: 8, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.5)" }, 0.07);
+    tl.fromTo("#v02-c1", { y: 0 }, { y: -16, duration: 1.83, ease: "none", immediateRender: false }, 0.62);
+    tl.to("#v02-c1", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 2.47);
+    tl.fromTo("#v02-kn", { x: 0 }, { x: -54, duration: 0.25, ease: "power3.inOut", immediateRender: false }, 2.13);
+    tl.fromTo("#v02-tg", { backgroundColor: "#141414" }, { backgroundColor: "#d6d6d2", duration: 0.25, immediateRender: false }, 2.13);
+    tl.set("#v02-on", { opacity: 0 }, 2.23);
+    tl.set("#v02-off", { opacity: 1 }, 2.23);
+    tl.fromTo("#v02-h7-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.75);
+    tl.fromTo("#v02-h7-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.07);
+    tl.fromTo("#v02-h7-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.43);
+    tl.fromTo("#v02-h7-w3-c .circ-path", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut" }, 4.07);
+    tl.fromTo("#v02-h7-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.77);
+    tl.fromTo("#v02-h6", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 2.75);
+    tl.fromTo("#v02-c2", { opacity: 0, scale: 0.8, y: 50, rotationY: 20, transformPerspective: 1400, filter: "blur(14px)" }, { opacity: 1, scale: 1, y: 0, rotationY: 10, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.5)" }, 2.75);
+    tl.fromTo("#v02-c2", { y: 0 }, { y: -16, duration: 0.87, ease: "none", immediateRender: false }, 3.3);
+    tl.to("#v02-c2", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 4.19);
+    tl.fromTo("#v02-c3", { opacity: 0, scale: 1.08, rotationY: -8, transformPerspective: 1400 }, { opacity: 1, scale: 1, rotationY: -8, duration: 0.13, ease: "expo.out" }, 3.77);
+    tl.to("#v02-c3", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 4.19);
+    tl.fromTo("#v02-h8-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.47);
+    tl.fromTo("#v02-h8-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.61);
+    tl.fromTo("#v02-h8-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.77);
+    tl.fromTo("#v02-h8-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.01);
+    tl.fromTo("#v02-h8-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.67);
+    tl.fromTo("#v02-h8-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.31);
+    tl.fromTo("#v02-h8-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.53);
+    tl.fromTo("#v02-h8-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.71);
+    tl.fromTo("#v02-h8-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.87);
+    tl.fromTo("#v02-h8-w9", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 7.03);
+    tl.fromTo("#v02-h8-w10", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 7.23);
+    tl.fromTo("#v02-h7", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 4.47);
+    tl.to("#v02-h6", { opacity: 0, duration: 0.1 }, 4.42);
+    tl.fromTo("#v02-c4", { opacity: 0, scale: 0.8, y: 50, rotationY: -24, transformPerspective: 1400, filter: "blur(14px)" }, { opacity: 1, scale: 1, y: 0, rotationY: -12, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.5)" }, 4.47);
+    tl.fromTo("#v02-c4", { y: 0 }, { y: -16, duration: 3.13, ease: "none", immediateRender: false }, 5.02);
+    tl.to("#v02-c4", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 8.17);
+    tl.fromTo("#v02-b0", { opacity: 0, y: 24, scale: 0.9 }, { ...{ opacity: 1, y: 0, scale: 1 }, duration: 0.3, ease: "back.out(1.6)" }, 4.77);
+    tl.fromTo("#v02-b1", { opacity: 0, y: 24, scale: 0.9 }, { ...{ opacity: 1, y: 0, scale: 1 }, duration: 0.3, ease: "back.out(1.6)" }, 6.31);
+    tl.fromTo("#v02-b2", { opacity: 0, y: 24, scale: 0.9 }, { ...{ opacity: 1, y: 0, scale: 1 }, duration: 0.3, ease: "back.out(1.6)" }, 7.23);
+    tl.fromTo("#v02-h9-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.09);
+    tl.fromTo("#v02-h9-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.33);
+    tl.fromTo("#v02-h9-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.45);
+    tl.fromTo("#v02-h9-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.83);
+    tl.fromTo("#v02-h8", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 8.09);
+    tl.to("#v02-h7", { opacity: 0, duration: 0.1 }, 8.04);
+    tl.fromTo("#v02-c5", { opacity: 0, scale: 1.08, rotationY: 8, transformPerspective: 1400 }, { opacity: 1, scale: 1, rotationY: 8, duration: 0.13, ease: "expo.out" }, 8.45);
+    tl.fromTo("#v02-c5", { y: 0 }, { y: -16, duration: 0.66, ease: "none", immediateRender: false }, 9.0);
+    tl.to("#v02-c5", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 9.68);
+    tl.fromTo("#v02-num", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "expo.out" }, 8.55);
+    const amt = { v: 0 };
+    tl.fromTo(amt, { v: 0 }, { v: 20000, duration: 0.8, ease: "power2.out", onUpdate: () => { document.querySelector("#v02-nv").textContent = (Math.round(amt.v / 100) * 100).toLocaleString("en-US"); } }, 8.55);
+    tl.to("#v02-num", { opacity: 0, duration: 0.08 }, 9.78);
+    tl.fromTo("#v02-c6", { opacity: 0, scale: 0.8, y: 50, rotationY: -20, transformPerspective: 1400, filter: "blur(14px)" }, { opacity: 1, scale: 1, y: 0, rotationY: -10, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.5)" }, 8.45);
+    tl.fromTo("#v02-c6", { y: 0 }, { y: -16, duration: 1.62, ease: "none", immediateRender: false }, 9.0);
+    tl.to("#v02-c6", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 10.64);
+    tl.fromTo("#v02-m0", { opacity: 0, x: 30 }, { ...{ opacity: 1, x: 0 }, duration: 0.14, ease: "power3.out" }, 8.6);
+    tl.fromTo("#v02-m1", { opacity: 0, x: 30 }, { ...{ opacity: 1, x: 0 }, duration: 0.14, ease: "power3.out" }, 8.784);
+    tl.fromTo("#v02-m2", { opacity: 0, x: 30 }, { ...{ opacity: 1, x: 0 }, duration: 0.14, ease: "power3.out" }, 8.967);
+    tl.fromTo("#v02-m3", { opacity: 0, x: 30 }, { ...{ opacity: 1, x: 0 }, duration: 0.14, ease: "power3.out" }, 9.151);
+    tl.fromTo("#v02-m4", { opacity: 0, x: 30 }, { ...{ opacity: 1, x: 0 }, duration: 0.14, ease: "power3.out" }, 9.335);
+    tl.fromTo("#v02-m5", { opacity: 0, x: 30 }, { ...{ opacity: 1, x: 0 }, duration: 0.14, ease: "power3.out" }, 9.518);
+    tl.fromTo("#v02-m6", { opacity: 0, x: 30 }, { ...{ opacity: 1, x: 0 }, duration: 0.14, ease: "power3.out" }, 9.702);
+    tl.fromTo("#v02-cl", { y: 0 }, { y: 0, duration: 0.14, ease: "power2.out", immediateRender: false }, 9.702);
+    tl.fromTo("#v02-m7", { opacity: 0, x: 30 }, { ...{ opacity: 1, x: 0 }, duration: 0.14, ease: "power3.out" }, 9.885);
+    tl.fromTo("#v02-cl", { y: 0 }, { y: -86, duration: 0.14, ease: "power2.out", immediateRender: false }, 9.885);
+    tl.fromTo("#v02-m8", { opacity: 0, x: 30 }, { ...{ opacity: 1, x: 0 }, duration: 0.14, ease: "power3.out" }, 10.069);
+    tl.fromTo("#v02-cl", { y: -86 }, { y: -172, duration: 0.14, ease: "power2.out", immediateRender: false }, 10.069);
+    tl.fromTo("#v02-m9", { opacity: 0, x: 30 }, { ...{ opacity: 1, x: 0 }, duration: 0.14, ease: "power3.out" }, 10.253);
+    tl.fromTo("#v02-cl", { y: -172 }, { y: -258, duration: 0.14, ease: "power2.out", immediateRender: false }, 10.253);
+    tl.fromTo("#v02-m10", { opacity: 0, x: 30 }, { ...{ opacity: 1, x: 0 }, duration: 0.14, ease: "power3.out" }, 10.436);
+    tl.fromTo("#v02-cl", { y: -258 }, { y: -344, duration: 0.14, ease: "power2.out", immediateRender: false }, 10.436);
+    tl.fromTo("#v02-h10-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 9.86);
+    tl.fromTo("#v02-h9", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 9.86);
+    tl.to("#v02-h8", { opacity: 0, duration: 0.1 }, 9.81);
+    tl.fromTo("#v02-c7", { opacity: 0, scale: 1.08, rotationY: 0, transformPerspective: 1400 }, { opacity: 1, scale: 1, rotationY: 0, duration: 0.13, ease: "expo.out" }, 9.86);
+    tl.fromTo("#v02-c7", { y: 0 }, { y: -16, duration: 0.21, ease: "none", immediateRender: false }, 10.41);
+    tl.to("#v02-c7", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 10.64);
+    tl.fromTo("#v02-whip", { x: 380, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }, 0);
+    tl.fromTo("#v02-whip", { x: 0, filter: "blur(0px)" }, { x: -380, filter: "blur(22px)", duration: 0.16, ease: "power3.in", immediateRender: false }, 10.66);
+    window.__timelines["v02"] = tl;
+  </script>
+</template>

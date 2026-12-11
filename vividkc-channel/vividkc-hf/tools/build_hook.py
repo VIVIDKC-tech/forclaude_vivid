@@ -28,14 +28,13 @@ def r(x):
 
 # ---------------------------------------------------------------- shared CSS
 BASE_CSS = f"""
-    @font-face {{ font-family: "Bodoni Moda"; font-weight: 500; src: url("assets/fonts/bodoni-moda-latin-500-normal.woff2") format("woff2"); }}
-    @font-face {{ font-family: "Bodoni Moda"; font-weight: 400; font-style: italic; src: url("assets/fonts/bodoni-moda-latin-400-italic.woff2") format("woff2"); }}
     #root {{ position: absolute; inset: 0; color: {INK}; font-family: "Inter", sans-serif; }}
     .cam {{ position: absolute; inset: 0; transform-origin: 50% 45%; }}
     /* kinetic lines: the current line sits low and centred, the previous one shrinks above it */
     .ln {{ position: absolute; left: 80px; right: 80px; top: 790px; text-align: center; white-space: nowrap;
-           font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 84px; line-height: 1.1;
-           letter-spacing: -0.01em; transform-origin: 50% 100%; }}
+           font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 74px; line-height: 1.15;
+           letter-spacing: -0.02em; transform-origin: 50% 100%; }}
+    .it {{ font-style: italic; font-weight: 700; }}
     .w {{ display: inline-block; margin: 0 0.12em; opacity: 0; }}
     .acc {{ color: {RED}; }}
     .circ {{ position: relative; }}
@@ -78,7 +77,7 @@ class Scene:
             start = t if start is None else start
             wid = f"{lid}-w{k}"
             inner = txt
-            cls = "w acc" if acc else "w"
+            cls = {0: "w", 1: "w acc", 2: "w acc it", 3: "w it"}[acc]
             if circle == txt:
                 inner = f'<span class="circ" id="{lid}-c">{txt}{ELLIPSE}</span>'
                 self.js.append(f'tl.fromTo("#{lid}-c .circ-path", {{ strokeDashoffset: 100 }}, {{ strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut" }}, {r(t + 0.3)});')
@@ -167,18 +166,18 @@ s.card("s1-c-allin", 240, 150, 560, 386, -4, T[4], T[13] - 0.12, "allin.mp4")
 s.line("s1-l2", [("gotten", 8, 0), ("hyped,", 9, 1), ("grinded,", 10, 0)])
 s.card("s1-c-hyped", 760, 110, 430, 430, 3, T[9], T[13] - 0.12, "hyped.mp4")
 s.card("s1-c-grind", 1180, 190, 540, 334, -2.5, T[10], T[13] - 0.12, "grind.mp4", rate=round(min(1.0, 0.78 / (T[13] - 0.12 - T[10])), 2))
-s.line("s1-l3", [("and", 11, 0), ("then", 12, 0), ("quit", 13, 1), ("right", 14, 0), ("before", 15, 0), ("it", 16, 0), ("worked,", 17, 0)], circle="quit")
+s.line("s1-l3", [("and", 11, 0), ("then", 12, 0), ("quit", 13, 2), ("right", 14, 0), ("before", 15, 0), ("it", 16, 0), ("worked,", 17, 0)], circle="quit")
 s.card("s1-c-quit", 430, 90, 1060, 600, 1.5, T[13], T[18] - 0.1, "ragequit.mp4", hard=True, tilt3d=-6)
-s.line("s1-l4", [("this", 18, 0), ("video", 19, 0), ("is", 20, 0), ("about", 21, 0), ("you.", 22, 1)])
+s.line("s1-l4", [("this", 18, 0), ("video", 19, 0), ("is", 20, 0), ("about", 21, 0), ("you.", 22, 2)])
 s.card("s1-c-you", 700, 80, 500, 512, -2, T[18], T[23] - 0.1, "pointyou.mp4", media_start=1.6)
 # the symbol: a "Try again" button the cursor keeps pressing; the counter is the number of runs
 s.css.append(f"""
     #s1-sym {{ position: absolute; left: 0; right: 0; top: 70px; height: 560px; }}
-    #s1-count {{ position: absolute; left: 0; right: 0; top: 0; text-align: center; font-family: "Bodoni Moda", serif;
-                 font-weight: 500; font-size: 230px; line-height: 1; color: {RED}; }}
+    #s1-count {{ position: absolute; left: 0; right: 0; top: 0; text-align: center; font-family: "Montserrat", sans-serif;
+                 font-weight: 800; font-size: 230px; line-height: 1; color: {RED}; }}
     .s1-n {{ position: absolute; left: 0; right: 0; opacity: 0; }}
-    #s1-count-label {{ position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-family: "Bodoni Moda", serif;
-                       font-style: italic; font-weight: 400; font-size: 44px; color: #6b6b6b; }}
+    #s1-count-label {{ position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-family: "Montserrat", sans-serif;
+                       font-style: italic; font-weight: 500; font-size: 44px; color: #6b6b6b; }}
     #s1-btn-wrap {{ position: absolute; left: 760px; top: 350px; width: 400px; height: 116px; }}
     #s1-btn {{ position: absolute; inset: 0; border-radius: 58px; background: {RED}; color: #fff; display: flex;
                align-items: center; justify-content: center; font-weight: 700; font-size: 50px;
@@ -230,7 +229,7 @@ s.css.append(f"""
     #s2-dm-body {{ padding: 30px 34px; display: flex; flex-direction: column; gap: 22px; }}
     .s2-b {{ align-self: flex-start; background: #efefec; border-radius: 28px 28px 28px 8px; padding: 20px 28px;
              font-size: 34px; font-weight: 500; line-height: 1.25; max-width: 560px; }}
-    #s2-num {{ position: absolute; left: 150px; top: 540px; font-family: "Bodoni Moda", serif; font-weight: 500;
+    #s2-num {{ position: absolute; left: 150px; top: 540px; font-family: "Montserrat", sans-serif; font-weight: 800;
                font-size: 150px; line-height: 1; color: {RED}; white-space: nowrap; }}
     #s2-chat {{ padding: 0; overflow: hidden; }}
     #s2-chat-head {{ display: flex; align-items: center; justify-content: space-between; padding: 24px 32px;
@@ -308,11 +307,11 @@ s.line("s3-l1", [("But", 57, 0), ("the", 58, 0), ("one", 59, 0), ("thing", 60, 0
 # the symbol returns: 7 attempts -> 1 thing that actually worked
 s.css.append(f"""
     #s3-sym {{ position: absolute; left: 0; right: 0; top: 120px; height: 420px; opacity: 0; }}
-    #s3-count {{ position: absolute; left: 0; right: 0; top: 0; height: 240px; text-align: center; font-family: "Bodoni Moda", serif;
-                 font-weight: 500; font-size: 260px; line-height: 1; color: {RED}; }}
+    #s3-count {{ position: absolute; left: 0; right: 0; top: 0; height: 240px; text-align: center; font-family: "Montserrat", sans-serif;
+                 font-weight: 800; font-size: 260px; line-height: 1; color: {RED}; }}
     .s3-n {{ position: absolute; left: 0; right: 0; top: 0; }}
-    .s3-lab {{ position: absolute; left: 0; right: 0; top: 290px; text-align: center; font-family: "Bodoni Moda", serif;
-               font-style: italic; font-weight: 400; font-size: 52px; color: #5e5e5a; }}
+    .s3-lab {{ position: absolute; left: 0; right: 0; top: 290px; text-align: center; font-family: "Montserrat", sans-serif;
+               font-style: italic; font-weight: 500; font-size: 52px; color: #5e5e5a; }}
 """)
 s.html.append('<div id="s3-sym" data-layout-allow-overlap><div id="s3-count"><div class="s3-n" id="s3-n7">7</div><div class="s3-n" id="s3-n1" style="opacity:0">1</div></div>'
               '<div class="s3-lab" id="s3-lab7">attempts this year</div><div class="s3-lab" id="s3-lab1" style="opacity:0">thing actually worked</div></div>')
@@ -327,11 +326,11 @@ s.css.append(f"""
     .s3-ci {{ position: absolute; inset: 0; background: #fbf9f3; border-radius: 16px; padding: 22px 30px;
               box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 16px 34px rgba(0,0,0,0.12); opacity: 0; }}
     .s3-no {{ font-size: 28px; font-weight: 700; color: #75736e; letter-spacing: 0.08em; }}
-    .s3-tx {{ position: relative; display: inline-block; font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 68px;
+    .s3-tx {{ position: relative; display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 60px;
               line-height: 1.1; margin-top: 10px; white-space: nowrap; }}
     .s3-strike {{ position: absolute; left: -8px; right: -8px; top: 52%; height: 6px; background: {RED}; border-radius: 3px; transform-origin: left center; }}
-    #s3-year {{ position: absolute; left: 0; right: 0; top: 150px; height: 330px; text-align: center; font-family: "Bodoni Moda", serif;
-                font-weight: 500; font-size: 330px; line-height: 1; color: {RED}; }}
+    #s3-year {{ position: absolute; left: 0; right: 0; top: 150px; height: 330px; text-align: center; font-family: "Montserrat", sans-serif;
+                font-weight: 800; font-size: 300px; line-height: 1; color: {RED}; }}
     .s3-y {{ position: absolute; left: 0; right: 0; top: 0; opacity: 0; }}
 """)
 chips = [("01", "a channel", 69, -2), ("02", "a course", 71, 1.5), ("03", "a strategy", 74, -1), ("04", "the boring one", 77, 2)]

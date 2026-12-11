@@ -1,0 +1,144 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #141414; font-family: "Montserrat", sans-serif; }
+    .cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .ln { position: absolute; left: 80px; right: 80px; top: 800px; text-align: center; white-space: nowrap;
+           font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 72px; line-height: 1.15;
+           letter-spacing: -0.02em; transform-origin: 50% 100%; }
+    .w { display: inline-block; margin: 0 0.12em; opacity: 0; }
+    .acc { color: #C92A20; }
+    .it { font-style: italic; font-weight: 700; }
+    .circ { position: relative; }
+    .circ svg { position: absolute; left: -14%; top: -20%; width: 128%; height: 140%; overflow: visible; }
+    .cp { position: absolute; }
+    .ci { position: absolute; inset: 0; background: #fff; padding: 12px; border-radius: 30px; opacity: 0;
+           box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 14px 28px rgba(0,0,0,0.10), 0 40px 80px rgba(0,0,0,0.16); }
+    .ci video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+    .ui { font-family: "Montserrat", sans-serif; }
+    .pane { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; }
+    .blurbar { background: #d9d9d5; border-radius: 10px; filter: blur(4px); }
+    .naira { position: relative; display: inline-block; }
+    .naira::before, .naira::after { content: ""; position: absolute; left: -0.06em; right: -0.06em; height: 0.055em; background: currentColor; }
+    .naira::before { top: 0.42em; } .naira::after { top: 0.58em; }
+    .big { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -0.03em; opacity: 0; }
+    .lab { position: absolute; left: 0; right: 0; text-align: center; font-style: italic; font-weight: 500; font-size: 46px; color: #6f6f6b; opacity: 0; }
+    .pill { position: absolute; padding: 18px 34px; border-radius: 60px; background: #fff; font-weight: 700; font-size: 40px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 14px 30px rgba(0,0,0,0.12); opacity: 0; white-space: nowrap; }
+    .chip { position: absolute; width: 405px; height: 180px; }
+    .chipi { position: absolute; inset: 0; background: #fbf9f3; border-radius: 16px; padding: 22px 30px; opacity: 0;
+              box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 16px 34px rgba(0,0,0,0.12); }
+    .chipno { font-size: 28px; font-weight: 700; color: #75736e; letter-spacing: 0.08em; }
+    .chiptx { position: relative; display: inline-block; font-weight: 600; font-size: 56px; line-height: 1.1; margin-top: 10px; white-space: nowrap; }
+    .strike { position: absolute; left: -8px; right: -8px; top: 52%; height: 6px; background: #C92A20; border-radius: 3px; transform-origin: left center; }
+#v14-av { position: absolute; left: 44px; top: 44px; width: 220px; height: 220px; border-radius: 50%; background: #141414; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 96px; letter-spacing: -0.04em; }
+  </style>
+  <div id="root" data-composition-id="v14" data-width="1920" data-height="1080">
+    <div class="cam" id="v14-cam"><div class="cam" id="v14-whip" data-layout-allow-overflow>
+        <div id="v14-veil2" style="position:absolute;inset:-200px;background:rgba(10,10,10,0.55);opacity:0" data-layout-ignore></div>
+        <div class="ln" id="v14-b70" data-layout-allow-overlap><span class="w" id="v14-b70-w0">I'm</span><span class="w" id="v14-b70-w1">making</span><span class="w" id="v14-b70-w2">and</span><span class="w" id="v14-b70-w3">assembling</span><span class="w" id="v14-b70-w4">a</span><span class="w acc" id="v14-b70-w5">team</span><span class="w" id="v14-b70-w6">right</span><span class="w" id="v14-b70-w7">now.</span></div>
+        <div class="cp" style="left: 500px; top: 130px; width: 920px; height: 420px; transform: rotate(-1deg);"><div class="ci" id="v14-c1"><div class="pane ui"><div style="display:flex;justify-content:space-between;padding:26px 34px;border-bottom:2px solid #efefec;font-weight:800;font-size:34px">Party<span style="color:#C92A20">4 / 5</span></div><div style="display:flex;gap:28px;padding:40px 34px"><div id="v14-p0" style="text-align:center;opacity:0"><div style="width:130px;height:130px;border-radius:50%;background:#141414;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px">KC</div><div style="margin-top:14px;font-weight:700;font-size:28px">you</div></div><div id="v14-p1" style="text-align:center;opacity:0"><div style="width:130px;height:130px;border-radius:50%;background:#d3d2cd;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px"></div><div style="margin-top:14px;font-weight:700;font-size:28px">&middot; &middot; &middot;</div></div><div id="v14-p2" style="text-align:center;opacity:0"><div style="width:130px;height:130px;border-radius:50%;background:#d3d2cd;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px"></div><div style="margin-top:14px;font-weight:700;font-size:28px">&middot; &middot; &middot;</div></div><div id="v14-p3" style="text-align:center;opacity:0"><div style="width:130px;height:130px;border-radius:50%;background:#d3d2cd;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px"></div><div style="margin-top:14px;font-weight:700;font-size:28px">&middot; &middot; &middot;</div></div><div style="text-align:center"><div style="width:130px;height:130px;border-radius:50%;border:4px dashed #bdbcb7"></div><div style="margin-top:14px;font-weight:700;font-size:28px;color:#6f6f6b">open</div></div></div></div></div></div>
+        <div class="ln" id="v14-b71" data-layout-allow-overlap style="font-size: 64px"><span class="w" id="v14-b71-w0">Our</span><span class="w" id="v14-b71-w1">first</span><span class="w" id="v14-b71-w2">project</span><span class="w" id="v14-b71-w3">is</span><span class="w" id="v14-b71-w4">looking</span><span class="w" id="v14-b71-w5">like</span><span class="w" id="v14-b71-w6">a</span><span class="w acc" id="v14-b71-w7">horror</span><span class="w acc" id="v14-b71-w8">game.</span></div>
+        <div class="ln" id="v14-b72" data-layout-allow-overlap><span class="w" id="v14-b72-w0">And</span><span class="w" id="v14-b72-w1">we're</span><span class="w" id="v14-b72-w2">not</span><span class="w" id="v14-b72-w3">making</span><span class="w it" id="v14-b72-w4">slop.</span></div>
+        <div class="ln" id="v14-b73" data-layout-allow-overlap style="font-size: 52px"><span class="w" id="v14-b73-w0">So</span><span class="w" id="v14-b73-w1">many</span><span class="w" id="v14-b73-w2">Roblox</span><span class="w" id="v14-b73-w3">games</span><span class="w" id="v14-b73-w4">look</span><span class="w" id="v14-b73-w5">rushed</span><span class="w" id="v14-b73-w6">and</span><span class="w" id="v14-b73-w7">cheap.</span><span class="w" id="v14-b73-w8">The</span><span class="w" id="v14-b73-w9">work</span><span class="w" id="v14-b73-w10">of</span><span class="w" id="v14-b73-w11">AI.</span></div>
+        <div class="cp" style="left: 588px; top: 8px; width: 744px; height: 744px; transform: rotate(-2deg);"><div class="ci" id="v14-c3"><video id="v14-c3-v" class="clip" src="assets/memes/b_cringe.mp4" data-start="9.39" data-duration="3.62" muted playsinline></video></div></div>
+        <div class="ln" id="v14-b74" data-layout-allow-overlap style="font-size: 63px"><span class="w" id="v14-b74-w0">We</span><span class="w" id="v14-b74-w1">want</span><span class="w" id="v14-b74-w2">ours</span><span class="w" id="v14-b74-w3">to</span><span class="w" id="v14-b74-w4">feel</span><span class="w" id="v14-b74-w5">like</span><span class="w" id="v14-b74-w6">someone</span><span class="w" id="v14-b74-w7">actually</span><span class="w acc it" id="v14-b74-w8">cared.</span></div>
+        <div class="ln" id="v14-b75" data-layout-allow-overlap><span class="w" id="v14-b75-w0">My</span><span class="w" id="v14-b75-w1">job</span><span class="w" id="v14-b75-w2">on</span><span class="w" id="v14-b75-w3">the</span><span class="w" id="v14-b75-w4">team,</span><span class="w" id="v14-b75-w5">the</span><span class="w acc" id="v14-b75-w6">lead</span><span class="w acc" id="v14-b75-w7">game</span><span class="w acc" id="v14-b75-w8">dev,</span></div>
+        <div class="cp" style="left: 610px; top: 150px; width: 700px; height: 330px; transform: rotate(-1.5deg);"><div class="ci" id="v14-pc" style="padding: 0"><div class="pane ui"><div id="v14-av">KC</div><div style="position:absolute;left:300px;top:70px;font-weight:800;font-size:64px;letter-spacing:-0.03em">Vivid KC</div><div style="position:absolute;left:300px;top:150px;font-size:30px;color:#6f6f6b;font-weight:600">PLAYER 01 &middot; RUN 2026</div><div style="position:absolute;left:300px;top:210px;width:340px;height:14px;border-radius:7px;background:#e3e2dd"><div id="v14-hp" style="width:100%;height:100%;border-radius:7px;background:#C92A20;transform-origin:left"></div></div></div></div></div>
+        <div class="pill ui" id="v14-pill4" style="left: 708px; top: 520px; font-size: 54px; color: #C92A20;">LEAD GAME DEV</div>
+        <div class="ln" id="v14-b76" data-layout-allow-overlap><span class="w acc it" id="v14-b76-w0">the</span><span class="w acc it" id="v14-b76-w1">boss.</span></div>
+        <div class="cp" style="left: 1028px; top: 156px; width: 664px; height: 448px; transform: rotate(3deg);"><div class="ci" id="v14-c5"><video id="v14-c5-v" class="clip" src="assets/memes/b_boss.mp4" data-start="18.77" data-duration="0.81" muted playsinline></video></div></div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#v14-cam", { scale: 1, x: 0 }, { scale: 1.05, x: 30, duration: 19.58, ease: "none" }, 0);
+    tl.fromTo("#v14-b70-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.07);
+    tl.fromTo("#v14-b70-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.99);
+    tl.fromTo("#v14-b70-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 1.27);
+    tl.fromTo("#v14-b70-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 1.79);
+    tl.fromTo("#v14-b70-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.25);
+    tl.fromTo("#v14-b70-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.53);
+    tl.fromTo("#v14-b70-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.75);
+    tl.fromTo("#v14-b70-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.93);
+    tl.fromTo("#v14-c1", { opacity: 0, scale: 0.8, y: 50, rotationY: 16, transformPerspective: 1400, filter: "blur(14px)" }, { opacity: 1, scale: 1, y: 0, rotationY: 8, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.5)" }, 2.53);
+    tl.fromTo("#v14-c1", { y: 0 }, { y: -16, duration: 1.49, ease: "none", immediateRender: false }, 3.08);
+    tl.to("#v14-c1", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 4.59);
+    tl.fromTo("#v14-p0", { opacity: 0, scale: 0.5 }, { ...{ opacity: 1, scale: 1 }, duration: 0.4, ease: "back.out(2)" }, 2.93);
+    tl.fromTo("#v14-p1", { opacity: 0, scale: 0.5 }, { ...{ opacity: 1, scale: 1 }, duration: 0.4, ease: "back.out(2)" }, 3.11);
+    tl.fromTo("#v14-p2", { opacity: 0, scale: 0.5 }, { ...{ opacity: 1, scale: 1 }, duration: 0.4, ease: "back.out(2)" }, 3.29);
+    tl.fromTo("#v14-p3", { opacity: 0, scale: 0.5 }, { ...{ opacity: 1, scale: 1 }, duration: 0.4, ease: "back.out(2)" }, 3.47);
+    tl.fromTo("#v14-b71-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.57);
+    tl.fromTo("#v14-b71-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.67);
+    tl.fromTo("#v14-b71-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.91);
+    tl.fromTo("#v14-b71-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.37);
+    tl.fromTo("#v14-b71-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.69);
+    tl.fromTo("#v14-b71-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.95);
+    tl.fromTo("#v14-b71-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.17);
+    tl.fromTo("#v14-b71-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.31);
+    tl.fromTo("#v14-b71-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.59);
+    tl.fromTo("#v14-b70", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 3.57);
+    tl.fromTo("#v14-veil2", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, 5.31);
+    tl.to("#v14-veil2", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 6.01);
+    tl.fromTo("#v14-b72-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.33);
+    tl.fromTo("#v14-b72-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.39);
+    tl.fromTo("#v14-b72-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.49);
+    tl.fromTo("#v14-b72-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.63);
+    tl.fromTo("#v14-b72-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 7.17);
+    tl.fromTo("#v14-b71", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 6.33);
+    tl.to("#v14-b70", { opacity: 0, duration: 0.1 }, 6.28);
+    tl.fromTo("#v14-b73-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 7.71);
+    tl.fromTo("#v14-b73-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 7.83);
+    tl.fromTo("#v14-b73-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.07);
+    tl.fromTo("#v14-b73-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.57);
+    tl.fromTo("#v14-b73-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.97);
+    tl.fromTo("#v14-b73-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 9.39);
+    tl.fromTo("#v14-b73-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 9.91);
+    tl.fromTo("#v14-b73-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 10.25);
+    tl.fromTo("#v14-b73-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 11.23);
+    tl.fromTo("#v14-b73-w9", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 11.56);
+    tl.fromTo("#v14-b73-w10", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 11.89);
+    tl.fromTo("#v14-b73-w11", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 12.35);
+    tl.fromTo("#v14-b72", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 7.71);
+    tl.to("#v14-b71", { opacity: 0, duration: 0.1 }, 7.66);
+    tl.fromTo("#v14-c3", { opacity: 0, scale: 0.8, y: 50, rotationY: 12, transformPerspective: 1400, filter: "blur(14px)" }, { opacity: 1, scale: 1, y: 0, rotationY: 6, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.5)" }, 9.39);
+    tl.fromTo("#v14-c3", { y: 0 }, { y: -16, duration: 2.87, ease: "none", immediateRender: false }, 9.94);
+    tl.to("#v14-c3", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 12.83);
+    tl.fromTo("#v14-b74-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 13.11);
+    tl.fromTo("#v14-b74-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 13.19);
+    tl.fromTo("#v14-b74-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 13.5);
+    tl.fromTo("#v14-b74-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 13.81);
+    tl.fromTo("#v14-b74-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 14.19);
+    tl.fromTo("#v14-b74-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 14.33);
+    tl.fromTo("#v14-b74-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 14.47);
+    tl.fromTo("#v14-b74-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 14.97);
+    tl.fromTo("#v14-b74-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 15.63);
+    tl.fromTo("#v14-b73", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 13.11);
+    tl.to("#v14-b72", { opacity: 0, duration: 0.1 }, 13.06);
+    tl.fromTo("#v14-b75-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 16.29);
+    tl.fromTo("#v14-b75-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 16.43);
+    tl.fromTo("#v14-b75-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 16.63);
+    tl.fromTo("#v14-b75-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 16.81);
+    tl.fromTo("#v14-b75-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 17.03);
+    tl.fromTo("#v14-b75-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 17.63);
+    tl.fromTo("#v14-b75-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 17.63);
+    tl.fromTo("#v14-b75-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 17.81);
+    tl.fromTo("#v14-b75-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 18.07);
+    tl.fromTo("#v14-b74", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 16.29);
+    tl.to("#v14-b73", { opacity: 0, duration: 0.1 }, 16.24);
+    tl.fromTo("#v14-pc", { opacity: 0, scale: 0.8, y: 50, rotationY: 16, transformPerspective: 1400, filter: "blur(14px)" }, { opacity: 1, scale: 1, y: 0, rotationY: 8, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.5)" }, 16.29);
+    tl.fromTo("#v14-pc", { y: 0 }, { y: -16, duration: 2.54, ease: "none", immediateRender: false }, 16.84);
+    tl.to("#v14-pc", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 19.4);
+    tl.set("#v14-hp", { scaleX: 0.35 }, 0);
+    tl.fromTo("#v14-pill4", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 18.07);
+    tl.to("#v14-pill4", { opacity: 0, scale: 0.9, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 19.4);
+    tl.fromTo("#v14-b76-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 18.65);
+    tl.fromTo("#v14-b76-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 18.77);
+    tl.fromTo("#v14-b75", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 18.65);
+    tl.to("#v14-b74", { opacity: 0, duration: 0.1 }, 18.6);
+    tl.fromTo("#v14-c5", { opacity: 0, scale: 1.08, rotationY: 0, transformPerspective: 1400 }, { opacity: 1, scale: 1, rotationY: 0, duration: 0.13, ease: "expo.out" }, 18.77);
+    tl.to("#v14-c5", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 19.4);
+    tl.fromTo("#v14-whip", { x: 380, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }, 0);
+    tl.fromTo("#v14-whip", { x: 0, filter: "blur(0px)" }, { x: -380, filter: "blur(22px)", duration: 0.16, ease: "power3.in", immediateRender: false }, 19.42);
+    window.__timelines["v14"] = tl;
+  </script>
+</template>
