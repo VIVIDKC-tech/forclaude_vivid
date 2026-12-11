@@ -1,3 +1,4 @@
 .hyperframes/artifacts/
 .hyperframes/cache/
 .hyperframes/render-outputs.json
+tools/__pycache__/

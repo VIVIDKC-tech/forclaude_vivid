@@ -747,21 +747,20 @@ s.line("b23"); s.meme("b_bdaycash.mp4", TW("b23", "birthday"), T("b24") - 0.1, "
 s.line("b24")
 # achievement toast + drawn laptop
 s.css.append(f"""
-    #v08-lap {{ position: absolute; left: 660px; top: 240px; width: 600px; height: 380px; opacity: 0; }}
-    #v08-scr {{ position: absolute; left: 60px; top: 0; width: 480px; height: 300px; border-radius: 18px; background: {INK}; border: 12px solid #2a2a2a; }}
-    #v08-base {{ position: absolute; left: 0; top: 300px; width: 600px; height: 30px; border-radius: 0 0 22px 22px; background: #bdbcb7; }}
-    #v08-toast {{ position: absolute; left: 560px; top: 60px; width: 800px; height: 120px; border-radius: 26px; background: #fff; display: flex; align-items: center; gap: 26px;
+    #v08-toast {{ position: absolute; left: 790px; top: 80px; width: 800px; height: 120px; border-radius: 26px; background: #fff; display: flex; align-items: center; gap: 26px;
                   padding: 0 34px; opacity: 0; box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 18px 40px rgba(0,0,0,0.16); }}
 """)
-s.html.append(f'<div id="v08-lap"><div id="v08-scr"><div id="v08-glow" style="position:absolute;inset:0;border-radius:6px;background:linear-gradient(135deg,{RED},#ff8a5c);opacity:0"></div></div><div id="v08-base"></div></div>'
-              f'<div id="v08-toast" class="ui"><div style="width:70px;height:70px;border-radius:50%;background:{RED};color:#fff;font-weight:800;font-size:40px;display:flex;align-items:center;justify-content:center">&#10003;</div>'
+s.html.append(f'<div id="v08-toast" class="ui"><div style="width:70px;height:70px;border-radius:50%;background:{RED};color:#fff;font-weight:800;font-size:40px;display:flex;align-items:center;justify-content:center">&#10003;</div>'
               f'<div><div style="font-size:26px;font-weight:700;color:{GREY};letter-spacing:0.12em">ACHIEVEMENT UNLOCKED</div><div style="font-size:38px;font-weight:800">First goal I actually hit</div></div></div>')
-lt = s.L(TW("b24", "gaming"))
-s.tw("#v08-lap", "{ opacity: 0, y: 60, scale: 0.85 }", "{ opacity: 1, y: 0, scale: 1 }", lt, 0.6, "back.out(1.4)")
-s.tw("#v08-glow", "{ opacity: 0 }", "{ opacity: 1 }", lt + 0.4, 0.6, "power2.out")
-s.js.append(f'tl.to("#v08-lap", {{ opacity: 0, filter: "blur(10px)", duration: 0.2 }}, {r(s.L(TW("b27", "hit")) + 1.0)});')
+# KC's real laptop, then his real setup: photos on cards with a slow push-in
+def photo(src, alt, x, y, w, h, rot, t_in, t_out, push=1.1):
+    cid = s.card(x, y, w, h, rot, t_in, t_out, inner=f'<img id="{s.sid}-{alt}-img" src="assets/img/{src}" alt="{alt}" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:20px">', tilt=8)
+    s.js.append(f'tl.fromTo("#{s.sid}-{alt}-img", {{ scale: 1 }}, {{ scale: {push}, duration: {r(t_out - t_in)}, ease: "none" }}, {s.L(t_in)});')
+    return cid
+photo("laptop.jpg", "laptop", 290, 60, 420, 560, -3, TW("b24", "gaming"), TW("b27", "hit") + 1.0)
 s.line("b25")
-s.pills([("DESK ✓", TW("b25", "August")), ("CHAIR ✓", TW("b25", "August") + 0.25), ("MIC ✓", TW("b25", "August") + 0.5), ("SETUP DONE", TW("b25", "done"))], 600, T("b26"), red_last=True)
+photo("setup.jpg", "setup", 860, 70, 760, 570, 2.5, TW("b25", "August"), T("b26") - 0.1, push=1.12)
+s.pills([("MONITOR ✓", TW("b25", "August") + 0.3), ("MIC ✓", TW("b25", "August") + 0.55), ("LIGHTS ✓", TW("b25", "August") + 0.8), ("SETUP DONE", TW("b25", "done"))], 560, T("b26"), x0=790, gap=18, size=30, red_last=True)
 s.line("b26"); s.line("b27")
 s.tw("#v08-toast", "{ opacity: 0, y: -80 }", "{ opacity: 1, y: 0 }", s.L(TW("b27", "first")), 0.55, "back.out(1.6)")
 s.js.append(f'tl.to("#v08-toast", {{ opacity: 0, y: -60, duration: 0.25, ease: "power3.in" }}, {r(s.L(T("b28")) + 0.1)});')
