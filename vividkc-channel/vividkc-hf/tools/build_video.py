@@ -1000,8 +1000,8 @@ for sid_, name, t, vol in sorted(SFX, key=lambda x: x[2]):
     lanes[lane] = start + dur
     audios.append(f'      <audio id="{sid_}" class="clip" src="assets/sfx/{name}.mp3" data-start="{start}" data-duration="{dur}" data-track-index="{5 + lane}" data-volume="{vol}"></audio>')
 music = ""
-if (ROOT / "assets/music/beethoven5-1.mp3").exists():
-    music = (ROOT / "tools/music.html").read_text() if (ROOT / "tools/music.html").exists() else ""
+if (ROOT / "assets/music/score.mp3").exists():   # made by tools/score.py
+    music = f'      <audio id="music" class="clip" src="assets/music/score.mp3" data-start="0" data-duration="{END}" data-track-index="4" data-volume="1"></audio>'
 index = (ROOT / "tools/index.tmpl.html").read_text()
 index = index.replace("{{END}}", str(END)).replace("{{HOSTS}}", hosts).replace("{{SFX}}", "\n".join(audios)).replace("{{MUSIC}}", music)
 index = index.replace("{{VOLEN}}", str(r(W[-1]["e"] + 0.4)))
