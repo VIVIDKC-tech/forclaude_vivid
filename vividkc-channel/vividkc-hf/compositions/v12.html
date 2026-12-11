@@ -46,9 +46,10 @@
         <div class="pill ui" id="v12-pill3" style="left: 568px; top: 300px; font-size: 48px;">LOSSES</div>
         <div class="pill ui" id="v12-pill4" style="left: 845px; top: 300px; font-size: 48px; color: #C92A20;">THE EMBARRASSING STUFF</div>
         <div class="ln" id="v12-b58" data-layout-allow-overlap style="font-size: 43px"><span class="w" id="v12-b58-w0">Kind</span><span class="w" id="v12-b58-w1">of</span><span class="w" id="v12-b58-w2">like</span><span class="w" id="v12-b58-w3">TOGI.</span><span class="w" id="v12-b58-w4">Watch</span><span class="w" id="v12-b58-w5">someone</span><span class="w" id="v12-b58-w6">actually</span><span class="w" id="v12-b58-w7">try</span><span class="w" id="v12-b58-w8">to</span><span class="w" id="v12-b58-w9">turn</span><span class="w" id="v12-b58-w10">their</span><span class="w" id="v12-b58-w11">life</span><span class="w" id="v12-b58-w12">around.</span></div>
-        <div id="v12-btn5" class="ui" style="position:absolute;left:680px;top:330px;width:560px;height:116px;border-radius:58px;background:#C92A20;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:48px;opacity:0;box-shadow:0 2px 4px rgba(0,0,0,0.08),0 18px 40px rgba(201,42,32,0.35)"><span id="v12-btn5-a">Try again</span><span id="v12-btn5-b" style="position:absolute;opacity:0">Start run #08</span></div><div id="v12-btn5-cur" style="position:absolute;left:1160px;top:410px;width:56px;height:72px;opacity:0"><svg viewBox="0 0 28 36" aria-hidden="true" style="width:100%;height:100%"><path d="M2 2 L2 30 L9 23 L14 34 L19 32 L14 21 L24 21 Z" fill="#141414" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
-        <div class="big" id="v12-big6" style="top: 230px; font-size: 200px; color: #C92A20;" data-layout-allow-overlap>RUN #08</div>
-        <div class="lab" id="v12-lab7" style="top: 450px">starts now</div>
+        <div id="v12-btn5" class="ui" style="position:absolute;left:840px;top:330px;width:560px;height:116px;border-radius:58px;background:#C92A20;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:48px;opacity:0;box-shadow:0 2px 4px rgba(0,0,0,0.08),0 18px 40px rgba(201,42,32,0.35)"><span id="v12-btn5-a">Try again</span><span id="v12-btn5-b" style="position:absolute;opacity:0">Start run #08</span></div><div id="v12-btn5-cur" style="position:absolute;left:1320px;top:410px;width:56px;height:72px;opacity:0"><svg viewBox="0 0 28 36" aria-hidden="true" style="width:100%;height:100%"><path d="M2 2 L2 30 L9 23 L14 34 L19 32 L14 21 L24 21 Z" fill="#141414" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div class="cp" style="left: 170px; top: 110px; width: 416px; height: 486px; transform: rotate(-4deg);"><div class="ci" id="v12-c6"><img src="assets/img/togi.jpg" alt="TOGI" style="display:block;width:100%;height:392px;object-fit:cover;border-radius:20px"><div class="ui" style="text-align:center;font-weight:800;font-size:40px;margin-top:14px;letter-spacing:0.04em">TOGI</div></div></div>
+        <div class="big" id="v12-big7" style="top: 230px; font-size: 200px; color: #C92A20;" data-layout-allow-overlap>RUN #08</div>
+        <div class="lab" id="v12-lab8" style="top: 450px">starts now</div>
         <div class="ln" id="v12-b59" data-layout-allow-overlap><span class="w" id="v12-b59-w0">In</span><span class="w acc it" id="v12-b59-w1">real</span><span class="w acc it" id="v12-b59-w2">time.</span></div>
     </div></div>
   </div>
@@ -132,10 +133,13 @@
     tl.to(["#v12-btn5", "#v12-btn5-cur"], { opacity: 0, filter: "blur(8px)", duration: 0.2 }, 15.92);
     tl.set("#v12-btn5-a", { opacity: 0 }, 14.517);
     tl.set("#v12-btn5-b", { opacity: 1 }, 14.517);
-    tl.fromTo("#v12-big6", { opacity: 0, scale: 1.25, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 16.17);
-    tl.to("#v12-big6", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 18.52);
-    tl.fromTo("#v12-lab7", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 16.32);
-    tl.to("#v12-lab7", { opacity: 0, duration: 0.15 }, 18.52);
+    tl.fromTo("#v12-c6", { opacity: 0, scale: 0.8, y: 50, rotationY: 20, transformPerspective: 1400, filter: "blur(14px)" }, { opacity: 1, scale: 1, y: 0, rotationY: 10, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.5)" }, 14.217);
+    tl.fromTo("#v12-c6", { y: 0 }, { y: -16, duration: 1.803, ease: "none", immediateRender: false }, 14.767);
+    tl.to("#v12-c6", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 16.59);
+    tl.fromTo("#v12-big7", { opacity: 0, scale: 1.25, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 16.17);
+    tl.to("#v12-big7", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 18.52);
+    tl.fromTo("#v12-lab8", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 16.32);
+    tl.to("#v12-lab8", { opacity: 0, duration: 0.15 }, 18.52);
     tl.fromTo("#v12-b59-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 17.65);
     tl.fromTo("#v12-b59-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 17.79);
     tl.fromTo("#v12-b59-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 18.01);

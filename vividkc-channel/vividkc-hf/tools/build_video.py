@@ -417,13 +417,13 @@ class Scene:
         self.js.append(f'tl.to("#{bid}", {{ opacity: 0, filter: "blur(8px)", duration: 0.18 }}, {r(self.L(t_out) - 0.18)});')
         return bid
 
-    def button(self, label, t_in, t_click, t_out, label2=None, y=380, w=440):
+    def button(self, label, t_in, t_click, t_out, label2=None, y=380, w=440, x=960):
         bid = self.uid("btn")
         lab = f'<span id="{bid}-a">{label}</span>' + (f'<span id="{bid}-b" style="position:absolute;opacity:0">{label2}</span>' if label2 else "")
-        self.html.append(f'<div id="{bid}" class="ui" style="position:absolute;left:{960 - w // 2}px;top:{y}px;width:{w}px;height:116px;border-radius:58px;background:{RED};color:#fff;'
+        self.html.append(f'<div id="{bid}" class="ui" style="position:absolute;left:{x - w // 2}px;top:{y}px;width:{w}px;height:116px;border-radius:58px;background:{RED};color:#fff;'
                          f'display:flex;align-items:center;justify-content:center;font-weight:700;font-size:48px;opacity:0;'
                          f'box-shadow:0 2px 4px rgba(0,0,0,0.08),0 18px 40px rgba(201,42,32,0.35)">{lab}</div>'
-                         f'<div id="{bid}-cur" style="position:absolute;left:{960 + w // 2 - 80}px;top:{y + 80}px;width:56px;height:72px;opacity:0">{CURSOR}</div>')
+                         f'<div id="{bid}-cur" style="position:absolute;left:{x + w // 2 - 80}px;top:{y + 80}px;width:56px;height:72px;opacity:0">{CURSOR}</div>')
         a, c, b = self.L(t_in), self.L(t_click), self.L(t_out)
         self.js += [f'tl.fromTo("#{bid}", {{ scale: 0.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }}, {a});',
                     f'tl.fromTo("#{bid}-cur", {{ x: 240, y: 160, opacity: 0 }}, {{ x: 0, y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, {r(a + 0.15)});',
@@ -620,7 +620,7 @@ s.css.append(f"""
     #v04-av {{ position: absolute; left: 44px; top: 44px; width: 220px; height: 220px; border-radius: 50%; background: {INK}; color: #fff;
                display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 96px; letter-spacing: -0.04em; }}
 """)
-player = (f'<div class="pane ui"><div id="v04-av">KC</div><div style="position:absolute;left:300px;top:70px;font-weight:800;font-size:64px;letter-spacing:-0.03em">Vivid KC</div>'
+player = (f'<div class="pane ui"><div id="v04-av"><img src="assets/img/kc.jpg" alt="Vivid KC" style="display:block;width:100%;height:100%;border-radius:50%;object-fit:cover"></div><div style="position:absolute;left:300px;top:70px;font-weight:800;font-size:64px;letter-spacing:-0.03em">Vivid KC</div>'
           f'<div style="position:absolute;left:300px;top:150px;font-size:30px;color:{GREY};font-weight:600">PLAYER 01 &middot; RUN 2026</div>'
           f'<div style="position:absolute;left:300px;top:210px;width:340px;height:14px;border-radius:7px;background:#e3e2dd"><div id="v04-hp" style="width:100%;height:100%;border-radius:7px;background:{RED};transform-origin:left"></div></div></div>')
 s.card(610, 90, 700, 330, -1.5, T("b1"), T("b3", 2) - 0.1, inner=player, tilt=8, pad=False)
@@ -865,7 +865,10 @@ sfx("impact-bass-1", T("b56"), 0.2)
 s.line("b56")
 s.line("b57"); s.pills([("WINS", TW("b57", "wins")), ("LOSSES", TW("b57", "losses")), ("THE EMBARRASSING STUFF", TW("b57", "embarrassing"))], 300, T("b58"), size=48, red_last=True)
 s.line("b58")
-s.button("Try again", T("b58"), TW("b58", "TOGI") + 0.3, TW("b58", "turn") - 0.05, label2="Start run #08", y=330, w=560)
+s.button("Try again", T("b58"), TW("b58", "TOGI") + 0.3, TW("b58", "turn") - 0.05, label2="Start run #08", y=330, w=560, x=1120)
+togi = (f'<img src="assets/img/togi.jpg" alt="TOGI" style="display:block;width:100%;height:392px;object-fit:cover;border-radius:20px">'
+        f'<div class="ui" style="text-align:center;font-weight:800;font-size:40px;margin-top:14px;letter-spacing:0.04em">TOGI</div>')
+s.card(170, 110, 416, 486, -4, TW("b58", "TOGI"), TW("b58", "turn") + 0.6, inner=togi, tilt=10)
 s.big("RUN #08", TW("b58", "turn"), s.t1, y=230, size=200, lab="starts now")
 s.line("b59")
 
@@ -909,7 +912,7 @@ s.css.append(f"#v14-av {{ position: absolute; left: 44px; top: 44px; width: 220p
 party = (f'<div class="pane ui"><div style="display:flex;justify-content:space-between;padding:26px 34px;border-bottom:2px solid #efefec;font-weight:800;font-size:34px">'
          f'Party<span style="color:{RED}">4 / 5</span></div><div style="display:flex;gap:28px;padding:40px 34px">' + "".join(
              f'<div id="v14-p{i}" style="text-align:center;opacity:0"><div style="width:130px;height:130px;border-radius:50%;background:{INK if i == 0 else "#d3d2cd"};color:#fff;'
-             f'display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px">{"KC" if i == 0 else ""}</div>'
+             f'display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px;overflow:hidden">{'<img src="assets/img/kc.jpg" alt="Vivid KC" style="display:block;width:100%;height:100%;border-radius:50%;object-fit:cover">' if i == 0 else ""}</div>'
              f'<div style="margin-top:14px;font-weight:700;font-size:28px">{"you" if i == 0 else "&middot; &middot; &middot;"}</div></div>' for i in range(4)) +
          f'<div style="text-align:center"><div style="width:130px;height:130px;border-radius:50%;border:4px dashed #bdbcb7"></div><div style="margin-top:14px;font-weight:700;font-size:28px;color:{GREY}">open</div></div></div></div>')
 s.card(500, 130, 920, 420, -1, TW("b70", "team"), T("b71") + 1.2, inner=party, tilt=8)
