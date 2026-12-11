@@ -173,7 +173,7 @@ His evolution: Canva stick animations → Premiere B-roll + captions → After E
 
 Quiet soft room, mic about a fist away, loudest words peak at about **−12 dB**.
 Voice chain **in this order:** light noise reduction → high-pass ~80 Hz → EQ dip 200–400 Hz if boxy → compressor 3:1–4:1 → de-esser → limiter.
-Duck the music under speech so you never notice it while you talk. Final mix **−14 LUFS, peaks < −1 dB**.
+Duck the music under speech so you never notice it while you talk. Final mix **−14 LUFS, peaks < −1 dB**. (Source: The Dekosophy Method, p.16; KC's tuned values: `kit/AUDIO-SETTINGS.md`.)
 
 ---
 
