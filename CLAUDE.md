@@ -6,7 +6,7 @@
   LIGHT noise reduction (60%, never robotic) → high-pass 80 Hz → −4 dB at 280 Hz → (KC: presence lift) →
   3:1 then 4:1 compression → de-ess → limiter at −1 dB.
 - Never speed up KC's voice. Cut dead air and retakes instead.
-- Music sits ~8 dB under the voice (KC's choice), ducked under speech and rising in pauses; public domain or licensed only.
+- Music sits ~12 dB under the voice (viewers found 8 dB distracting on #01), ducked under speech and rising in pauses; public domain or licensed only.
 - Final mix −14 LUFS, peaks ≤ −1 dBTP (Dekosophy's guide).
 
 ## Every video delivery (always)
@@ -14,6 +14,11 @@
   final edit, first at 0:00, 3+ chapters, each ≥10 s), and tags. Save it as `vividkc-channel/scripts/NN-upload.md`.
 - KC's link (use in every description): https://linktr.ee/vivid_kc
 - Credit music in the description (e.g. public-domain recordings with their source).
+
+## Scripts (always)
+- Script only after KC has his clips and a rough idea; don't draft first.
+- Read `vividkc-channel/kit/LESSONS.md` before any script: the hook teases, the body adds (never re-tell the hook),
+  no bio/intro in the 0:30–1:00 zone, every line must add new information, shorter beats padded.
 
 ## Video
 - Edit style: Dekosophy's look (KC chose "very close"): off-white set, window light, Montserrat with occasional italic

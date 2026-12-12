@@ -25,7 +25,7 @@ Source: **The Dekosophy Method** (PDF), page 16 "Sound", checked word for word o
 
 ## The mix
 - His rule: "Music sits well under your voice. If you notice the music while you're talking, it's too loud. Duck the music under speech, then let it rise in the pauses and transitions."
-- KC's choice: ~**8 dB under the voice** while talking (15 dB under was too quiet for him), rising in the gaps.
+- Default: ~**12 dB under the voice** while talking, rising in the gaps. (#01 used 8 dB and viewers called it distracting; 15 dB was too quiet for KC.)
 - Silence on purpose for the one key line (e.g. "Shortcuts don't exist.").
 - Final master: **−14 LUFS, true peak ≤ −1 dBTP**.
 
