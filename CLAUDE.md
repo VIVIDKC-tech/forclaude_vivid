@@ -30,4 +30,5 @@
 - Reaction clips: no burned-in captions; check 4 frames per clip (`vividkc-channel/kit/tools/klipy.py`).
 - Prefer KC's own photos/footage over drawn graphics or GIFs. Ask for them.
 - Break the white canvas with full-frame game footage (Studio timelapse, map fly-through) every 30–45 s.
+- Show literal screen footage of whatever KC is talking about at that moment (the map when he says map, the tool when he says tool). Graphics only fill gaps.
 - The #01 video builds from `vividkc-channel/vividkc-hf/tools/build_video.py` (word-aligned to the VO) and `tools/score.py`.
