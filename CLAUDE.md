@@ -6,7 +6,7 @@
   LIGHT noise reduction (60%, never robotic) → high-pass 80 Hz → −4 dB at 280 Hz → (KC: presence lift) →
   3:1 then 4:1 compression → de-ess → limiter at −1 dB.
 - Never speed up KC's voice. Cut dead air and retakes instead.
-- Music sits ~12 dB under the voice (viewers found 8 dB distracting on #01), ducked under speech and rising in pauses; public domain or licensed only.
+- Music sits ~16 dB under the voice (viewers: 15–20 dB; 8 dB was distracting on #01), ducked under speech and rising in pauses; public domain or licensed only.
 - Final mix −14 LUFS, peaks ≤ −1 dBTP (Dekosophy's guide).
 
 ## Every video delivery (always)
@@ -20,9 +20,14 @@
 - Read `vividkc-channel/kit/LESSONS.md` before any script: the hook teases, the body adds (never re-tell the hook),
   no bio/intro in the 0:30–1:00 zone, every line must add new information, shorter beats padded.
 
+## Packaging (always)
+- Roblox-first: title and thumbnail lead with Roblox + money/the game; KC's backstory goes in the body, never the hook.
+- Thumbnail uses KC's own face or avatar plus our game's visuals. Never a stranger's face.
+
 ## Video
 - Edit style: Dekosophy's look (KC chose "very close"): off-white set, window light, Montserrat with occasional italic
   highlights, red accent, cards with shadows, constant camera push, whip-pans. Never copy his assets (loop icon, his memes, his footage).
 - Reaction clips: no burned-in captions; check 4 frames per clip (`vividkc-channel/kit/tools/klipy.py`).
 - Prefer KC's own photos/footage over drawn graphics or GIFs. Ask for them.
+- Break the white canvas with full-frame game footage (Studio timelapse, map fly-through) every 30–45 s.
 - The #01 video builds from `vividkc-channel/vividkc-hf/tools/build_video.py` (word-aligned to the VO) and `tools/score.py`.

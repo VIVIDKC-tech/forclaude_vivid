@@ -1,5 +1,19 @@
 # Lessons from real viewer feedback (newest first)
 
+## #01 feedback part 2 (2026-12-13), from a former Roblox game dev
+**Viewer said:** lead with Roblox (bigger audience, more recognisable in the thumbnail than the face used); keep music at
+−15 to −20 dB under the voice at all times ("your voice and the music are competing"); remake it as "money making on Roblox":
+hook with that, then the story (now they care), then what's next. "I would have clicked 'how I plan to make money on Roblox'
+instantly." Visuals eye-catching but repetitive: break the white with a timelapse of building the game, then cut/fade to examples.
+
+**Rules from now on:**
+- **Package Roblox-first.** Title and thumbnail lead with Roblox and money/the game; KC's backstory is the body, never the hook.
+- **Music ~16 dB under the voice** (viewer range 15–20; two viewers called 8 dB distracting).
+- **Break the white canvas** with full-frame game footage (Studio timelapse, map fly-through, playtests) every 30–45 s.
+- **Thumbnail:** KC's own face/avatar + something Roblox-recognisable from *our* game (map, concept art, blocky characters).
+  Never a stranger's face. Don't use the Roblox logo as if Roblox endorses us.
+- **Don't remake #01**; make #02 the Roblox-first front door and let #01 be the backstory.
+
 ## #01 "I Was Tired of Being Broke. So I Tried Everything." (feedback 2026-12-12)
 **Viewers said:** "Music a bit too loud, a little distracting. Everything else solid." / "Feels a bit slow for 5 min;
 you go over things I already understood; script could be tighter; lost attention around 0:45–1:00."
