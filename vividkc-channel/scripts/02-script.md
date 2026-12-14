@@ -112,8 +112,13 @@ Name tags in red marker under each face as it lands. Two fixes done as a joke, h
 `UI / UX`, `SOCIAL & RESEARCH`. Then `obsidian-graph`, lines pulse out from "00 Start Here". Then Discord footage.
 
 > And I've been playing every horror game I can find, to see what actually scares people.
+> Like Saurus, by Pegasi Games. Six fuses to fix. One dinosaur.
+> I fixed one.
+> It got me.
+> And that taught me something. Simple rules, like "if it sees you, you're dead", make you scared to move.
+> That's what The Watcher needs.
 
-🎬 **Full-bleed break**: your own gameplay clips, raw, 2–3 games, quick cuts. Caption only the game names.
+🎬 **Full-bleed break**: `games/saurus_objective.mp4` (fuse generator, "RESTORE POWER"), caption *Saurus, Pegasi Games*. On "I fixed one": the HUD "1/6". On "It got me": `games/saurus_death.mp4`, red flash → cracked screen → YOU DIED, slain by Carnotaurus. Freeze on the "Line of sight" hint during the next line.
 
 **[SCORECARD 2:20–2:40]**
 > Week one. Done: the characters, the creature, the logo, the Discord, and the camp layout.

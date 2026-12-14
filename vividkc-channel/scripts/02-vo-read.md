@@ -51,6 +51,11 @@ Your way out? A bike, in a shed that isn't on the map. Find the key, fix it, rid
 Behind all of it: four people. Me on creative direction, a builder who also scripts, a UI/UX guy,
 and one guy running social media and research. One design doc. One Discord.
 And I've been playing every horror game I can find, to see what actually scares people.
+Like Saurus, by Pegasi Games. Six fuses to fix. One dinosaur.
+I fixed one.
+It got me.
+And that taught me something. Simple rules, like "if it sees you, you're dead", make you scared to move.
+That's what The Watcher needs.
 
 ## Scorecard
 Week one. Done: the characters, the creature, the logo, the Discord, and the camp layout.

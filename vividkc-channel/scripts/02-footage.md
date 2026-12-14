@@ -75,3 +75,9 @@ new-uploads, the-last-shift, sneak-peeks, roadmap · COMMUNITY: general, suggest
 | 13–15, 17–19 | loading skeletons / settings menu: **skip** |
 | 15–17 | #welcome |
 | 19–22 | #faq |
+
+## Clip 3: KC playing Saurus (Pegasi Games), Roblox co-op dino horror, 2:05 raw 720p60, silent
+Raw: `assets/footage/raw/saurus_timeline1.mov`. Edit-ready (1080p30): `games/saurus_full.mp4`, `games/saurus_objective.mp4`
+(0:12–0:40: power station, fuse generator, teammates), `games/saurus_death.mp4` (1:28–2:04: red light in the dark, red flash,
+cracked screen, YOU DIED "Slain by Carnotaurus, 1 of 6 fuses", "Line of sight" hint). 1:05–1:40 is very dark: use only in short cuts.
+Other players' Roblox names visible (e.g. at 0:35, 0:50): blur them.
