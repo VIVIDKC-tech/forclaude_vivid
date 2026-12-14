@@ -7,3 +7,7 @@ Source page: https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_Symp
 
 If YouTube Content ID ever claims it, dispute with the Commons page above as proof of public-domain status.
 `score.mp3` is cut, compressed and ducked from this recording by `tools/score.py`.
+
+## #02: "In the Hall of the Mountain King" (Edvard Grieg, Peer Gynt, 1875)
+File: `mountain-king.mp3` (supplied by KC, 2026-12-14). Composition public domain. **Recording source/licence: ask KC** (needed for the description credit).
+Used via `tools/score02.py`: opening looped once at 49.4 s, then the full piece so the final chords land on the end card.
