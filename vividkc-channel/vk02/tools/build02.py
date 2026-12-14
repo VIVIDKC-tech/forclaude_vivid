@@ -289,30 +289,97 @@ t_see = T("see", 178)
 t_intro = T("introducing")
 t_end = W[-1]["e"]
 
-# ================================================================== S01 hook: binoculars + LOUD
-s = Scene("s01", 0, t_so - 0.05, bg="black", label=False)
-s.full_img("ls/creature-binoc-1.jpg", 0, t_scary, push=(1.0, 1.08), x=(0, -20))
-s.full_img("ls/creature-binoc-2.jpg", t_scary, t_so, push=(1.08, 1.16), x=(0, 20))
+# ================================================================== S01 hook: kinetic type + stickers (KC: "do it the way you did the first")
+t_its = T("it's", 8)
+s = Scene("s01", 0, t_its - 0.05, bg="set", label=False, push=0.07)
 s.css.append(f"""
-    #s01-loud {{ position: absolute; inset: 0; opacity: 0; }}
-    #s01-loud .wash {{ position: absolute; inset: 0; background: rgba(201,42,32,0.38); }}
-    #s01-lw {{ position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-weight: 900; font-size: 330px; color: #fff;
-               letter-spacing: -0.02em; -webkit-text-stroke: 6px {RED}; }}
-    .bar {{ position: absolute; bottom: 140px; width: 46px; border-radius: 8px; background: #fff; transform-origin: 50% 100%; }}""")
-bars = "".join(f'<div class="bar" id="s01-b{i}" style="left: {1530 + i * 34}px; height: {60 + i * 42}px; background: {"#3bd16f" if i < 5 else ("#f2c230" if i < 8 else RED)}"></div>' for i in range(10))
-s.add(f'<div id="s01-loud"><div class="wash"></div>{bars}<div id="s01-lw">LOUD</div></div>')
-tl0 = s.L(T("loud") - 0.08)
-s.tw(f'tl.set("#s01-loud", {{ opacity: 1 }}, {tl0});')
-s.tw(f'tl.fromTo(".bar", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.22, stagger: 0.02, ease: "power4.out" }}, {tl0});')
-s.tw(f'tl.fromTo("#s01-lw", {{ scale: 1.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.12, ease: "expo.out" }}, {tl0});')
-for k, (dx, dy) in enumerate([(-18, 8), (16, -10), (-12, -6), (14, 10), (-8, 4), (6, -6), (0, 0)]):
-    s.tw(f'tl.set("#s01-lw", {{ x: {dx}, y: {dy} }}, {r(tl0 + 0.12 + k * 0.05)});')
-sfx("glitch-1", T("loud"), 0.35)
-sfx("impact-bass-1", t_scary, 0.25)
+    .kl {{ position: absolute; left: 60px; right: 60px; top: 450px; text-align: center; white-space: nowrap; font-weight: 800; font-size: 104px;
+           letter-spacing: -0.025em; line-height: 1.1; transform-origin: 50% 100%; }}
+    .kl .w {{ display: inline-block; margin: 0 0.12em; opacity: 0; position: relative; }}
+    .kl .acc {{ color: {RED}; }}
+    .kl .it {{ color: {RED}; font-style: italic; }}
+    .kl .strike {{ position: absolute; left: -10px; right: -10px; top: 52%; height: 12px; background: {INK}; border-radius: 6px; transform-origin: 0 50%; }}
+    .kl .circ svg {{ position: absolute; left: -22%; top: -24%; width: 144%; height: 150%; overflow: visible; }}
+    .stk {{ position: absolute; opacity: 0; transform-origin: 50% 80%; }}
+    .stk img, .stk video {{ width: 100%; height: 100%; object-fit: contain; }}
+    #s01-loud {{ position: absolute; inset: -60px; opacity: 0; background: {RED}; }}
+    #s01-lw {{ position: absolute; left: 0; right: 0; top: 360px; text-align: center; font-weight: 900; font-size: 360px; color: #fff; letter-spacing: -0.03em; }}
+    .bar {{ position: absolute; bottom: 200px; width: 46px; border-radius: 8px; transform-origin: 50% 100%; }}""")
+CIRC = (f'<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path id="s01-cp" pathLength="100" '
+        f'd="M22 58 C14 22 92 6 152 13 C200 20 204 72 150 88 C96 103 18 94 11 62 C7 41 40 22 74 17" fill="none" stroke="{RED}" '
+        f'stroke-width="7" stroke-linecap="butt" vector-effect="non-scaling-stroke" stroke-dasharray="100 120" stroke-dashoffset="100"/></svg>')
+LINES = [  # (word indices, {index: (css class, extra html)})
+    ([0, 1, 2, 3], {1: ("acc", "")}),
+    ([4, 5, 6], {6: ("it", '<span class="strike" id="s01-st"></span>')}),
+    ([7, 8], {}),
+    ([10, 11, 12, 13, 14], {14: ("acc circ", CIRC)}),
+    ([15, 16, 17, 18, 19, 20], {19: ("it", ""), 20: ("it", "")}),
+]
+line_ids = []
+for li, (idx, sty) in enumerate(LINES):
+    lid = f"s01-l{li}"
+    spans = []
+    for k in idx:
+        cls, extra = sty.get(k, ("", ""))
+        spans.append(f'<span class="w {cls}" id="s01-w{k}">{W[k]["w"].strip(",.")}{extra}</span>')
+    s.add(f'<div class="kl" id="{lid}">{"".join(spans)}</div>')
+    t0 = W[idx[0]]["s"]
+    if line_ids:   # previous line moves up and shrinks; the one before it fades
+        s.tw(f'tl.fromTo("#{line_ids[-1]}", {{ y: 0, scale: 1, opacity: 1 }}, {{ y: -150, scale: 0.55, opacity: 0.35, duration: 0.3, ease: "power3.out", immediateRender: false }}, {s.L(t0 - 0.05)});')
+        if len(line_ids) > 1:
+            s.tw(f'tl.to("#{line_ids[-2]}", {{ opacity: 0, duration: 0.12 }}, {s.L(t0 - 0.05)});')
+    for k in idx:
+        s.tw(f'tl.fromTo("#s01-w{k}", {{ opacity: 0, y: 46, scale: 0.7 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }}, {s.L(W[k]["s"])});')
+    line_ids.append(lid)
+# strike through "scary", circle round "four"
+s.tw(f'tl.fromTo("#s01-st", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.18, ease: "power3.out" }}, {s.L(W[6]["e"] + 0.05)});')
+sfx("error", W[6]["e"] + 0.05, 0.2)
+s.tw(f'tl.fromTo("#s01-cp", {{ strokeDashoffset: 100 }}, {{ strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }}, {s.L(W[14]["s"] + 0.1)});')
+sfx("whoosh-short", W[14]["s"] + 0.05, 0.16)
 
-# ================================================================== S02 key art -> title -> "this thing"
-s = Scene("s02", t_so - 0.05, t_last - 0.1, bg="black", label=False)
-s.full_img("ls/key-art.jpg", t_so - 0.05, t_its, push=(1.04, 1.12), x=(20, -40), origin="35% 45%")
+
+def sticker(sid, src, t_in, t_out, x, y, w, h, rot=-8, video=False, dur=None):
+    a, b = s.L(t_in), s.L(t_out)
+    if video:
+        inner = f'<video id="{sid}-v" class="clip" src="assets/memes/{src}" data-start="{a}" data-duration="{r(min(b - a, dur or 9))}" muted playsinline></video>'
+    else:
+        inner = f'<img src="assets/memes/{src}" alt="">'
+    s.add(f'<div class="stk" id="{sid}" style="left: {x}px; top: {y}px; width: {w}px; height: {h}px">{inner}</div>')
+    s.tw(f'tl.fromTo("#{sid}", {{ opacity: 0, scale: 0.2, rotation: {rot * 3} }}, {{ opacity: 1, scale: 1, rotation: {rot}, duration: 0.3, ease: "back.out(2.6)" }}, {a});')
+    s.tw(f'tl.to("#{sid}", {{ opacity: 0, scale: 0.6, duration: 0.14, ease: "power3.in" }}, {r(b - 0.14)});')
+    sfx("pop", t_in, 0.22)
+
+
+sticker("s01-skull", "st_skull.png", W[2]["s"], W[7]["s"] - 0.1, 1460, 130, 320, 307, rot=10)
+s.tw(f'tl.to("#s01-skull", {{ rotation: -6, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }}, {s.L(W[2]["s"] + 0.3)});')
+sticker("s01-seal", "st_seal.webm", W[5]["s"], W[5]["s"] + 1.15, 150, 560, 330, 330, rot=-6, video=True, dur=1.2)
+
+# LOUD: red slam, meter, screaming stickers, camera shake
+bars = "".join(f'<div class="bar" id="s01-b{i}" style="left: {1560 + i * 32}px; height: {60 + i * 40}px; background: {"#3bd16f" if i < 5 else ("#f2c230" if i < 8 else "#fff")}"></div>' for i in range(10))
+s.add(f'<div id="s01-loud">{bars}<div id="s01-lw">LOUD</div></div>')
+t_loud = W[9]["s"] - 0.04
+la = s.L(t_loud)
+s.tw(f'tl.set("#s01-loud", {{ opacity: 1 }}, {la});')
+s.tw(f'tl.fromTo(".bar", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.22, stagger: 0.02, ease: "power4.out" }}, {la});')
+s.tw(f'tl.fromTo("#s01-lw", {{ scale: 1.8, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.12, ease: "expo.out" }}, {la});')
+for k, (dx, dy) in enumerate([(-26, 12), (22, -14), (-18, -8), (20, 14), (-12, 6), (8, -8), (-4, 4), (0, 0)]):
+    s.tw(f'tl.set("#s01-whip", {{ x: {dx}, y: {dy} }}, {r(la + 0.04 + k * 0.045)});')
+s.tw(f'tl.set("#s01-loud", {{ opacity: 0 }}, {s.L(W[10]["s"] - 0.06)});')
+s.tw(f'tl.set("#s01-l0, #s01-l1, #s01-l2", {{ opacity: 0 }}, {s.L(W[10]["s"] - 0.06)});')
+sticker("s01-scream", "st_scream.webm", t_loud + 0.08, W[10]["s"] - 0.06, 60, 520, 420, 420, rot=-8, video=True, dur=2.2)
+sticker("s01-ears", "st_ears.webm", t_loud + 0.2, W[10]["s"] - 0.06, 1440, 90, 360, 360, rot=7, video=True, dur=1.2)
+sfx("glitch-1", t_loud, 0.4)
+sfx("impact-bass-1", t_loud + 0.02, 0.35)
+
+# the hammer bonks on "building"
+sticker("s01-ham", "st_hammer.png", W[16]["s"] - 0.5, t_its - 0.15, 1430, 170, 300, 300, rot=-35)
+s.tw(f'tl.to("#s01-ham", {{ rotation: 25, duration: 0.12, ease: "power4.in" }}, {s.L(W[16]["s"])});')
+s.tw(f'tl.to("#s01-ham", {{ rotation: -10, duration: 0.3, ease: "back.out(3)" }}, {s.L(W[16]["s"] + 0.12)});')
+s.tw(f'tl.to("#s01-l4", {{ y: 10, duration: 0.06, yoyo: true, repeat: 1 }}, {s.L(W[16]["s"] + 0.12)});')
+sfx("impact-bass-2", W[16]["s"] + 0.12, 0.3)
+
+# ================================================================== S02 flashlight title -> "this thing" (binocular jump cut)
+s = Scene("s02", t_its - 0.05, t_last - 0.1, bg="black", label=False)
 s.css.append("""
     #s02-title { position: absolute; left: 510px; top: 90px; width: 900px; height: 900px; opacity: 0; }
     #s02-title img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -324,9 +391,12 @@ s.tw(f'tl.set("#s02-title", {{ opacity: 1 }}, {a});')
 s.tw(f'tl.fromTo("#s02-dark", {{ "--x": "8%", "--y": "78%" }}, {{ "--x": "55%", "--y": "48%", duration: 1.6, ease: "power2.inOut" }}, {a});')
 s.tw(f'tl.fromTo("#s02-title", {{ scale: 1 }}, {{ scale: 1.05, duration: {r(s.L(t_thing) - a)}, ease: "none" }}, {a});')
 s.tw(f'tl.set("#s02-title", {{ opacity: 0 }}, {s.L(t_thing - 0.05)});')
-s.full_img("faces/watcher-face.jpg", t_thing - 0.05, t_last - 0.1, push=(1.0, 1.12), origin="50% 40%")
+t_its2 = T("its", 12)
+s.full_img("ls/creature-binoc-1.jpg", t_thing - 0.05, t_its2, push=(1.0, 1.06))
+s.full_img("ls/creature-binoc-2.jpg", t_its2, t_last - 0.1, push=(1.1, 1.18))
 sfx("impact-bass-2", t_its + 0.4, 0.3)
-sfx("impact-bass-1", t_thing, 0.25)
+sfx("impact-bass-1", t_thing, 0.3)
+sfx("impact-bass-2", t_its2, 0.35)
 
 # ================================================================== S03 the promise (set)
 s = Scene("s03", t_last - 0.1, 23.25, whip=True)

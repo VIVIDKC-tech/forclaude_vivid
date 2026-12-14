@@ -26,39 +26,93 @@
     .stamp { position: absolute; border: 9px solid #C92A20; color: #C92A20; border-radius: 18px; padding: 10px 30px; font-weight: 900;
               letter-spacing: 0.04em; transform-origin: 50% 50%; }
 
-    #s01-loud { position: absolute; inset: 0; opacity: 0; }
-    #s01-loud .wash { position: absolute; inset: 0; background: rgba(201,42,32,0.38); }
-    #s01-lw { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-weight: 900; font-size: 330px; color: #fff;
-               letter-spacing: -0.02em; -webkit-text-stroke: 6px #C92A20; }
-    .bar { position: absolute; bottom: 140px; width: 46px; border-radius: 8px; background: #fff; transform-origin: 50% 100%; }
+    .kl { position: absolute; left: 60px; right: 60px; top: 450px; text-align: center; white-space: nowrap; font-weight: 800; font-size: 104px;
+           letter-spacing: -0.025em; line-height: 1.1; transform-origin: 50% 100%; }
+    .kl .w { display: inline-block; margin: 0 0.12em; opacity: 0; position: relative; }
+    .kl .acc { color: #C92A20; }
+    .kl .it { color: #C92A20; font-style: italic; }
+    .kl .strike { position: absolute; left: -10px; right: -10px; top: 52%; height: 12px; background: #141414; border-radius: 6px; transform-origin: 0 50%; }
+    .kl .circ svg { position: absolute; left: -22%; top: -24%; width: 144%; height: 150%; overflow: visible; }
+    .stk { position: absolute; opacity: 0; transform-origin: 50% 80%; }
+    .stk img, .stk video { width: 100%; height: 100%; object-fit: contain; }
+    #s01-loud { position: absolute; inset: -60px; opacity: 0; background: #C92A20; }
+    #s01-lw { position: absolute; left: 0; right: 0; top: 360px; text-align: center; font-weight: 900; font-size: 360px; color: #fff; letter-spacing: -0.03em; }
+    .bar { position: absolute; bottom: 200px; width: 46px; border-radius: 8px; transform-origin: 50% 100%; }
   </style>
   <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
     <div class="cam" id="s01-cam"><div class="whip" id="s01-whip" data-layout-allow-overflow data-layout-allow-overlap>
-        <div class="black" id="s01-bk"></div>
-        <img id="s01-fi1" class="full" src="assets/img/ls/creature-binoc-1.jpg" style="opacity: 0; transform-origin: 50% 50%" alt="">
-        <img id="s01-fi2" class="full" src="assets/img/ls/creature-binoc-2.jpg" style="opacity: 0; transform-origin: 50% 50%" alt="">
-        <div id="s01-loud"><div class="wash"></div><div class="bar" id="s01-b0" style="left: 1530px; height: 60px; background: #3bd16f"></div><div class="bar" id="s01-b1" style="left: 1564px; height: 102px; background: #3bd16f"></div><div class="bar" id="s01-b2" style="left: 1598px; height: 144px; background: #3bd16f"></div><div class="bar" id="s01-b3" style="left: 1632px; height: 186px; background: #3bd16f"></div><div class="bar" id="s01-b4" style="left: 1666px; height: 228px; background: #3bd16f"></div><div class="bar" id="s01-b5" style="left: 1700px; height: 270px; background: #f2c230"></div><div class="bar" id="s01-b6" style="left: 1734px; height: 312px; background: #f2c230"></div><div class="bar" id="s01-b7" style="left: 1768px; height: 354px; background: #f2c230"></div><div class="bar" id="s01-b8" style="left: 1802px; height: 396px; background: #C92A20"></div><div class="bar" id="s01-b9" style="left: 1836px; height: 438px; background: #C92A20"></div><div id="s01-lw">LOUD</div></div>
+        <div class="kl" id="s01-l0"><span class="w " id="s01-w0">Most</span><span class="w acc" id="s01-w1">Roblox</span><span class="w " id="s01-w2">horror</span><span class="w " id="s01-w3">games</span></div>
+        <div class="kl" id="s01-l1"><span class="w " id="s01-w4">aren't</span><span class="w " id="s01-w5">actually</span><span class="w it" id="s01-w6">scary<span class="strike" id="s01-st"></span></span></div>
+        <div class="kl" id="s01-l2"><span class="w " id="s01-w7">they're</span><span class="w " id="s01-w8">just</span></div>
+        <div class="kl" id="s01-l3"><span class="w " id="s01-w10">So</span><span class="w " id="s01-w11">my</span><span class="w " id="s01-w12">team</span><span class="w " id="s01-w13">of</span><span class="w acc circ" id="s01-w14">four<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path id="s01-cp" pathLength="100" d="M22 58 C14 22 92 6 152 13 C200 20 204 72 150 88 C96 103 18 94 11 62 C7 41 40 22 74 17" fill="none" stroke="#C92A20" stroke-width="7" stroke-linecap="butt" vector-effect="non-scaling-stroke" stroke-dasharray="100 120" stroke-dashoffset="100"/></svg></span></div>
+        <div class="kl" id="s01-l4"><span class="w " id="s01-w15">is</span><span class="w " id="s01-w16">building</span><span class="w " id="s01-w17">one</span><span class="w " id="s01-w18">that</span><span class="w it" id="s01-w19">actually</span><span class="w it" id="s01-w20">is</span></div>
+        <div class="stk" id="s01-skull" style="left: 1460px; top: 130px; width: 320px; height: 307px"><img src="assets/memes/st_skull.png" alt=""></div>
+        <div class="stk" id="s01-seal" style="left: 150px; top: 560px; width: 330px; height: 330px"><video id="s01-seal-v" class="clip" src="assets/memes/st_seal.webm" data-start="2.88" data-duration="1.15" muted playsinline></video></div>
+        <div id="s01-loud"><div class="bar" id="s01-b0" style="left: 1560px; height: 60px; background: #3bd16f"></div><div class="bar" id="s01-b1" style="left: 1592px; height: 100px; background: #3bd16f"></div><div class="bar" id="s01-b2" style="left: 1624px; height: 140px; background: #3bd16f"></div><div class="bar" id="s01-b3" style="left: 1656px; height: 180px; background: #3bd16f"></div><div class="bar" id="s01-b4" style="left: 1688px; height: 220px; background: #3bd16f"></div><div class="bar" id="s01-b5" style="left: 1720px; height: 260px; background: #f2c230"></div><div class="bar" id="s01-b6" style="left: 1752px; height: 300px; background: #f2c230"></div><div class="bar" id="s01-b7" style="left: 1784px; height: 340px; background: #f2c230"></div><div class="bar" id="s01-b8" style="left: 1816px; height: 380px; background: #fff"></div><div class="bar" id="s01-b9" style="left: 1848px; height: 420px; background: #fff"></div><div id="s01-lw">LOUD</div></div>
+        <div class="stk" id="s01-scream" style="left: 60px; top: 520px; width: 420px; height: 420px"><video id="s01-scream-v" class="clip" src="assets/memes/st_scream.webm" data-start="4.94" data-duration="0.82" muted playsinline></video></div>
+        <div class="stk" id="s01-ears" style="left: 1440px; top: 90px; width: 360px; height: 360px"><video id="s01-ears-v" class="clip" src="assets/memes/st_ears.webm" data-start="5.06" data-duration="0.7" muted playsinline></video></div>
+        <div class="stk" id="s01-ham" style="left: 1430px; top: 170px; width: 300px; height: 300px"><img src="assets/memes/st_hammer.png" alt=""></div>
     </div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s01-cam", { scale: 1, x: 0 }, { scale: 1.05, x: -36, duration: 5.77, ease: "none" }, 0);
-    tl.set("#s01-fi1", { opacity: 1 }, 0.0);
-    tl.fromTo("#s01-fi1", { scale: 1.0, x: 0 }, { scale: 1.08, x: -20, duration: 2.88, ease: "none" }, 0.0);
-    tl.set("#s01-fi1", { opacity: 0 }, 2.88);
-    tl.set("#s01-fi2", { opacity: 1 }, 2.88);
-    tl.fromTo("#s01-fi2", { scale: 1.08, x: 0 }, { scale: 1.16, x: 20, duration: 2.89, ease: "none" }, 2.88);
-    tl.set("#s01-fi2", { opacity: 0 }, 5.77);
-    tl.set("#s01-loud", { opacity: 1 }, 4.82);
-    tl.fromTo(".bar", { scaleY: 0 }, { scaleY: 1, duration: 0.22, stagger: 0.02, ease: "power4.out" }, 4.82);
-    tl.fromTo("#s01-lw", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.12, ease: "expo.out" }, 4.82);
-    tl.set("#s01-lw", { x: -18, y: 8 }, 4.94);
-    tl.set("#s01-lw", { x: 16, y: -10 }, 4.99);
-    tl.set("#s01-lw", { x: -12, y: -6 }, 5.04);
-    tl.set("#s01-lw", { x: 14, y: 10 }, 5.09);
-    tl.set("#s01-lw", { x: -8, y: 4 }, 5.14);
-    tl.set("#s01-lw", { x: 6, y: -6 }, 5.19);
-    tl.set("#s01-lw", { x: 0, y: 0 }, 5.24);
+    tl.fromTo("#s01-cam", { scale: 1, x: 0 }, { scale: 1.07, x: -36, duration: 9.09, ease: "none" }, 0);
+    tl.fromTo("#s01-w0", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 0.46);
+    tl.fromTo("#s01-w1", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 1.0);
+    tl.fromTo("#s01-w2", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 1.46);
+    tl.fromTo("#s01-w3", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 1.74);
+    tl.fromTo("#s01-l0", { y: 0, scale: 1, opacity: 1 }, { y: -150, scale: 0.55, opacity: 0.35, duration: 0.3, ease: "power3.out", immediateRender: false }, 2.11);
+    tl.fromTo("#s01-w4", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 2.16);
+    tl.fromTo("#s01-w5", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 2.88);
+    tl.fromTo("#s01-w6", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 3.52);
+    tl.fromTo("#s01-l1", { y: 0, scale: 1, opacity: 1 }, { y: -150, scale: 0.55, opacity: 0.35, duration: 0.3, ease: "power3.out", immediateRender: false }, 4.31);
+    tl.to("#s01-l0", { opacity: 0, duration: 0.12 }, 4.31);
+    tl.fromTo("#s01-w7", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 4.36);
+    tl.fromTo("#s01-w8", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 4.7);
+    tl.fromTo("#s01-l2", { y: 0, scale: 1, opacity: 1 }, { y: -150, scale: 0.55, opacity: 0.35, duration: 0.3, ease: "power3.out", immediateRender: false }, 5.77);
+    tl.to("#s01-l1", { opacity: 0, duration: 0.12 }, 5.77);
+    tl.fromTo("#s01-w10", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 5.82);
+    tl.fromTo("#s01-w11", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 6.1);
+    tl.fromTo("#s01-w12", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 6.32);
+    tl.fromTo("#s01-w13", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 6.58);
+    tl.fromTo("#s01-w14", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 6.76);
+    tl.fromTo("#s01-l3", { y: 0, scale: 1, opacity: 1 }, { y: -150, scale: 0.55, opacity: 0.35, duration: 0.3, ease: "power3.out", immediateRender: false }, 6.99);
+    tl.to("#s01-l2", { opacity: 0, duration: 0.12 }, 6.99);
+    tl.fromTo("#s01-w15", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 7.04);
+    tl.fromTo("#s01-w16", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 7.26);
+    tl.fromTo("#s01-w17", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 7.54);
+    tl.fromTo("#s01-w18", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 7.76);
+    tl.fromTo("#s01-w19", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 7.92);
+    tl.fromTo("#s01-w20", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 8.42);
+    tl.fromTo("#s01-st", { scaleX: 0 }, { scaleX: 1, duration: 0.18, ease: "power3.out" }, 3.89);
+    tl.fromTo("#s01-cp", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 6.86);
+    tl.fromTo("#s01-skull", { opacity: 0, scale: 0.2, rotation: 30 }, { opacity: 1, scale: 1, rotation: 10, duration: 0.3, ease: "back.out(2.6)" }, 1.46);
+    tl.to("#s01-skull", { opacity: 0, scale: 0.6, duration: 0.14, ease: "power3.in" }, 4.12);
+    tl.to("#s01-skull", { rotation: -6, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.76);
+    tl.fromTo("#s01-seal", { opacity: 0, scale: 0.2, rotation: -18 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.3, ease: "back.out(2.6)" }, 2.88);
+    tl.to("#s01-seal", { opacity: 0, scale: 0.6, duration: 0.14, ease: "power3.in" }, 3.89);
+    tl.set("#s01-loud", { opacity: 1 }, 4.86);
+    tl.fromTo(".bar", { scaleY: 0 }, { scaleY: 1, duration: 0.22, stagger: 0.02, ease: "power4.out" }, 4.86);
+    tl.fromTo("#s01-lw", { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.12, ease: "expo.out" }, 4.86);
+    tl.set("#s01-whip", { x: -26, y: 12 }, 4.9);
+    tl.set("#s01-whip", { x: 22, y: -14 }, 4.945);
+    tl.set("#s01-whip", { x: -18, y: -8 }, 4.99);
+    tl.set("#s01-whip", { x: 20, y: 14 }, 5.035);
+    tl.set("#s01-whip", { x: -12, y: 6 }, 5.08);
+    tl.set("#s01-whip", { x: 8, y: -8 }, 5.125);
+    tl.set("#s01-whip", { x: -4, y: 4 }, 5.17);
+    tl.set("#s01-whip", { x: 0, y: 0 }, 5.215);
+    tl.set("#s01-loud", { opacity: 0 }, 5.76);
+    tl.set("#s01-l0, #s01-l1, #s01-l2", { opacity: 0 }, 5.76);
+    tl.fromTo("#s01-scream", { opacity: 0, scale: 0.2, rotation: -24 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.3, ease: "back.out(2.6)" }, 4.94);
+    tl.to("#s01-scream", { opacity: 0, scale: 0.6, duration: 0.14, ease: "power3.in" }, 5.62);
+    tl.fromTo("#s01-ears", { opacity: 0, scale: 0.2, rotation: 21 }, { opacity: 1, scale: 1, rotation: 7, duration: 0.3, ease: "back.out(2.6)" }, 5.06);
+    tl.to("#s01-ears", { opacity: 0, scale: 0.6, duration: 0.14, ease: "power3.in" }, 5.62);
+    tl.fromTo("#s01-ham", { opacity: 0, scale: 0.2, rotation: -105 }, { opacity: 1, scale: 1, rotation: -35, duration: 0.3, ease: "back.out(2.6)" }, 6.76);
+    tl.to("#s01-ham", { opacity: 0, scale: 0.6, duration: 0.14, ease: "power3.in" }, 8.85);
+    tl.to("#s01-ham", { rotation: 25, duration: 0.12, ease: "power4.in" }, 7.26);
+    tl.to("#s01-ham", { rotation: -10, duration: 0.3, ease: "back.out(3)" }, 7.38);
+    tl.to("#s01-l4", { y: 10, duration: 0.06, yoyo: true, repeat: 1 }, 7.38);
     window.__timelines["s01"] = tl;
   </script>
 </template>
