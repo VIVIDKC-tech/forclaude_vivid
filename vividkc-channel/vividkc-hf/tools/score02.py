@@ -17,7 +17,7 @@ VO = ROOT / "assets/voice/vo02.wav"
 WORDS = ROOT / "assets/voice/vo02.words.json"
 DST = ROOT / "assets/music/score02.wav"
 SR = 48000
-SEAM = 49.4          # quietest moment of the opening (measured): loop point
+END_CARD = 7.0       # seconds of end card after the last word
 XF = 0.4             # crossfade at the seam
 
 
@@ -32,6 +32,15 @@ def main():
     pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(SRC), "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"],
                          capture_output=True, check=True).stdout
     m = np.frombuffer(pcm, dtype=np.float32).reshape(-1, 2).astype(np.float64)
+    # loop point: the quietest moment near where the repeat must start so the final chords land on the end card
+    vo_len = sf.info(str(VO)).duration
+    target = vo_len + END_CARD - len(m) / SR + XF
+    mono = m.mean(1)
+    win = int(0.05 * SR)
+    lo, hi = int((target - 4) * SR), int((target + 4) * SR)
+    rms = [np.sqrt((mono[i:i + win] ** 2).mean()) for i in range(lo, hi, win)]
+    SEAM = (lo + int(np.argmin(rms)) * win) / SR
+    print(f"seam at {SEAM:.2f}s (target {target:.2f}s)")
     n_seam, n_xf = int(SEAM * SR), int(XF * SR)
     head = m[:n_seam].copy()
     fade = np.linspace(1, 0, n_xf)[:, None]
