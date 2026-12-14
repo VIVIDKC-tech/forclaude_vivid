@@ -24,17 +24,12 @@ Target ~2:50, ~470 words at your pace. Read it out loud once and change any line
 
 🎬 `title-logo` revealed by a flashlight beam sweeping across the bark (everything else black). The `DEVLOG 1` label appears.
 
-**[THE GAME 0:18–0:42]**
+**[THE GAME 0:18–0:32]**
 > It's called The Last Shift. You're the new night worker at Pinewood Camp.
 > You clock in, you do your jobs, and you try to make it to morning.
 
 🎬 Devlog frame: `map-art`, camera starts wide then dives to the Workers' Office, "CLOCK IN HERE" lights up red.
 Caption: *Pinewood Camp, est. 1963*
-
-> The vibe we're chasing is Fears to Fathom. Normal jobs, real faces, slow dread.
-> Nobody's really pulled that off on Roblox. That's the gap.
-
-🎬 Devlog frame: 2–3 s Fears to Fathom trailer shots (cabin, woods). Caption: *Fears to Fathom, Rayll (official trailer)*.
 
 **[THE MAP 0:42–1:08]**
 > This was the plan.
@@ -62,12 +57,17 @@ Caption: *Pinewood Camp, est. 1963*
 
 > The camp boss, who knows more than he lets on.
 > A mom whose daughter went missing in the forest.
-> A chef who pays you in supplies if you help in the kitchen.
+> Two chefs, cousins, who pay you in supplies if you help in the kitchen.
 > A father and son who heard something and dropped their fishing gear.
 > And the ranger.
 > He doesn't make it past night three.
 
 🎬 On "night three": music cuts, `char-ranger-cole` death-scene crop, full screen, 1 s of silence.
+
+> And for the faces, we took one thing from Fears to Fathom: they look like real people.
+> Nobody does that on Roblox.
+
+🎬 Devlog frame: 2 s of the realistic-face NPC from the Woodbury trailer (0:56). Caption: *Fears to Fathom, Rayll (official trailer)*.
 
 > Here's the trick. A real face, shrunk down and wrapped around a Roblox block.
 
@@ -115,7 +115,8 @@ Caption: *Pinewood Camp, est. 1963*
 ## Before you record
 - **Fill the brackets** (4 of them). If you can't, cut that line, don't fake it.
 - **"Designed" not "commissioned"** until you tell me who made the art. If it's an artist, I'll add their credit.
-- Pick **one chef** (Li Wei or Zhang). The script says "a chef" so either works.
+- Both chefs are canon: Li Wei and Zhang are cousins.
+- Fears to Fathom is the reference for **the characters' look only**, not the whole game. The script only says that.
 - Record like #01: quiet room, fan off, mic a fist away, 3 s of silence at the start.
 
 ## Footage still needed

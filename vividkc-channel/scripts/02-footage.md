@@ -48,11 +48,11 @@ Zones seen: Parking, Main Lounge, Staff Office, Maintenance/Generator, Cabins 1�
 | obsidian-graph.jpg | Game design doc graph in Obsidian (KC's monitor) | "This is how we plan" — real footage, no graphic needed |
 | creature-refs-moodboard.jpg | Moodboard of OTHER artists' creature art | **Do not show full-screen.** Not ours. Blurred glimpse at most, or skip |
 
-Open issues: two chef sheets (Li Wei vs Zhang) and two Hartman sheets: which is canon? Is the art commissioned (credit the artist) or AI-made (say so honestly)? The boss sheet note mentions "Fears to Fathom": crop it out of any frame.
+Chefs Li Wei and Zhang are cousins (both canon). Fears to Fathom = inspiration for the characters' look only. Open issues: two Hartman sheets: which is canon? Is the art commissioned (credit the artist) or AI-made (say so honestly)? The boss sheet note mentions "Fears to Fathom": crop it out of any frame.
 
 ## Fears to Fathom reference clips (official Steam trailers, Rayll) — `vividkc-hf/assets/footage/f2f/` (not in git)
 ironbark.mp4 (80 s), woodbury.mp4 (80 s), scratchcreek.mp4 (74 s), homealone.mp4 (71 s), all 1080p.
-Best shots for "the vibe we're chasing" (≤3 s each, muted, credited "Fears to Fathom, Rayll (official trailer)"):
+Used only for the characters beat ("real faces"); mostly woodbury 0:56. Other shots kept as spares (≤3 s each, muted, credited "Fears to Fathom, Rayll (official trailer)"):
 - ironbark 0:04–0:12 lookout tower windows at night (matches our Watch Tower) · 0:36 tower at dusk · 0:40 campfire in woods · 0:52 camera viewfinder · 1:00 tower at night, light on
 - woodbury 0:00–0:08 night drive in snow · 0:44 dark hallway · 0:56 realistic-face NPC (the "real faces" line)
 Avoid: their logo/title cards (0:00–0:20, end cards) and their music.
