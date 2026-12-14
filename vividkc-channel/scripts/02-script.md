@@ -92,7 +92,7 @@ Name tags in red marker under each face as it lands. Two fixes done as a joke, h
 
 🎬 Wipe from the sketch to `creature-turnaround` in the same pose. Then black, flashlight reveal, hard zoom into the face inset. Scale bar: *~2 m*. Caption: *AI render from my sketch*.
 
-> It's a skinwalker. And it hunts like a [ANIMAL] stalking its prey.
+> We call it [CREATURE NAME]. And it hunts like a cougar stalking its prey.
 > It watches. It follows. It waits.
 > It won't come at you… unless you confront it.
 > It's smart. Scary smart.
@@ -127,16 +127,17 @@ Name tags in red marker under each face as it lands. Two fixes done as a joke, h
 🎬 Quest card from #01 style: `[THING] · [DATE]`.
 
 **[CTA 2:40–2:50]**
-> The Discord is where we drop sneak peeks first. Link's below.
+> If you want in early, join our Discord. Sneak peeks, updates, and you'll see the game before anyone else does.
+> Link's in the description.
 > Devlog two in a week.
 > Something is waiting in the woods.
 
-🎬 Full-bleed `map_view` ~60 s exterior. On the last line: hard cut to black, `title-logo` with the flashlight, tagline under it.
+🎬 On "join our Discord": Discord footage in the devlog frame, caption `JOIN THE DISCORD ↓`. Then full-bleed `map_view` ~60 s exterior. On the last line: hard cut to black, `title-logo` with the flashlight, tagline under it.
 
 ---
 
 ## Before you record
-- **Fill the brackets** (3 left: the animal it hunts like, what's not done, next deadline). If you can't, cut that line, don't fake it.
+- **Fill the brackets** (3 left: the creature's name, what's not done, next deadline). If you can't, cut that line, don't fake it.
 - **The art is AI, made from your own sketch.** The script says so. Never call it "commissioned" or "drawn by an artist".
 - Both chefs are canon and cousins. Names (fixed): chefs **Li Wei** and **Zhang** (cousins); fishing guests **Mr. Davis** and his son **Junior Davis**.
 - Hartman canon = the sheet with Emily.

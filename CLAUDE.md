@@ -40,7 +40,7 @@
   Say so honestly on screen and in descriptions; never call it commissioned or hand-drawn.
 - Fears to Fathom (Rayll) is the inspiration for **the characters' realistic-face look only**, not the whole game.
   Use only official trailer clips, ≤3 s, muted, credited.
-- Creature: a skinwalker. Stalks like a predator animal, attacks only if confronted, highly intelligent, origin kept a mystery.
+- Creature: a skinwalker. Hunts like a cougar (stalks silently), attacks only if confronted, highly intelligent, origin kept a mystery. Every #02+ video ends by telling viewers to join the Discord (invite link in the description).
 - Story: 7 nights, each revealing more of the camp's mystery. Tagline: "Something is waiting in the woods."
 - NPCs: the Boss (assigns nightly tasks, hides the camp's history) · the Homeless Man (secretly helps, knows about the forest) ·
   Mrs. Hartman + Emily (7, purple jacket; Emily goes missing → investigation storyline) · canteen chefs **Li Wei** and **Zhang**, cousins (kitchen quests
