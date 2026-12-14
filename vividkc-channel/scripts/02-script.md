@@ -92,7 +92,13 @@ Name tags in red marker under each face as it lands. Two fixes done as a joke, h
 
 🎬 Wipe from the sketch to `creature-turnaround` in the same pose. Then black, flashlight reveal, hard zoom into the face inset. Scale bar: *~2 m*. Caption: *AI render from my sketch*.
 
-> [ONE TRUE THING ABOUT HOW IT HUNTS: e.g. "It only comes out after the generator dies."]
+> It's a skinwalker. And it hunts like a [ANIMAL] stalking its prey.
+> It watches. It follows. It waits.
+> It won't come at you… unless you confront it.
+> It's smart. Scary smart.
+> And where it came from? Even we're not telling yet.
+
+🎬 Full-bleed: `creature-binoc-1` again, slow push, heartbeat SFX. On "unless you confront it": snap-zoom to its eyes, music cuts.
 
 > Your way out? A bike, in a shed that isn't on the map. Find the key, fix it, ride.
 
@@ -130,7 +136,7 @@ Name tags in red marker under each face as it lands. Two fixes done as a joke, h
 ---
 
 ## Before you record
-- **Fill the brackets** (3 left: how it hunts, what's not done, next deadline). If you can't, cut that line, don't fake it.
+- **Fill the brackets** (3 left: the animal it hunts like, what's not done, next deadline). If you can't, cut that line, don't fake it.
 - **The art is AI, made from your own sketch.** The script says so. Never call it "commissioned" or "drawn by an artist".
 - Both chefs are canon and cousins. Names (fixed): chefs **Li Wei** and **Zhang** (cousins); fishing guests **Mr. Davis** and his son **Junior Davis**.
 - Hartman canon = the sheet with Emily.
