@@ -302,8 +302,10 @@ s.css.append(f"""
     .kl .circ svg {{ position: absolute; left: -22%; top: -24%; width: 144%; height: 150%; overflow: visible; }}
     .stk {{ position: absolute; opacity: 0; transform-origin: 50% 80%; }}
     .stk img, .stk video {{ width: 100%; height: 100%; object-fit: contain; }}
-    #s01-loud {{ position: absolute; inset: -60px; opacity: 0; background: {RED}; }}
-    #s01-lw {{ position: absolute; left: 0; right: 0; top: 360px; text-align: center; font-weight: 900; font-size: 360px; color: #fff; letter-spacing: -0.03em; }}
+    #s01-loud {{ position: absolute; inset: -60px; opacity: 0; background: #000; }}
+    #s01-loud video {{ position: absolute; left: 60px; top: 60px; width: 1920px; height: 1080px; object-fit: cover; }}
+    #s01-wash {{ position: absolute; inset: 0; background: rgba(201,42,32,0.42); }}
+    #s01-lw {{ position: absolute; left: 0; right: 0; top: 400px; text-align: center; font-weight: 900; font-size: 360px; color: #fff; letter-spacing: -0.03em; -webkit-text-stroke: 8px #141414; }}
     .bar {{ position: absolute; bottom: 200px; width: 46px; border-radius: 8px; transform-origin: 50% 100%; }}""")
 CIRC = (f'<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path id="s01-cp" pathLength="100" '
         f'd="M22 58 C14 22 92 6 152 13 C200 20 204 72 150 88 C96 103 18 94 11 62 C7 41 40 22 74 17" fill="none" stroke="{RED}" '
@@ -350,27 +352,59 @@ def sticker(sid, src, t_in, t_out, x, y, w, h, rot=-8, video=False, dur=None):
     sfx("pop", t_in, 0.22)
 
 
-sticker("s01-skull", "st_skull.png", W[2]["s"], W[7]["s"] - 0.1, 1460, 130, 320, 307, rot=10)
-s.tw(f'tl.to("#s01-skull", {{ rotation: -6, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }}, {s.L(W[2]["s"] + 0.3)});')
-sticker("s01-seal", "st_seal.webm", W[5]["s"], W[5]["s"] + 1.15, 150, 560, 330, 330, rot=-6, video=True, dur=1.2)
+sticker("s01-seal", "st_seal.webm", W[5]["s"], W[5]["s"] + 1.15, 1520, 80, 300, 300, rot=-6, video=True, dur=1.2)
 
-# LOUD: red slam, meter, screaming stickers, camera shake
+# real Roblox horror clips on screen from frame 1 (KLIPY, checked: no captions)
+s.css.append(""".rbc {{ position: absolute; top: 690px; width: 400px; height: 225px; border-radius: 18px; overflow: hidden; background: #000; opacity: 0;
+           box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 16px 34px rgba(0,0,0,0.18); }}
+    .rbc video {{ width: 100%; height: 100%; object-fit: cover; }}""".replace("{{", "{").replace("}}", "}"))
+t_row_out = W[7]["s"]
+for k, (src, ms, rot) in enumerate([("rb_pressure.mp4", 0.0, -2), ("rb_ambush.mp4", 0.0, 1.5), ("rb_pillar.mp4", 0.0, -1.5), ("rb_slender.mp4", 0.0, 2)]):
+    cid = f"s01-rb{k}"
+    x = 105 + k * 440
+    t_in = r(0.02 + k * 0.12)
+    # play only the calm part of each clip (no spoiling the jumpscare), slowed so it lasts the whole line
+    calm = {"rb_pressure.mp4": 1.7, "rb_ambush.mp4": 3.8, "rb_pillar.mp4": 3.5, "rb_slender.mp4": 1.8}[src]
+    span = t_row_out - t_in
+    rate = round(min(1.0, calm / span), 2)
+    s.add(f'<div class="rbc" id="{cid}" style="left: {x}px"><video id="{cid}-v" class="clip" src="assets/memes/{src}" data-start="{t_in}" '
+          f'data-duration="{r(min(span, calm / rate - 0.05))}" data-playback-rate="{rate}" muted playsinline></video></div>')
+    s.tw(f'tl.fromTo("#{cid}", {{ opacity: 0, y: 120, rotation: {rot * 4} }}, {{ opacity: 1, y: 0, rotation: {rot}, duration: 0.35, ease: "back.out(1.8)" }}, {t_in});')
+    s.tw(f'tl.to("#{cid}", {{ filter: "grayscale(1) brightness(0.55)", scale: 0.94, duration: 0.3 }}, {s.L(W[5]["s"])});')
+    s.tw(f'tl.to("#{cid}", {{ opacity: 0, y: 80, duration: 0.2, ease: "power3.in" }}, {s.L(t_row_out - 0.2)});')
+    sfx("pop", t_in + 0.02, 0.14)
+s.chip("Roblox horror, today", W[1]["s"] + 0.2, W[5]["s"], x=105, y=615, dark=True)
+
+# LOUD: a real Roblox jumpscare blasts full-screen, LOUD slams over it, meter, camera shake
 bars = "".join(f'<div class="bar" id="s01-b{i}" style="left: {1560 + i * 32}px; height: {60 + i * 40}px; background: {"#3bd16f" if i < 5 else ("#f2c230" if i < 8 else "#fff")}"></div>' for i in range(10))
-s.add(f'<div id="s01-loud">{bars}<div id="s01-lw">LOUD</div></div>')
 t_loud = W[9]["s"] - 0.04
 la = s.L(t_loud)
-s.tw(f'tl.set("#s01-loud", {{ opacity: 1 }}, {la});')
+t_jump = W[8]["s"] - 0.15                       # the jumpscare hits just before "loud"
+ja = s.L(t_jump)
+s.add(f'<div id="s01-loud"><video id="s01-js" class="clip" src="assets/memes/rb_pressure.mp4" data-start="{ja}" data-duration="{r(s.L(W[10]["s"] - 0.06) - ja)}" '
+      f'data-media-start="2.05" muted playsinline></video><div id="s01-wash" style="opacity: 0"></div>{bars}<div id="s01-lw">LOUD</div></div>')
+s.tw(f'tl.fromTo("#s01-js", {{ scale: 1.25 }}, {{ scale: 1.05, duration: 0.25, ease: "expo.out" }}, {ja});')
+s.tw(f'tl.set("#s01-wash", {{ opacity: 1 }}, {la});')
+s.tw(f'tl.set("#s01-loud", {{ opacity: 1 }}, {ja});')
 s.tw(f'tl.fromTo(".bar", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.22, stagger: 0.02, ease: "power4.out" }}, {la});')
 s.tw(f'tl.fromTo("#s01-lw", {{ scale: 1.8, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.12, ease: "expo.out" }}, {la});')
+sfx("impact-bass-2", t_jump, 0.35)
 for k, (dx, dy) in enumerate([(-26, 12), (22, -14), (-18, -8), (20, 14), (-12, 6), (8, -8), (-4, 4), (0, 0)]):
     s.tw(f'tl.set("#s01-whip", {{ x: {dx}, y: {dy} }}, {r(la + 0.04 + k * 0.045)});')
 s.tw(f'tl.set("#s01-loud", {{ opacity: 0 }}, {s.L(W[10]["s"] - 0.06)});')
 s.tw(f'tl.set("#s01-l0, #s01-l1, #s01-l2", {{ opacity: 0 }}, {s.L(W[10]["s"] - 0.06)});')
-sticker("s01-scream", "st_scream.webm", t_loud + 0.08, W[10]["s"] - 0.06, 60, 520, 420, 420, rot=-8, video=True, dur=2.2)
-sticker("s01-ears", "st_ears.webm", t_loud + 0.2, W[10]["s"] - 0.06, 1440, 90, 360, 360, rot=7, video=True, dur=1.2)
 sfx("glitch-1", t_loud, 0.4)
 sfx("impact-bass-1", t_loud + 0.02, 0.35)
 
+# KC's actual Studio session behind "my team of four is building one that actually is"
+t_team = W[10]["s"] - 0.06
+s.add(f'<video id="s01-studio" class="clip full" src="assets/footage/studio_full.mp4" data-start="{s.L(t_team)}" data-duration="{r(s.dur - s.L(t_team))}" '
+      f'data-media-start="8" data-playback-rate="2" muted playsinline style="opacity: 0"></video>')
+s.add('<div id="s01-dim" style="position: absolute; inset: 0; background: rgba(8,8,8,0.62); opacity: 0"></div>')
+s.tw(f'tl.set("#s01-studio, #s01-dim", {{ opacity: 1 }}, {s.L(t_team)});')
+s.tw(f'tl.fromTo("#s01-studio", {{ scale: 1.0 }}, {{ scale: 1.08, duration: {r(s.dur - s.L(t_team))}, ease: "none" }}, {s.L(t_team)});')
+s.css.append("#s01-l3, #s01-l4 { color: #fff; z-index: 3; } #s01-ham { z-index: 4; }")
+s.chip("our game in Roblox Studio", W[12]["s"], t_its - 0.2, x=90, y=950, dark=False)
 # the hammer bonks on "building"
 sticker("s01-ham", "st_hammer.png", W[16]["s"] - 0.5, t_its - 0.15, 1430, 170, 300, 300, rot=-35)
 s.tw(f'tl.to("#s01-ham", {{ rotation: 25, duration: 0.12, ease: "power4.in" }}, {s.L(W[16]["s"])});')

@@ -35,9 +35,13 @@
     .kl .circ svg { position: absolute; left: -22%; top: -24%; width: 144%; height: 150%; overflow: visible; }
     .stk { position: absolute; opacity: 0; transform-origin: 50% 80%; }
     .stk img, .stk video { width: 100%; height: 100%; object-fit: contain; }
-    #s01-loud { position: absolute; inset: -60px; opacity: 0; background: #C92A20; }
-    #s01-lw { position: absolute; left: 0; right: 0; top: 360px; text-align: center; font-weight: 900; font-size: 360px; color: #fff; letter-spacing: -0.03em; }
-    .bar { position: absolute; bottom: 200px; width: 46px; border-radius: 8px; transform-origin: 50% 100%; }
+    #s01-loud { position: absolute; inset: -60px; opacity: 0; background: #000; }
+    #s01-loud video { position: absolute; left: 60px; top: 60px; width: 1920px; height: 1080px; object-fit: cover; }
+    #s01-wash { position: absolute; inset: 0; background: rgba(201,42,32,0.42); }
+    #s01-lw { position: absolute; left: 0; right: 0; top: 400px; text-align: center; font-weight: 900; font-size: 360px; color: #fff; letter-spacing: -0.03em; -webkit-text-stroke: 8px #141414; }
+    .bar { position: absolute; bottom: 200px; width: 46px; border-radius: 8px; transform-origin: 50% 100%; }.rbc { position: absolute; top: 690px; width: 400px; height: 225px; border-radius: 18px; overflow: hidden; background: #000; opacity: 0;
+           box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 16px 34px rgba(0,0,0,0.18); }
+    .rbc video { width: 100%; height: 100%; object-fit: cover; }#s01-l3, #s01-l4 { color: #fff; z-index: 3; } #s01-ham { z-index: 4; }
   </style>
   <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
     <div class="cam" id="s01-cam"><div class="whip" id="s01-whip" data-layout-allow-overflow data-layout-allow-overlap>
@@ -46,11 +50,16 @@
         <div class="kl" id="s01-l2"><span class="w " id="s01-w7">they're</span><span class="w " id="s01-w8">just</span></div>
         <div class="kl" id="s01-l3"><span class="w " id="s01-w10">So</span><span class="w " id="s01-w11">my</span><span class="w " id="s01-w12">team</span><span class="w " id="s01-w13">of</span><span class="w acc circ" id="s01-w14">four<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path id="s01-cp" pathLength="100" d="M22 58 C14 22 92 6 152 13 C200 20 204 72 150 88 C96 103 18 94 11 62 C7 41 40 22 74 17" fill="none" stroke="#C92A20" stroke-width="7" stroke-linecap="butt" vector-effect="non-scaling-stroke" stroke-dasharray="100 120" stroke-dashoffset="100"/></svg></span></div>
         <div class="kl" id="s01-l4"><span class="w " id="s01-w15">is</span><span class="w " id="s01-w16">building</span><span class="w " id="s01-w17">one</span><span class="w " id="s01-w18">that</span><span class="w it" id="s01-w19">actually</span><span class="w it" id="s01-w20">is</span></div>
-        <div class="stk" id="s01-skull" style="left: 1460px; top: 130px; width: 320px; height: 307px"><img src="assets/memes/st_skull.png" alt=""></div>
-        <div class="stk" id="s01-seal" style="left: 150px; top: 560px; width: 330px; height: 330px"><video id="s01-seal-v" class="clip" src="assets/memes/st_seal.webm" data-start="2.88" data-duration="1.15" muted playsinline></video></div>
-        <div id="s01-loud"><div class="bar" id="s01-b0" style="left: 1560px; height: 60px; background: #3bd16f"></div><div class="bar" id="s01-b1" style="left: 1592px; height: 100px; background: #3bd16f"></div><div class="bar" id="s01-b2" style="left: 1624px; height: 140px; background: #3bd16f"></div><div class="bar" id="s01-b3" style="left: 1656px; height: 180px; background: #3bd16f"></div><div class="bar" id="s01-b4" style="left: 1688px; height: 220px; background: #3bd16f"></div><div class="bar" id="s01-b5" style="left: 1720px; height: 260px; background: #f2c230"></div><div class="bar" id="s01-b6" style="left: 1752px; height: 300px; background: #f2c230"></div><div class="bar" id="s01-b7" style="left: 1784px; height: 340px; background: #f2c230"></div><div class="bar" id="s01-b8" style="left: 1816px; height: 380px; background: #fff"></div><div class="bar" id="s01-b9" style="left: 1848px; height: 420px; background: #fff"></div><div id="s01-lw">LOUD</div></div>
-        <div class="stk" id="s01-scream" style="left: 60px; top: 520px; width: 420px; height: 420px"><video id="s01-scream-v" class="clip" src="assets/memes/st_scream.webm" data-start="4.94" data-duration="0.82" muted playsinline></video></div>
-        <div class="stk" id="s01-ears" style="left: 1440px; top: 90px; width: 360px; height: 360px"><video id="s01-ears-v" class="clip" src="assets/memes/st_ears.webm" data-start="5.06" data-duration="0.7" muted playsinline></video></div>
+        <div class="stk" id="s01-seal" style="left: 1520px; top: 80px; width: 300px; height: 300px"><video id="s01-seal-v" class="clip" src="assets/memes/st_seal.webm" data-start="2.88" data-duration="1.15" muted playsinline></video></div>
+        <div class="rbc" id="s01-rb0" style="left: 105px"><video id="s01-rb0-v" class="clip" src="assets/memes/rb_pressure.mp4" data-start="0.02" data-duration="4.309" data-playback-rate="0.39" muted playsinline></video></div>
+        <div class="rbc" id="s01-rb1" style="left: 545px"><video id="s01-rb1-v" class="clip" src="assets/memes/rb_ambush.mp4" data-start="0.14" data-duration="4.172" data-playback-rate="0.9" muted playsinline></video></div>
+        <div class="rbc" id="s01-rb2" style="left: 985px"><video id="s01-rb2-v" class="clip" src="assets/memes/rb_pillar.mp4" data-start="0.26" data-duration="4.068" data-playback-rate="0.85" muted playsinline></video></div>
+        <div class="rbc" id="s01-rb3" style="left: 1425px"><video id="s01-rb3-v" class="clip" src="assets/memes/rb_slender.mp4" data-start="0.38" data-duration="3.95" data-playback-rate="0.45" muted playsinline></video></div>
+        <div class="chip dark" id="s01-ch1" style="left: 105px; top: 615px; opacity: 0">Roblox horror, today</div>
+        <div id="s01-loud"><video id="s01-js" class="clip" src="assets/memes/rb_pressure.mp4" data-start="4.55" data-duration="1.21" data-media-start="2.05" muted playsinline></video><div id="s01-wash" style="opacity: 0"></div><div class="bar" id="s01-b0" style="left: 1560px; height: 60px; background: #3bd16f"></div><div class="bar" id="s01-b1" style="left: 1592px; height: 100px; background: #3bd16f"></div><div class="bar" id="s01-b2" style="left: 1624px; height: 140px; background: #3bd16f"></div><div class="bar" id="s01-b3" style="left: 1656px; height: 180px; background: #3bd16f"></div><div class="bar" id="s01-b4" style="left: 1688px; height: 220px; background: #3bd16f"></div><div class="bar" id="s01-b5" style="left: 1720px; height: 260px; background: #f2c230"></div><div class="bar" id="s01-b6" style="left: 1752px; height: 300px; background: #f2c230"></div><div class="bar" id="s01-b7" style="left: 1784px; height: 340px; background: #f2c230"></div><div class="bar" id="s01-b8" style="left: 1816px; height: 380px; background: #fff"></div><div class="bar" id="s01-b9" style="left: 1848px; height: 420px; background: #fff"></div><div id="s01-lw">LOUD</div></div>
+        <video id="s01-studio" class="clip full" src="assets/footage/studio_full.mp4" data-start="5.76" data-duration="3.33" data-media-start="8" data-playback-rate="2" muted playsinline style="opacity: 0"></video>
+        <div id="s01-dim" style="position: absolute; inset: 0; background: rgba(8,8,8,0.62); opacity: 0"></div>
+        <div class="chip" id="s01-ch2" style="left: 90px; top: 950px; opacity: 0">our game in Roblox Studio</div>
         <div class="stk" id="s01-ham" style="left: 1430px; top: 170px; width: 300px; height: 300px"><img src="assets/memes/st_hammer.png" alt=""></div>
     </div></div>
   </div>
@@ -86,12 +95,25 @@
     tl.fromTo("#s01-w20", { opacity: 0, y: 46, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 8.42);
     tl.fromTo("#s01-st", { scaleX: 0 }, { scaleX: 1, duration: 0.18, ease: "power3.out" }, 3.89);
     tl.fromTo("#s01-cp", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 6.86);
-    tl.fromTo("#s01-skull", { opacity: 0, scale: 0.2, rotation: 30 }, { opacity: 1, scale: 1, rotation: 10, duration: 0.3, ease: "back.out(2.6)" }, 1.46);
-    tl.to("#s01-skull", { opacity: 0, scale: 0.6, duration: 0.14, ease: "power3.in" }, 4.12);
-    tl.to("#s01-skull", { rotation: -6, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.76);
     tl.fromTo("#s01-seal", { opacity: 0, scale: 0.2, rotation: -18 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.3, ease: "back.out(2.6)" }, 2.88);
     tl.to("#s01-seal", { opacity: 0, scale: 0.6, duration: 0.14, ease: "power3.in" }, 3.89);
-    tl.set("#s01-loud", { opacity: 1 }, 4.86);
+    tl.fromTo("#s01-rb0", { opacity: 0, y: 120, rotation: -8 }, { opacity: 1, y: 0, rotation: -2, duration: 0.35, ease: "back.out(1.8)" }, 0.02);
+    tl.to("#s01-rb0", { filter: "grayscale(1) brightness(0.55)", scale: 0.94, duration: 0.3 }, 2.88);
+    tl.to("#s01-rb0", { opacity: 0, y: 80, duration: 0.2, ease: "power3.in" }, 4.16);
+    tl.fromTo("#s01-rb1", { opacity: 0, y: 120, rotation: 6.0 }, { opacity: 1, y: 0, rotation: 1.5, duration: 0.35, ease: "back.out(1.8)" }, 0.14);
+    tl.to("#s01-rb1", { filter: "grayscale(1) brightness(0.55)", scale: 0.94, duration: 0.3 }, 2.88);
+    tl.to("#s01-rb1", { opacity: 0, y: 80, duration: 0.2, ease: "power3.in" }, 4.16);
+    tl.fromTo("#s01-rb2", { opacity: 0, y: 120, rotation: -6.0 }, { opacity: 1, y: 0, rotation: -1.5, duration: 0.35, ease: "back.out(1.8)" }, 0.26);
+    tl.to("#s01-rb2", { filter: "grayscale(1) brightness(0.55)", scale: 0.94, duration: 0.3 }, 2.88);
+    tl.to("#s01-rb2", { opacity: 0, y: 80, duration: 0.2, ease: "power3.in" }, 4.16);
+    tl.fromTo("#s01-rb3", { opacity: 0, y: 120, rotation: 8 }, { opacity: 1, y: 0, rotation: 2, duration: 0.35, ease: "back.out(1.8)" }, 0.38);
+    tl.to("#s01-rb3", { filter: "grayscale(1) brightness(0.55)", scale: 0.94, duration: 0.3 }, 2.88);
+    tl.to("#s01-rb3", { opacity: 0, y: 80, duration: 0.2, ease: "power3.in" }, 4.16);
+    tl.fromTo("#s01-ch1", { opacity: 0, x: -30 }, { ...{ opacity: 1, x: 0 }, duration: 0.35, ease: "power3.out" }, 1.2);
+    tl.to("#s01-ch1", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 2.68);
+    tl.fromTo("#s01-js", { scale: 1.25 }, { scale: 1.05, duration: 0.25, ease: "expo.out" }, 4.55);
+    tl.set("#s01-wash", { opacity: 1 }, 4.86);
+    tl.set("#s01-loud", { opacity: 1 }, 4.55);
     tl.fromTo(".bar", { scaleY: 0 }, { scaleY: 1, duration: 0.22, stagger: 0.02, ease: "power4.out" }, 4.86);
     tl.fromTo("#s01-lw", { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.12, ease: "expo.out" }, 4.86);
     tl.set("#s01-whip", { x: -26, y: 12 }, 4.9);
@@ -104,10 +126,10 @@
     tl.set("#s01-whip", { x: 0, y: 0 }, 5.215);
     tl.set("#s01-loud", { opacity: 0 }, 5.76);
     tl.set("#s01-l0, #s01-l1, #s01-l2", { opacity: 0 }, 5.76);
-    tl.fromTo("#s01-scream", { opacity: 0, scale: 0.2, rotation: -24 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.3, ease: "back.out(2.6)" }, 4.94);
-    tl.to("#s01-scream", { opacity: 0, scale: 0.6, duration: 0.14, ease: "power3.in" }, 5.62);
-    tl.fromTo("#s01-ears", { opacity: 0, scale: 0.2, rotation: 21 }, { opacity: 1, scale: 1, rotation: 7, duration: 0.3, ease: "back.out(2.6)" }, 5.06);
-    tl.to("#s01-ears", { opacity: 0, scale: 0.6, duration: 0.14, ease: "power3.in" }, 5.62);
+    tl.set("#s01-studio, #s01-dim", { opacity: 1 }, 5.76);
+    tl.fromTo("#s01-studio", { scale: 1.0 }, { scale: 1.08, duration: 3.33, ease: "none" }, 5.76);
+    tl.fromTo("#s01-ch2", { opacity: 0, x: -30 }, { ...{ opacity: 1, x: 0 }, duration: 0.35, ease: "power3.out" }, 6.32);
+    tl.to("#s01-ch2", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 8.74);
     tl.fromTo("#s01-ham", { opacity: 0, scale: 0.2, rotation: -105 }, { opacity: 1, scale: 1, rotation: -35, duration: 0.3, ease: "back.out(2.6)" }, 6.76);
     tl.to("#s01-ham", { opacity: 0, scale: 0.6, duration: 0.14, ease: "power3.in" }, 8.85);
     tl.to("#s01-ham", { rotation: 25, duration: 0.12, ease: "power4.in" }, 7.26);
