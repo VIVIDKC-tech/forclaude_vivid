@@ -1,6 +1,6 @@
 """#02 music bed: Grieg, "In the Hall of the Mountain King", looped so its build lands on the ending.
 
-    python3 tools/score02.py   -> assets/music/score02.wav (music only, ducked, ~16 dB under the voice)
+    python3 tools/score02.py   -> assets/music/score02.wav (music only, ducked, ~19 dB under the voice (KC asked for his voice louder))
 
 Layout: the quiet opening plays, repeats once at a silent seam, then the full piece runs so the crescendo rises under the
 scorecard/CTA and the final chords land on the end card. Silent on the two key beats ("it got me", "waiting is the horror").
@@ -44,7 +44,7 @@ def main():
     comp = DST.with_suffix(".comp.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af",
                     "acompressor=threshold=-38dB:ratio=4:attack=30:release=400:makeup=8,"
-                    "loudnorm=I=-26.5:TP=-2:LRA=4", "-ar", str(SR), "-c:a", "pcm_s24le", str(comp)], check=True)
+                    "loudnorm=I=-29.5:TP=-2:LRA=4", "-ar", str(SR), "-c:a", "pcm_s24le", str(comp)], check=True)
     x, _ = sf.read(comp)
 
     # silences on the key lines (fade out 0.25 s, back in over 0.8 s)

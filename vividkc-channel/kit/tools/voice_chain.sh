@@ -34,7 +34,7 @@ CHAIN="highpass=f=80,\
 $EQ,\
 acompressor=threshold=-24dB:ratio=3:attack=5:release=90:makeup=4,\
 acompressor=threshold=-20dB:ratio=4:attack=8:release=120:makeup=3,\
-deesser=i=0.4,\
+deesser=i=${VC_DEESS:-0.4},\
 alimiter=limit=0.89:attack=5:release=50:level=false"
 J=$(ffmpeg -hide_banner -i "$tmp/dn.wav" -af "$CHAIN,loudnorm=I=-14:TP=-1:LRA=5:print_format=json" -f null - 2>&1 | sed -n '/^{/,/^}/p')
 g(){ echo "$J" | python3 -c "import json,sys;print(json.load(sys.stdin)['$1'])"; }

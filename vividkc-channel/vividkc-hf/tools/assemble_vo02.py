@@ -128,7 +128,9 @@ def main():
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", OUT_RAW, "-af", "volume=-3dB,adeclip=w=55:o=75:a=8:t=10:n=1000",
                     "-ar", str(SR), "-c:a", "pcm_s24le", dec], check=True)
     # phone mic (WhatsApp): boxier 200-800 Hz and darker than KC's desk mic, codec stops ~12 kHz
-    env = dict(os.environ, VC_EQ="equalizer=f=300:t=q:w=1.0:g=-5,equalizer=f=3500:t=q:w=0.9:g=4,highshelf=f=7000:g=3")
+    env = dict(os.environ, VC_EQ="highpass=f=110,equalizer=f=250:t=q:w=1.6:g=-10,equalizer=f=550:t=q:w=1.0:g=-4,equalizer=f=3000:t=q:w=1.0:g=4,equalizer=f=5000:t=q:w=1.0:g=3,highshelf=f=8000:g=4",
+                    # de-ess at 0.4 removed 9-16 dB of the 3-12 kHz clarity band on the phone takes; 0.2 keeps the S's tame
+                    VC_DEESS="0.2")
     subprocess.run(["bash", CHAIN_SH, dec, nfile, OUT], check=True, env=env)
     print("->", OUT)
 
