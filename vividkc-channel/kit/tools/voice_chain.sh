@@ -28,10 +28,10 @@ sf.write(sys.argv[3], nr.reduce_noise(y=x, sr=sr, y_noise=n, stationary=True, pr
 EOF
 
 # 2-6. high-pass, EQ, compression, de-ess, limit, then loudness to -14 LUFS (Dekosophy's guide: final mix around -14 LUFS, peaks below -1 dB)
+# EQ: KC's desk mic by default; set VC_EQ to override for another mic (e.g. phone voice notes)
+EQ="${VC_EQ:-equalizer=f=280:t=q:w=1.0:g=-4,equalizer=f=4200:t=q:w=0.8:g=4,highshelf=f=10000:g=2}"
 CHAIN="highpass=f=80,\
-equalizer=f=280:t=q:w=1.0:g=-4,\
-equalizer=f=4200:t=q:w=0.8:g=4,\
-highshelf=f=10000:g=2,\
+$EQ,\
 acompressor=threshold=-24dB:ratio=3:attack=5:release=90:makeup=4,\
 acompressor=threshold=-20dB:ratio=4:attack=8:release=120:makeup=3,\
 deesser=i=0.4,\
