@@ -92,7 +92,7 @@ Name tags in red marker under each face as it lands. Two fixes done as a joke, h
 
 🎬 Wipe from the sketch to `creature-turnaround` in the same pose. Then black, flashlight reveal, hard zoom into the face inset. Scale bar: *~2 m*. Caption: *AI render from my sketch*.
 
-> We call it [CREATURE NAME]. And it hunts like a cougar stalking its prey.
+> We call it The Watcher. And it hunts like a cougar stalking its prey.
 > It watches. It follows. It waits.
 > It won't come at you… unless you confront it.
 > It's smart. Scary smart.
@@ -117,14 +117,14 @@ Name tags in red marker under each face as it lands. Two fixes done as a joke, h
 
 **[SCORECARD 2:20–2:40]**
 > Week one. Done: the characters, the creature, the logo, the Discord, and the camp layout.
-> Not done: [HONEST: e.g. "nothing's playable yet" / "the creature isn't in-game yet"].
+> Not done: the actual game design. How a night plays, minute by minute. That's the hard part, and it starts now.
 
-🎬 Devlog checklist: ✓ characters · ✓ creature · ✓ logo & thumbnail · ✓ Discord · ✓ camp layout · ✗ (the not-done line, red X).
+🎬 Devlog checklist: ✓ characters · ✓ creature · ✓ logo & thumbnail · ✓ Discord · ✓ camp layout · ✗ game design (red X).
 
-> Next deadline: this Friday, December 18th. Devlog two, and I'll show you [ONE CHECKABLE THING].
+> Next deadline: this Friday, December 18th. Devlog two, and I'll show you how night one actually plays.
 > If I miss it, you'll see that too.
 
-🎬 Quest card from #01 style: `DEVLOG 2 · FRI DEC 18`.
+🎬 Quest card from #01 style: `NIGHT 1 DESIGN · FRI DEC 18`.
 
 **[CTA 2:40–2:50]**
 > If you want in early, join our Discord. Sneak peeks, updates, and you'll see the game before anyone else does.
@@ -136,7 +136,7 @@ Name tags in red marker under each face as it lands. Two fixes done as a joke, h
 ---
 
 ## Before you record
-- **Fill the brackets** (3 left: the creature's name, what's not done, what you'll show on Friday). If you can't, cut that line, don't fake it.
+- **Fill the brackets** (all filled; the Friday promise "how night one plays" is my proposal, confirm it).
 - **The art is AI, made from your own sketch.** The script says so. Never call it "commissioned" or "drawn by an artist".
 - Both chefs are canon and cousins. Names (fixed): chefs **Li Wei** and **Zhang** (cousins); fishing guests **Mr. Davis** and his son **Junior Davis**.
 - Hartman canon = the sheet with Emily.

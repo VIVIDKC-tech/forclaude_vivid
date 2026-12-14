@@ -40,10 +40,10 @@
   Say so honestly on screen and in descriptions; never call it commissioned or hand-drawn.
 - Fears to Fathom (Rayll) is the inspiration for **the characters' realistic-face look only**, not the whole game.
   Use only official trailer clips, ≤3 s, muted, credited.
-- Creature: a skinwalker. Hunts like a cougar (stalks silently), attacks only if confronted, highly intelligent, origin kept a mystery. Every #02+ video ends by telling viewers to join the Discord (invite link in the description).
+- Creature: **The Watcher** (never "skinwalker" on screen; no Navajo words). Skinwalker-inspired. Hunts like a cougar (stalks silently), attacks only if confronted, highly intelligent, origin kept a mystery. Every #02+ video ends by telling viewers to join the Discord (invite link in the description).
 - Story: 7 nights, each revealing more of the camp's mystery. Tagline: "Something is waiting in the woods."
 - NPCs: the Boss (assigns nightly tasks, hides the camp's history) · the Homeless Man (secretly helps, knows about the forest) ·
   Mrs. Hartman + Emily (7, purple jacket; Emily goes missing → investigation storyline) · canteen chefs **Li Wei** and **Zhang**, cousins (kitchen quests
   for supplies) · fishing guests **Mr. Davis** and son **Junior Davis** (retrieval quest; the son is NOT "Li") · Richard Cole, veteran ranger who trains the player and dies on a patrol on Night 3.
-- Week 1 done (per KC's devlog): characters, creature (sheet, look, movement), logo + thumbnail concepts, Discord (team + community), camp layout planning.
+- Week 1 done (per KC's devlog): characters, creature (sheet, look, movement), logo + thumbnail concepts, Discord (team + community), camp layout planning. Not done: the actual game design. Devlog 2 due Fri Dec 18, 2026.
 - The creature moodboard (other artists' work) may be shown as references, captioned "references (not our art)".
