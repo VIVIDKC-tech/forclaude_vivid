@@ -121,15 +121,14 @@ Name tags in red marker under each face as it lands. Two fixes done as a joke, h
 
 🎬 Devlog checklist: ✓ characters · ✓ creature · ✓ logo & thumbnail · ✓ Discord · ✓ camp layout · ✗ (the not-done line, red X).
 
-> Next deadline: by [DATE], [ONE CHECKABLE THING: e.g. "the creature walking around this map"].
+> Next deadline: this Friday, December 18th. Devlog two, and I'll show you [ONE CHECKABLE THING].
 > If I miss it, you'll see that too.
 
-🎬 Quest card from #01 style: `[THING] · [DATE]`.
+🎬 Quest card from #01 style: `DEVLOG 2 · FRI DEC 18`.
 
 **[CTA 2:40–2:50]**
 > If you want in early, join our Discord. Sneak peeks, updates, and you'll see the game before anyone else does.
 > Link's in the description.
-> Devlog two in a week.
 > Something is waiting in the woods.
 
 🎬 On "join our Discord": Discord footage in the devlog frame, caption `JOIN THE DISCORD ↓`. Then full-bleed `map_view` ~60 s exterior. On the last line: hard cut to black, `title-logo` with the flashlight, tagline under it.
@@ -137,7 +136,7 @@ Name tags in red marker under each face as it lands. Two fixes done as a joke, h
 ---
 
 ## Before you record
-- **Fill the brackets** (3 left: the creature's name, what's not done, next deadline). If you can't, cut that line, don't fake it.
+- **Fill the brackets** (3 left: the creature's name, what's not done, what you'll show on Friday). If you can't, cut that line, don't fake it.
 - **The art is AI, made from your own sketch.** The script says so. Never call it "commissioned" or "drawn by an artist".
 - Both chefs are canon and cousins. Names (fixed): chefs **Li Wei** and **Zhang** (cousins); fishing guests **Mr. Davis** and his son **Junior Davis**.
 - Hartman canon = the sheet with Emily.
