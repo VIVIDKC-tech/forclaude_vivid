@@ -60,3 +60,18 @@ Avoid: their logo/title cards (0:00–0:20, end cards) and their music.
 ## Layout: KC's devlog template (2026-12-14)
 `DEVLOG 1` top-left, footage inside a hand-drawn rounded black frame, caption centred below. Off-white canvas.
 Alternate with full-bleed raw gameplay every 30–45 s (viewer feedback: break the "quality" editing).
+
+## Clip 2: Discord server tour (recorded 2026-12-14 19:33, 48 s raw, silent, streamer mode on)
+Raw: `assets/footage/raw/discord_2026-12-14.mp4`. Edit-ready: `assets/footage/discord.mp4` (22 s, 1080p30):
+server list rail, title bar, streamer banner and taskbar cropped out; reading pauses trimmed to 1 s.
+Server: **Apostates Studios Games (Official Server)**. Channels: welcome, rules, announcements, faq, verify · OUR GAMES:
+new-uploads, the-last-shift, sneak-peeks, roadmap · COMMUNITY: general, suggestions, bug-reports, gaming-talk, clips-and-fanart, self-promo · playtest-info (private).
+| Time | Shot |
+|---|---|
+| 0–1 | #the-last-shift welcome |
+| 1–4 | #rules (8 rules, readable) |
+| 4–6 | #announcements |
+| 7–12 | #playtest-info (private, NDA): **"you'll see it before anyone else" line** |
+| 13–15, 17–19 | loading skeletons / settings menu: **skip** |
+| 15–17 | #welcome |
+| 19–22 | #faq |

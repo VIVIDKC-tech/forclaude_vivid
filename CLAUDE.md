@@ -34,6 +34,7 @@
 - The #01 video builds from `vividkc-channel/vividkc-hf/tools/build_video.py` (word-aligned to the VO) and `tools/score.py`.
 
 ## The Last Shift (KC's Roblox horror game)
+- Studio: **Apostates Studios** (Discord: "Apostates Studios Games (Official Server)").
 - Team of 4: **KC: Creative Director** · a **builder who is also the scripter** · a **UI/UX** guy · a **social media & research** guy.
   Blur teammates' names/avatars unless they agree to be shown.
 - Art: the character sheets, creature and key art are **AI-generated**, based on KC's own sketches (`assets/img/ls/creature-sketch-kc.jpg`).
