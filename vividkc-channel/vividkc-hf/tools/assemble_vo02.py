@@ -37,7 +37,7 @@ PLAN = [
     ("pickupB", None, None, JOIN),
     ("wa250", None, "game.", SECTION),          # drop the unclear tail "So, like, if it was not ... here."
     ("wa251", None, None, JOIN),
-    ("wa252", None, None, JOIN),
+    ("wa252", None, "problem.", SECTION),      # KC skipped the pickups: drop the dangling "another promise" line; the Friday deadline goes on screen
     ("pickupC", None, None, SECTION),
     ("wa253", None, None, JOIN),
     ("wa254", None, None, JOIN),

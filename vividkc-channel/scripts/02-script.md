@@ -153,6 +153,12 @@ Then `boss-face-texture` pixelated → sharpens → snaps onto the blocky model 
 
 ---
 
+## KC's call (2026-12-14): no pickups
+Viewers find out the story by playing; the devlog is about **how it was made**. So: no pickup lines recorded.
+- "That's why I'm making another promise" is cut from the VO.
+- On screen, silent: `THE WATCHER` title card on the creature reveal; quest card `DEVLOG 2 · FRI DEC 18` after the scorecard;
+  end card = logo + typed tagline "Something is waiting in the woods."
+
 ## Check before you record
 - **The Saurus line "for most of that run, nothing happened… waiting"** is how the footage looks. If that's not how it felt to you, say it your way.
 - **The study is real**: Berns et al., "Neurobiological substrates of dread", *Science* 2006: many people chose a stronger shock sooner over waiting. Credit it in the description.
