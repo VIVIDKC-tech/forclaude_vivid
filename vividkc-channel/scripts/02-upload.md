@@ -1,26 +1,24 @@
 # #02 upload kit: The Last Shift, Devlog 1
 
-## Title (pick one; Roblox + the game first)
-1. **I'm Making a Roblox Horror Game That's Actually Scary (Devlog 1)** ← recommended
-2. Most Roblox Horror Games Aren't Scary. So We're Making One.
-3. Building a Roblox Horror Game: Week 1 | The Last Shift Devlog
+Thumbnail (KC's): "JOURNEY TO R$ 100,000 ROBUX (By making a horror game)". The title must ADD to it, not repeat it.
 
-Test 1 vs 2 with YouTube's Test & Compare.
+## Title (Dekosophy shapes: mystery + desire, no answer; theory in brackets)
+1. **Why Most Roblox Horror Games Aren't Scary (The Science of Dread)** ← pick this
+2. Most Roblox Horror Games Get This One Thing Wrong
+3. I Studied Roblox Horror Games. They All Make the Same Mistake.
 
-## Description (paste as is; replace the two [brackets])
+Run 1 vs 2 in Test & Compare.
 
-Most Roblox horror games aren't scary. They're just loud. So my team of four is building one that actually is.
+## Description (paste as is)
+
+Most Roblox horror games aren't scary. They're just loud. So my team of four is building one that is, and this is how it's going.
 
 The Last Shift: you're the new night worker at Pinewood Camp. Seven nights. Something is waiting in the woods.
+Goal: R$100,000 from one Roblox horror game. Devlog 2 drops December 18th.
 
-This is devlog 1: what we built in week one, the one rule the whole game is built around, and what's next.
-
-Next devlog: December 18th.
-
-🎮 Join the Discord (sneak peeks, updates, playtesting soon): [DISCORD INVITE LINK]
+🎮 Join the Discord (sneak peeks, updates, early playtesting): https://discord.gg/pMT4J8UBY
 🔗 All my links: https://linktr.ee/vivid_kc
 
-CHAPTERS
 0:00 Most Roblox horror isn't scary
 0:23 The game: 7 nights at Pinewood Camp
 0:36 What actually makes a game scary?
@@ -33,24 +31,25 @@ CHAPTERS
 2:39 Next deadline: Dec 18
 2:49 Join the Discord
 
-CREDITS
-Music: "In the Hall of the Mountain King" by Edvard Grieg (public domain). Recording: [SOURCE OF THE RECORDING]
-Saurus by Pegasi Games (Roblox), gameplay recorded by me.
-Fears to Fathom by Rayll, official trailer clip (comparison/commentary).
+Credits
+Music: "In the Hall of the Mountain King", Edvard Grieg. Recording via Wikimedia Commons ([LICENCE + PERFORMER from the file page]).
+Saurus by Pegasi Games (Roblox), my own gameplay.
+Fears to Fathom by Rayll, official trailer clip.
+Roblox horror clips and reaction GIFs via KLIPY.
 Study: Berns et al., "Neurobiological substrates of dread", Science (2006).
-Reaction GIFs via KLIPY.
-Character, creature and key art are AI-generated from our own sketches and designs. The map and game are built by our team in Roblox Studio.
-The Last Shift is an independent game by Apostates Studios. Not affiliated with or endorsed by Roblox.
+Character, creature and key art are AI-generated from our own sketches. The map is built by our team in Roblox Studio.
+The Last Shift is an independent game by Apostates Studios, not affiliated with or endorsed by Roblox.
 
-#roblox #robloxhorror #gamedev #devlog #robloxstudio
+#roblox #robloxhorror #gamedev
 
 ## Tags
-roblox, roblox horror, roblox horror game, roblox game dev, roblox studio, roblox devlog, making a roblox game,
-indie game dev, horror game devlog, the last shift, pinewood camp, scary roblox games, game development,
-fears to fathom, saurus roblox, devlog 1, horror game, roblox dev, vivid kc
+roblox horror, roblox horror game, making a roblox game, roblox game dev, roblox devlog, roblox studio,
+how to make money on roblox, robux, make robux, roblox game development, scary roblox games,
+why horror games are scary, psychology of fear, horror game design, indie devlog, the last shift, vivid kc
 
-## Before you hit publish
-- Paste the **Discord invite link** (set it to never expire).
-- Fill in the **Mountain King recording source** (where you downloaded it). Content ID can claim an orchestra's recording even though Grieg's music is free.
-- Thumbnail: your avatar + the key art (the creature over the cabins). Never a stranger's face.
-- Pin a comment: "Devlog 2 drops Dec 18. What should The Watcher do when it finds you?"
+## Pinned comment
+"Devlog 2 drops Dec 18. What should The Watcher do when it finds you? 👀"
+
+## Before publish
+- Open the Mountain King file page on Wikimedia Commons, copy the licence line (e.g. "Public domain" or "CC BY-SA 4.0, performer X") into the credit.
+- The video never says "R$100,000". The thumbnail promises it, so the description says it; say it out loud in devlog 2.

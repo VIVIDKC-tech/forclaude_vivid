@@ -13,6 +13,7 @@
 - When a video is delivered, also deliver its upload kit: title, full description with chapters (timestamps from the
   final edit, first at 0:00, 3+ chapters, each ≥10 s), and tags. Save it as `vividkc-channel/scripts/NN-upload.md`.
 - KC's link (use in every description): https://linktr.ee/vivid_kc
+- The Last Shift Discord (use in every #02+ description): https://discord.gg/pMT4J8UBY
 - Credit music in the description (e.g. public-domain recordings with their source).
 
 ## Scripts (always)
