@@ -45,3 +45,44 @@ env_vars = dict(os.environ,
                 VC_DEESS="0.2")
 subprocess.run(["bash", CHAIN_SH, tmp, noise, OUT], check=True, env=env_vars)
 print(f"take 2: {len(x)/sr:.1f}s -> {OUT}")
+
+# ---- post edits on the processed take (output time, seconds) ----
+# KC: "do something about the pause after 'Most'". "Most" ran 0.76-1.40, then 0.36 s of hesitation before "Roblox";
+# keep the t-release, drop 0.2 s. Also start the hook on the first word (drop the breath at 0.3-0.6).
+POST_CUTS = [(0.0, 0.62), (1.52, 1.72)]
+import json
+y, sr2 = sf.read(OUT)
+f = int(0.01 * sr2)
+parts, t = [], 0.0
+for c0, c1 in POST_CUTS:
+    seg = y[int(t * sr2):int(c0 * sr2)].copy()
+    if len(seg) > 2 * f:
+        seg[-f:] *= np.linspace(1, 0, f)
+        if t > 0:
+            seg[:f] *= np.linspace(0, 1, f)
+        parts.append(seg)
+    t = c1
+seg = y[int(t * sr2):].copy()
+seg[:f] *= np.linspace(0, 1, f)
+parts.append(seg)
+sf.write(OUT, np.concatenate([np.zeros(int(0.1 * sr2))] + parts), sr2, subtype="PCM_16")
+
+
+def shift(ts):
+    """output time before POST_CUTS -> after (0.1 s lead added back)"""
+    d = 0.0
+    for c0, c1 in POST_CUTS:
+        if ts >= c1:
+            d += c1 - c0
+        elif ts > c0:
+            return round(c0 - d + 0.1, 3)
+    return round(ts - d + 0.1, 3)
+
+
+WJ = os.path.join(ROOT, "assets/voice/vo02.words.json")
+RAWJ = os.path.join(ROOT, "assets/voice/02raw/vo02_take2_prepost.words.json")
+if not os.path.exists(RAWJ):   # first run: the current words file is pre-cut
+    os.replace(WJ, RAWJ)
+words = json.load(open(RAWJ))
+json.dump([dict(w, s=shift(w["s"]), e=shift(w["e"])) for w in words], open(WJ, "w"))
+print("post cuts applied; words shifted")
