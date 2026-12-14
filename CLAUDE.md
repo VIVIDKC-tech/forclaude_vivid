@@ -40,5 +40,9 @@
   Say so honestly on screen and in descriptions; never call it commissioned or hand-drawn.
 - Fears to Fathom (Rayll) is the inspiration for **the characters' realistic-face look only**, not the whole game.
   Use only official trailer clips, ≤3 s, muted, credited.
-- Chefs Li Wei and Zhang are cousins (both canon).
+- Story: 7 nights, each revealing more of the camp's mystery. Tagline: "Something is waiting in the woods."
+- NPCs: the Boss (assigns nightly tasks, hides the camp's history) · the Homeless Man (secretly helps, knows about the forest) ·
+  Mrs. Hartman + Emily (7, purple jacket; Emily goes missing → investigation storyline) · two canteen chefs, cousins (kitchen quests
+  for supplies) · fishing father & son (retrieval quest) · Richard Cole, veteran ranger who trains the player and dies on a patrol on Night 3.
+- Week 1 done (per KC's devlog): characters, creature (sheet, look, movement), logo + thumbnail concepts, Discord (team + community), camp layout planning.
 - The creature moodboard (other artists' work) may be shown as references, captioned "references (not our art)".

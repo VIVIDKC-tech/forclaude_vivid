@@ -27,6 +27,7 @@ Target ~2:50, ~470 words at your pace. Read it out loud once and change any line
 **[THE GAME 0:18–0:32]**
 > It's called The Last Shift. You're the new night worker at Pinewood Camp.
 > You clock in, you do your jobs, and you try to make it to morning.
+> Seven nights. Every night, you find out a little more about what's wrong with this place.
 
 🎬 Devlog frame: `map-art`, camera starts wide then dives to the Workers' Office, "CLOCK IN HERE" lights up red.
 Caption: *Pinewood Camp, est. 1963*
@@ -51,18 +52,20 @@ Caption: *Pinewood Camp, est. 1963*
 🎬 Devlog frame: `map_view` 40–47 s, cabins under the moon. Caption: *blockout, week 1*
 
 **[THE PEOPLE 1:08–1:40]**
-> A camp needs people. So we designed every character before building a single one.
+> A camp needs people. Real ones, with their own problems, routines and secrets.
 
 🎬 Character sheets slam in as a fanned stack, then flip one per line, each zooming to the face.
 
-> The camp boss, who knows more than he lets on.
-> A mom whose daughter went missing in the forest.
-> Two chefs, cousins, who pay you in supplies if you help in the kitchen.
-> A father and son who heard something and dropped their fishing gear.
-> And the ranger.
-> He doesn't make it past night three.
+> The boss. He hands out your jobs every night, and he knows more about this camp's history than he lets on.
+> A homeless man who's been around longer than anyone. He helps you. Quietly.
+> A rich mom, here with her seven-year-old, Emily. Purple jacket.
+> Emily goes missing. And you're the one who goes looking.
+> Two chefs, cousins. Help in the kitchen, they pay you in supplies.
+> A father and son who heard something by the lake, dropped their fishing gear, and want you to go get it.
+> And Richard. The ranger who trains you, and walks your patrols with you.
+> On night three, one of those patrols goes wrong.
 
-🎬 On "night three": music cuts, `char-ranger-cole` death-scene crop, full screen, 1 s of silence.
+🎬 On "Emily goes missing": her sheet's "scared" face, then the in-game shot of her alone in the woods. On "goes wrong": music cuts, `char-ranger-cole` death-scene crop, full screen, 1 s of silence.
 
 > And for the faces, we took one thing from Fears to Fathom: they look like real people.
 > Nobody does that on Roblox.
@@ -105,10 +108,10 @@ Caption: *Pinewood Camp, est. 1963*
 🎬 **Full-bleed break**: your own gameplay clips, raw, 2–3 games, quick cuts. Caption only the game names.
 
 **[SCORECARD 2:20–2:40]**
-> Week one. Done: the map blockout, every character, the creature, the full item list.
+> Week one. Done: the characters, the creature, the logo, the Discord, and the camp layout.
 > Not done: [HONEST: e.g. "nothing's playable yet" / "the creature isn't in-game yet"].
 
-🎬 Devlog checklist: ✓ ✓ ✓ ✓ ✗ (red X).
+🎬 Devlog checklist: ✓ characters · ✓ creature · ✓ logo & thumbnail · ✓ Discord · ✓ camp layout · ✗ (the not-done line, red X).
 
 > Next deadline: by [DATE], [ONE CHECKABLE THING: e.g. "the creature walking around this map"].
 > If I miss it, you'll see that too.
@@ -116,17 +119,19 @@ Caption: *Pinewood Camp, est. 1963*
 🎬 Quest card from #01 style: `[THING] · [DATE]`.
 
 **[CTA 2:40–2:50]**
-> The Discord is open. If you want to playtest it first, link's below.
+> The Discord is where we drop sneak peeks first. Link's below.
 > Devlog two in a week.
+> Something is waiting in the woods.
 
-🎬 Full-bleed `map_view` ~60 s exterior, fade on the moon.
+🎬 Full-bleed `map_view` ~60 s exterior. On the last line: hard cut to black, `title-logo` with the flashlight, tagline under it.
 
 ---
 
 ## Before you record
 - **Fill the brackets** (3 left: how it hunts, what's not done, next deadline). If you can't, cut that line, don't fake it.
 - **The art is AI, made from your own sketch.** The script says so. Never call it "commissioned" or "drawn by an artist".
-- Both chefs are canon: Li Wei and Zhang are cousins.
+- Both chefs are canon and cousins. **Name check:** your devlog says the fishing son is "Li" and the chef is "Zang", but the sheets say chefs Li Wei + Zhang and fishing guests Mr. Davis + Junior Davis. The script uses no names for those, so record safely; fix the names in the game doc.
+- Hartman canon = the sheet with Emily.
 - Fears to Fathom is the reference for **the characters' look only**, not the whole game. The script only says that.
 - Record like #01: quiet room, fan off, mic a fist away, 3 s of silence at the start.
 
