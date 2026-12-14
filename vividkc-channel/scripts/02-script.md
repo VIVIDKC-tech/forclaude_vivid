@@ -130,7 +130,7 @@ Caption: *Pinewood Camp, est. 1963*
 ## Before you record
 - **Fill the brackets** (3 left: how it hunts, what's not done, next deadline). If you can't, cut that line, don't fake it.
 - **The art is AI, made from your own sketch.** The script says so. Never call it "commissioned" or "drawn by an artist".
-- Both chefs are canon and cousins. **Name check:** your devlog says the fishing son is "Li" and the chef is "Zang", but the sheets say chefs Li Wei + Zhang and fishing guests Mr. Davis + Junior Davis. The script uses no names for those, so record safely; fix the names in the game doc.
+- Both chefs are canon and cousins. Names (fixed): chefs **Li Wei** and **Zhang** (cousins); fishing guests **Mr. Davis** and his son **Junior Davis**.
 - Hartman canon = the sheet with Emily.
 - Fears to Fathom is the reference for **the characters' look only**, not the whole game. The script only says that.
 - Record like #01: quiet room, fan off, mic a fist away, 3 s of silence at the start.
