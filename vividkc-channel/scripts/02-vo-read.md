@@ -1,6 +1,6 @@
-# #02 VO: read this out loud (The Last Shift, devlog 1, v2)
+# #02 VO: read this out loud (The Last Shift, devlog 1, v3)
 
-Pause between paragraphs. Don't rush. 3 s of silence before you start. ~580 words ≈ 3:30.
+Pause between paragraphs. Don't rush. 3 s of silence before you start. ~3:15.
 
 ## Hook
 Most Roblox horror games aren't scary. They're just loud.
@@ -30,10 +30,9 @@ Therefore, our monster can't just chase you. It has to make you wait.
 It started as a pile of references.
 Then I drew it. My drawing is… not great.
 So we ran my sketch through AI for the final design.
-We call it The Watcher. It hunts like a cougar.
-It watches. It follows. It waits.
-It won't come at you… unless you confront it.
-It's smart. Scary smart. And where it came from? Even we're not telling yet.
+We call it The Watcher.
+How it hunts? Where it came from?
+You'll find out when it finds you.
 
 ## The Map
 But a stalker needs somewhere to stalk you.
@@ -45,14 +44,11 @@ But the lighting is in, and at night, it already feels like something's watching
 
 ## The People
 And a camp needs people. Every one of them is hiding something.
-The boss hands out your jobs every night, and knows more about this camp than he lets on.
-A homeless man who's been here longer than anyone. He helps you. Quietly.
-A rich mom, here with her seven-year-old, Emily. Purple jacket.
-Emily goes missing. And you're the one who goes looking.
-Two chefs, cousins. Help in the kitchen, they pay you in supplies.
-A father and son who heard something by the lake, and dropped everything.
-And Richard. The ranger who trains you, and walks your patrols with you.
-On night three, one of those patrols goes wrong.
+The boss. A homeless man who's been here longer than anyone.
+A mom and her seven-year-old. Two chefs. A father and son who came to fish.
+And Richard, the ranger who trains you.
+I'm not telling you who to trust.
+Or who makes it to night seven.
 For the faces, we took one thing from Fears to Fathom: they look like real people.
 Here's the trick. A real face, shrunk down and wrapped around a Roblox block.
 

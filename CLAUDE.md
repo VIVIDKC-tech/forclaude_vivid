@@ -47,4 +47,5 @@
   Mrs. Hartman + Emily (7, purple jacket; Emily goes missing → investigation storyline) · canteen chefs **Li Wei** and **Zhang**, cousins (kitchen quests
   for supplies) · fishing guests **Mr. Davis** and son **Junior Davis** (retrieval quest; the son is NOT "Li") · Richard Cole, veteran ranger who trains the player and dies on a patrol on Night 3.
 - Week 1 done (per KC's devlog): characters, creature (sheet, look, movement), logo + thumbnail concepts, Discord (team + community), camp layout planning. Not done: the actual game design. Devlog 2 due Fri Dec 18, 2026.
+- **No spoilers in videos**: tease characters and the creature, never reveal plot (Emily missing, Richard dying, Watcher rules, the bike escape).
 - The creature moodboard (other artists' work) may be shown as references, captioned "references (not our art)".

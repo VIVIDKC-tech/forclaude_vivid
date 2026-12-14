@@ -1,8 +1,9 @@
-# #02 script: "The Last Shift" devlog 1 (v2, Dekosophy method, 2026-12-14)
+# #02 script: "The Last Shift" devlog 1 (v3, no spoilers, 2026-12-14)
 
 ~580 words ≈ 3:30 at your pace. Read it out loud once and change any line that doesn't sound like you.
 v1 was a list (game, map, people, creature…), the "and then" structure Dekosophy bans. v2 runs on one question:
 **what actually makes something scary?** The answer (waiting / dread) drives every section after it.
+v3: **no spoilers.** Tease, never explain: no Emily disappearance, no Richard death, no Watcher rules, no bike. Show who's there, never what happens.
 
 ## On-screen system (KC's template)
 - **Devlog frame**: off-white canvas, `DEVLOG 1` top-left (Montserrat 700), footage inside a **hand-drawn rounded frame**
@@ -16,9 +17,9 @@ v1 was a list (game, map, people, creature…), the "and then" structure Dekosop
 | 0:00 | Most Roblox horror is loud, not scary. Promise: "the one rule we build around" | | |
 | 0:25 | "What actually makes something scary?" | | |
 | 0:45 | Saurus: nothing happens… then death | **Head fake:** the scary part wasn't the dinosaur, it was the waiting (dread study) | "That's the rule." |
-| 1:10 | How do you build *waiting* into a monster? | The Watcher stalks like a cougar, never chases unless confronted | "But a stalker needs somewhere to stalk you." |
+| 1:10 | How do you build *waiting* into a monster? | The Watcher. How it hunts stays secret: "you'll find out when it finds you" | "But a stalker needs somewhere to stalk you." |
 | 1:45 | The map: where does it watch from? | Off-limits cabin | "And a camp needs people." |
-| 2:05 | Everyone hides something. Emily goes missing; Richard's patrol goes wrong | | |
+| 2:05 | Everyone hides something. Who to trust? Who survives to night 7? (no answers given) | | |
 | 2:50 | Scorecard: game design NOT done | "…which is a problem. That's where the waiting lives." | New clock: Fri Dec 18 |
 | 3:20 | CTA | Last line pays off the theme: "something is **waiting**" | |
 
@@ -30,7 +31,8 @@ No 60 s stretch without an open question. "But / therefore" between every sectio
 > Most Roblox horror games aren't scary. They're just loud.
 > So my team of four is building one that is.
 
-🎬 Second 1: full-bleed `creature-binoc-1` → hard cut → `creature-binoc-2` (it moved closer). On "loud": a 0.3 s blast of a jumpscare sting, then silence.
+🎬 Second 1: full-bleed `creature-binoc-1` → hard cut → `creature-binoc-2` (it moved closer).
+🎞️ **ANIM `loud`** on "just loud": a volume meter slams into the red, the word LOUD shakes, then a hard cut to silence.
 
 > It's called The Last Shift. And this thing lives in its woods.
 
@@ -50,7 +52,7 @@ No 60 s stretch without an open question. "But / therefore" between every sectio
 > But a creepy camp isn't scary on its own. So before we built anything, I had to answer one question.
 > What actually makes something scary?
 
-🎬 Black. The question types on in Montserrat, *scary* in red italic.
+🎞️ **ANIM `question`**: the question types on in Montserrat, *scary* in red italic, cursor blinking.
 
 **[THE RESEARCH 0:45–1:10]**
 > So I played every horror game I could find. Like Saurus, by Pegasi Games. Six fuses to fix. One dinosaur.
@@ -68,7 +70,7 @@ No 60 s stretch without an open question. "But / therefore" between every sectio
 > A lot of them took a bigger shock, just to stop waiting.
 > Waiting is the horror. That's the rule.
 
-🎬 Devlog frame: a simple card: `NOW ⚡⚡⚡` vs `LATER ⚡`, a cursor picks NOW. Caption: *Berns et al., Science, 2006*. On "That's the rule": the rule stamps on in red, `WAITING IS THE HORROR`.
+🎞️ **ANIM `dread`**: two cards, `NOW · big shock` vs `LATER · small shock`; LATER's timer ticks, NOW gets picked. Caption *Berns et al., Science, 2006*. On "That's the rule": `WAITING IS THE HORROR` stamps on in red.
 
 **[THE WATCHER 1:10–1:45]**
 > Therefore, our monster can't just chase you. It has to make you wait.
@@ -81,12 +83,11 @@ No 60 s stretch without an open question. "But / therefore" between every sectio
 
 🎬 `creature-sketch-kc` taped to the wall (caption *my sketch*) → wipe to `creature-turnaround` in the same pose (caption *AI render from my sketch*). Black, flashlight reveal, hard zoom into the face. Scale bar *~2 m*.
 
-> We call it The Watcher. It hunts like a cougar.
-> It watches. It follows. It waits.
-> It won't come at you… unless you confront it.
-> It's smart. Scary smart. And where it came from? Even we're not telling yet.
+> We call it The Watcher.
+> How it hunts? Where it came from?
+> You'll find out when it finds you.
 
-🎬 Full-bleed `creature-binoc-1`, slow push, heartbeat SFX. On "unless you confront it": snap-zoom to its eyes, music cuts.
+🎞️ **ANIM `watcher-eyes`**: black treeline, two pale eyes open between the trunks, blink, then they're suddenly closer. Heartbeat SFX. On "finds you": hard cut to full-bleed `creature-binoc-2`, music cuts.
 
 **[THE MAP 1:45–2:05]**
 > But a stalker needs somewhere to stalk you.
@@ -104,25 +105,19 @@ No 60 s stretch without an open question. "But / therefore" between every sectio
 
 🎬 Full-bleed `map_view` 28–31 s (Old Cabin, off-limits), then devlog frame `map_view` 40–47 s, cabins under the moon. Caption: *blockout, week 1*
 
-**[THE PEOPLE 2:05–2:50]**
+**[THE PEOPLE 2:05–2:40]**
 > And a camp needs people. Every one of them is hiding something.
+> The boss. A homeless man who's been here longer than anyone.
+> A mom and her seven-year-old. Two chefs. A father and son who came to fish.
+> And Richard, the ranger who trains you.
 
-🎬 Character sheets slam in as a fanned stack, then flip one per line, zooming to the face. Red-marker name tags; two fixed as a joke:
+🎬 Character sheets slam in as a fanned stack, then flip one per name, zooming to the face only (no notes, no death scene). Red-marker name tags; two fixed as a joke:
 ~~Li~~ → `*Junior Davis`, ~~Zang~~ → `*Zhang`.
 
-> The boss hands out your jobs every night, and knows more about this camp than he lets on.
-> A homeless man who's been here longer than anyone. He helps you. Quietly.
-> A rich mom, here with her seven-year-old, Emily. Purple jacket.
-> Emily goes missing. And you're the one who goes looking.
+> I'm not telling you who to trust.
+> Or who makes it to night seven.
 
-🎬 On "goes missing": Emily's "scared" face, then the in-game shot of her alone in the woods.
-
-> Two chefs, cousins. Help in the kitchen, they pay you in supplies.
-> A father and son who heard something by the lake, and dropped everything.
-> And Richard. The ranger who trains you, and walks your patrols with you.
-> On night three, one of those patrols goes wrong.
-
-🎬 On "goes wrong": music cuts, `char-ranger-cole` death-scene crop, full screen, 1 s of silence.
+🎞️ **ANIM `seven-nights`**: seven tiles NIGHT 1 → NIGHT 7 slam in left to right; the faces drop under night 1, then on "night seven" they flicker out one by one until only a red `?` is left under NIGHT 7.
 
 > For the faces, we took one thing from Fears to Fathom: they look like real people.
 > Here's the trick. A real face, shrunk down and wrapped around a Roblox block.
@@ -133,13 +128,13 @@ Then `boss-face-texture` pixelated → sharpens → snaps onto the blocky model 
 **[SCORECARD 2:50–3:20]**
 > Four of us made all of this. Me on creative direction, a builder who also scripts, a UI/UX guy, and one guy on social media and research.
 
-🎬 Four role cards (names blurred unless they agree), your avatar on yours. Then `obsidian-graph`, lines pulsing from "00 Start Here".
+🎞️ **ANIM `team`**: four role cards deal in (no names), your avatar on yours. Then `obsidian-graph`, lines pulsing from "00 Start Here".
 
 > Week one. Done: the characters, the creature, the logo, the Discord, and the camp layout.
 > Not done: the actual game design. How a night plays, minute by minute.
 > Which is a problem. Because that's where the waiting lives.
 
-🎬 Devlog checklist: ✓ characters · ✓ creature · ✓ logo · ✓ Discord · ✓ camp layout · ✗ game design (red X).
+🎞️ **ANIM `scorecard`**: ✓ characters · ✓ creature · ✓ logo · ✓ Discord · ✓ camp layout · ✗ game design (red X), then the quest card `NIGHT 1 DESIGN · FRI DEC 18`.
 
 > So, next deadline. This Friday, December 18th. Devlog two, and I'll show you how night one actually plays.
 > If I miss it, you'll see that too.
