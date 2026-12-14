@@ -1,38 +1,95 @@
-# #02 script: "The Last Shift" devlog 1 (v1, 2026-12-14)
+# #02 script: "The Last Shift" devlog 1 (v2, Dekosophy method, 2026-12-14)
 
-Target ~2:50, ~470 words at your pace. Read it out loud once and change any line that doesn't sound like you.
-`[BRACKETS]` = only you know this. Fill it or cut the line. Don't invent progress.
+~580 words ≈ 3:30 at your pace. Read it out loud once and change any line that doesn't sound like you.
+v1 was a list (game, map, people, creature…), the "and then" structure Dekosophy bans. v2 runs on one question:
+**what actually makes something scary?** The answer (waiting / dread) drives every section after it.
 
 ## On-screen system (KC's template)
 - **Devlog frame**: off-white canvas, `DEVLOG 1` top-left (Montserrat 700), footage inside a **hand-drawn rounded frame**
   (black marker stroke that draws itself on), **caption** underneath in Montserrat light. Slow push on the footage.
-- **Full-bleed breaks**: every 30–45 s the frame drops away and raw game footage takes the whole screen. No cards,
-  no text, just the game. This is the fix for "too much quality editing."
-- **Images made engaging**: never a static sheet. Each one gets a move: zoom-to-detail, binocular jump cut,
-  flashlight reveal, card flip, low-res→real face morph. Listed per beat below.
+- **Full-bleed breaks**: every 30–45 s the frame drops away and raw game footage takes the whole screen. No cards, no text.
+- **Images made engaging**: never a static sheet. Zoom-to-detail, binocular jump cut, flashlight reveal, card flip, pixel→real face.
+
+## Loop audit (Playbook §7)
+| Time | Stakes / open question | Head fake / payoff | Rehook |
+|---|---|---|---|
+| 0:00 | Most Roblox horror is loud, not scary. Promise: "the one rule we build around" | | |
+| 0:25 | "What actually makes something scary?" | | |
+| 0:45 | Saurus: nothing happens… then death | **Head fake:** the scary part wasn't the dinosaur, it was the waiting (dread study) | "That's the rule." |
+| 1:10 | How do you build *waiting* into a monster? | The Watcher stalks like a cougar, never chases unless confronted | "But a stalker needs somewhere to stalk you." |
+| 1:45 | The map: where does it watch from? | Off-limits cabin | "And a camp needs people." |
+| 2:05 | Everyone hides something. Emily goes missing; Richard's patrol goes wrong | | |
+| 2:50 | Scorecard: game design NOT done | "…which is a problem. That's where the waiting lives." | New clock: Fri Dec 18 |
+| 3:20 | CTA | Last line pays off the theme: "something is **waiting**" | |
+
+No 60 s stretch without an open question. "But / therefore" between every section.
 
 ---
 
-**[HOOK 0:00–0:18]**
-> There's something living in the woods behind a summer camp.
-> And soon, it's going to be hunting you. On Roblox.
+**[HOOK 0:00–0:25]**
+> Most Roblox horror games aren't scary. They're just loud.
+> So my team of four is building one that is.
 
-🎬 Full-bleed, black. `creature-binoc-1` → hard cut → `creature-binoc-2` (it moved closer). Then `key-art` with a slow push.
+🎬 Second 1: full-bleed `creature-binoc-1` → hard cut → `creature-binoc-2` (it moved closer). On "loud": a 0.3 s blast of a jumpscare sting, then silence.
 
-> Last video, I promised you real progress by December 15th.
-> This is devlog one.
+> It's called The Last Shift. And this thing lives in its woods.
 
-🎬 `title-logo` revealed by a flashlight beam sweeping across the bark (everything else black). The `DEVLOG 1` label appears.
+🎬 `key-art`, slow push. Then `title-logo` revealed by a flashlight beam sweeping the bark.
 
-**[THE GAME 0:18–0:32]**
-> It's called The Last Shift. You're the new night worker at Pinewood Camp.
-> You clock in, you do your jobs, and you try to make it to morning.
+> Last video, I promised you real progress by December 15th. This is devlog one.
+> And by the end, you'll know the one rule we're building this entire game around.
+
+🎬 `DEVLOG 1` label draws on. Quest card from #01 flips to ✓.
+
+**[THE QUESTION 0:25–0:45]**
+> You're the new night worker at Pinewood Camp. You clock in, you do your jobs, and you try to make it to morning.
 > Seven nights. Every night, you find out a little more about what's wrong with this place.
 
-🎬 Devlog frame: `map-art`, camera starts wide then dives to the Workers' Office, "CLOCK IN HERE" lights up red.
-Caption: *Pinewood Camp, est. 1963*
+🎬 Devlog frame: `map-art`, dive to the Workers' Office, "CLOCK IN HERE" lights up red. Caption: *Pinewood Camp, est. 1963*
 
-**[THE MAP 0:42–1:08]**
+> But a creepy camp isn't scary on its own. So before we built anything, I had to answer one question.
+> What actually makes something scary?
+
+🎬 Black. The question types on in Montserrat, *scary* in red italic.
+
+**[THE RESEARCH 0:45–1:10]**
+> So I played every horror game I could find. Like Saurus, by Pegasi Games. Six fuses to fix. One dinosaur.
+
+🎬 **Full-bleed break**: `games/saurus_objective.mp4`. Caption *Saurus, Pegasi Games* (blur other players' names).
+
+> For most of that run, nothing happened. Just me in the dark, fixing fuses. Waiting.
+> I fixed one.
+> It got me.
+
+🎬 Dark stretch of `saurus_full` (1:05–1:35), red light in the trees. On "It got me": `saurus_death` red flash → cracked screen → YOU DIED. HUD "1/6".
+
+> And the scary part wasn't the dinosaur. It was everything before it.
+> Scientists actually tested this. People were told a shock was coming, and they could take it now, or wait.
+> A lot of them took a bigger shock, just to stop waiting.
+> Waiting is the horror. That's the rule.
+
+🎬 Devlog frame: a simple card: `NOW ⚡⚡⚡` vs `LATER ⚡`, a cursor picks NOW. Caption: *Berns et al., Science, 2006*. On "That's the rule": the rule stamps on in red, `WAITING IS THE HORROR`.
+
+**[THE WATCHER 1:10–1:45]**
+> Therefore, our monster can't just chase you. It has to make you wait.
+> It started as a pile of references.
+
+🎬 Devlog frame: `creature-refs-moodboard`, pieces land one by one like pinned photos. Caption: *references (not our art)*.
+
+> Then I drew it. My drawing is… not great.
+> So we ran my sketch through AI for the final design.
+
+🎬 `creature-sketch-kc` taped to the wall (caption *my sketch*) → wipe to `creature-turnaround` in the same pose (caption *AI render from my sketch*). Black, flashlight reveal, hard zoom into the face. Scale bar *~2 m*.
+
+> We call it The Watcher. It hunts like a cougar.
+> It watches. It follows. It waits.
+> It won't come at you… unless you confront it.
+> It's smart. Scary smart. And where it came from? Even we're not telling yet.
+
+🎬 Full-bleed `creature-binoc-1`, slow push, heartbeat SFX. On "unless you confront it": snap-zoom to its eyes, music cuts.
+
+**[THE MAP 1:45–2:05]**
+> But a stalker needs somewhere to stalk you.
 > This was the plan.
 
 🎬 `map-art` in the devlog frame.
@@ -41,118 +98,74 @@ Caption: *Pinewood Camp, est. 1963*
 
 🎬 **Full-bleed break**: `map_view` overview (0–7 s). Hard switch on "now".
 
-> Cabins. The main lounge. The generator room.
-> And out in the woods, a cabin you're told never to go into.
-
-🎬 Full-bleed `map_view` 28–31 s (Old Cabin, off-limits). Small red label only.
-
+> Cabins. The main lounge. The generator room. And out in the woods, a cabin you're told never to go into.
 > It's still blockout. The buildings are literally boxes.
-> But the lighting is in, and at night it already feels wrong.
+> But the lighting is in, and at night, it already feels like something's watching.
 
-🎬 Devlog frame: `map_view` 40–47 s, cabins under the moon. Caption: *blockout, week 1*
+🎬 Full-bleed `map_view` 28–31 s (Old Cabin, off-limits), then devlog frame `map_view` 40–47 s, cabins under the moon. Caption: *blockout, week 1*
 
-**[THE PEOPLE 1:08–1:40]**
-> A camp needs people. Real ones, with their own problems, routines and secrets.
+**[THE PEOPLE 2:05–2:50]**
+> And a camp needs people. Every one of them is hiding something.
 
-🎬 Character sheets slam in as a fanned stack, then flip one per line, each zooming to the face.
-Name tags in red marker under each face as it lands. Two fixes done as a joke, handwritten:
-~~Li~~ → `*Junior Davis` on the fishing son, ~~Zang~~ → `*Zhang` on the chef (the asterisk scribbles in a beat later).
+🎬 Character sheets slam in as a fanned stack, then flip one per line, zooming to the face. Red-marker name tags; two fixed as a joke:
+~~Li~~ → `*Junior Davis`, ~~Zang~~ → `*Zhang`.
 
-> The boss. He hands out your jobs every night, and he knows more about this camp's history than he lets on.
-> A homeless man who's been around longer than anyone. He helps you. Quietly.
+> The boss hands out your jobs every night, and knows more about this camp than he lets on.
+> A homeless man who's been here longer than anyone. He helps you. Quietly.
 > A rich mom, here with her seven-year-old, Emily. Purple jacket.
 > Emily goes missing. And you're the one who goes looking.
+
+🎬 On "goes missing": Emily's "scared" face, then the in-game shot of her alone in the woods.
+
 > Two chefs, cousins. Help in the kitchen, they pay you in supplies.
-> A father and son who heard something by the lake, dropped their fishing gear, and want you to go get it.
+> A father and son who heard something by the lake, and dropped everything.
 > And Richard. The ranger who trains you, and walks your patrols with you.
 > On night three, one of those patrols goes wrong.
 
-🎬 On "Emily goes missing": her sheet's "scared" face, then the in-game shot of her alone in the woods. On "goes wrong": music cuts, `char-ranger-cole` death-scene crop, full screen, 1 s of silence.
+🎬 On "goes wrong": music cuts, `char-ranger-cole` death-scene crop, full screen, 1 s of silence.
 
-> And for the faces, we took one thing from Fears to Fathom: they look like real people.
-> Nobody does that on Roblox.
-
-🎬 Devlog frame: 2 s of the realistic-face NPC from the Woodbury trailer (0:56). Caption: *Fears to Fathom, Rayll (official trailer)*.
-
+> For the faces, we took one thing from Fears to Fathom: they look like real people.
 > Here's the trick. A real face, shrunk down and wrapped around a Roblox block.
 
-🎬 `boss-face-texture` pixelated → sharpens → snaps onto the blocky in-game model from `char-boss`. Caption: *face texture → Roblox head*
+🎬 Devlog frame: 2 s of the realistic-face NPC from the Woodbury trailer (0:56), caption *Fears to Fathom, Rayll (official trailer)*.
+Then `boss-face-texture` pixelated → sharpens → snaps onto the blocky model from `char-boss`.
 
-**[THE CREATURE 1:40–2:10]**
-> And this is what's out there.
-> It started as a pile of references.
+**[SCORECARD 2:50–3:20]**
+> Four of us made all of this. Me on creative direction, a builder who also scripts, a UI/UX guy, and one guy on social media and research.
 
-🎬 Devlog frame: `creature-refs-moodboard`, pieces scatter in one by one like pinned photos. Caption: *references (not our art)*.
+🎬 Four role cards (names blurred unless they agree), your avatar on yours. Then `obsidian-graph`, lines pulsing from "00 Start Here".
 
-> Then I drew it. My drawing is… not great.
-
-🎬 Devlog frame: `creature-sketch-kc` (KC's own drawing), slight wobble like it's taped to the wall. Caption: *my sketch*.
-
-> So we ran my sketch through AI to get the final design.
-
-🎬 Wipe from the sketch to `creature-turnaround` in the same pose. Then black, flashlight reveal, hard zoom into the face inset. Scale bar: *~2 m*. Caption: *AI render from my sketch*.
-
-> We call it The Watcher. And it hunts like a cougar stalking its prey.
-> It watches. It follows. It waits.
-> It won't come at you… unless you confront it.
-> It's smart. Scary smart.
-> And where it came from? Even we're not telling yet.
-
-🎬 Full-bleed: `creature-binoc-1` again, slow push, heartbeat SFX. On "unless you confront it": snap-zoom to its eyes, music cuts.
-
-> Your way out? A bike, in a shed that isn't on the map. Find the key, fix it, ride.
-
-🎬 `bike-sheet`: the three "fixing progress" bikes animate broken → fixed. Hidden-shed shot with a lamp flicker.
-
-**[HOW WE WORK 2:00–2:20]**
-> Behind all of it: four people. Me on creative direction, a builder who also scripts, a UI/UX guy,
-> and one guy running social media and research. One design doc. One Discord.
-
-🎬 Four role cards slide in (blur names/avatars unless they agree): `CREATIVE DIRECTOR · KC` (your avatar), `BUILDER / SCRIPTER`,
-`UI / UX`, `SOCIAL & RESEARCH`. Then `obsidian-graph`, lines pulse out from "00 Start Here". Then Discord footage.
-
-> And I've been playing every horror game I can find, to see what actually scares people.
-> Like Saurus, by Pegasi Games. Six fuses to fix. One dinosaur.
-> I fixed one.
-> It got me.
-> And that taught me something. Simple rules, like "if it sees you, you're dead", make you scared to move.
-> That's what The Watcher needs.
-
-🎬 **Full-bleed break**: `games/saurus_objective.mp4` (fuse generator, "RESTORE POWER"), caption *Saurus, Pegasi Games*. On "I fixed one": the HUD "1/6". On "It got me": `games/saurus_death.mp4`, red flash → cracked screen → YOU DIED, slain by Carnotaurus. Freeze on the "Line of sight" hint during the next line.
-
-**[SCORECARD 2:20–2:40]**
 > Week one. Done: the characters, the creature, the logo, the Discord, and the camp layout.
-> Not done: the actual game design. How a night plays, minute by minute. That's the hard part, and it starts now.
+> Not done: the actual game design. How a night plays, minute by minute.
+> Which is a problem. Because that's where the waiting lives.
 
-🎬 Devlog checklist: ✓ characters · ✓ creature · ✓ logo & thumbnail · ✓ Discord · ✓ camp layout · ✗ game design (red X).
+🎬 Devlog checklist: ✓ characters · ✓ creature · ✓ logo · ✓ Discord · ✓ camp layout · ✗ game design (red X).
 
-> Next deadline: this Friday, December 18th. Devlog two, and I'll show you how night one actually plays.
+> So, next deadline. This Friday, December 18th. Devlog two, and I'll show you how night one actually plays.
 > If I miss it, you'll see that too.
 
-🎬 Quest card from #01 style: `NIGHT 1 DESIGN · FRI DEC 18`.
+🎬 Quest card, #01 style: `NIGHT 1 DESIGN · FRI DEC 18`.
 
-**[CTA 2:40–2:50]**
+**[CTA 3:20–3:35]**
 > If you want in early, join our Discord. Sneak peeks, updates, and you'll see the game before anyone else does.
 > Link's in the description.
-> Something is waiting in the woods.
 
-🎬 On "join our Discord": Discord footage in the devlog frame, caption `JOIN THE DISCORD ↓`. Then full-bleed `map_view` ~60 s exterior. On the last line: hard cut to black, `title-logo` with the flashlight, tagline under it.
+🎬 `discord.mp4` in the devlog frame: #rules, then #playtest-info on "before anyone else". Caption `JOIN THE DISCORD ↓`.
+
+> Because something is waiting in the woods.
+
+🎬 Full-bleed `map_view` exterior → hard cut to black → `title-logo` with the flashlight, tagline under it.
 
 ---
 
-## Before you record
-- **Fill the brackets** (all filled; the Friday promise "how night one plays" is my proposal, confirm it).
-- **The art is AI, made from your own sketch.** The script says so. Never call it "commissioned" or "drawn by an artist".
-- Both chefs are canon and cousins. Names (fixed): chefs **Li Wei** and **Zhang** (cousins); fishing guests **Mr. Davis** and his son **Junior Davis**.
-- Hartman canon = the sheet with Emily.
-- Fears to Fathom is the reference for **the characters' look only**, not the whole game. The script only says that.
-- Record like #01: quiet room, fan off, mic a fist away, 3 s of silence at the start.
+## Check before you record
+- **The Saurus line "for most of that run, nothing happened… waiting"** is how the footage looks. If that's not how it felt to you, say it your way.
+- **The study is real**: Berns et al., "Neurobiological substrates of dread", *Science* 2006: many people chose a stronger shock sooner over waiting. Credit it in the description.
+- **The art is AI, made from your own sketch.** Never call it commissioned.
+- Names: chefs **Li Wei** + **Zhang** (cousins); fishing guests **Mr. Davis** + **Junior Davis**; Hartman canon = the sheet with Emily.
+- Fears to Fathom = the characters' look only. ≤3 s, muted, credited.
+- Record like #01: quiet room, fan off, mic a fist away, 3 s of silence at the start. Retake a line by pausing and repeating it.
 
-## Footage still needed
-1. **Your gameplay of other horror games** (2–3 games, 20–30 s each): the full-bleed breaks depend on this.
-2. **Discord footage** (scroll the channels, 10 s; say who can be shown).
-3. **More Studio**: 30–60 s of you actually building (placing/moving things). Becomes a timelapse.
-
-## Fears to Fathom clips (official Steam trailers, Rayll)
-`vividkc-hf/assets/footage/f2f/` (not in git). Use ≤3 s per shot, muted under the VO, credited on screen and in
-the description. Comparison/commentary use. Don't let them run long or play their audio (Content ID).
+## Footage
+- Have: Studio map (`map_view`, `map_timelapse`, `studio_full`), Discord tour (`discord.mp4`), Saurus (`games/saurus_*`), F2F trailers, art drop.
+- Nice to have: 30–60 s of you actually *building* in Studio (becomes a timelapse); 1–2 more games for variety.
