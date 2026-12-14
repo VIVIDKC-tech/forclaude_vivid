@@ -73,10 +73,19 @@ Caption: *Pinewood Camp, est. 1963*
 
 🎬 `boss-face-texture` pixelated → sharpens → snaps onto the blocky in-game model from `char-boss`. Caption: *face texture → Roblox head*
 
-**[THE CREATURE 1:40–2:00]**
+**[THE CREATURE 1:40–2:10]**
 > And this is what's out there.
+> It started as a pile of references.
 
-🎬 `creature-turnaround` black frame, flashlight reveal, then hard zoom into the face inset. Scale bar: *~2 m*.
+🎬 Devlog frame: `creature-refs-moodboard`, pieces scatter in one by one like pinned photos. Caption: *references (not our art)*.
+
+> Then I drew it. My drawing is… not great.
+
+🎬 Devlog frame: `creature-sketch-kc` (KC's own drawing), slight wobble like it's taped to the wall. Caption: *my sketch*.
+
+> So we ran my sketch through AI to get the final design.
+
+🎬 Wipe from the sketch to `creature-turnaround` in the same pose. Then black, flashlight reveal, hard zoom into the face inset. Scale bar: *~2 m*. Caption: *AI render from my sketch*.
 
 > [ONE TRUE THING ABOUT HOW IT HUNTS: e.g. "It only comes out after the generator dies."]
 
@@ -85,9 +94,11 @@ Caption: *Pinewood Camp, est. 1963*
 🎬 `bike-sheet`: the three "fixing progress" bikes animate broken → fixed. Hidden-shed shot with a lamp flicker.
 
 **[HOW WE WORK 2:00–2:20]**
-> Behind all of it: [N] people, one design doc, and a Discord that never sleeps.
+> Behind all of it: four people. Me on creative direction, a builder who also scripts, a UI/UX guy,
+> and one guy running social media and research. One design doc. One Discord.
 
-🎬 `obsidian-graph` (your real monitor photo), lines pulse out from "00 Start Here". Then Discord footage (names blurred).
+🎬 Four role cards slide in (blur names/avatars unless they agree): `CREATIVE DIRECTOR · KC` (your avatar), `BUILDER / SCRIPTER`,
+`UI / UX`, `SOCIAL & RESEARCH`. Then `obsidian-graph`, lines pulse out from "00 Start Here". Then Discord footage.
 
 > And I've been playing every horror game I can find, to see what actually scares people.
 
@@ -113,8 +124,8 @@ Caption: *Pinewood Camp, est. 1963*
 ---
 
 ## Before you record
-- **Fill the brackets** (4 of them). If you can't, cut that line, don't fake it.
-- **"Designed" not "commissioned"** until you tell me who made the art. If it's an artist, I'll add their credit.
+- **Fill the brackets** (3 left: how it hunts, what's not done, next deadline). If you can't, cut that line, don't fake it.
+- **The art is AI, made from your own sketch.** The script says so. Never call it "commissioned" or "drawn by an artist".
 - Both chefs are canon: Li Wei and Zhang are cousins.
 - Fears to Fathom is the reference for **the characters' look only**, not the whole game. The script only says that.
 - Record like #01: quiet room, fan off, mic a fist away, 3 s of silence at the start.
