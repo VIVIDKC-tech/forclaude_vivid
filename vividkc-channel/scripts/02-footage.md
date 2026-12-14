@@ -32,3 +32,20 @@ Zones seen: Parking, Main Lounge, Staff Office, Maintenance/Generator, Cabins 1�
 - Team chats (screenshots; say who's OK to show)
 - More Studio recording of you *building* (not just flying around): the timelapse that breaks the white canvas
 - Your rough idea → then we write the script (not before)
+
+## Art drop (Dec 14) — `vividkc-hf/assets/img/ls/`
+
+| File | What | Use in #02 |
+|---|---|---|
+| key-art.jpg | Creature over the cabins, Roblox player behind a tree, full moon | **Thumbnail base** + hook card. Swap/overlay KC's avatar as the player |
+| creature-turnaround.jpg | Creature model sheet, ~2 m scale vs human | "Meet the thing that hunts you" beat |
+| creature-binoc-1/2.jpg | Binocular POV of the creature (8x HUD) | Jump-cut pair (1 → 2 = it moved). Best scare beat |
+| title-logo.jpg | Carved-bark "THE LAST SHIFT" + flashlight | Title card |
+| map-art.jpg | Illustrated Pinewood Camp map (tower, hotel, cabins 6+6, office "clock in here", lake) | Push-in tour, then cut to the real Studio map_view at the same spot |
+| char-*.jpg | 8 NPC sheets: homeless man, camp boss, Hartman (2 versions), Hartman & Emily, chef Li Wei, chef Zhang, Davis & son, ranger Cole (death scene Night 3) | Fast card flip, 1–1.5 s each; the ranger death scene as the sting |
+| boss-face-texture.jpg | Low-res face texture for the Roblox head | "How a real face goes on a Roblox block" beat |
+| items-sheet.jpg / bike-sheet.jpg | Item reference + the hidden bike (find, fix, ride) | Bike = escape mechanic, one card |
+| obsidian-graph.jpg | Game design doc graph in Obsidian (KC's monitor) | "This is how we plan" — real footage, no graphic needed |
+| creature-refs-moodboard.jpg | Moodboard of OTHER artists' creature art | **Do not show full-screen.** Not ours. Blurred glimpse at most, or skip |
+
+Open issues: two chef sheets (Li Wei vs Zhang) and two Hartman sheets: which is canon? Is the art commissioned (credit the artist) or AI-made (say so honestly)? The boss sheet note mentions "Fears to Fathom": crop it out of any frame.
