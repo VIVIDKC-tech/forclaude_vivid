@@ -1,6 +1,6 @@
-# #02 VO: read this out loud (The Last Shift, devlog 1)
+# #02 VO: read this out loud (The Last Shift, devlog 1, v2)
 
-Pause between paragraphs. Don't rush. 3 s of silence before you start. ~530 words ≈ 3:10 at your pace.
+Pause between paragraphs. Don't rush. 3 s of silence before you start. ~580 words ≈ 3:30.
 
 ## Hook
 There's something living in the woods behind a summer camp.
