@@ -55,6 +55,8 @@ Caption: *Pinewood Camp, est. 1963*
 > A camp needs people. Real ones, with their own problems, routines and secrets.
 
 🎬 Character sheets slam in as a fanned stack, then flip one per line, each zooming to the face.
+Name tags in red marker under each face as it lands. Two fixes done as a joke, handwritten:
+~~Li~~ → `*Junior Davis` on the fishing son, ~~Zang~~ → `*Zhang` on the chef (the asterisk scribbles in a beat later).
 
 > The boss. He hands out your jobs every night, and he knows more about this camp's history than he lets on.
 > A homeless man who's been around longer than anyone. He helps you. Quietly.
