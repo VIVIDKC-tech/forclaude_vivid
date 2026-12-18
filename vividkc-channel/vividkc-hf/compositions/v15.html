@@ -1,0 +1,239 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #141414; font-family: "Montserrat", sans-serif; }
+    .cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .ln { position: absolute; left: 80px; right: 80px; top: 800px; text-align: center; white-space: nowrap;
+           font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 72px; line-height: 1.15;
+           letter-spacing: -0.02em; transform-origin: 50% 100%; }
+    .w { display: inline-block; margin: 0 0.12em; opacity: 0; }
+    .acc { color: #C92A20; }
+    .it { font-style: italic; font-weight: 700; }
+    .circ { position: relative; }
+    .circ svg { position: absolute; left: -14%; top: -20%; width: 128%; height: 140%; overflow: visible; }
+    .cp { position: absolute; }
+    .ci { position: absolute; inset: 0; background: #fff; padding: 12px; border-radius: 30px; opacity: 0;
+           box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 14px 28px rgba(0,0,0,0.10), 0 40px 80px rgba(0,0,0,0.16); }
+    .ci video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+    .ui { font-family: "Montserrat", sans-serif; }
+    .pane { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; }
+    .blurbar { background: #d9d9d5; border-radius: 10px; filter: blur(4px); }
+    .naira { position: relative; display: inline-block; }
+    .naira::before, .naira::after { content: ""; position: absolute; left: -0.06em; right: -0.06em; height: 0.055em; background: currentColor; }
+    .naira::before { top: 0.42em; } .naira::after { top: 0.58em; }
+    .big { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -0.03em; opacity: 0; }
+    .lab { position: absolute; left: 0; right: 0; text-align: center; font-style: italic; font-weight: 500; font-size: 46px; color: #6f6f6b; opacity: 0; }
+    .pill { position: absolute; padding: 18px 34px; border-radius: 60px; background: #fff; font-weight: 700; font-size: 40px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 14px 30px rgba(0,0,0,0.12); opacity: 0; white-space: nowrap; }
+    .chip { position: absolute; width: 405px; height: 180px; }
+    .chipi { position: absolute; inset: 0; background: #fbf9f3; border-radius: 16px; padding: 22px 30px; opacity: 0;
+              box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 16px 34px rgba(0,0,0,0.12); }
+    .chipno { font-size: 28px; font-weight: 700; color: #75736e; letter-spacing: 0.08em; }
+    .chiptx { position: relative; display: inline-block; font-weight: 600; font-size: 56px; line-height: 1.1; margin-top: 10px; white-space: nowrap; }
+    .strike { position: absolute; left: -8px; right: -8px; top: 52%; height: 6px; background: #C92A20; border-radius: 3px; transform-origin: left center; }
+
+    .v15-opt { position: absolute; top: 260px; width: 560px; height: 160px; border-radius: 30px; background: #fff; display: flex; align-items: center; justify-content: center;
+                font-weight: 800; font-size: 52px; opacity: 0; box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 18px 40px rgba(0,0,0,0.14); }
+    #v15-cur { position: absolute; left: 960px; top: 470px; width: 56px; height: 72px; opacity: 0; }
+#v15-end { position: absolute; inset: -200px; background: #141414; opacity: 0; }
+    #v15-endw { position: absolute; left: 0; right: 0; top: 380px; text-align: center; color: #fff; font-weight: 900; font-style: italic; font-size: 220px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="v15" data-width="1920" data-height="1080">
+    <div class="cam" id="v15-cam"><div class="cam" id="v15-whip" data-layout-allow-overflow>
+        <div class="ln" id="v15-b77" data-layout-allow-overlap><span class="w" id="v15-b77-w0">Here's</span><span class="w" id="v15-b77-w1">my</span><span class="w" id="v15-b77-w2">bargain.</span><span class="w" id="v15-b77-w3">A</span><span class="w acc" id="v15-b77-w4">deadline.</span></div>
+        <div class="cp" style="left: 560px; top: 140px; width: 800px; height: 380px; transform: rotate(-1deg);"><div class="ci" id="v15-c1"><div class="pane ui" style="padding:40px 50px"><div style="font-size:28px;font-weight:700;letter-spacing:0.14em;color:#C92A20">NEW QUEST</div><div style="font-weight:800;font-size:64px;margin-top:10px">Show real progress</div><div style="display:flex;align-items:baseline;gap:20px;margin-top:20px"><div style="font-size:34px;font-weight:600;color:#6f6f6b">deadline</div><div style="font-weight:800;font-size:72px;color:#C92A20">DEC 15</div></div></div></div></div>
+        <div class="ln" id="v15-b78" data-layout-allow-overlap style="font-size: 58px"><span class="w" id="v15-b78-w0">By</span><span class="w acc" id="v15-b78-w1">December</span><span class="w acc" id="v15-b78-w2">15th,</span><span class="w" id="v15-b78-w3">I</span><span class="w" id="v15-b78-w4">show</span><span class="w" id="v15-b78-w5">you</span><span class="w" id="v15-b78-w6">something</span><span class="w" id="v15-b78-w7">with</span><span class="w" id="v15-b78-w8">progress.</span></div>
+        <div class="ln" id="v15-b79" data-layout-allow-overlap><span class="w" id="v15-b79-w0">If</span><span class="w" id="v15-b79-w1">I</span><span class="w" id="v15-b79-w2">miss</span><span class="w" id="v15-b79-w3">it,</span><span class="w" id="v15-b79-w4">you</span><span class="w" id="v15-b79-w5">see</span><span class="w" id="v15-b79-w6">that</span><span class="w it" id="v15-b79-w7">too.</span></div>
+        <div class="ln" id="v15-b80" data-layout-allow-overlap style="font-size: 43px"><span class="w" id="v15-b80-w0">So</span><span class="w" id="v15-b80-w1">subscribe</span><span class="w" id="v15-b80-w2">and</span><span class="w" id="v15-b80-w3">watch</span><span class="w" id="v15-b80-w4">me</span><span class="w" id="v15-b80-w5">either</span><span class="w acc" id="v15-b80-w6">make</span><span class="w acc" id="v15-b80-w7">it</span><span class="w" id="v15-b80-w8">or</span><span class="w" id="v15-b80-w9">absolutely</span><span class="w it" id="v15-b80-w10">embarrass</span><span class="w it" id="v15-b80-w11">myself.</span></div>
+        <div id="v15-btn2" class="ui" style="position:absolute;left:740px;top:300px;width:440px;height:116px;border-radius:58px;background:#C92A20;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:48px;opacity:0;box-shadow:0 2px 4px rgba(0,0,0,0.08),0 18px 40px rgba(201,42,32,0.35)"><span id="v15-btn2-a">Subscribe</span><span id="v15-btn2-b" style="position:absolute;opacity:0">Subscribed</span></div><div id="v15-btn2-cur" style="position:absolute;left:1100px;top:380px;width:56px;height:72px;opacity:0"><svg viewBox="0 0 28 36" aria-hidden="true" style="width:100%;height:100%"><path d="M2 2 L2 30 L9 23 L14 34 L19 32 L14 21 L24 21 Z" fill="#141414" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div class="v15-opt ui" id="v15-o1" style="left: 330px">make it</div><div class="v15-opt ui" id="v15-o2" style="left: 1030px">embarrass myself</div><div id="v15-cur"><svg viewBox="0 0 28 36" aria-hidden="true" style="width:100%;height:100%"><path d="M2 2 L2 30 L9 23 L14 34 L19 32 L14 21 L24 21 Z" fill="#141414" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div class="ln" id="v15-b81" data-layout-allow-overlap><span class="w" id="v15-b81-w0">Either</span><span class="w" id="v15-b81-w1">way,</span><span class="w" id="v15-b81-w2">it'll</span><span class="w" id="v15-b81-w3">be</span><span class="w" id="v15-b81-w4">entertaining.</span></div>
+        <div class="cp" style="left: 588px; top: 8px; width: 744px; height: 744px; transform: rotate(-2deg);"><div class="ci" id="v15-c3"><video id="v15-c3-v" class="clip" src="assets/memes/hyped.mp4" data-start="12.83" data-duration="0.88" muted playsinline></video></div></div>
+        <div class="ln" id="v15-b82" data-layout-allow-overlap style="font-size: 46px"><span class="w" id="v15-b82-w0">All</span><span class="w" id="v15-b82-w1">updates</span><span class="w" id="v15-b82-w2">go</span><span class="w" id="v15-b82-w3">here</span><span class="w" id="v15-b82-w4">and</span><span class="w" id="v15-b82-w5">on</span><span class="w" id="v15-b82-w6">TikTok</span><span class="w" id="v15-b82-w7">and</span><span class="w" id="v15-b82-w8">maybe</span><span class="w" id="v15-b82-w9">X</span><span class="w" id="v15-b82-w10">or</span><span class="w" id="v15-b82-w11">Insta</span><span class="w" id="v15-b82-w12">or</span><span class="w" id="v15-b82-w13">anywhere.</span></div>
+        <div class="pill ui" id="v15-pill4" style="left: 521px; top: 330px; font-size: 52px;">HERE</div>
+        <div class="pill ui" id="v15-pill5" style="left: 748px; top: 330px; font-size: 52px;">TIKTOK</div>
+        <div class="pill ui" id="v15-pill6" style="left: 1039px; top: 330px; font-size: 52px;">X</div>
+        <div class="pill ui" id="v15-pill7" style="left: 1169px; top: 330px; font-size: 52px;">INSTA</div>
+        <div class="ln" id="v15-b83" data-layout-allow-overlap style="font-size: 64px"><span class="w" id="v15-b83-w0">Well,</span><span class="w" id="v15-b83-w1">just</span><span class="w" id="v15-b83-w2">check</span><span class="w" id="v15-b83-w3">my</span><span class="w" id="v15-b83-w4">link,</span><span class="w" id="v15-b83-w5">you'll</span><span class="w" id="v15-b83-w6">find</span><span class="w" id="v15-b83-w7">out</span><span class="w" id="v15-b83-w8">there.</span></div>
+        <div class="pill ui" id="v15-pill8" style="left: 748px; top: 500px; font-size: 52px; color: #C92A20;">LINK IN BIO</div>
+        <div class="ln" id="v15-b84" data-layout-allow-overlap><span class="w" id="v15-b84-w0">Tell</span><span class="w" id="v15-b84-w1">me</span><span class="w" id="v15-b84-w2">in</span><span class="w" id="v15-b84-w3">the</span><span class="w" id="v15-b84-w4">comments.</span></div>
+        <div class="cp" style="left: 260px; top: 120px; width: 760px; height: 470px; transform: rotate(-2deg);"><div class="ci" id="v15-c9" style="padding: 0"><div class="pane ui"><div style="padding:24px 32px;border-bottom:2px solid #efefec;font-weight:800;font-size:32px">Comments</div><div style="padding:34px"><div style="font-size:26px;font-weight:700;color:#C92A20;letter-spacing:0.1em">PINNED</div><div style="font-weight:800;font-size:48px;line-height:1.2;margin-top:12px">What&rsquo;s the scariest Roblox game you&rsquo;ve ever played?</div></div></div></div></div>
+        <div class="ln" id="v15-b85" data-layout-allow-overlap style="font-size: 60px"><span class="w" id="v15-b85-w0">What's</span><span class="w" id="v15-b85-w1">the</span><span class="w acc" id="v15-b85-w2">scariest</span><span class="w" id="v15-b85-w3">Roblox</span><span class="w" id="v15-b85-w4">game</span><span class="w" id="v15-b85-w5">you've</span><span class="w" id="v15-b85-w6">ever</span><span class="w" id="v15-b85-w7">played?</span></div>
+        <div class="cp" style="left: 1028px; top: 48px; width: 664px; height: 664px; transform: rotate(3deg);"><div class="ci" id="v15-c10"><video id="v15-c10-v" class="clip" src="assets/memes/b_scared.mp4" data-start="22.95" data-duration="2.06" muted playsinline></video></div></div>
+        <div class="ln" id="v15-b86" data-layout-allow-overlap><span class="w" id="v15-b86-w0">Me</span><span class="w" id="v15-b86-w1">and</span><span class="w" id="v15-b86-w2">my</span><span class="w" id="v15-b86-w3">team</span><span class="w" id="v15-b86-w4">will</span><span class="w" id="v15-b86-w5">be</span><span class="w" id="v15-b86-w6">taking</span><span class="w it" id="v15-b86-w7">notes.</span></div>
+        <div class="ln" id="v15-b87" data-layout-allow-overlap style="font-size: 62px"><span class="w" id="v15-b87-w0">Next</span><span class="w" id="v15-b87-w1">video,</span><span class="w" id="v15-b87-w2">I'll</span><span class="w" id="v15-b87-w3">show</span><span class="w" id="v15-b87-w4">you</span><span class="w" id="v15-b87-w5">the</span><span class="w" id="v15-b87-w6">first</span><span class="w" id="v15-b87-w7">thing</span><span class="w" id="v15-b87-w8">we</span><span class="w" id="v15-b87-w9">built</span></div>
+        <div class="pill ui" id="v15-pill11" style="left: 529px; top: 330px; font-size: 56px;">EP 02</div>
+        <div class="pill ui" id="v15-pill12" style="left: 801px; top: 330px; font-size: 56px; color: #C92A20;">THE FIRST BUILD</div>
+        <div class="cp" style="left: 560px; top: 100px; width: 800px; height: 500px; transform: rotate(1deg);"><div class="ci" id="v15-c13"><video id="v15-c13-v" class="clip" src="assets/memes/b_boom.mp4" data-start="29.69" data-duration="1.15" muted playsinline></video></div></div>
+        <div class="ln" id="v15-b88" data-layout-allow-overlap><span class="w" id="v15-b88-w0">and</span><span class="w" id="v15-b88-w1">the</span><span class="w" id="v15-b88-w2">first</span><span class="w" id="v15-b88-w3">thing</span><span class="w" id="v15-b88-w4">that</span><span class="w acc it" id="v15-b88-w5">broke.</span></div>
+        <div id="v15-end" data-layout-ignore></div><div id="v15-endw" data-layout-allow-overlap>broke<span style="color:#C92A20">.</span></div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#v15-cam", { scale: 1, x: 0 }, { scale: 1.06, x: -40, duration: 33.39, ease: "none" }, 0);
+    tl.fromTo("#v15-b77-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.07);
+    tl.fromTo("#v15-b77-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.41);
+    tl.fromTo("#v15-b77-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.59);
+    tl.fromTo("#v15-b77-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 1.29);
+    tl.fromTo("#v15-b77-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 1.41);
+    tl.fromTo("#v15-c1", { opacity: 0, scale: 0.8, y: 50, rotationY: 16, transformPerspective: 1400, filter: "blur(14px)" }, { opacity: 1, scale: 1, y: 0, rotationY: 8, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.5)" }, 1.41);
+    tl.fromTo("#v15-c1", { y: 0 }, { y: -16, duration: 3.47, ease: "none", immediateRender: false }, 1.96);
+    tl.to("#v15-c1", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 5.45);
+    tl.fromTo("#v15-b78-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.09);
+    tl.fromTo("#v15-b78-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.21);
+    tl.fromTo("#v15-b78-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.49);
+    tl.fromTo("#v15-b78-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.23);
+    tl.fromTo("#v15-b78-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.35);
+    tl.fromTo("#v15-b78-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.53);
+    tl.fromTo("#v15-b78-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.65);
+    tl.fromTo("#v15-b78-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.87);
+    tl.fromTo("#v15-b78-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.11);
+    tl.fromTo("#v15-b77", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 2.09);
+    tl.fromTo("#v15-b79-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.83);
+    tl.fromTo("#v15-b79-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.03);
+    tl.fromTo("#v15-b79-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.27);
+    tl.fromTo("#v15-b79-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.53);
+    tl.fromTo("#v15-b79-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.01);
+    tl.fromTo("#v15-b79-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.19);
+    tl.fromTo("#v15-b79-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.41);
+    tl.fromTo("#v15-b79-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.63);
+    tl.fromTo("#v15-b78", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 4.83);
+    tl.to("#v15-b77", { opacity: 0, duration: 0.1 }, 4.78);
+    tl.fromTo("#v15-b80-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.91);
+    tl.fromTo("#v15-b80-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 7.41);
+    tl.fromTo("#v15-b80-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 7.85);
+    tl.fromTo("#v15-b80-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.15);
+    tl.fromTo("#v15-b80-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.35);
+    tl.fromTo("#v15-b80-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.59);
+    tl.fromTo("#v15-b80-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.83);
+    tl.fromTo("#v15-b80-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 9.17);
+    tl.fromTo("#v15-b80-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 9.43);
+    tl.fromTo("#v15-b80-w9", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 9.79);
+    tl.fromTo("#v15-b80-w10", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 10.37);
+    tl.fromTo("#v15-b80-w11", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 10.81);
+    tl.fromTo("#v15-b79", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 6.91);
+    tl.to("#v15-b78", { opacity: 0, duration: 0.1 }, 6.86);
+    tl.fromTo("#v15-btn2", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 6.91);
+    tl.fromTo("#v15-btn2-cur", { x: 240, y: 160, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 7.06);
+    tl.fromTo("#v15-btn2", { scale: 0.9 }, { scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 7.66);
+    tl.fromTo("#v15-btn2-cur", { scale: 0.8 }, { scale: 1, duration: 0.2, immediateRender: false }, 7.66);
+    tl.to(["#v15-btn2", "#v15-btn2-cur"], { opacity: 0, filter: "blur(8px)", duration: 0.2 }, 8.58);
+    tl.set("#v15-btn2-a", { opacity: 0 }, 7.66);
+    tl.set("#v15-btn2-b", { opacity: 1 }, 7.66);
+    tl.fromTo("#v15-o1", { opacity: 0, y: 40 }, { ...{ opacity: 1, y: 0 }, duration: 0.45, ease: "back.out(1.6)" }, 8.83);
+    tl.fromTo("#v15-o2", { opacity: 0, y: 40 }, { ...{ opacity: 1, y: 0 }, duration: 0.45, ease: "back.out(1.6)" }, 10.37);
+    tl.fromTo("#v15-cur", { opacity: 0, x: 0 }, { opacity: 1, x: -300, duration: 0.6, ease: "power2.inOut" }, 9.03);
+    tl.to("#v15-cur", { x: 400, duration: 0.6, ease: "power2.inOut" }, 10.47);
+    tl.to(["#v15-o1", "#v15-o2"], { backgroundColor: "#C92A20", color: "#fff", duration: 0.2 }, 11.95);
+    tl.to(["#v15-o1", "#v15-o2", "#v15-cur"], { opacity: 0, filter: "blur(8px)", duration: 0.2 }, 13.71);
+    tl.fromTo("#v15-b81-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 11.95);
+    tl.fromTo("#v15-b81-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 11.99);
+    tl.fromTo("#v15-b81-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 12.43);
+    tl.fromTo("#v15-b81-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 12.71);
+    tl.fromTo("#v15-b81-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 12.83);
+    tl.fromTo("#v15-b80", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 11.95);
+    tl.to("#v15-b79", { opacity: 0, duration: 0.1 }, 11.9);
+    tl.fromTo("#v15-c3", { opacity: 0, scale: 0.8, y: 50, rotationY: 12, transformPerspective: 1400, filter: "blur(14px)" }, { opacity: 1, scale: 1, y: 0, rotationY: 6, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.5)" }, 12.83);
+    tl.to("#v15-c3", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 13.53);
+    tl.fromTo("#v15-b82-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 13.81);
+    tl.fromTo("#v15-b82-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 13.91);
+    tl.fromTo("#v15-b82-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 14.01);
+    tl.fromTo("#v15-b82-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 14.21);
+    tl.fromTo("#v15-b82-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 14.67);
+    tl.fromTo("#v15-b82-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 15.15);
+    tl.fromTo("#v15-b82-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 15.41);
+    tl.fromTo("#v15-b82-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 15.93);
+    tl.fromTo("#v15-b82-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 16.21);
+    tl.fromTo("#v15-b82-w9", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 16.43);
+    tl.fromTo("#v15-b82-w10", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 16.83);
+    tl.fromTo("#v15-b82-w11", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 17.05);
+    tl.fromTo("#v15-b82-w12", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 17.57);
+    tl.fromTo("#v15-b82-w13", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 18.07);
+    tl.fromTo("#v15-b81", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 13.81);
+    tl.to("#v15-b80", { opacity: 0, duration: 0.1 }, 13.76);
+    tl.fromTo("#v15-pill4", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 13.81);
+    tl.to("#v15-pill4", { opacity: 0, scale: 0.9, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 20.91);
+    tl.fromTo("#v15-pill5", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 15.41);
+    tl.to("#v15-pill5", { opacity: 0, scale: 0.9, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 20.91);
+    tl.fromTo("#v15-pill6", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 16.43);
+    tl.to("#v15-pill6", { opacity: 0, scale: 0.9, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 20.91);
+    tl.fromTo("#v15-pill7", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 17.05);
+    tl.to("#v15-pill7", { opacity: 0, scale: 0.9, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 20.91);
+    tl.fromTo("#v15-b83-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 18.57);
+    tl.fromTo("#v15-b83-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 18.79);
+    tl.fromTo("#v15-b83-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 18.95);
+    tl.fromTo("#v15-b83-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 19.25);
+    tl.fromTo("#v15-b83-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 19.45);
+    tl.fromTo("#v15-b83-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 19.74);
+    tl.fromTo("#v15-b83-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 20.03);
+    tl.fromTo("#v15-b83-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 20.29);
+    tl.fromTo("#v15-b83-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 20.49);
+    tl.fromTo("#v15-b82", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 18.57);
+    tl.to("#v15-b81", { opacity: 0, duration: 0.1 }, 18.52);
+    tl.fromTo("#v15-pill8", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 19.45);
+    tl.to("#v15-pill8", { opacity: 0, scale: 0.9, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 20.91);
+    tl.fromTo("#v15-b84-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 21.19);
+    tl.fromTo("#v15-b84-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 21.47);
+    tl.fromTo("#v15-b84-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 21.65);
+    tl.fromTo("#v15-b84-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 21.75);
+    tl.fromTo("#v15-b84-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 21.89);
+    tl.fromTo("#v15-b83", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 21.19);
+    tl.to("#v15-b82", { opacity: 0, duration: 0.1 }, 21.14);
+    tl.fromTo("#v15-c9", { opacity: 0, scale: 0.8, y: 50, rotationY: 20, transformPerspective: 1400, filter: "blur(14px)" }, { opacity: 1, scale: 1, y: 0, rotationY: 10, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.5)" }, 21.19);
+    tl.fromTo("#v15-c9", { y: 0 }, { y: -16, duration: 4.27, ease: "none", immediateRender: false }, 21.74);
+    tl.to("#v15-c9", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 26.03);
+    tl.fromTo("#v15-b85-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 22.59);
+    tl.fromTo("#v15-b85-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 22.81);
+    tl.fromTo("#v15-b85-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 22.95);
+    tl.fromTo("#v15-b85-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 23.39);
+    tl.fromTo("#v15-b85-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 23.69);
+    tl.fromTo("#v15-b85-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 23.93);
+    tl.fromTo("#v15-b85-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 24.21);
+    tl.fromTo("#v15-b85-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 24.33);
+    tl.fromTo("#v15-b84", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 22.59);
+    tl.to("#v15-b83", { opacity: 0, duration: 0.1 }, 22.54);
+    tl.fromTo("#v15-c10", { opacity: 0, scale: 0.8, y: 50, rotationY: 12, transformPerspective: 1400, filter: "blur(14px)" }, { opacity: 1, scale: 1, y: 0, rotationY: 6, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.5)" }, 22.95);
+    tl.fromTo("#v15-c10", { y: 0 }, { y: -16, duration: 1.31, ease: "none", immediateRender: false }, 23.5);
+    tl.to("#v15-c10", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 24.83);
+    tl.fromTo("#v15-b86-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 25.01);
+    tl.fromTo("#v15-b86-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 25.15);
+    tl.fromTo("#v15-b86-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 25.27);
+    tl.fromTo("#v15-b86-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 25.41);
+    tl.fromTo("#v15-b86-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 25.63);
+    tl.fromTo("#v15-b86-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 25.79);
+    tl.fromTo("#v15-b86-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 25.91);
+    tl.fromTo("#v15-b86-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 26.15);
+    tl.fromTo("#v15-b85", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 25.01);
+    tl.to("#v15-b84", { opacity: 0, duration: 0.1 }, 24.96);
+    tl.fromTo("#v15-b87-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 26.97);
+    tl.fromTo("#v15-b87-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 27.17);
+    tl.fromTo("#v15-b87-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 27.89);
+    tl.fromTo("#v15-b87-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 28.23);
+    tl.fromTo("#v15-b87-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 28.47);
+    tl.fromTo("#v15-b87-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 28.65);
+    tl.fromTo("#v15-b87-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 28.81);
+    tl.fromTo("#v15-b87-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 29.11);
+    tl.fromTo("#v15-b87-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 29.35);
+    tl.fromTo("#v15-b87-w9", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 29.55);
+    tl.fromTo("#v15-b86", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 26.97);
+    tl.to("#v15-b85", { opacity: 0, duration: 0.1 }, 26.92);
+    tl.fromTo("#v15-pill11", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 26.97);
+    tl.to("#v15-pill11", { opacity: 0, scale: 0.9, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 30.17);
+    tl.fromTo("#v15-pill12", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 29.55);
+    tl.to("#v15-pill12", { opacity: 0, scale: 0.9, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 30.17);
+    tl.fromTo("#v15-c13", { opacity: 0, scale: 1.08, rotationY: -6, transformPerspective: 1400 }, { opacity: 1, scale: 1, rotationY: -6, duration: 0.13, ease: "expo.out" }, 29.69);
+    tl.fromTo("#v15-c13", { y: 0 }, { y: -16, duration: 0.4, ease: "none", immediateRender: false }, 30.24);
+    tl.to("#v15-c13", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 30.66);
+    tl.fromTo("#v15-b88-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 29.81);
+    tl.fromTo("#v15-b88-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 30.13);
+    tl.fromTo("#v15-b88-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 30.35);
+    tl.fromTo("#v15-b88-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 30.41);
+    tl.fromTo("#v15-b88-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 30.63);
+    tl.fromTo("#v15-b88-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 30.79);
+    tl.fromTo("#v15-b87", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 29.81);
+    tl.to("#v15-b86", { opacity: 0, duration: 0.1 }, 29.76);
+    tl.set(["#v15-end", "#v15-endw"], { opacity: 1 }, 30.79);
+    tl.fromTo("#v15-whip", { x: 380, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }, 0);
+    window.__timelines["v15"] = tl;
+  </script>
+</template>

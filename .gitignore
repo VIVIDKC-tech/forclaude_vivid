@@ -1,0 +1,8 @@
+node_modules/
+*.mp4
+renders/
+.thumbnails/
+*.mov
+vividkc-channel/vividkc-hf/assets/voice/vo02_raw.wav
+vividkc-channel/vividkc-hf/assets/music/score02.wav
+vividkc-channel/scripts/*-preview.mp3
