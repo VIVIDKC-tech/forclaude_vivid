@@ -33,10 +33,17 @@ Not a script yet: script when the clips are in (CLAUDE.md). This is the order + 
 8. **VO**: File → Export Audio → WAV (not the .aup3).
 
 ## Questions only KC can answer
-- The real reason the map got smaller (fear? performance? too much empty walking?).
+- ~~The real reason the map got smaller~~ **KC: "the map felt too empty, too much walking."** Empty walking isn't dread; dread needs the thing to be close. Smaller map = it's always near.
 - How The Last Shift makes Robux (game passes? private servers? paid access?). One line.
 - Devlog 3 date.
 
 ## Packaging ideas
 - Title: "Why We Made Our Roblox Horror Map SMALLER" / "Our Roblox Monster Has 24 Animations"
 - Thumbnail: split before/after (big map grey on the left, small map lit on the right) with The Watcher in the middle.
+
+## AI backlash (comments on #02, 2026-12-20)
+Viewers pushed back once they noticed AI in the game. KC's take: AI is what a broke team can afford until profits come in.
+- Never say "slop" about our own game, and never mock the critics on camera. It confirms what they think and starts a fight.
+- Keep being upfront (one line, no apology tour): what is AI, what is us.
+- Put the human work front and centre: the decisions (shrinking the map), the building, the sketches, the playtests.
+- Optional, only if KC means it: "AI now, people when it pays. The first artists we hire come from this community."
