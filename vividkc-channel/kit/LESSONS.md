@@ -1,5 +1,22 @@
 # Lessons from real viewer feedback (newest first)
 
+## #02 "Most Roblox Horror Games…" analytics (2026-12-20, 5 days)
+**Numbers:** 415 views (best long-form so far), **385 from YouTube recommendations**, 1.4 h watch time,
+AVD 0:36 (19.1%), **33% still watching at 0:30 ("below typical")**, then a slow slide to ~10% by 1:30 and flat after.
+
+**Why:**
+1. **Recommendations bring cold viewers.** 93% of them never saw #01, so "Last video I promised you… this is devlog one"
+   (0:13–0:23) was irrelevant to them. That is the steepest part of the drop.
+2. **The title asked "why", the video answered at 1:17.** Viewers clicked for the answer and got a camp premise at 0:23.
+3. The people who survived 0:45 mostly stayed: the middle and the ending are not the problem.
+
+**Rules from now on:**
+- **No callbacks to old videos in the first 45 s.** Promises/deadlines go after the first payoff, or in the last 30 s.
+- **Pay the title within 30 s.** First real answer (or the most interesting fact) by 0:30; the rest of the video deepens it.
+- **Don't say "devlog" in the hook.** Keep "Devlog N" in the thumbnail/series branding only.
+- Packaging worked (the algorithm pushed it): keep Roblox-first titles + one big creature/face thumbnails.
+- Always ask KC for the Reach tab too (impressions, CTR) to separate packaging problems from retention problems.
+
 ## #01 feedback part 2 (2026-12-13), from a former Roblox game dev
 **Viewer said:** lead with Roblox (bigger audience, more recognisable in the thumbnail than the face used); keep music at
 −15 to −20 dB under the voice at all times ("your voice and the music are competing"); remake it as "money making on Roblox":
