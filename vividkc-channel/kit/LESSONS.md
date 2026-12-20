@@ -16,6 +16,11 @@ AVD 0:36 (19.1%), **33% still watching at 0:30 ("below typical")**, then a slow 
 - **Don't say "devlog" in the hook.** Keep "Devlog N" in the thumbnail/series branding only.
 - Packaging worked (the algorithm pushed it): keep Roblox-first titles + one big creature/face thumbnails.
 - Always ask KC for the Reach tab too (impressions, CTR) to separate packaging problems from retention problems.
+- **Reach (day 5): 2.2K impressions, CTR 3.8% overall, climbing to ~7.5% on day 5; 92.5% browse.** Packaging is fine.
+  YouTube widened the test around day 3-4 and then flattened: retention (33% at 0:30), not the thumbnail, is the bottleneck.
+- 117 unique viewers for 415 views (≈3.5 each, figure still processing). If real: KC/team rewatching the opening skews
+  retention. Don't replay your own video on your channel account; watch it logged out or not at all.
+- Fix applied to #02 itself: YouTube Studio Editor → Trim & cut 0:13.0–0:18.6 ("Last video I promised… devlog 1, and").
 
 ## #01 feedback part 2 (2026-12-13), from a former Roblox game dev
 **Viewer said:** lead with Roblox (bigger audience, more recognisable in the thumbnail than the face used); keep music at

@@ -53,3 +53,16 @@ why horror games are scary, psychology of fear, horror game design, indie devlog
 ## Before publish
 - Open the Mountain King file page on Wikimedia Commons, copy the licence line (e.g. "Public domain" or "CC BY-SA 4.0, performer X") into the credit.
 - The video never says "R$100,000". The thumbnail promises it, so the description says it; say it out loud in devlog 2.
+
+## After the Studio cut (0:13.0–0:18.6 removed, everything after moves 5.6 s earlier): replace the chapters with
+0:00 Most Roblox horror isn't scary
+0:17 The game: 7 nights at Pinewood Camp
+0:30 What actually makes a game scary?
+1:00 The science of waiting
+1:14 Designing The Watcher
+1:28 The map (blockout)
+1:48 The characters
+2:08 The team
+2:19 Week 1 scorecard
+2:33 Next deadline
+2:43 Join the Discord
