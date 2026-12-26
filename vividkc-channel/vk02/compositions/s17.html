@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #141414; font-family: "Montserrat", sans-serif; }
+    .cam, .whip { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .black { position: absolute; inset: 0; background: #050505; }
+    .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .label { position: absolute; left: 92px; top: 58px; font-weight: 800; font-size: 46px; letter-spacing: -0.01em; }
+    .label i { color: #C92A20; font-style: normal; }
+    .fbox { position: absolute; left: 330px; top: 150px; width: 1260px; height: 709px; border-radius: 22px; overflow: hidden;
+             background: #0c0c0c; box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 18px 40px rgba(0,0,0,0.14), 0 50px 100px rgba(0,0,0,0.16); }
+    .fbox img, .fbox video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fbox .contain { object-fit: contain; }
+    .fsvg { position: absolute; left: 300px; top: 120px; width: 1320px; height: 769px; overflow: visible; }
+    .cap { position: absolute; left: 0; right: 0; top: 905px; text-align: center; font-weight: 400; font-size: 46px; color: #141414; }
+    .cap em { font-style: italic; font-weight: 700; color: #C92A20; }
+    .card { position: absolute; background: #fbf9f3; border-radius: 26px; padding: 34px 44px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 16px 34px rgba(0,0,0,0.12), 0 44px 90px rgba(0,0,0,0.14); }
+    .big { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -0.03em; }
+    .big em { font-style: italic; color: #C92A20; }
+    .chip { position: absolute; padding: 16px 30px; border-radius: 60px; background: #fff; font-weight: 700; font-size: 36px; white-space: nowrap;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 14px 30px rgba(0,0,0,0.18); }
+    .chip.dark { background: rgba(10,10,10,0.82); color: #fff; }
+    .meme { position: absolute; background: #fff; padding: 14px; border-radius: 26px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 18px 40px rgba(0,0,0,0.2), 0 50px 100px rgba(0,0,0,0.18); }
+    .meme video { width: 100%; height: 100%; border-radius: 16px; }
+    .stamp { position: absolute; border: 9px solid #C92A20; color: #C92A20; border-radius: 18px; padding: 10px 30px; font-weight: 900;
+              letter-spacing: 0.04em; transform-origin: 50% 50%; }
+
+    #s17-set { position: absolute; inset: 0; background: #ecebe7; opacity: 0; }
+    .role { position: absolute; top: 330px; width: 390px; height: 420px; text-align: center; padding: 40px 26px; }
+    .role .ic { width: 170px; height: 170px; margin: 0 auto; border-radius: 50%; background: #e2e0da; overflow: hidden;
+                 display: flex; align-items: center; justify-content: center; font-size: 76px; }
+    .role .ic img { width: 100%; height: 100%; object-fit: cover; }
+    .role .k { margin-top: 34px; font-size: 32px; font-weight: 800; letter-spacing: 0.06em; }
+    .role .m { margin-top: 10px; font-size: 28px; color: #6f6f6b; }
+    #s17-four { top: 170px; font-size: 64px; }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1920" data-height="1080">
+    <div class="cam" id="s17-cam"><div class="whip" id="s17-whip" data-layout-allow-overflow data-layout-allow-overlap>
+        <div class="black" id="s17-bk"></div>
+        <img id="s17-fi1" class="full" src="assets/img/ls/obsidian-graph.jpg" style="opacity: 0; transform-origin: 45% 45%" alt="">
+        <div id="s17-set"></div>
+        <div class="big" id="s17-four" style="opacity: 0">a team of <em>four</em></div>
+        <div class="card role" id="s17-r0" style="left: 95px; opacity: 0"><div class="ic"><img src="assets/img/kc.jpg" alt=""></div><div class="k">CREATIVE DIRECTOR</div><div class="m">KC</div></div>
+        <div class="card role" id="s17-r1" style="left: 535px; opacity: 0"><div class="ic">🧱</div><div class="k">BUILDER + SCRIPTER</div><div class="m"></div></div>
+        <div class="card role" id="s17-r2" style="left: 975px; opacity: 0"><div class="ic">🎛️</div><div class="k">UI / UX</div><div class="m"></div></div>
+        <div class="card role" id="s17-r3" style="left: 1415px; opacity: 0"><div class="ic">📣</div><div class="k">SOCIAL + RESEARCH</div><div class="m"></div></div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s17-cam", { scale: 1, x: 0 }, { scale: 1.05, x: -36, duration: 11.38, ease: "none" }, 0);
+    tl.set("#s17-fi1", { opacity: 1 }, 0.0);
+    tl.fromTo("#s17-fi1", { scale: 1.05, x: 0 }, { scale: 1.14, x: -40, duration: 3.58, ease: "none" }, 0.0);
+    tl.set("#s17-fi1", { opacity: 0 }, 3.58);
+    tl.fromTo("#s17-r0", { opacity: 0, y: 80, rotation: 4 }, { opacity: 1, y: 0, rotation: 1.2, duration: 0.45, ease: "back.out(1.6)" }, 3.88);
+    tl.fromTo("#s17-r1", { opacity: 0, y: 80, rotation: -4 }, { opacity: 1, y: 0, rotation: -1.2, duration: 0.45, ease: "back.out(1.6)" }, 5.7);
+    tl.fromTo("#s17-r2", { opacity: 0, y: 80, rotation: 4 }, { opacity: 1, y: 0, rotation: 1.2, duration: 0.45, ease: "back.out(1.6)" }, 7.32);
+    tl.fromTo("#s17-r3", { opacity: 0, y: 80, rotation: -4 }, { opacity: 1, y: 0, rotation: -1.2, duration: 0.45, ease: "back.out(1.6)" }, 9.24);
+    tl.set("#s17-set", { opacity: 1 }, 3.58);
+    tl.fromTo("#s17-four", { opacity: 0, y: 30, filter: "blur(10px)" }, { ...{ opacity: 1, y: 0, filter: "blur(0px)" }, duration: 0.35, ease: "power3.out" }, 3.63);
+    tl.to(".role, #s17-four", { opacity: 0, duration: 0.2 }, 11.18);
+    tl.fromTo("#s17-whip", { x: 0, filter: "blur(0px)" }, { x: -380, filter: "blur(22px)", duration: 0.16, ease: "power3.in", immediateRender: false }, 11.22);
+    window.__timelines["s17"] = tl;
+  </script>
+</template>

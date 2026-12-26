@@ -1,0 +1,186 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #141414; font-family: "Montserrat", sans-serif; }
+    .cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .ln { position: absolute; left: 80px; right: 80px; top: 800px; text-align: center; white-space: nowrap;
+           font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 72px; line-height: 1.15;
+           letter-spacing: -0.02em; transform-origin: 50% 100%; }
+    .w { display: inline-block; margin: 0 0.12em; opacity: 0; }
+    .acc { color: #C92A20; }
+    .it { font-style: italic; font-weight: 700; }
+    .circ { position: relative; }
+    .circ svg { position: absolute; left: -14%; top: -20%; width: 128%; height: 140%; overflow: visible; }
+    .cp { position: absolute; }
+    .ci { position: absolute; inset: 0; background: #fff; padding: 12px; border-radius: 30px; opacity: 0;
+           box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 14px 28px rgba(0,0,0,0.10), 0 40px 80px rgba(0,0,0,0.16); }
+    .ci video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+    .ui { font-family: "Montserrat", sans-serif; }
+    .pane { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; }
+    .blurbar { background: #d9d9d5; border-radius: 10px; filter: blur(4px); }
+    .naira { position: relative; display: inline-block; }
+    .naira::before, .naira::after { content: ""; position: absolute; left: -0.06em; right: -0.06em; height: 0.055em; background: currentColor; }
+    .naira::before { top: 0.42em; } .naira::after { top: 0.58em; }
+    .big { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -0.03em; opacity: 0; }
+    .lab { position: absolute; left: 0; right: 0; text-align: center; font-style: italic; font-weight: 500; font-size: 46px; color: #6f6f6b; opacity: 0; }
+    .pill { position: absolute; padding: 18px 34px; border-radius: 60px; background: #fff; font-weight: 700; font-size: 40px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 14px 30px rgba(0,0,0,0.12); opacity: 0; white-space: nowrap; }
+    .chip { position: absolute; width: 405px; height: 180px; }
+    .chipi { position: absolute; inset: 0; background: #fbf9f3; border-radius: 16px; padding: 22px 30px; opacity: 0;
+              box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 16px 34px rgba(0,0,0,0.12); }
+    .chipno { font-size: 28px; font-weight: 700; color: #75736e; letter-spacing: 0.08em; }
+    .chiptx { position: relative; display: inline-block; font-weight: 600; font-size: 56px; line-height: 1.1; margin-top: 10px; white-space: nowrap; }
+    .strike { position: absolute; left: -8px; right: -8px; top: 52%; height: 6px; background: #C92A20; border-radius: 3px; transform-origin: left center; }
+#v11-un { position: absolute; left: 610px; top: 230px; width: 700px; height: 230px; }#v11-sx { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-weight: 800; font-size: 150px; letter-spacing: -0.03em; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="v11" data-width="1920" data-height="1080">
+    <div class="cam" id="v11-cam"><div class="cam" id="v11-whip" data-layout-allow-overflow>
+        <div class="ln" id="v11-b45" data-layout-allow-overlap style="font-size: 49px"><span class="w" id="v11-b45-w0">That</span><span class="w" id="v11-b45-w1">one</span><span class="w" id="v11-b45-w2">really</span><span class="w" id="v11-b45-w3">humbled</span><span class="w" id="v11-b45-w4">me,</span><span class="w" id="v11-b45-w5">but</span><span class="w" id="v11-b45-w6">it</span><span class="w" id="v11-b45-w7">also</span><span class="w" id="v11-b45-w8">made</span><span class="w" id="v11-b45-w9">something</span><span class="w" id="v11-b45-w10">obvious.</span></div>
+        <div class="cp" style="left: 588px; top: 10px; width: 744px; height: 741px; transform: rotate(-2deg);"><div class="ci" id="v11-c1"><video id="v11-c1-v" class="clip" src="assets/memes/b_humbled.mp4" data-start="1.01" data-duration="2.029" data-playback-rate="0.5" muted playsinline></video></div></div>
+        <div class="ln" id="v11-b46" data-layout-allow-overlap style="font-size: 64px"><span class="w" id="v11-b46-w0">Looking</span><span class="w" id="v11-b46-w1">at</span><span class="w" id="v11-b46-w2">my</span><span class="w" id="v11-b46-w3">whole</span><span class="w" id="v11-b46-w4">year,</span><span class="w" id="v11-b46-w5">every</span><span class="w" id="v11-b46-w6">shortcut</span><span class="w acc" id="v11-b46-w7">failed.</span></div>
+        <div id="v11-mo2" class="ui" style="position:absolute;left:150px;top:330px;width:120px;height:120px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,0.10)">JAN</div>
+        <div id="v11-mo3" class="ui" style="position:absolute;left:285px;top:330px;width:120px;height:120px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,0.10)">FEB</div>
+        <div id="v11-mo4" class="ui" style="position:absolute;left:420px;top:330px;width:120px;height:120px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,0.10)">MAR</div>
+        <div id="v11-mo5" class="ui" style="position:absolute;left:555px;top:330px;width:120px;height:120px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,0.10)">APR</div>
+        <div id="v11-mo6" class="ui" style="position:absolute;left:690px;top:330px;width:120px;height:120px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,0.10)">MAY</div>
+        <div id="v11-mo7" class="ui" style="position:absolute;left:825px;top:330px;width:120px;height:120px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,0.10)">JUN</div>
+        <div id="v11-mo8" class="ui" style="position:absolute;left:960px;top:330px;width:120px;height:120px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,0.10)">JUL</div>
+        <div id="v11-mo9" class="ui" style="position:absolute;left:1095px;top:330px;width:120px;height:120px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,0.10)">AUG</div>
+        <div id="v11-mo10" class="ui" style="position:absolute;left:1230px;top:330px;width:120px;height:120px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,0.10)">SEP</div>
+        <div id="v11-mo11" class="ui" style="position:absolute;left:1365px;top:330px;width:120px;height:120px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,0.10)">OCT</div>
+        <div id="v11-mo12" class="ui" style="position:absolute;left:1500px;top:330px;width:120px;height:120px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,0.10)">NOV</div>
+        <div id="v11-mo13" class="ui" style="position:absolute;left:1635px;top:330px;width:120px;height:120px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,0.10)">DEC</div>
+        <div class="chip" style="left: 90px; top: 260px; transform: rotate(-2deg)"><div class="chipi ui" id="v11-chip14"><div class="chipno">01</div><div class="chiptx">partnerships<div class="strike" id="v11-chip14-s"></div></div></div></div>
+        <div class="chip" style="left: 535px; top: 260px; transform: rotate(1.5deg)"><div class="chipi ui" id="v11-chip15"><div class="chipno">02</div><div class="chiptx">hype<div class="strike" id="v11-chip15-s"></div></div></div></div>
+        <div class="chip" style="left: 980px; top: 260px; transform: rotate(-1deg)"><div class="chipi ui" id="v11-chip16"><div class="chipno">03</div><div class="chiptx">the DM guys<div class="strike" id="v11-chip16-s"></div></div></div></div>
+        <div class="chip" style="left: 1425px; top: 260px; transform: rotate(2deg)"><div class="chipi ui" id="v11-chip17"><div class="chipno">04</div><div class="chiptx" style="filter: blur(11px)">the boring one</div></div></div>
+        <div class="ln" id="v11-b47" data-layout-allow-overlap style="font-size: 67px"><span class="w" id="v11-b47-w0">Partnerships,</span><span class="w" id="v11-b47-w1">hype,</span><span class="w" id="v11-b47-w2">the</span><span class="w" id="v11-b47-w3">direct</span><span class="w" id="v11-b47-w4">messaging</span><span class="w" id="v11-b47-w5">guys.</span></div>
+        <div class="ln" id="v11-b48" data-layout-allow-overlap style="font-size: 59px"><span class="w" id="v11-b48-w0">The</span><span class="w" id="v11-b48-w1">only</span><span class="w" id="v11-b48-w2">thing</span><span class="w" id="v11-b48-w3">that</span><span class="w" id="v11-b48-w4">worked</span><span class="w" id="v11-b48-w5">was</span><span class="w" id="v11-b48-w6">the</span><span class="w acc" id="v11-b48-w7">slow,</span><span class="w acc" id="v11-b48-w8">boring</span><span class="w" id="v11-b48-w9">one,</span></div>
+        <div id="v11-un"><div class="chipi ui" id="v11-unc" style="text-align:center;padding-top:34px"><div class="chipno" style="color:#C92A20">04 &middot; UNLOCKED</div><div class="chiptx" style="font-size:60px;color:#C92A20">save a little, every month</div></div></div>
+        <div class="ln" id="v11-b49" data-layout-allow-overlap style="font-size: 58px"><span class="w" id="v11-b49-w0">saving</span><span class="w" id="v11-b49-w1">a</span><span class="w" id="v11-b49-w2">little</span><span class="w" id="v11-b49-w3">every</span><span class="w" id="v11-b49-w4">month</span><span class="w" id="v11-b49-w5">until</span><span class="w" id="v11-b49-w6">something</span><span class="w" id="v11-b49-w7">was</span><span class="w" id="v11-b49-w8">mine.</span></div>
+        <div id="v11-sx" data-layout-allow-overlap>Shortcuts don&rsquo;t <span style="color:#C92A20;font-style:italic">exist.</span></div>
+        <div class="ln" id="v11-b51" data-layout-allow-overlap style="font-size: 56px"><span class="w" id="v11-b51-w0">Anybody</span><span class="w" id="v11-b51-w1">selling</span><span class="w" id="v11-b51-w2">one</span><span class="w" id="v11-b51-w3">is</span><span class="w" id="v11-b51-w4">the</span><span class="w" id="v11-b51-w5">one</span><span class="w" id="v11-b51-w6">getting</span><span class="w" id="v11-b51-w7">rich</span><span class="w acc it" id="v11-b51-w8">off</span><span class="w acc it" id="v11-b51-w9">of</span><span class="w acc it" id="v11-b51-w10">you.</span></div>
+        <div class="pill ui" id="v11-pill18" style="left: 486px; top: 330px; font-size: 60px;">SELLER  +$14</div>
+        <div class="pill ui" id="v11-pill19" style="left: 1030px; top: 330px; font-size: 60px; color: #C92A20;">YOU  −$14</div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#v11-cam", { scale: 1, x: 0 }, { scale: 1.06, x: -40, duration: 23.12, ease: "none" }, 0);
+    tl.fromTo("#v11-b45-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.07);
+    tl.fromTo("#v11-b45-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.33);
+    tl.fromTo("#v11-b45-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.51);
+    tl.fromTo("#v11-b45-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 1.01);
+    tl.fromTo("#v11-b45-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 1.51);
+    tl.fromTo("#v11-b45-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 1.93);
+    tl.fromTo("#v11-b45-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.11);
+    tl.fromTo("#v11-b45-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.35);
+    tl.fromTo("#v11-b45-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.55);
+    tl.fromTo("#v11-b45-w9", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.81);
+    tl.fromTo("#v11-b45-w10", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.15);
+    tl.fromTo("#v11-c1", { opacity: 0, scale: 0.8, y: 50, rotationY: 12, transformPerspective: 1400, filter: "blur(14px)" }, { opacity: 1, scale: 1, y: 0, rotationY: 6, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.5)" }, 1.01);
+    tl.fromTo("#v11-c1", { y: 0 }, { y: -16, duration: 1.279, ease: "none", immediateRender: false }, 1.56);
+    tl.to("#v11-c1", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 2.859);
+    tl.fromTo("#v11-b46-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.61);
+    tl.fromTo("#v11-b46-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.19);
+    tl.fromTo("#v11-b46-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.47);
+    tl.fromTo("#v11-b46-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.77);
+    tl.fromTo("#v11-b46-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.15);
+    tl.fromTo("#v11-b46-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.69);
+    tl.fromTo("#v11-b46-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.95);
+    tl.fromTo("#v11-b46-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.31);
+    tl.fromTo("#v11-b45", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 3.61);
+    tl.fromTo("#v11-mo2", { opacity: 0, y: 30 }, { ...{ opacity: 1, y: 0 }, duration: 0.35, ease: "back.out(1.6)" }, 5.15);
+    tl.to("#v11-mo2", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, 6.523);
+    tl.fromTo("#v11-mo3", { opacity: 0, y: 30 }, { ...{ opacity: 1, y: 0 }, duration: 0.35, ease: "back.out(1.6)" }, 5.21);
+    tl.to("#v11-mo3", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, 6.523);
+    tl.fromTo("#v11-mo4", { opacity: 0, y: 30 }, { ...{ opacity: 1, y: 0 }, duration: 0.35, ease: "back.out(1.6)" }, 5.27);
+    tl.to("#v11-mo4", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, 6.523);
+    tl.fromTo("#v11-mo5", { opacity: 0, y: 30 }, { ...{ opacity: 1, y: 0 }, duration: 0.35, ease: "back.out(1.6)" }, 5.33);
+    tl.to("#v11-mo5", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, 6.523);
+    tl.fromTo("#v11-mo6", { opacity: 0, y: 30 }, { ...{ opacity: 1, y: 0 }, duration: 0.35, ease: "back.out(1.6)" }, 5.39);
+    tl.to("#v11-mo6", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, 6.523);
+    tl.fromTo("#v11-mo7", { opacity: 0, y: 30 }, { ...{ opacity: 1, y: 0 }, duration: 0.35, ease: "back.out(1.6)" }, 5.45);
+    tl.to("#v11-mo7", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, 6.523);
+    tl.fromTo("#v11-mo8", { opacity: 0, y: 30 }, { ...{ opacity: 1, y: 0 }, duration: 0.35, ease: "back.out(1.6)" }, 5.51);
+    tl.to("#v11-mo8", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, 6.523);
+    tl.fromTo("#v11-mo9", { opacity: 0, y: 30 }, { ...{ opacity: 1, y: 0 }, duration: 0.35, ease: "back.out(1.6)" }, 5.57);
+    tl.to("#v11-mo9", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, 6.523);
+    tl.fromTo("#v11-mo10", { opacity: 0, y: 30 }, { ...{ opacity: 1, y: 0 }, duration: 0.35, ease: "back.out(1.6)" }, 5.63);
+    tl.to("#v11-mo10", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, 6.523);
+    tl.fromTo("#v11-mo11", { opacity: 0, y: 30 }, { ...{ opacity: 1, y: 0 }, duration: 0.35, ease: "back.out(1.6)" }, 5.69);
+    tl.to("#v11-mo11", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, 6.523);
+    tl.fromTo("#v11-mo12", { opacity: 0, y: 30 }, { ...{ opacity: 1, y: 0 }, duration: 0.35, ease: "back.out(1.6)" }, 5.75);
+    tl.to("#v11-mo12", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, 6.523);
+    tl.fromTo("#v11-mo13", { opacity: 0, y: 30 }, { ...{ opacity: 1, y: 0 }, duration: 0.35, ease: "back.out(1.6)" }, 5.81);
+    tl.to("#v11-mo13", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, 6.523);
+    tl.fromTo("#v11-chip14", { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 6.703);
+    tl.fromTo("#v11-chip14-s", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out" }, 7.053);
+    tl.fromTo("#v11-chip14 .chiptx", { color: "#141414" }, { color: "#a9a7a2", duration: 0.2, immediateRender: false }, 7.053);
+    tl.to("#v11-chip14", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 12.96);
+    tl.fromTo("#v11-chip15", { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 7.097);
+    tl.fromTo("#v11-chip15-s", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out" }, 7.447);
+    tl.fromTo("#v11-chip15 .chiptx", { color: "#141414" }, { color: "#a9a7a2", duration: 0.2, immediateRender: false }, 7.447);
+    tl.to("#v11-chip15", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 12.96);
+    tl.fromTo("#v11-chip16", { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 8.07);
+    tl.fromTo("#v11-chip16-s", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out" }, 8.42);
+    tl.fromTo("#v11-chip16 .chiptx", { color: "#141414" }, { color: "#a9a7a2", duration: 0.2, immediateRender: false }, 8.42);
+    tl.to("#v11-chip16", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 12.96);
+    tl.fromTo("#v11-chip17", { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 9.53);
+    tl.to("#v11-chip17", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 12.96);
+    tl.fromTo("#v11-b47-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.703);
+    tl.fromTo("#v11-b47-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 7.097);
+    tl.fromTo("#v11-b47-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 7.49);
+    tl.fromTo("#v11-b47-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 7.75);
+    tl.fromTo("#v11-b47-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.07);
+    tl.fromTo("#v11-b47-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.65);
+    tl.fromTo("#v11-b46", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 6.703);
+    tl.to("#v11-b45", { opacity: 0, duration: 0.1 }, 6.653);
+    tl.fromTo("#v11-b48-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 9.53);
+    tl.fromTo("#v11-b48-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 9.71);
+    tl.fromTo("#v11-b48-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 9.97);
+    tl.fromTo("#v11-b48-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 10.29);
+    tl.fromTo("#v11-b48-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 10.53);
+    tl.fromTo("#v11-b48-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 10.85);
+    tl.fromTo("#v11-b48-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 11.21);
+    tl.fromTo("#v11-b48-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 11.39);
+    tl.fromTo("#v11-b48-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 11.99);
+    tl.fromTo("#v11-b48-w9", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 12.13);
+    tl.fromTo("#v11-b47", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 9.53);
+    tl.to("#v11-b46", { opacity: 0, duration: 0.1 }, 9.48);
+    tl.fromTo("#v11-unc", { opacity: 0, scale: 0.6, filter: "blur(14px)" }, { ...{ opacity: 1, scale: 1, filter: "blur(0px)" }, duration: 0.6, ease: "back.out(1.6)" }, 13.21);
+    tl.to("#v11-unc", { opacity: 0, duration: 0.15 }, 16.67);
+    tl.fromTo("#v11-b49-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 13.01);
+    tl.fromTo("#v11-b49-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 13.25);
+    tl.fromTo("#v11-b49-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 13.47);
+    tl.fromTo("#v11-b49-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 13.63);
+    tl.fromTo("#v11-b49-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 14.21);
+    tl.fromTo("#v11-b49-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 14.61);
+    tl.fromTo("#v11-b49-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 15.51);
+    tl.fromTo("#v11-b49-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 15.83);
+    tl.fromTo("#v11-b49-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 16.11);
+    tl.fromTo("#v11-b48", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 13.01);
+    tl.to("#v11-b47", { opacity: 0, duration: 0.1 }, 12.96);
+    tl.set("#v11-sx", { opacity: 1 }, 16.82);
+    tl.to("#v11-sx", { opacity: 0, duration: 0.2 }, 18.96);
+    tl.fromTo("#v11-b51-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 19.01);
+    tl.fromTo("#v11-b51-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 19.39);
+    tl.fromTo("#v11-b51-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 19.77);
+    tl.fromTo("#v11-b51-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 20.23);
+    tl.fromTo("#v11-b51-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 20.63);
+    tl.fromTo("#v11-b51-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 20.81);
+    tl.fromTo("#v11-b51-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 20.87);
+    tl.fromTo("#v11-b51-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 21.05);
+    tl.fromTo("#v11-b51-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 21.69);
+    tl.fromTo("#v11-b51-w9", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 22.29);
+    tl.fromTo("#v11-b51-w10", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 22.43);
+    tl.fromTo("#v11-b49", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 19.01);
+    tl.to("#v11-b48", { opacity: 0, duration: 0.1 }, 18.96);
+    tl.fromTo("#v11-pill18", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 19.39);
+    tl.to("#v11-pill18", { opacity: 0, scale: 0.9, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 22.94);
+    tl.fromTo("#v11-pill19", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 22.43);
+    tl.to("#v11-pill19", { opacity: 0, scale: 0.9, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 22.94);
+    tl.fromTo("#v11-whip", { x: 380, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }, 0);
+    tl.fromTo("#v11-whip", { x: 0, filter: "blur(0px)" }, { x: -380, filter: "blur(22px)", duration: 0.16, ease: "power3.in", immediateRender: false }, 22.96);
+    window.__timelines["v11"] = tl;
+  </script>
+</template>

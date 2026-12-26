@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #141414; font-family: "Montserrat", sans-serif; }
+    .cam, .whip { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .black { position: absolute; inset: 0; background: #050505; }
+    .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .label { position: absolute; left: 92px; top: 58px; font-weight: 800; font-size: 46px; letter-spacing: -0.01em; }
+    .label i { color: #C92A20; font-style: normal; }
+    .fbox { position: absolute; left: 330px; top: 150px; width: 1260px; height: 709px; border-radius: 22px; overflow: hidden;
+             background: #0c0c0c; box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 18px 40px rgba(0,0,0,0.14), 0 50px 100px rgba(0,0,0,0.16); }
+    .fbox img, .fbox video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fbox .contain { object-fit: contain; }
+    .fsvg { position: absolute; left: 300px; top: 120px; width: 1320px; height: 769px; overflow: visible; }
+    .cap { position: absolute; left: 0; right: 0; top: 905px; text-align: center; font-weight: 400; font-size: 46px; color: #141414; }
+    .cap em { font-style: italic; font-weight: 700; color: #C92A20; }
+    .card { position: absolute; background: #fbf9f3; border-radius: 26px; padding: 34px 44px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 16px 34px rgba(0,0,0,0.12), 0 44px 90px rgba(0,0,0,0.14); }
+    .big { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -0.03em; }
+    .big em { font-style: italic; color: #C92A20; }
+    .chip { position: absolute; padding: 16px 30px; border-radius: 60px; background: #fff; font-weight: 700; font-size: 36px; white-space: nowrap;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 14px 30px rgba(0,0,0,0.18); }
+    .chip.dark { background: rgba(10,10,10,0.82); color: #fff; }
+    .meme { position: absolute; background: #fff; padding: 14px; border-radius: 26px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 18px 40px rgba(0,0,0,0.2), 0 50px 100px rgba(0,0,0,0.18); }
+    .meme video { width: 100%; height: 100%; border-radius: 16px; }
+    .stamp { position: absolute; border: 9px solid #C92A20; color: #C92A20; border-radius: 18px; padding: 10px 30px; font-weight: 900;
+              letter-spacing: 0.04em; transform-origin: 50% 50%; }
+
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1920" data-height="1080">
+    <div class="cam" id="s13-cam"><div class="whip" id="s13-whip" data-layout-allow-overflow data-layout-allow-overlap>
+        <div class="label" id="s13-lab">DEVLOG <i>1</i></div>
+        <div class="fbox" id="s13-fr1" style="opacity: 0; background: #0c0c0c"><video id="s13-fr1-m" class="clip" src="assets/footage/studio_full.mp4" data-start="0.1" data-duration="3.54" data-media-start="6.0" muted playsinline style="transform-origin: 50% 50%"></video></div>
+        <svg class="fsvg" id="s13-fr1-s" viewBox="0 0 1320 769" aria-hidden="true"><path id="s13-fr1-s-p" d="M60 22 C300 14 900 18 1262 24 C1298 26 1300 46 1300 80 C1302 300 1298 520 1296 690 C1295 736 1280 748 1240 748 C900 752 400 750 66 744 C34 743 22 728 22 696 C18 500 20 260 24 70 C25 38 34 24 72 22" pathLength="100" fill="none" stroke="#141414" stroke-width="9" stroke-linecap="round" stroke-dasharray="100 120" stroke-dashoffset="100"/></svg>
+        <div class="cap" id="s13-fr1-c" style="opacity: 0">blockout · <em>week 1</em></div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s13-cam", { scale: 1, x: 0 }, { scale: 1.05, x: -36, duration: 3.64, ease: "none" }, 0);
+    tl.fromTo("#s13-fr1", { opacity: 0, scale: 0.92, y: 40, rotation: -1.2 }, { opacity: 1, scale: 1, y: 0, rotation: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.1);
+    tl.fromTo("#s13-fr1-m", { scale: 1.0 }, { scale: 1.15, duration: 3.54, ease: "none" }, 0.1);
+    tl.to("#s13-fr1", { opacity: 0, scale: 0.96, duration: 0.2, ease: "power2.in" }, 3.44);
+    tl.fromTo("#s13-fr1-s-p", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 0.2);
+    tl.to("#s13-fr1-s", { opacity: 0, duration: 0.2 }, 3.44);
+    tl.fromTo("#s13-fr1-c", { opacity: 0, y: 30, filter: "blur(10px)" }, { ...{ opacity: 1, y: 0, filter: "blur(0px)" }, duration: 0.35, ease: "power3.out" }, 0.45);
+    tl.to("#s13-fr1-c", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 3.44);
+    tl.fromTo("#s13-whip", { x: 380, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }, 0);
+    window.__timelines["s13"] = tl;
+  </script>
+</template>

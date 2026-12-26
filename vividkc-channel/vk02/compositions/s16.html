@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #141414; font-family: "Montserrat", sans-serif; }
+    .cam, .whip { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .black { position: absolute; inset: 0; background: #050505; }
+    .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .label { position: absolute; left: 92px; top: 58px; font-weight: 800; font-size: 46px; letter-spacing: -0.01em; }
+    .label i { color: #C92A20; font-style: normal; }
+    .fbox { position: absolute; left: 330px; top: 150px; width: 1260px; height: 709px; border-radius: 22px; overflow: hidden;
+             background: #0c0c0c; box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 18px 40px rgba(0,0,0,0.14), 0 50px 100px rgba(0,0,0,0.16); }
+    .fbox img, .fbox video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fbox .contain { object-fit: contain; }
+    .fsvg { position: absolute; left: 300px; top: 120px; width: 1320px; height: 769px; overflow: visible; }
+    .cap { position: absolute; left: 0; right: 0; top: 905px; text-align: center; font-weight: 400; font-size: 46px; color: #141414; }
+    .cap em { font-style: italic; font-weight: 700; color: #C92A20; }
+    .card { position: absolute; background: #fbf9f3; border-radius: 26px; padding: 34px 44px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 16px 34px rgba(0,0,0,0.12), 0 44px 90px rgba(0,0,0,0.14); }
+    .big { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -0.03em; }
+    .big em { font-style: italic; color: #C92A20; }
+    .chip { position: absolute; padding: 16px 30px; border-radius: 60px; background: #fff; font-weight: 700; font-size: 36px; white-space: nowrap;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 14px 30px rgba(0,0,0,0.18); }
+    .chip.dark { background: rgba(10,10,10,0.82); color: #fff; }
+    .meme { position: absolute; background: #fff; padding: 14px; border-radius: 26px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 18px 40px rgba(0,0,0,0.2), 0 50px 100px rgba(0,0,0,0.18); }
+    .meme video { width: 100%; height: 100%; border-radius: 16px; }
+    .stamp { position: absolute; border: 9px solid #C92A20; color: #C92A20; border-radius: 18px; padding: 10px 30px; font-weight: 900;
+              letter-spacing: 0.04em; transform-origin: 50% 50%; }
+
+    #s16-set { position: absolute; inset: 0; background: #ecebe7; opacity: 0; }
+    .tx { position: absolute; top: 230px; width: 520px; height: 600px; border-radius: 24px; overflow: hidden; background: #0c0c0c;
+           box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 18px 40px rgba(0,0,0,0.16); }
+    .tx img { width: 100%; height: 100%; object-fit: cover; }
+    #s16-arrow { position: absolute; left: 905px; top: 470px; font-size: 110px; font-weight: 800; color: #C92A20; }
+    #s16-cap { top: 880px; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1920" data-height="1080">
+    <div class="cam" id="s16-cam"><div class="whip" id="s16-whip" data-layout-allow-overflow data-layout-allow-overlap>
+        <div class="black" id="s16-bk"></div>
+        <video id="s16-fv1" class="clip full" src="assets/footage/woodbury.mp4" data-start="0.0" data-duration="2.8" data-media-start="56.0" muted playsinline></video>
+        <div class="chip dark" id="s16-ch2" style="left: 90px; top: 940px; opacity: 0">Fears to Fathom · <span style='font-weight:400'>Rayll (official trailer)</span></div>
+        <div id="s16-set"></div>
+        <div class="tx" id="s16-a" style="left: 330px; opacity: 0"><img src="assets/img/ls/boss-face-texture.jpg" alt=""></div>
+        <div id="s16-arrow" style="opacity: 0">→</div>
+        <div class="tx" id="s16-b" style="left: 1070px; opacity: 0; background: #1a1a1a"><img src="assets/img/faces/boss-roblox.jpg" style="object-fit: contain" alt=""></div>
+        <div class="cap" id="s16-cap" style="opacity: 0">a real face → <em>a Roblox head</em></div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s16-cam", { scale: 1, x: 0 }, { scale: 1.05, x: 30, duration: 7.18, ease: "none" }, 0);
+    tl.fromTo("#s16-fv1", { scale: 1.0 }, { scale: 1.06, duration: 2.8, ease: "none" }, 0.0);
+    tl.fromTo("#s16-ch2", { opacity: 0, x: -30 }, { ...{ opacity: 1, x: 0 }, duration: 0.35, ease: "power3.out" }, 0.2);
+    tl.to("#s16-ch2", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 2.5);
+    tl.set("#s16-set", { opacity: 1 }, 2.8);
+    tl.fromTo("#s16-a", { opacity: 0, x: -60 }, { ...{ opacity: 1, x: 0 }, duration: 0.35, ease: "power3.out" }, 2.85);
+    tl.fromTo("#s16-arrow", { opacity: 0, y: 30, filter: "blur(10px)" }, { ...{ opacity: 1, y: 0, filter: "blur(0px)" }, duration: 0.35, ease: "power3.out" }, 3.4);
+    tl.fromTo("#s16-b", { opacity: 0, x: 60 }, { ...{ opacity: 1, x: 0 }, duration: 0.35, ease: "power3.out" }, 3.7);
+    tl.fromTo("#s16-cap", { opacity: 0, y: 30, filter: "blur(10px)" }, { ...{ opacity: 1, y: 0, filter: "blur(0px)" }, duration: 0.35, ease: "power3.out" }, 4.0);
+    tl.fromTo("#s16-a img", { scale: 1 }, { scale: 1.15, duration: 4.38, ease: "none" }, 2.8);
+    tl.to("#s16-a, #s16-b, #s16-arrow, #s16-cap", { opacity: 0, duration: 0.2 }, 6.98);
+    window.__timelines["s16"] = tl;
+  </script>
+</template>
