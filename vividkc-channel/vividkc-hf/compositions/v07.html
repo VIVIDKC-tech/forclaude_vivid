@@ -1,0 +1,138 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #141414; font-family: "Montserrat", sans-serif; }
+    .cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .ln { position: absolute; left: 80px; right: 80px; top: 800px; text-align: center; white-space: nowrap;
+           font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 72px; line-height: 1.15;
+           letter-spacing: -0.02em; transform-origin: 50% 100%; }
+    .w { display: inline-block; margin: 0 0.12em; opacity: 0; }
+    .acc { color: #C92A20; }
+    .it { font-style: italic; font-weight: 700; }
+    .circ { position: relative; }
+    .circ svg { position: absolute; left: -14%; top: -20%; width: 128%; height: 140%; overflow: visible; }
+    .cp { position: absolute; }
+    .ci { position: absolute; inset: 0; background: #fff; padding: 12px; border-radius: 30px; opacity: 0;
+           box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 14px 28px rgba(0,0,0,0.10), 0 40px 80px rgba(0,0,0,0.16); }
+    .ci video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+    .ui { font-family: "Montserrat", sans-serif; }
+    .pane { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; }
+    .blurbar { background: #d9d9d5; border-radius: 10px; filter: blur(4px); }
+    .naira { position: relative; display: inline-block; }
+    .naira::before, .naira::after { content: ""; position: absolute; left: -0.06em; right: -0.06em; height: 0.055em; background: currentColor; }
+    .naira::before { top: 0.42em; } .naira::after { top: 0.58em; }
+    .big { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -0.03em; opacity: 0; }
+    .lab { position: absolute; left: 0; right: 0; text-align: center; font-style: italic; font-weight: 500; font-size: 46px; color: #6f6f6b; opacity: 0; }
+    .pill { position: absolute; padding: 18px 34px; border-radius: 60px; background: #fff; font-weight: 700; font-size: 40px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 14px 30px rgba(0,0,0,0.12); opacity: 0; white-space: nowrap; }
+    .chip { position: absolute; width: 405px; height: 180px; }
+    .chipi { position: absolute; inset: 0; background: #fbf9f3; border-radius: 16px; padding: 22px 30px; opacity: 0;
+              box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 16px 34px rgba(0,0,0,0.12); }
+    .chipno { font-size: 28px; font-weight: 700; color: #75736e; letter-spacing: 0.08em; }
+    .chiptx { position: relative; display: inline-block; font-weight: 600; font-size: 56px; line-height: 1.1; margin-top: 10px; white-space: nowrap; }
+    .strike { position: absolute; left: -8px; right: -8px; top: 52%; height: 6px; background: #C92A20; border-radius: 3px; transform-origin: left center; }
+
+    #v07-qs { position: absolute; inset: -200px; background: #141414; opacity: 0; }
+    #v07-qbar { position: absolute; left: 470px; top: 330px; width: 980px; height: 330px; background: #C92A20; transform-origin: left center; opacity: 0; }
+    #v07-qw { position: absolute; left: 0; right: 0; top: 300px; text-align: center; color: #fff; font-weight: 900; font-style: italic; font-size: 360px;
+               line-height: 1; letter-spacing: -0.04em; opacity: 0; }
+
+  </style>
+  <div id="root" data-composition-id="v07" data-width="1920" data-height="1080">
+    <div class="cam" id="v07-cam"><div class="cam" id="v07-whip" data-layout-allow-overflow>
+        <div id="v07-veil1" style="position:absolute;inset:-200px;background:rgba(20,20,20,0.16);opacity:0" data-layout-ignore></div>
+        <div class="ln" id="v07-b15" data-layout-allow-overlap><span class="w" id="v07-b15-w0">That</span><span class="w" id="v07-b15-w1">broke</span><span class="w" id="v07-b15-w2">me</span><span class="w" id="v07-b15-w3">a</span><span class="w" id="v07-b15-w4">bit.</span><span class="w" id="v07-b15-w5">I</span><span class="w" id="v07-b15-w6">can't</span><span class="w" id="v07-b15-w7">lie.</span></div>
+        <div class="cp" style="left: 588px; top: 8px; width: 744px; height: 744px; transform: rotate(-2deg);"><div class="ci" id="v07-c2"><video id="v07-c2-v" class="clip" src="assets/memes/b_cry.mp4" data-start="0.07" data-duration="2.84" muted playsinline></video></div></div>
+        <div class="ln" id="v07-b16" data-layout-allow-overlap><span class="w" id="v07-b16-w0">When</span><span class="w" id="v07-b16-w1">months</span><span class="w" id="v07-b16-w2">of</span><span class="w" id="v07-b16-w3">work</span><span class="w" id="v07-b16-w4">disappears</span><span class="w" id="v07-b16-w5">in</span><span class="w" id="v07-b16-w6">a</span><span class="w" id="v07-b16-w7">day,</span></div>
+        <div id="v07-bar3" style="position:absolute;left:460px;top:300px;width:1000px;opacity:0" class="ui"><div style="font-weight:700;font-size:32px;margin-bottom:16px">months of work</div><div style="position:relative;height:26px;border-radius:26px;background:#dcdbd6"><div id="v07-bar3-f" style="position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:26px;background:#C92A20;transform-origin:left center"></div></div></div>
+        <div class="ln" id="v07-b17" data-layout-allow-overlap style="font-size: 62px"><span class="w" id="v07-b17-w0">you</span><span class="w" id="v07-b17-w1">start</span><span class="w" id="v07-b17-w2">asking</span><span class="w" id="v07-b17-w3">if</span><span class="w" id="v07-b17-w4">you're</span><span class="w" id="v07-b17-w5">just</span><span class="w" id="v07-b17-w6">not</span><span class="w" id="v07-b17-w7">good</span><span class="w" id="v07-b17-w8">for</span><span class="w" id="v07-b17-w9">this.</span></div>
+        <div id="v07-q" class="ui" style="position:absolute;left:0;right:0;top:300px;text-align:center;font-style:italic;font-weight:500;font-size:64px;color:#6f6f6b;opacity:0">am i just not built for this?</div>
+        <div class="ln" id="v07-b18" data-layout-allow-overlap><span class="w" id="v07-b18-w0">Whether</span><span class="w" id="v07-b18-w1">it's</span><span class="w" id="v07-b18-w2">better</span><span class="w" id="v07-b18-w3">to</span><span class="w" id="v07-b18-w4">just</span><span class="w" id="v07-b18-w5">quit.</span></div>
+        <div id="v07-qs" data-layout-ignore></div><div id="v07-qbar" data-layout-ignore></div><div id="v07-qw" data-layout-allow-overlap>quit.</div>
+        <div class="ln" id="v07-b19" data-layout-allow-overlap style="font-size: 45px"><span class="w" id="v07-b19-w0">Most</span><span class="w" id="v07-b19-w1">of</span><span class="w" id="v07-b19-w2">the</span><span class="w" id="v07-b19-w3">first</span><span class="w" id="v07-b19-w4">half</span><span class="w" id="v07-b19-w5">of</span><span class="w" id="v07-b19-w6">the</span><span class="w" id="v07-b19-w7">year,</span><span class="w" id="v07-b19-w8">I</span><span class="w" id="v07-b19-w9">was</span><span class="w" id="v07-b19-w10">in</span><span class="w" id="v07-b19-w11">a</span><span class="w" id="v07-b19-w12">really</span><span class="w" id="v07-b19-w13">bad</span><span class="w" id="v07-b19-w14">headspace.</span></div>
+        <div class="cp" style="left: 588px; top: 13px; width: 744px; height: 735px; transform: rotate(-2deg);"><div class="ci" id="v07-c4"><video id="v07-c4-v" class="clip" src="assets/memes/b_alone.mp4" data-start="12.87" data-duration="1.41" muted playsinline></video></div></div>
+        <div id="v07-mo" class="ui" style="position:absolute;left:0;right:0;top:80px;text-align:center;font-weight:700;font-size:34px;letter-spacing:0.3em;color:#6f6f6b;opacity:0">JAN &middot; FEB &middot; MAR &middot; APR &middot; MAY &middot; JUN</div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#v07-cam", { scale: 1, x: 0 }, { scale: 1.06, x: -40, duration: 14.28, ease: "none" }, 0);
+    tl.fromTo("#v07-veil1", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, 0.0);
+    tl.to("#v07-veil1", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 13.78);
+    tl.fromTo("#v07-b15-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.07);
+    tl.fromTo("#v07-b15-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 0.87);
+    tl.fromTo("#v07-b15-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 1.13);
+    tl.fromTo("#v07-b15-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 1.37);
+    tl.fromTo("#v07-b15-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 1.53);
+    tl.fromTo("#v07-b15-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.07);
+    tl.fromTo("#v07-b15-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.15);
+    tl.fromTo("#v07-b15-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 2.45);
+    tl.fromTo("#v07-c2", { opacity: 0, scale: 0.8, y: 50, rotationY: 12, transformPerspective: 1400, filter: "blur(14px)" }, { opacity: 1, scale: 1, y: 0, rotationY: 6, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.5)" }, 0.07);
+    tl.fromTo("#v07-c2", { y: 0 }, { y: -16, duration: 2.09, ease: "none", immediateRender: false }, 0.62);
+    tl.to("#v07-c2", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 2.73);
+    tl.fromTo("#v07-b16-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.01);
+    tl.fromTo("#v07-b16-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.05);
+    tl.fromTo("#v07-b16-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.33);
+    tl.fromTo("#v07-b16-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.49);
+    tl.fromTo("#v07-b16-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 3.71);
+    tl.fromTo("#v07-b16-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.23);
+    tl.fromTo("#v07-b16-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.53);
+    tl.fromTo("#v07-b16-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 4.69);
+    tl.fromTo("#v07-b15", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 3.01);
+    tl.set("#v07-bar3-f", { scaleX: 0 }, 0);
+    tl.fromTo("#v07-bar3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 3.01);
+    tl.fromTo("#v07-bar3-f", { scaleX: 0 }, { scaleX: 0.85, duration: 0.5, ease: "power3.out", immediateRender: false }, 3.01);
+    tl.fromTo("#v07-bar3-f", { scaleX: 0.85 }, { scaleX: 0.0, duration: 0.5, ease: "power3.out", immediateRender: false }, 4.69);
+    tl.to("#v07-bar3", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, 4.89);
+    tl.fromTo("#v07-b17-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.17);
+    tl.fromTo("#v07-b17-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.17);
+    tl.fromTo("#v07-b17-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.41);
+    tl.fromTo("#v07-b17-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.73);
+    tl.fromTo("#v07-b17-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 5.95);
+    tl.fromTo("#v07-b17-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.25);
+    tl.fromTo("#v07-b17-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.45);
+    tl.fromTo("#v07-b17-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.67);
+    tl.fromTo("#v07-b17-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 6.85);
+    tl.fromTo("#v07-b17-w9", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 7.07);
+    tl.fromTo("#v07-b16", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 5.17);
+    tl.to("#v07-b15", { opacity: 0, duration: 0.1 }, 5.12);
+    tl.fromTo("#v07-q", { opacity: 0, filter: "blur(8px)" }, { ...{ opacity: 1, filter: "blur(0px)" }, duration: 0.5, ease: "power2.out" }, 5.41);
+    tl.to("#v07-q", { opacity: 0, duration: 0.2 }, 7.62);
+    tl.fromTo("#v07-b18-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 7.67);
+    tl.fromTo("#v07-b18-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 7.91);
+    tl.fromTo("#v07-b18-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.19);
+    tl.fromTo("#v07-b18-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.31);
+    tl.fromTo("#v07-b18-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 8.63);
+    tl.fromTo("#v07-b18-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 9.09);
+    tl.fromTo("#v07-b17", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 7.67);
+    tl.to("#v07-b16", { opacity: 0, duration: 0.1 }, 7.62);
+    tl.set("#v07-qs", { opacity: 1 }, 9.09);
+    tl.fromTo("#v07-qbar", { scaleX: 0, opacity: 1 }, { scaleX: 1, opacity: 1, duration: 0.14, ease: "power3.out", immediateRender: false }, 9.09);
+    tl.set("#v07-qw", { opacity: 1 }, 9.09);
+    tl.set(["#v07-qs", "#v07-qw"], { opacity: 0 }, 10.34);
+    tl.set("#v07-qbar", { opacity: 0 }, 10.34);
+    tl.fromTo("#v07-b19-w0", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 10.15);
+    tl.fromTo("#v07-b19-w1", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 10.55);
+    tl.fromTo("#v07-b19-w2", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 10.75);
+    tl.fromTo("#v07-b19-w3", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 10.89);
+    tl.fromTo("#v07-b19-w4", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 11.11);
+    tl.fromTo("#v07-b19-w5", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 11.41);
+    tl.fromTo("#v07-b19-w6", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 11.61);
+    tl.fromTo("#v07-b19-w7", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 11.75);
+    tl.fromTo("#v07-b19-w8", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 12.15);
+    tl.fromTo("#v07-b19-w9", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 12.31);
+    tl.fromTo("#v07-b19-w10", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 12.43);
+    tl.fromTo("#v07-b19-w11", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 12.57);
+    tl.fromTo("#v07-b19-w12", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 12.71);
+    tl.fromTo("#v07-b19-w13", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 12.87);
+    tl.fromTo("#v07-b19-w14", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, 13.29);
+    tl.fromTo("#v07-b18", { y: 0, scale: 1, opacity: 1 }, { y: -108, scale: 0.56, opacity: 0.38, duration: 0.35, ease: "power3.out", immediateRender: false }, 10.15);
+    tl.to("#v07-b17", { opacity: 0, duration: 0.1 }, 10.1);
+    tl.fromTo("#v07-c4", { opacity: 0, scale: 0.8, y: 50, rotationY: 12, transformPerspective: 1400, filter: "blur(14px)" }, { opacity: 1, scale: 1, y: 0, rotationY: 6, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.5)" }, 12.87);
+    tl.fromTo("#v07-c4", { y: 0 }, { y: -16, duration: 0.66, ease: "none", immediateRender: false }, 13.42);
+    tl.to("#v07-c4", { opacity: 0, scale: 0.94, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 14.1);
+    tl.fromTo("#v07-mo", { opacity: 0 }, { ...{ opacity: 1 }, duration: 0.5, ease: "power2.out" }, 10.15);
+    tl.fromTo("#v07-whip", { x: 380, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }, 0);
+    tl.fromTo("#v07-whip", { x: 0, filter: "blur(0px)" }, { x: -380, filter: "blur(22px)", duration: 0.16, ease: "power3.in", immediateRender: false }, 14.12);
+    window.__timelines["v07"] = tl;
+  </script>
+</template>

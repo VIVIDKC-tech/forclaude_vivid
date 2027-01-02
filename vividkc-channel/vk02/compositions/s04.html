@@ -1,0 +1,87 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #141414; font-family: "Montserrat", sans-serif; }
+    .cam, .whip { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .black { position: absolute; inset: 0; background: #050505; }
+    .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .label { position: absolute; left: 92px; top: 58px; font-weight: 800; font-size: 46px; letter-spacing: -0.01em; }
+    .label i { color: #C92A20; font-style: normal; }
+    .fbox { position: absolute; left: 330px; top: 150px; width: 1260px; height: 709px; border-radius: 22px; overflow: hidden;
+             background: #0c0c0c; box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 18px 40px rgba(0,0,0,0.14), 0 50px 100px rgba(0,0,0,0.16); }
+    .fbox img, .fbox video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fbox .contain { object-fit: contain; }
+    .fsvg { position: absolute; left: 300px; top: 120px; width: 1320px; height: 769px; overflow: visible; }
+    .cap { position: absolute; left: 0; right: 0; top: 905px; text-align: center; font-weight: 400; font-size: 46px; color: #141414; }
+    .cap em { font-style: italic; font-weight: 700; color: #C92A20; }
+    .card { position: absolute; background: #fbf9f3; border-radius: 26px; padding: 34px 44px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 16px 34px rgba(0,0,0,0.12), 0 44px 90px rgba(0,0,0,0.14); }
+    .big { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -0.03em; }
+    .big em { font-style: italic; color: #C92A20; }
+    .chip { position: absolute; padding: 16px 30px; border-radius: 60px; background: #fff; font-weight: 700; font-size: 36px; white-space: nowrap;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 14px 30px rgba(0,0,0,0.18); }
+    .chip.dark { background: rgba(10,10,10,0.82); color: #fff; }
+    .meme { position: absolute; background: #fff; padding: 14px; border-radius: 26px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 18px 40px rgba(0,0,0,0.2), 0 50px 100px rgba(0,0,0,0.18); }
+    .meme video { width: 100%; height: 100%; border-radius: 16px; }
+    .stamp { position: absolute; border: 9px solid #C92A20; color: #C92A20; border-radius: 18px; padding: 10px 30px; font-weight: 900;
+              letter-spacing: 0.04em; transform-origin: 50% 50%; }
+
+    #s04-clock { left: 1180px; top: 560px; font-size: 40px; padding: 12px 24px; border-width: 6px; }
+    .night { position: absolute; top: 330px; width: 200px; height: 280px; background: #fbf9f3; border-radius: 22px; text-align: center;
+              box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 14px 30px rgba(0,0,0,0.12); }
+    .night .k { margin-top: 54px; font-size: 30px; font-weight: 700; letter-spacing: 0.14em; color: #6f6f6b; }
+    .night .v { font-size: 120px; font-weight: 800; line-height: 1.1; }
+    .night.last .v { color: #C92A20; font-style: italic; }
+    #s04-7t { top: 700px; font-size: 64px; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080">
+    <div class="cam" id="s04-cam"><div class="whip" id="s04-whip" data-layout-allow-overflow data-layout-allow-overlap>
+        <div class="label" id="s04-lab">DEVLOG <i>1</i></div>
+        <div class="fbox" id="s04-fr1" style="opacity: 0; background: #0c0c0c"><img id="s04-fr1-m" src="assets/img/ls/map-art.jpg" style="transform-origin: 78% 64%" alt=""></div>
+        <svg class="fsvg" id="s04-fr1-s" viewBox="0 0 1320 769" aria-hidden="true"><path id="s04-fr1-s-p" d="M60 22 C300 14 900 18 1262 24 C1298 26 1300 46 1300 80 C1302 300 1298 520 1296 690 C1295 736 1280 748 1240 748 C900 752 400 750 66 744 C34 743 22 728 22 696 C18 500 20 260 24 70 C25 38 34 24 72 22" pathLength="100" fill="none" stroke="#141414" stroke-width="9" stroke-linecap="round" stroke-dasharray="100 120" stroke-dashoffset="100"/></svg>
+        <div class="cap" id="s04-fr1-c" style="opacity: 0">Pinewood Camp, <em>est. 1963</em></div>
+        <div class="stamp" id="s04-clock" style="opacity: 0">CLOCK IN HERE</div>
+        <div class="night" id="s04-n0" style="left: 155px; opacity: 0"><div class="k">NIGHT</div><div class="v">1</div></div>
+        <div class="night" id="s04-n1" style="left: 385px; opacity: 0"><div class="k">NIGHT</div><div class="v">2</div></div>
+        <div class="night" id="s04-n2" style="left: 615px; opacity: 0"><div class="k">NIGHT</div><div class="v">3</div></div>
+        <div class="night" id="s04-n3" style="left: 845px; opacity: 0"><div class="k">NIGHT</div><div class="v">4</div></div>
+        <div class="night" id="s04-n4" style="left: 1075px; opacity: 0"><div class="k">NIGHT</div><div class="v">5</div></div>
+        <div class="night" id="s04-n5" style="left: 1305px; opacity: 0"><div class="k">NIGHT</div><div class="v">6</div></div>
+        <div class="night last" id="s04-n6" style="left: 1535px; opacity: 0"><div class="k">NIGHT</div><div class="v">7</div></div>
+        <div class="big" id="s04-7t" style="opacity: 0">seven <em>nights</em></div>
+        <video id="s04-fv2" class="clip full" src="assets/footage/map_view.mp4" data-start="9.71" data-duration="3.74" data-media-start="40.0" muted playsinline></video>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s04-cam", { scale: 1, x: 0 }, { scale: 1.05, x: 30, duration: 13.45, ease: "none" }, 0);
+    tl.fromTo("#s04-fr1", { opacity: 0, scale: 0.92, y: 40, rotation: -1.2 }, { opacity: 1, scale: 1, y: 0, rotation: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.1);
+    tl.fromTo("#s04-fr1-m", { scale: 1.0, x: 0, y: 0 }, { scale: 2.1, x: -120, y: -40, duration: 6.73, ease: "power1.inOut" }, 0.1);
+    tl.to("#s04-fr1", { opacity: 0, scale: 0.96, duration: 0.2, ease: "power2.in" }, 6.63);
+    tl.fromTo("#s04-fr1-s-p", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 0.2);
+    tl.to("#s04-fr1-s", { opacity: 0, duration: 0.2 }, 6.63);
+    tl.fromTo("#s04-fr1-c", { opacity: 0, y: 30, filter: "blur(10px)" }, { ...{ opacity: 1, y: 0, filter: "blur(0px)" }, duration: 0.35, ease: "power3.out" }, 0.45);
+    tl.to("#s04-fr1-c", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 6.63);
+    tl.fromTo("#s04-clock", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.18, ease: "expo.in" }, 2.93);
+    tl.to("#s04-clock", { opacity: 0, duration: 0.2 }, 6.63);
+    tl.fromTo("#s04-n0", { opacity: 0, y: -80, rotation: -6 }, { ...{ opacity: 1, y: 0, rotation: 0 }, duration: 0.35, ease: "back.out(2)" }, 6.93);
+    tl.to("#s04-n0", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 9.51);
+    tl.fromTo("#s04-n1", { opacity: 0, y: -80, rotation: -6 }, { ...{ opacity: 1, y: 0, rotation: 0 }, duration: 0.35, ease: "back.out(2)" }, 7.02);
+    tl.to("#s04-n1", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 9.51);
+    tl.fromTo("#s04-n2", { opacity: 0, y: -80, rotation: -6 }, { ...{ opacity: 1, y: 0, rotation: 0 }, duration: 0.35, ease: "back.out(2)" }, 7.11);
+    tl.to("#s04-n2", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 9.51);
+    tl.fromTo("#s04-n3", { opacity: 0, y: -80, rotation: -6 }, { ...{ opacity: 1, y: 0, rotation: 0 }, duration: 0.35, ease: "back.out(2)" }, 7.2);
+    tl.to("#s04-n3", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 9.51);
+    tl.fromTo("#s04-n4", { opacity: 0, y: -80, rotation: -6 }, { ...{ opacity: 1, y: 0, rotation: 0 }, duration: 0.35, ease: "back.out(2)" }, 7.29);
+    tl.to("#s04-n4", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 9.51);
+    tl.fromTo("#s04-n5", { opacity: 0, y: -80, rotation: -6 }, { ...{ opacity: 1, y: 0, rotation: 0 }, duration: 0.35, ease: "back.out(2)" }, 7.38);
+    tl.to("#s04-n5", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 9.51);
+    tl.fromTo("#s04-n6", { opacity: 0, y: -80, rotation: -6 }, { ...{ opacity: 1, y: 0, rotation: 0 }, duration: 0.35, ease: "back.out(2)" }, 7.47);
+    tl.to("#s04-n6", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 9.51);
+    tl.fromTo("#s04-7t", { opacity: 0, y: 30, filter: "blur(10px)" }, { ...{ opacity: 1, y: 0, filter: "blur(0px)" }, duration: 0.35, ease: "power3.out" }, 7.43);
+    tl.to("#s04-7t", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 9.51);
+    tl.fromTo("#s04-fv2", { scale: 1.0 }, { scale: 1.05, duration: 3.74, ease: "none" }, 9.71);
+    tl.fromTo("#s04-whip", { x: 380, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }, 0);
+    window.__timelines["s04"] = tl;
+  </script>
+</template>

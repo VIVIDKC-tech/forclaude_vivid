@@ -1,0 +1,9 @@
+.hyperframes/artifacts/
+.hyperframes/cache/
+.hyperframes/render-outputs.json
+.hyperframes/video-state*
+renders/
+assets/footage/
+assets/memes/
+assets/voice/*.wav
+assets/music/*.mp3

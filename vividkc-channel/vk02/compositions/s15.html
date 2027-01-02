@@ -1,0 +1,91 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #141414; font-family: "Montserrat", sans-serif; }
+    .cam, .whip { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .black { position: absolute; inset: 0; background: #050505; }
+    .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .label { position: absolute; left: 92px; top: 58px; font-weight: 800; font-size: 46px; letter-spacing: -0.01em; }
+    .label i { color: #C92A20; font-style: normal; }
+    .fbox { position: absolute; left: 330px; top: 150px; width: 1260px; height: 709px; border-radius: 22px; overflow: hidden;
+             background: #0c0c0c; box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 18px 40px rgba(0,0,0,0.14), 0 50px 100px rgba(0,0,0,0.16); }
+    .fbox img, .fbox video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fbox .contain { object-fit: contain; }
+    .fsvg { position: absolute; left: 300px; top: 120px; width: 1320px; height: 769px; overflow: visible; }
+    .cap { position: absolute; left: 0; right: 0; top: 905px; text-align: center; font-weight: 400; font-size: 46px; color: #141414; }
+    .cap em { font-style: italic; font-weight: 700; color: #C92A20; }
+    .card { position: absolute; background: #fbf9f3; border-radius: 26px; padding: 34px 44px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 16px 34px rgba(0,0,0,0.12), 0 44px 90px rgba(0,0,0,0.14); }
+    .big { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -0.03em; }
+    .big em { font-style: italic; color: #C92A20; }
+    .chip { position: absolute; padding: 16px 30px; border-radius: 60px; background: #fff; font-weight: 700; font-size: 36px; white-space: nowrap;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 14px 30px rgba(0,0,0,0.18); }
+    .chip.dark { background: rgba(10,10,10,0.82); color: #fff; }
+    .meme { position: absolute; background: #fff; padding: 14px; border-radius: 26px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 18px 40px rgba(0,0,0,0.2), 0 50px 100px rgba(0,0,0,0.18); }
+    .meme video { width: 100%; height: 100%; border-radius: 16px; }
+    .stamp { position: absolute; border: 9px solid #C92A20; color: #C92A20; border-radius: 18px; padding: 10px 30px; font-weight: 900;
+              letter-spacing: 0.04em; transform-origin: 50% 50%; }
+
+    #s15-pop { position: absolute; left: 0; right: 0; top: 160px; text-align: center; font-size: 40px; font-weight: 700; letter-spacing: 0.14em; color: #6f6f6b; opacity: 0; }
+    #s15-pop b { color: #C92A20; font-size: 60px; }
+    .face { position: absolute; top: 330px; width: 196px; height: 250px; border-radius: 18px; background: #111; overflow: hidden;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 16px 34px rgba(0,0,0,0.18); }
+    .face img { width: 100%; height: 100%; object-fit: cover; }
+    .tag { position: absolute; top: 605px; width: 196px; text-align: center; font-size: 28px; font-weight: 600; }
+  </style>
+  <div id="root" data-composition-id="s15" data-width="1920" data-height="1080">
+    <div class="cam" id="s15-cam"><div class="whip" id="s15-whip" data-layout-allow-overflow data-layout-allow-overlap>
+        <div class="label" id="s15-lab">DEVLOG <i>1</i></div>
+        <div id="s15-pop">PINEWOOD CAMP · POPULATION <b id="s15-n">0</b></div>
+        <div class="face" id="s15-f0" style="left: 122px; opacity: 0"><img src="assets/img/faces/boss.jpg" alt=""></div>
+        <div class="tag" id="s15-t0" style="left: 122px; opacity: 0">the boss</div>
+        <div class="face" id="s15-f1" style="left: 334px; opacity: 0"><img src="assets/img/faces/homeless.jpg" alt=""></div>
+        <div class="tag" id="s15-t1" style="left: 334px; opacity: 0">the homeless man</div>
+        <div class="face" id="s15-f2" style="left: 546px; opacity: 0"><img src="assets/img/faces/hartman.jpg" alt=""></div>
+        <div class="tag" id="s15-t2" style="left: 546px; opacity: 0">a woman</div>
+        <div class="face" id="s15-f3" style="left: 758px; opacity: 0"><img src="assets/img/faces/emily.jpg" alt=""></div>
+        <div class="tag" id="s15-t3" style="left: 758px; opacity: 0">her daughter</div>
+        <div class="face" id="s15-f4" style="left: 970px; opacity: 0"><img src="assets/img/faces/liwei.jpg" alt=""></div>
+        <div class="tag" id="s15-t4" style="left: 970px; opacity: 0">chef</div>
+        <div class="face" id="s15-f5" style="left: 1182px; opacity: 0"><img src="assets/img/faces/zhang.jpg" alt=""></div>
+        <div class="tag" id="s15-t5" style="left: 1182px; opacity: 0">chef</div>
+        <div class="face" id="s15-f6" style="left: 1394px; opacity: 0"><img src="assets/img/faces/davis.jpg" alt=""></div>
+        <div class="tag" id="s15-t6" style="left: 1394px; opacity: 0">a father</div>
+        <div class="face" id="s15-f7" style="left: 1606px; opacity: 0"><img src="assets/img/faces/junior.jpg" alt=""></div>
+        <div class="tag" id="s15-t7" style="left: 1606px; opacity: 0">his son</div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s15-cam", { scale: 1, x: 0 }, { scale: 1.05, x: -36, duration: 12.36, ease: "none" }, 0);
+    tl.fromTo("#s15-pop", { opacity: 0, y: 30, filter: "blur(10px)" }, { ...{ opacity: 1, y: 0, filter: "blur(0px)" }, duration: 0.35, ease: "power3.out" }, 0.1);
+    tl.to("#s15-pop", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 12.06);
+    tl.fromTo("#s15-f0", { opacity: 0, y: -120, rotation: -12 }, { opacity: 1, y: 0, rotation: -3, duration: 0.4, ease: "back.out(1.8)" }, 4.14);
+    tl.fromTo("#s15-t0", { opacity: 0, y: 30, filter: "blur(10px)" }, { ...{ opacity: 1, y: 0, filter: "blur(0px)" }, duration: 0.25, ease: "power3.out" }, 4.29);
+    tl.set("#s15-n", { innerText: "1" }, 4.24);
+    tl.fromTo("#s15-f1", { opacity: 0, y: -120, rotation: 8 }, { opacity: 1, y: 0, rotation: 2, duration: 0.4, ease: "back.out(1.8)" }, 5.42);
+    tl.fromTo("#s15-t1", { opacity: 0, y: 30, filter: "blur(10px)" }, { ...{ opacity: 1, y: 0, filter: "blur(0px)" }, duration: 0.25, ease: "power3.out" }, 5.57);
+    tl.set("#s15-n", { innerText: "2" }, 5.52);
+    tl.fromTo("#s15-f2", { opacity: 0, y: -120, rotation: -6.0 }, { opacity: 1, y: 0, rotation: -1.5, duration: 0.4, ease: "back.out(1.8)" }, 6.82);
+    tl.fromTo("#s15-t2", { opacity: 0, y: 30, filter: "blur(10px)" }, { ...{ opacity: 1, y: 0, filter: "blur(0px)" }, duration: 0.25, ease: "power3.out" }, 6.97);
+    tl.set("#s15-n", { innerText: "3" }, 6.92);
+    tl.fromTo("#s15-f3", { opacity: 0, y: -120, rotation: 10.0 }, { opacity: 1, y: 0, rotation: 2.5, duration: 0.4, ease: "back.out(1.8)" }, 8.2);
+    tl.fromTo("#s15-t3", { opacity: 0, y: 30, filter: "blur(10px)" }, { ...{ opacity: 1, y: 0, filter: "blur(0px)" }, duration: 0.25, ease: "power3.out" }, 8.35);
+    tl.set("#s15-n", { innerText: "4" }, 8.3);
+    tl.fromTo("#s15-f4", { opacity: 0, y: -120, rotation: -8 }, { opacity: 1, y: 0, rotation: -2, duration: 0.4, ease: "back.out(1.8)" }, 9.3);
+    tl.fromTo("#s15-t4", { opacity: 0, y: 30, filter: "blur(10px)" }, { ...{ opacity: 1, y: 0, filter: "blur(0px)" }, duration: 0.25, ease: "power3.out" }, 9.45);
+    tl.set("#s15-n", { innerText: "5" }, 9.4);
+    tl.fromTo("#s15-f5", { opacity: 0, y: -120, rotation: 6.0 }, { opacity: 1, y: 0, rotation: 1.5, duration: 0.4, ease: "back.out(1.8)" }, 9.65);
+    tl.fromTo("#s15-t5", { opacity: 0, y: 30, filter: "blur(10px)" }, { ...{ opacity: 1, y: 0, filter: "blur(0px)" }, duration: 0.25, ease: "power3.out" }, 9.8);
+    tl.set("#s15-n", { innerText: "6" }, 9.75);
+    tl.fromTo("#s15-f6", { opacity: 0, y: -120, rotation: -10.0 }, { opacity: 1, y: 0, rotation: -2.5, duration: 0.4, ease: "back.out(1.8)" }, 10.34);
+    tl.fromTo("#s15-t6", { opacity: 0, y: 30, filter: "blur(10px)" }, { ...{ opacity: 1, y: 0, filter: "blur(0px)" }, duration: 0.25, ease: "power3.out" }, 10.49);
+    tl.set("#s15-n", { innerText: "7" }, 10.44);
+    tl.fromTo("#s15-f7", { opacity: 0, y: -120, rotation: 8 }, { opacity: 1, y: 0, rotation: 2, duration: 0.4, ease: "back.out(1.8)" }, 11.2);
+    tl.fromTo("#s15-t7", { opacity: 0, y: 30, filter: "blur(10px)" }, { ...{ opacity: 1, y: 0, filter: "blur(0px)" }, duration: 0.25, ease: "power3.out" }, 11.35);
+    tl.set("#s15-n", { innerText: "8" }, 11.3);
+    tl.to(".face, .tag", { opacity: 0, duration: 0.2 }, 12.16);
+    tl.fromTo("#s15-whip", { x: 380, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }, 0);
+    window.__timelines["s15"] = tl;
+  </script>
+</template>

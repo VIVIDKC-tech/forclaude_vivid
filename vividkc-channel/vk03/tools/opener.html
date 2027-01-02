@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ecebe7; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: #ecebe7; color: #141414; font-family: "Montserrat", sans-serif; }
+      .scene { position: absolute; inset: 0; }
+      #set { background: radial-gradient(ellipse at 30% 20%, #f7f5ef 0%, #ecebe7 55%, #dedcd5 100%); }
+      #win-light { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 38%); }
+      #cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      .line { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; font-weight: 800; font-size: 104px; letter-spacing: -0.03em; line-height: 1; }
+      #l1 { top: 372px; } #l2 { top: 522px; }
+      .w { display: inline-block; margin: 0 0.11em; opacity: 0; transform-origin: 50% 80%; }
+      .it { font-style: italic; color: #C92A20; }
+      .red { color: #C92A20; }
+      #uline { position: absolute; left: 0; right: 0; bottom: -14px; height: 14px; background: #C92A20; border-radius: 7px; transform-origin: 0 50%; }
+      #horror { position: relative; }
+      #roar { position: absolute; left: -40px; top: -22px; width: 2000px; height: 1125px; object-fit: cover; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+      #vig, #flash { z-index: 5; } #vig { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%); pointer-events: none; }
+      #set2 { background: radial-gradient(ellipse at 30% 20%, #f7f5ef 0%, #ecebe7 55%, #dedcd5 100%); }
+      #cam2 { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      #pcwin { position: absolute; left: 290px; top: 118px; width: 1340px; height: 800px; border-radius: 20px; overflow: hidden; background: #141414; transform-origin: 670px 422px;
+               box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 18px 40px rgba(0,0,0,0.16), 0 50px 100px rgba(0,0,0,0.18); }
+      #pcbar { position: absolute; left: 0; right: 0; top: 0; height: 46px; background: #1d1d1f; }
+      .dot { position: absolute; top: 15px; width: 16px; height: 16px; border-radius: 8px; }
+      #pctitle { position: absolute; left: 0; right: 0; top: 11px; text-align: center; color: #9a9a9e; font-weight: 600; font-size: 20px; }
+      #parkour { position: absolute; left: 290px; top: 164px; border-radius: 0 0 20px 20px; transform-origin: 670px 376px; width: 1340px; height: 754px; object-fit: cover; }
+      .tt { position: absolute; top: 190px; width: 340px; height: 604px; object-fit: cover; border: 10px solid #fff; border-radius: 28px; z-index: 6; box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 18px 40px rgba(0,0,0,0.22), 0 50px 100px rgba(0,0,0,0.2); }
+      #chipwrap { position: absolute; inset: 0; z-index: 6; } #chip { position: absolute; left: 330px; top: 860px; padding: 16px 30px; border-radius: 60px; background: rgba(10,10,10,0.85); color: #fff; font-weight: 700; font-size: 38px; white-space: nowrap; opacity: 0;
+              box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 14px 30px rgba(0,0,0,0.18); }
+      #chip em { color: #ff5a4e; font-style: italic; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="13.8" data-width="1920" data-height="1080" data-motion-blur="on">
+      <!-- 1. kinetic opener, synced to KC's VO -->
+      <div id="set" class="scene clip" data-start="0" data-duration="5.42" data-track-index="0">
+        <div id="win-light"></div>
+        <div id="cam" data-layout-allow-overflow data-layout-allow-overlap>
+          <div class="line" id="l1"><span class="w" id="w0">So</span><span class="w" id="w1">me</span><span class="w" id="w2">and</span><span class="w" id="w3">my</span><span class="w it" id="w4">Friends</span><span class="w" id="w5">decided</span></div>
+          <div class="line" id="l2"><span class="w" id="w6">to</span><span class="w" id="w7">make</span><span class="w" id="w8">a</span><span class="w red" id="w9"><span id="horror">Horror<span id="uline"></span></span></span><span class="w" id="w10">game</span></div>
+        </div>
+      </div>
+
+      <!-- 2. hard cut: the Watcher in the camp, roar -->
+      <div id="black" class="scene clip" data-start="5.42" data-duration="3.3" data-track-index="0" style="background:#000"></div>
+      <video id="roar" class="clip" src="assets/footage/roar.mp4" data-start="5.42" data-duration="3.3" data-track-index="1" data-has-audio="true" data-volume="0.9" playsinline></video>
+      <div id="vig" class="clip" data-start="5.42" data-duration="3.3" data-track-index="6"></div>
+      <div id="flash" class="clip" data-start="5.42" data-duration="3.3" data-track-index="7"></div>
+
+      <!-- 3. KC's parkour clip, cropped so it reads as PC -->
+      <div id="set2" class="scene clip" data-start="8.72" data-duration="5.08" data-track-index="0">
+        <div id="pcwin"><div id="pcbar"><div class="dot" style="left:20px;background:#ff5f57"></div><div class="dot" style="left:46px;background:#febc2e"></div><div class="dot" style="left:72px;background:#28c840"></div><div id="pctitle" data-layout-ignore>VividKC1</div></div></div>
+      </div>
+      <video id="parkour" class="clip" src="assets/footage/parkour-pc.mp4" data-start="8.72" data-duration="5.08" data-track-index="2" muted playsinline></video>
+      <video id="tt1" class="clip tt" src="assets/footage/tt1.mp4" data-start="10.0" data-duration="3.8" data-track-index="8" muted playsinline style="left:200px"></video>
+      <video id="tt2" class="clip tt" src="assets/footage/tt2.mp4" data-start="10.8" data-duration="3.0" data-track-index="9" muted playsinline style="left:600px"></video>
+      <video id="tt3" class="clip tt" src="assets/footage/tt3.mp4" data-start="11.4" data-duration="2.4" data-track-index="10" muted playsinline style="left:1000px"></video>
+      <video id="tt4" class="clip tt" src="assets/footage/tt4.mp4" data-start="12.2" data-duration="1.6" data-track-index="11" muted playsinline style="left:1400px"></video></div>
+
+      <!-- audio -->
+      <audio id="voA" class="clip" src="assets/voice/vo-chain.wav" data-start="0" data-duration="5.42" data-track-index="3" data-volume="1"></audio>
+      <audio id="voB" class="clip" src="assets/voice/vo-chain.wav" data-start="8.95" data-media-start="5.6" data-duration="4.75" data-track-index="3" data-volume="1"></audio>
+      <audio id="s0" class="clip" src="assets/sfx/pop.mp3" data-start="0.02" data-duration="0.5" data-track-index="4" data-volume="0.16"></audio>
+      <audio id="s1" class="clip" src="assets/sfx/click.mp3" data-start="1.36" data-duration="0.4" data-track-index="5" data-volume="0.14"></audio>
+      <audio id="s2" class="clip" src="assets/sfx/click.mp3" data-start="2.76" data-duration="0.4" data-track-index="4" data-volume="0.16"></audio>
+      <audio id="s3" class="clip" src="assets/sfx/click.mp3" data-start="4.04" data-duration="0.4" data-track-index="5" data-volume="0.14"></audio>
+      <audio id="s4" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="4.54" data-duration="1" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="s5" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="5.22" data-duration="0.6" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="s6" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="5.8" data-duration="1.5" data-track-index="4" data-volume="0.55"></audio>
+      <audio id="s7" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="8.6" data-duration="0.6" data-track-index="5" data-volume="0.28"></audio>
+      <audio id="s8" class="clip" src="assets/sfx/pop.mp3" data-start="10.0" data-duration="0.5" data-track-index="4" data-volume="0.16"></audio>
+      <audio id="s9" class="clip" src="assets/sfx/pop.mp3" data-start="10.8" data-duration="0.5" data-track-index="4" data-volume="0.16"></audio>
+      <audio id="s10" class="clip" src="assets/sfx/pop.mp3" data-start="11.4" data-duration="0.5" data-track-index="5" data-volume="0.16"></audio>
+      <audio id="s11" class="clip" src="assets/sfx/pop.mp3" data-start="12.2" data-duration="0.5" data-track-index="4" data-volume="0.16"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // camera push on the set
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.07, duration: 5.42, ease: "none" }, 0);
+      // words land on the VO
+      const T = [0.0, 1.36, 1.56, 2.48, 2.76, 3.24, 3.78, 4.04, 4.22, 4.54, 4.74];
+      T.forEach((t, i) => {
+        const big = i === 4 || i === 9;
+        tl.fromTo("#w" + i,
+          { opacity: 0, y: big ? 0 : 60, scale: big ? 1.9 : 0.6, rotation: i % 2 ? 4 : -4, filter: "blur(10px)" },
+          { opacity: 1, y: 0, scale: 1, rotation: 0, filter: "blur(0px)", duration: big ? 0.26 : 0.2, ease: big ? "back.out(2.2)" : "back.out(2.6)" }, t);
+      });
+      // "Horror" slams: underline + set shake
+      tl.fromTo("#uline", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power3.out" }, 4.62);
+      tl.fromTo("#cam", { x: 0 }, { x: 0, keyframes: { x: [0, -14, 12, -8, 6, 0] }, duration: 0.3, ease: "none" }, 4.56);
+      // everything punches toward camera right before the cut
+      tl.to("#l1, #l2", { scale: 1.18, duration: 0.2, ease: "power2.in" }, 5.22);
+      // roar: slow push, shake + flash on the scream
+      tl.fromTo("#roar", { scale: 1.0 }, { scale: 1.12, duration: 3.3, ease: "none" }, 5.42);
+      tl.fromTo("#flash", { opacity: 0.0 }, { opacity: 0.0, keyframes: { opacity: [0, 0.45, 0] }, duration: 0.25, ease: "none" }, 5.78);
+      tl.fromTo("#roar", { x: 0, y: 0 }, { x: 0, y: 0, keyframes: { x: [0, 22, -18, 14, -10, 6, 0], y: [0, -12, 10, -8, 6, -3, 0] }, duration: 0.6, ease: "none" }, 5.8);
+      // PC window: whips in, slow push
+      tl.fromTo("#pcwin, #parkour", { x: 1920, rotation: 3 }, { x: 0, rotation: 0, duration: 0.42, ease: "expo.out" }, 8.72);
+      tl.fromTo("#pcwin, #parkour", { scale: 1.0 }, { scale: 1.06, duration: 5.08, ease: "none" }, 8.72);
+      tl.fromTo("#tt1", { opacity: 0, y: 260, scale: 0.7, rotation: -18 }, { opacity: 1, y: 0, scale: 1, rotation: -6, duration: 0.34, ease: "back.out(1.8)" }, 10.0);
+      tl.fromTo("#tt2", { opacity: 0, y: 260, scale: 0.7, rotation: 9 }, { opacity: 1, y: 0, scale: 1, rotation: 3, duration: 0.34, ease: "back.out(1.8)" }, 10.8);
+      tl.fromTo("#tt3", { opacity: 0, y: 260, scale: 0.7, rotation: -9 }, { opacity: 1, y: 0, scale: 1, rotation: -3, duration: 0.34, ease: "back.out(1.8)" }, 11.4);
+      tl.fromTo("#tt4", { opacity: 0, y: 260, scale: 0.7, rotation: 18 }, { opacity: 1, y: 0, scale: 1, rotation: 6, duration: 0.34, ease: "back.out(1.8)" }, 12.2);
+      tl.to("#pcwin, #parkour", { filter: "brightness(0.8) blur(3px)", duration: 0.4 }, 10.0);
+      //tl.fromTo("#chip", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 10.6);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

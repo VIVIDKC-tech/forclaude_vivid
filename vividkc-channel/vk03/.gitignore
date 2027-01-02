@@ -1,0 +1,4 @@
+renders/
+assets/footage/*.mp4
+assets/voice/*.wav
+.hyperframes/

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #root { position: absolute; inset: 0; background: #000; }
+      .layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #title { position: absolute; left: 437px; top: 90px; width: 1046px; height: 900px; transform-origin: 523px 450px;
+               -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+               mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); }
+      /* the torch: everything is dark except a soft circle of light */
+      #dark { --x: 560px; --y: 820px; --r: 230px;
+              background: radial-gradient(circle at var(--x) var(--y), rgba(0,0,0,0) 0px, rgba(0,0,0,0.1) calc(var(--r) * 0.45),
+                          rgba(0,0,0,0.75) calc(var(--r) * 0.8), rgba(0,0,0,0.985) var(--r)); }
+      /* warm tint inside the beam */
+      #warm { --x: 560px; --y: 820px; --r: 230px; mix-blend-mode: soft-light;
+              background: radial-gradient(circle at var(--x) var(--y), rgba(255,214,150,0.55) 0px, rgba(255,214,150,0) var(--r)); }
+      #off { background: #000; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080" data-motion-blur="on">
+      <div id="scene" class="clip layer" data-start="0" data-duration="6" data-track-index="1" data-layout-allow-overlap data-layout-ignore>
+        <img id="title" src="assets/title.jpg" alt="The Last Shift" />
+        <div id="warm" class="layer"></div>
+        <div id="dark" class="layer"></div>
+        <div id="off" class="layer"></div>
+      </div>
+
+      <audio id="sfx-on" class="clip" src="assets/sfx/click.mp3" data-start="0.38" data-duration="0.366" data-track-index="5" data-volume="0.7"></audio>
+      <audio id="sfx-flicker" class="clip" src="assets/sfx/glitch-3.mp3" data-start="0.5" data-duration="1" data-track-index="6" data-volume="0.18"></audio>
+      <audio id="sfx-sweep" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="1.15" data-duration="0.575" data-track-index="7" data-volume="0.2"></audio>
+      <audio id="sfx-hit" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="2.78" data-duration="1" data-track-index="8" data-volume="0.6"></audio>
+      <audio id="sfx-off" class="clip" src="assets/sfx/click.mp3" data-start="5.36" data-duration="0.366" data-track-index="5" data-volume="0.7"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const beam = "#dark, #warm";
+      // torch clicks on, flickers
+      [[0.42, 0], [0.5, 1], [0.56, 0], [0.66, 1], [0.7, 0]].forEach(([t, o]) => tl.set("#off", { opacity: o }, t));
+      // hand-held search: bottom-left, up to THE, across LAST, down to SHIFT
+      const path = [
+        [0.42, 560, 820], [1.0, 700, 690], [1.45, 990, 330], [1.75, 800, 490],
+        [2.1, 1180, 470], [2.45, 930, 730], [2.8, 975, 520]
+      ];
+      tl.set(beam, { "--x": "560px", "--y": "820px", "--r": "230px" }, 0);
+      for (let i = 1; i < path.length; i++) {
+        const [t, x, y] = path[i], t0 = path[i - 1][0];
+        tl.to(beam, { "--x": x + "px", "--y": y + "px", duration: t - t0, ease: "sine.inOut" }, t0);
+      }
+      // the light settles and opens on the whole title
+      tl.to(beam, { "--r": "820px", duration: 0.55, ease: "power3.out" }, 2.8);
+      tl.fromTo("#title", { scale: 1 }, { scale: 1.035, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, 2.8);
+      tl.fromTo("#title", { scale: 1 }, { scale: 1.05, duration: 2.7, ease: "none", immediateRender: false }, 3.05);
+      // a nervous flicker while it holds
+      [[4.3, 1], [4.34, 0], [4.42, 1], [4.47, 0]].forEach(([t, o]) => tl.set("#off", { opacity: o }, t));
+      // torch off
+      tl.set("#off", { opacity: 1 }, 5.4);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

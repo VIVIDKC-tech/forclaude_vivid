@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #141414; font-family: "Montserrat", sans-serif; }
+    .cam, .whip { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .black { position: absolute; inset: 0; background: #050505; }
+    .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .label { position: absolute; left: 92px; top: 58px; font-weight: 800; font-size: 46px; letter-spacing: -0.01em; }
+    .label i { color: #C92A20; font-style: normal; }
+    .fbox { position: absolute; left: 330px; top: 150px; width: 1260px; height: 709px; border-radius: 22px; overflow: hidden;
+             background: #0c0c0c; box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 18px 40px rgba(0,0,0,0.14), 0 50px 100px rgba(0,0,0,0.16); }
+    .fbox img, .fbox video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fbox .contain { object-fit: contain; }
+    .fsvg { position: absolute; left: 300px; top: 120px; width: 1320px; height: 769px; overflow: visible; }
+    .cap { position: absolute; left: 0; right: 0; top: 905px; text-align: center; font-weight: 400; font-size: 46px; color: #141414; }
+    .cap em { font-style: italic; font-weight: 700; color: #C92A20; }
+    .card { position: absolute; background: #fbf9f3; border-radius: 26px; padding: 34px 44px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 16px 34px rgba(0,0,0,0.12), 0 44px 90px rgba(0,0,0,0.14); }
+    .big { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -0.03em; }
+    .big em { font-style: italic; color: #C92A20; }
+    .chip { position: absolute; padding: 16px 30px; border-radius: 60px; background: #fff; font-weight: 700; font-size: 36px; white-space: nowrap;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 14px 30px rgba(0,0,0,0.18); }
+    .chip.dark { background: rgba(10,10,10,0.82); color: #fff; }
+    .meme { position: absolute; background: #fff; padding: 14px; border-radius: 26px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 18px 40px rgba(0,0,0,0.2), 0 50px 100px rgba(0,0,0,0.18); }
+    .meme video { width: 100%; height: 100%; border-radius: 16px; }
+    .stamp { position: absolute; border: 9px solid #C92A20; color: #C92A20; border-radius: 18px; padding: 10px 30px; font-weight: 900;
+              letter-spacing: 0.04em; transform-origin: 50% 50%; }
+
+    #s19-q { left: 470px; top: 250px; width: 980px; text-align: center; }
+    #s19-q .k { font-size: 32px; font-weight: 700; letter-spacing: 0.14em; color: #6f6f6b; }
+    #s19-q .v { font-size: 96px; font-weight: 800; margin-top: 8px; letter-spacing: -0.02em; }
+    #s19-q .v em { color: #C92A20; font-style: italic; }
+  </style>
+  <div id="root" data-composition-id="s19" data-width="1920" data-height="1080">
+    <div class="cam" id="s19-cam"><div class="whip" id="s19-whip" data-layout-allow-overflow data-layout-allow-overlap>
+        <div class="label" id="s19-lab">DEVLOG <i>1</i></div>
+        <div class="card" id="s19-q" style="opacity: 0"><div class="k">NEXT DEADLINE</div><div class="v">Devlog 2 · <em>Dec 18</em></div></div>
+        <div class="chip" id="s19-ch1" style="left: 330px; top: 640px; opacity: 0">game design</div>
+        <div class="chip" id="s19-ch2" style="left: 760px; top: 640px; opacity: 0">characters in motion</div>
+        <div class="chip" id="s19-ch3" style="left: 1300px; top: 640px; opacity: 0">the monster</div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s19-cam", { scale: 1, x: 0 }, { scale: 1.05, x: -36, duration: 9.68, ease: "none" }, 0);
+    tl.fromTo("#s19-q", { opacity: 0, scale: 1.5, rotation: -4 }, { opacity: 1, scale: 1, rotation: -1.5, duration: 0.2, ease: "expo.in" }, 0.36);
+    tl.fromTo("#s19-ch1", { opacity: 0, y: 40, scale: 0.8 }, { ...{ opacity: 1, y: 0, scale: 1 }, duration: 0.3, ease: "back.out(2)" }, 6.34);
+    tl.fromTo("#s19-ch2", { opacity: 0, y: 40, scale: 0.8 }, { ...{ opacity: 1, y: 0, scale: 1 }, duration: 0.3, ease: "back.out(2)" }, 7.18);
+    tl.fromTo("#s19-ch3", { opacity: 0, y: 40, scale: 0.8 }, { ...{ opacity: 1, y: 0, scale: 1 }, duration: 0.3, ease: "back.out(2)" }, 9.4);
+    tl.fromTo("#s19-whip", { x: 380, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }, 0);
+    tl.fromTo("#s19-whip", { x: 0, filter: "blur(0px)" }, { x: -380, filter: "blur(22px)", duration: 0.16, ease: "power3.in", immediateRender: false }, 9.52);
+    window.__timelines["s19"] = tl;
+  </script>
+</template>

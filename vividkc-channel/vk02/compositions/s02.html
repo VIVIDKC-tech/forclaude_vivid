@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #141414; font-family: "Montserrat", sans-serif; }
+    .cam, .whip { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .black { position: absolute; inset: 0; background: #050505; }
+    .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .label { position: absolute; left: 92px; top: 58px; font-weight: 800; font-size: 46px; letter-spacing: -0.01em; }
+    .label i { color: #C92A20; font-style: normal; }
+    .fbox { position: absolute; left: 330px; top: 150px; width: 1260px; height: 709px; border-radius: 22px; overflow: hidden;
+             background: #0c0c0c; box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 18px 40px rgba(0,0,0,0.14), 0 50px 100px rgba(0,0,0,0.16); }
+    .fbox img, .fbox video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fbox .contain { object-fit: contain; }
+    .fsvg { position: absolute; left: 300px; top: 120px; width: 1320px; height: 769px; overflow: visible; }
+    .cap { position: absolute; left: 0; right: 0; top: 905px; text-align: center; font-weight: 400; font-size: 46px; color: #141414; }
+    .cap em { font-style: italic; font-weight: 700; color: #C92A20; }
+    .card { position: absolute; background: #fbf9f3; border-radius: 26px; padding: 34px 44px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 16px 34px rgba(0,0,0,0.12), 0 44px 90px rgba(0,0,0,0.14); }
+    .big { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -0.03em; }
+    .big em { font-style: italic; color: #C92A20; }
+    .chip { position: absolute; padding: 16px 30px; border-radius: 60px; background: #fff; font-weight: 700; font-size: 36px; white-space: nowrap;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 14px 30px rgba(0,0,0,0.18); }
+    .chip.dark { background: rgba(10,10,10,0.82); color: #fff; }
+    .meme { position: absolute; background: #fff; padding: 14px; border-radius: 26px;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 18px 40px rgba(0,0,0,0.2), 0 50px 100px rgba(0,0,0,0.18); }
+    .meme video { width: 100%; height: 100%; border-radius: 16px; }
+    .stamp { position: absolute; border: 9px solid #C92A20; color: #C92A20; border-radius: 18px; padding: 10px 30px; font-weight: 900;
+              letter-spacing: 0.04em; transform-origin: 50% 50%; }
+
+    #s02-title { position: absolute; left: 510px; top: 90px; width: 900px; height: 900px; opacity: 0; }
+    #s02-title img { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #s02-dark { position: absolute; inset: -2px; --x: 8%; --y: 70%;
+                background: radial-gradient(circle at var(--x) var(--y), rgba(0,0,0,0) 0px, rgba(0,0,0,0) 150px, rgba(5,5,5,0.97) 430px); }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+    <div class="cam" id="s02-cam"><div class="whip" id="s02-whip" data-layout-allow-overflow data-layout-allow-overlap>
+        <div class="black" id="s02-bk"></div>
+        <div id="s02-title"><img src="assets/img/ls/title-logo.jpg" alt=""><div id="s02-dark"></div></div>
+        <img id="s02-fi1" class="full" src="assets/img/ls/creature-binoc-1.jpg" style="opacity: 0; transform-origin: 50% 50%" alt="">
+        <img id="s02-fi2" class="full" src="assets/img/ls/creature-binoc-2.jpg" style="opacity: 0; transform-origin: 50% 50%" alt="">
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s02-cam", { scale: 1, x: 0 }, { scale: 1.05, x: 30, duration: 4.03, ease: "none" }, 0);
+    tl.set("#s02-title", { opacity: 1 }, 0.05);
+    tl.fromTo("#s02-dark", { "--x": "8%", "--y": "78%" }, { "--x": "55%", "--y": "48%", duration: 1.6, ease: "power2.inOut" }, 0.05);
+    tl.fromTo("#s02-title", { scale: 1 }, { scale: 1.05, duration: 2.32, ease: "none" }, 0.05);
+    tl.set("#s02-title", { opacity: 0 }, 2.32);
+    tl.set("#s02-fi1", { opacity: 1 }, 2.32);
+    tl.fromTo("#s02-fi1", { scale: 1.0, x: 0 }, { scale: 1.06, x: -30, duration: 0.89, ease: "none" }, 2.32);
+    tl.set("#s02-fi1", { opacity: 0 }, 3.21);
+    tl.set("#s02-fi2", { opacity: 1 }, 3.21);
+    tl.fromTo("#s02-fi2", { scale: 1.1, x: 0 }, { scale: 1.18, x: -30, duration: 0.82, ease: "none" }, 3.21);
+    tl.set("#s02-fi2", { opacity: 0 }, 4.03);
+    tl.fromTo("#s02-whip", { x: 0, filter: "blur(0px)" }, { x: -380, filter: "blur(22px)", duration: 0.16, ease: "power3.in", immediateRender: false }, 3.87);
+    window.__timelines["s02"] = tl;
+  </script>
+</template>
