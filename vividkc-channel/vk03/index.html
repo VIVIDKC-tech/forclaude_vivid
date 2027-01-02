@@ -32,10 +32,61 @@
       #chipwrap { position: absolute; inset: 0; z-index: 6; } #chip { position: absolute; left: 330px; top: 860px; padding: 16px 30px; border-radius: 60px; background: rgba(10,10,10,0.85); color: #fff; font-weight: 700; font-size: 38px; white-space: nowrap; opacity: 0;
               box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 14px 30px rgba(0,0,0,0.18); }
       #chip em { color: #ff5a4e; font-style: italic; }
+
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+      .ov { position: absolute; inset: 0; z-index: 7; }
+      .setbg { background: radial-gradient(ellipse at 30% 20%, #f7f5ef 0%, #ecebe7 55%, #dedcd5 100%); }
+      .chip { position: absolute; padding: 18px 34px; border-radius: 60px; background: #fff; font-weight: 700; font-size: 44px; white-space: nowrap;
+              box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 14px 30px rgba(0,0,0,0.22); }
+      .chip.dark { background: rgba(10,10,10,0.86); color: #fff; }
+      .chip em { color: #ff5a4e; font-style: italic; }
+      .card { position: absolute; background: #fbf9f3; border-radius: 26px;
+              box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 16px 34px rgba(0,0,0,0.14), 0 44px 90px rgba(0,0,0,0.16); }
+      .kwrap { text-align: center; }
+      .kt { position: absolute; left: 0; right: 0; top: 300px; color: #fff; font-weight: 800; font-size: 110px; letter-spacing: -0.03em; text-shadow: 0 8px 40px rgba(0,0,0,0.35); }
+      .kt.huge { top: 420px; font-size: 300px; line-height: 1; }
+      .kt em { color: #ff3b2f; font-style: italic; }
+      .n24wrap { }
+      #n24n { position: absolute; right: 120px; top: 90px; font-weight: 900; font-size: 360px; line-height: 1; color: #ff3b2f; letter-spacing: -0.04em;
+              text-shadow: 0 12px 50px rgba(0,0,0,0.6); }
+      #n24t { position: absolute; right: 130px; top: 470px; font-weight: 800; font-size: 64px; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,0.6); }
+      #n24t em { color: #ff3b2f; }
+      .fcard { left: 250px; top: 150px; width: 560px; height: 700px; padding: 14px; overflow: hidden; }
+      .fcard img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+      #f2f-t { position: absolute; left: 920px; top: 330px; color: #141414; }
+      #f2f-t .small { font-weight: 500; font-size: 50px; color: #555; }
+      .f2fbig { font-weight: 800; font-size: 118px; letter-spacing: -0.03em; line-height: 1.1; margin: 6px 0 14px; }
+      .f2fbig em { color: #C92A20; }
+      .credit { margin-top: 40px; font-weight: 500; font-size: 30px; color: #888; }
+      .pcwin { position: absolute; left: 290px; top: 118px; width: 1340px; height: 800px; border-radius: 20px; overflow: hidden; background: #141414; transform-origin: 670px 422px;
+               box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 18px 40px rgba(0,0,0,0.16), 0 50px 100px rgba(0,0,0,0.18); }
+      .pcbar { position: absolute; left: 0; right: 0; top: 0; height: 46px; background: #1d1d1f; }
+      .pctitle { position: absolute; left: 0; right: 0; top: 11px; text-align: center; color: #9a9a9e; font-weight: 600; font-size: 20px; }
+      .pcvid { position: absolute; left: 290px; top: 164px; width: 1340px; height: 754px; object-fit: cover; border-radius: 0 0 20px 20px; transform-origin: 670px 376px; }
+      .calcard { left: 560px; top: 150px; width: 800px; height: 760px; padding: 40px 50px; box-sizing: border-box; }
+      .calh { font-weight: 800; font-size: 76px; letter-spacing: -0.02em; margin-bottom: 26px; }
+      .calh em { color: #C92A20; font-style: italic; }
+      .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+      .grid .d { height: 78px; border-radius: 12px; background: #efede6; font-weight: 700; font-size: 30px; color: #777; padding: 8px 12px; box-sizing: border-box; }
+      .stamp { position: absolute; right: 60px; top: 230px; width: 300px; height: 300px; border: 14px solid #C92A20; border-radius: 50%; color: #C92A20;
+               font-weight: 900; font-size: 240px; line-height: 272px; text-align: center; background: rgba(251,249,243,0.85); }
+      .cmtcard { left: 240px; top: 250px; width: 700px; padding: 40px 50px; box-sizing: border-box; }
+      .cmth { font-weight: 700; font-size: 34px; color: #888; margin-bottom: 14px; }
+      .cmtl { font-weight: 800; font-size: 62px; letter-spacing: -0.02em; line-height: 1.1; }
+      .cmtl em, .dsch em { color: #C92A20; font-style: italic; }
+      .dsccard { left: 1000px; top: 460px; width: 720px; padding: 44px 50px; box-sizing: border-box; background: #1e1f22; color: #fff; }
+      .dsch { font-weight: 800; font-size: 76px; letter-spacing: -0.02em; }
+      .dsch em { color: #8ea1ff; }
+      .dscl { margin-top: 14px; font-weight: 500; font-size: 32px; color: #b5b9c2; }
+      .slot { position: absolute; left: 230px; top: 250px; width: 880px; height: 495px; border-radius: 24px; border: 6px dashed #c9c6bd;
+              display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 48px; color: #aaa59a; }
+      .slot.round { left: 1270px; top: 340px; width: 420px; height: 420px; border-radius: 50%; }
+      #endt { position: absolute; left: 0; right: 0; top: 860px; text-align: center; font-weight: 700; font-size: 52px; color: #141414; }
+      #endt em { color: #C92A20; font-style: italic; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="13.8" data-width="1920" data-height="1080" data-motion-blur="on">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="86.2" data-width="1920" data-height="1080" data-motion-blur="on">
       <!-- 1. kinetic opener, synced to KC's VO -->
       <div id="set" class="scene clip" data-start="0" data-duration="5.42" data-track-index="0">
         <div id="win-light"></div>
@@ -52,16 +103,106 @@
       <div id="flash" class="clip" data-start="5.42" data-duration="3.3" data-track-index="7"></div>
 
       <!-- 3. KC's parkour clip, cropped so it reads as PC -->
-      <div id="set2" class="scene clip" data-start="8.72" data-duration="5.08" data-track-index="0">
+      <div id="set2" class="scene clip" data-start="8.72" data-duration="8.58" data-track-index="0">
         <div id="pcwin"><div id="pcbar"><div class="dot" style="left:20px;background:#ff5f57"></div><div class="dot" style="left:46px;background:#febc2e"></div><div class="dot" style="left:72px;background:#28c840"></div><div id="pctitle" data-layout-ignore>VividKC1</div></div></div>
       </div>
-      <video id="parkour" class="clip" src="assets/footage/parkour-pc.mp4" data-start="8.72" data-duration="5.08" data-track-index="2" muted playsinline></video>
-      <video id="tt1" class="clip tt" src="assets/footage/tt1.mp4" data-start="10.0" data-duration="3.8" data-track-index="8" muted playsinline style="left:200px"></video>
-      <video id="tt2" class="clip tt" src="assets/footage/tt2.mp4" data-start="10.8" data-duration="3.0" data-track-index="9" muted playsinline style="left:600px"></video>
-      <video id="tt3" class="clip tt" src="assets/footage/tt3.mp4" data-start="11.4" data-duration="2.4" data-track-index="10" muted playsinline style="left:1000px"></video>
-      <video id="tt4" class="clip tt" src="assets/footage/tt4.mp4" data-start="12.2" data-duration="1.6" data-track-index="11" muted playsinline style="left:1400px"></video></div>
+      <video id="parkour" class="clip" src="assets/footage/parkour-long.mp4" data-start="8.72" data-duration="8.58" data-media-start="6" data-track-index="2" muted playsinline></video>
+      <video id="tt1" class="clip tt" src="assets/footage/tt1.mp4" data-start="10.0" data-duration="4.1" data-track-index="8" muted playsinline style="left:200px"></video>
+      <video id="tt2" class="clip tt" src="assets/footage/tt2.mp4" data-start="10.8" data-duration="3.3" data-track-index="9" muted playsinline style="left:600px"></video>
+      <video id="tt3" class="clip tt" src="assets/footage/tt3.mp4" data-start="11.4" data-duration="2.7" data-track-index="10" muted playsinline style="left:1000px"></video>
+      <video id="tt4" class="clip tt" src="assets/footage/tt4.mp4" data-start="12.2" data-duration="1.9" data-track-index="11" muted playsinline style="left:1400px"></video>
+
+      <div id="lockin" class="clip ov kwrap" data-start="14.1" data-duration="3.2" data-track-index="21" style=""><div class="kt" id="lk1">Lock in for</div><div class="kt huge" id="lk2"><em>2027</em></div></div>
+      <video id="apos" class="clip full" src="assets/footage/apostates-logo.mp4" data-start="17.3" data-duration="4.2" data-track-index="25" data-has-audio="true" data-volume="0.6" playsinline></video>
+      <video id="a1" class="clip full" src="assets/footage/src.mp4" data-start="21.5" data-duration="1.1" data-media-start="6.0" data-track-index="26" muted playsinline ></video>
+      <video id="a2" class="clip full" src="assets/footage/src.mp4" data-start="22.6" data-duration="1.1" data-media-start="9.0" data-track-index="27" muted playsinline ></video>
+      <video id="a3" class="clip full" src="assets/footage/src.mp4" data-start="23.7" data-duration="1.2" data-media-start="10.0" data-track-index="28" muted playsinline ></video>
+      <video id="m0" class="clip full" src="assets/footage/src.mp4" data-start="24.9" data-duration="0.85" data-media-start="14.0" data-track-index="30" muted playsinline ></video>
+      <video id="m1" class="clip full" src="assets/footage/src.mp4" data-start="25.75" data-duration="0.85" data-media-start="22.0" data-track-index="32" muted playsinline ></video>
+      <video id="m2" class="clip full" src="assets/footage/src.mp4" data-start="26.6" data-duration="0.75" data-media-start="26.2" data-track-index="34" muted playsinline ></video>
+      <video id="m3" class="clip full" src="assets/footage/src.mp4" data-start="27.35" data-duration="0.75" data-media-start="30.0" data-track-index="36" muted playsinline ></video>
+      <video id="m4" class="clip full" src="assets/footage/src.mp4" data-start="28.1" data-duration="0.65" data-media-start="38.0" data-track-index="38" muted playsinline ></video>
+      <video id="m5" class="clip full" src="assets/footage/src.mp4" data-start="28.75" data-duration="0.6" data-media-start="41.0" data-track-index="40" muted playsinline ></video>
+      <video id="m6" class="clip full" src="assets/footage/src.mp4" data-start="29.35" data-duration="1.05" data-media-start="42.2" data-track-index="42" muted playsinline ></video>
+      <div id="n24" class="clip ov n24wrap" data-start="27.4" data-duration="3.0" data-track-index="44" style=""><div id="n24n">24</div><div id="n24t">animations. <em>why not?</em></div></div>
+      <video id="fp" class="clip full" src="assets/footage/src.mp4" data-start="30.4" data-duration="5.5" data-media-start="106.0" data-track-index="46" muted playsinline ></video>
+      <div id="c-shift" class="clip ov" data-start="33.0" data-duration="2.9" data-track-index="47" style=""><div class="chip dark" id="c-shift-c" style="left:640px;top:860px">Night shift. <em>Pinewood Camp.</em></div></div>
+      <video id="wrong" class="clip full" src="assets/footage/src.mp4" data-start="35.9" data-duration="2.0" data-media-start="44.8" data-track-index="49" muted playsinline ></video>
+      <div id="f2f" class="clip scene setbg" data-start="37.9" data-duration="2.7" data-track-index="52" style=""><div class="card fcard" id="f2f-img"><img src="assets/richard.jpg" alt=""></div><div id="f2f-t"><div class="small">inspired by</div><div class="f2fbig"><em>Fears to Fathom</em></div><div class="small">the realistic character look</div><div class="credit">Fears to Fathom by Rayll</div></div></div>
+      <video id="npc0" class="clip full" src="assets/footage/src.mp4" data-start="40.6" data-duration="0.45" data-media-start="82.2" data-track-index="54" muted playsinline ></video>
+      <video id="npc1" class="clip full" src="assets/footage/src.mp4" data-start="41.05" data-duration="0.45" data-media-start="85.0" data-track-index="56" muted playsinline ></video>
+      <video id="npc2" class="clip full" src="assets/footage/src.mp4" data-start="41.5" data-duration="0.45" data-media-start="89.6" data-track-index="58" muted playsinline ></video>
+      <video id="npc3" class="clip full" src="assets/footage/src.mp4" data-start="41.95" data-duration="0.45" data-media-start="96.6" data-track-index="60" muted playsinline ></video>
+      <video id="lineup" class="clip full" src="assets/footage/src.mp4" data-start="42.4" data-duration="1.2" data-media-start="102.0" data-track-index="62" muted playsinline ></video>
+      <video id="before" class="clip full" src="assets/footage/src.mp4" data-start="43.6" data-duration="1.5" data-media-start="56.2" data-track-index="63" muted playsinline ></video>
+      <video id="campnow" class="clip full" src="assets/footage/src.mp4" data-start="45.1" data-duration="1.8" data-media-start="59.2" data-track-index="64" muted playsinline ></video>
+      <video id="ai1" class="clip full" src="assets/footage/src.mp4" data-start="46.9" data-duration="3.8" data-media-start="64.0" data-track-index="66" muted playsinline ></video>
+      <video id="ai2" class="clip full" src="assets/footage/src.mp4" data-start="50.7" data-duration="2.3" data-media-start="68.2" data-track-index="67" muted playsinline ></video>
+      <video id="ai3" class="clip full" src="assets/footage/src.mp4" data-start="53.0" data-duration="1.8" data-media-start="72.0" data-track-index="68" muted playsinline ></video>
+      <video id="ai4" class="clip full" src="assets/footage/src.mp4" data-start="54.8" data-duration="3.8" data-media-start="74.0" data-track-index="69" muted playsinline ></video>
+      <video id="ai5" class="clip full" src="assets/footage/src.mp4" data-start="58.6" data-duration="2.0" data-media-start="78.0" data-track-index="70" muted playsinline ></video>
+      <div id="c-ai1" class="clip ov" data-start="47.5" data-duration="3.1" data-track-index="71" style=""><div class="chip dark" id="c-ai1-c" style="left:90px;top:70px">Yes, we use <em>AI</em> as a dev tool.</div></div>
+      <div id="c-ai2" class="clip ov" data-start="50.9" data-duration="2.1" data-track-index="73" style=""><div class="chip dark" id="c-ai2-c" style="left:90px;top:70px">We tried it on other stuff.</div></div>
+      <div id="c-ai3" class="clip ov" data-start="53.0" data-duration="1.7" data-track-index="75" style=""><div class="chip dark" id="c-ai3-c" style="left:90px;top:70px">People didn't like that. <em>Fair.</em></div></div>
+      <div id="c-ai4" class="clip ov" data-start="55.0" data-duration="5.5" data-track-index="77" style=""><div class="chip dark" id="c-ai4-c" style="left:90px;top:70px">A real dev builds it. <em>AI makes him faster.</em></div></div>
+      <div id="pc2-set" class="clip scene setbg" data-start="60.6" data-duration="4.6" data-track-index="79" style=""><div class="pcwin" id="pc2-win"><div class="pcbar"><div class="dot" style="left:20px;background:#ff5f57"></div><div class="dot" style="left:46px;background:#febc2e"></div><div class="dot" style="left:72px;background:#28c840"></div><div class="pctitle" data-layout-ignore>VividKC1</div></div></div></div>
+      <video id="pc2-v" class="clip pcvid" src="assets/footage/parkour-long.mp4" data-start="60.6" data-duration="4.6" data-media-start="22.0" data-track-index="80" muted playsinline></video>
+      <div id="cal" class="clip ov" data-start="60.6" data-duration="4.6" data-track-index="81" style=""><div class="card calcard" id="calc"><div class="calh">JANUARY <em>2027</em></div><div class="grid"><div class="d">1</div><div class="d">2</div><div class="d">3</div><div class="d">4</div><div class="d">5</div><div class="d">6</div><div class="d">7</div><div class="d">8</div><div class="d">9</div><div class="d">10</div><div class="d">11</div><div class="d">12</div><div class="d">13</div><div class="d">14</div><div class="d">15</div><div class="d">16</div><div class="d">17</div><div class="d">18</div><div class="d">19</div><div class="d">20</div><div class="d">21</div><div class="d">22</div><div class="d">23</div><div class="d">24</div><div class="d">25</div><div class="d">26</div><div class="d">27</div><div class="d">28</div><div class="d">29</div><div class="d">30</div><div class="d">31</div></div><div class="stamp" id="calq">?</div></div></div>
+      <video id="rc0" class="clip full" src="assets/footage/src.mp4" data-start="65.2" data-duration="0.5" data-media-start="4.0" data-track-index="85" muted playsinline ></video>
+      <video id="rc1" class="clip full" src="assets/footage/src.mp4" data-start="65.7" data-duration="0.45" data-media-start="27.0" data-track-index="87" muted playsinline ></video>
+      <video id="rc2" class="clip full" src="assets/footage/src.mp4" data-start="66.15" data-duration="0.45" data-media-start="60.5" data-track-index="89" muted playsinline ></video>
+      <video id="rc3" class="clip full" src="assets/footage/src.mp4" data-start="66.6" data-duration="0.45" data-media-start="69.0" data-track-index="91" muted playsinline ></video>
+      <video id="rc4" class="clip full" src="assets/footage/src.mp4" data-start="67.05" data-duration="0.45" data-media-start="103.0" data-track-index="93" muted playsinline ></video>
+      <video id="rc5" class="clip full" src="assets/footage/src.mp4" data-start="67.5" data-duration="0.7" data-media-start="108.0" data-track-index="95" muted playsinline ></video>
+      <div id="c-dec" class="clip ov" data-start="65.8" data-duration="2.4" data-track-index="97" style=""><div class="chip dark" id="c-dec-c" style="left:90px;top:70px">December, <em>done.</em></div></div>
+      <div id="pc3-set" class="clip scene setbg" data-start="68.2" data-duration="6.0" data-track-index="99" style=""><div class="pcwin" id="pc3-win"><div class="pcbar"><div class="dot" style="left:20px;background:#ff5f57"></div><div class="dot" style="left:46px;background:#febc2e"></div><div class="dot" style="left:72px;background:#28c840"></div><div class="pctitle" data-layout-ignore>VividKC1</div></div></div></div>
+      <video id="pc3-v" class="clip pcvid" src="assets/footage/parkour-long.mp4" data-start="68.2" data-duration="6.0" data-media-start="13.0" data-track-index="100" muted playsinline></video>
+      <div id="cmt" class="clip ov" data-start="69.6" data-duration="4.6" data-track-index="101" style=""><div class="card cmtcard" id="cmtc"><div class="cmth">Comments</div><div class="cmtl">Drop your <em>suggestions</em> here</div></div></div>
+      <div id="dsc" class="clip ov" data-start="72.1" data-duration="2.1" data-track-index="102" style=""><div class="card dsccard" id="dscc"><div class="dsch">Join the <em>Discord</em></div><div class="dscl">Apostates Studios · link in the description</div></div></div>
+      <video id="lsl" class="clip full" src="assets/footage/lastshift-logo.mp4" data-start="74.2" data-duration="6" data-track-index="106" data-has-audio="true" data-volume="0.7" playsinline></video>
+      <div id="end" class="clip scene setbg" data-start="80.2" data-duration="6.0" data-track-index="107" style=""><div class="slot" id="slot1"><span>Devlog 1</span></div><div class="slot round" id="slot2"><span>Subscribe</span></div><div id="endt">Join the <em>Discord</em> · link in the description</div></div>
 
       <!-- audio -->
+      <audio id="voC" class="clip" src="assets/voice/vo-chain.wav" data-start="13.85" data-media-start="10.45" data-duration="7.5" data-track-index="3" data-volume="1"></audio>
+      <audio id="sx1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="13.55" data-duration="0.6" data-track-index="22" data-volume="0.25"></audio>
+      <audio id="sx2" class="clip" src="assets/sfx/click.mp3" data-start="14.6" data-duration="0.4" data-track-index="23" data-volume="0.16"></audio>
+      <audio id="sx3" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="15.35" data-duration="1.0" data-track-index="24" data-volume="0.32"></audio>
+      <audio id="voE" class="clip" src="assets/voice/vo-chain.wav" data-start="21.5" data-media-start="24.55" data-duration="53.4" data-track-index="3" data-volume="1"></audio>
+      <audio id="sx5" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="21.42" data-duration="0.6" data-track-index="29" data-volume="0.25"></audio>
+      <audio id="sx6" class="clip" src="assets/sfx/click.mp3" data-start="24.9" data-duration="0.4" data-track-index="31" data-volume="0.12"></audio>
+      <audio id="sx7" class="clip" src="assets/sfx/click.mp3" data-start="25.75" data-duration="0.4" data-track-index="33" data-volume="0.12"></audio>
+      <audio id="sx8" class="clip" src="assets/sfx/click.mp3" data-start="26.6" data-duration="0.4" data-track-index="35" data-volume="0.12"></audio>
+      <audio id="sx9" class="clip" src="assets/sfx/click.mp3" data-start="27.35" data-duration="0.4" data-track-index="37" data-volume="0.12"></audio>
+      <audio id="sx10" class="clip" src="assets/sfx/click.mp3" data-start="28.1" data-duration="0.4" data-track-index="39" data-volume="0.12"></audio>
+      <audio id="sx11" class="clip" src="assets/sfx/click.mp3" data-start="28.75" data-duration="0.4" data-track-index="41" data-volume="0.12"></audio>
+      <audio id="sx12" class="clip" src="assets/sfx/click.mp3" data-start="29.35" data-duration="0.4" data-track-index="43" data-volume="0.12"></audio>
+      <audio id="sx13" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="27.4" data-duration="1.5" data-track-index="45" data-volume="0.35"></audio>
+      <audio id="sx14" class="clip" src="assets/sfx/pop.mp3" data-start="33.0" data-duration="0.5" data-track-index="48" data-volume="0.14"></audio>
+      <audio id="sx15" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="36.6" data-duration="1.5" data-track-index="50" data-volume="0.4"></audio>
+      <audio id="sx16" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="30.32" data-duration="0.6" data-track-index="51" data-volume="0.22"></audio>
+      <audio id="sx17" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="37.82" data-duration="0.6" data-track-index="53" data-volume="0.25"></audio>
+      <audio id="sx18" class="clip" src="assets/sfx/click.mp3" data-start="40.6" data-duration="0.4" data-track-index="55" data-volume="0.12"></audio>
+      <audio id="sx19" class="clip" src="assets/sfx/click.mp3" data-start="41.05" data-duration="0.4" data-track-index="57" data-volume="0.12"></audio>
+      <audio id="sx20" class="clip" src="assets/sfx/click.mp3" data-start="41.5" data-duration="0.4" data-track-index="59" data-volume="0.12"></audio>
+      <audio id="sx21" class="clip" src="assets/sfx/click.mp3" data-start="41.95" data-duration="0.4" data-track-index="61" data-volume="0.12"></audio>
+      <audio id="sx22" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="45.02" data-duration="0.6" data-track-index="65" data-volume="0.28"></audio>
+      <audio id="sx23" class="clip" src="assets/sfx/pop.mp3" data-start="47.5" data-duration="0.5" data-track-index="72" data-volume="0.14"></audio>
+      <audio id="sx24" class="clip" src="assets/sfx/pop.mp3" data-start="50.9" data-duration="0.5" data-track-index="74" data-volume="0.14"></audio>
+      <audio id="sx25" class="clip" src="assets/sfx/pop.mp3" data-start="53.0" data-duration="0.5" data-track-index="76" data-volume="0.14"></audio>
+      <audio id="sx26" class="clip" src="assets/sfx/pop.mp3" data-start="55.0" data-duration="0.5" data-track-index="78" data-volume="0.14"></audio>
+      <audio id="sx27" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="60.52" data-duration="0.6" data-track-index="82" data-volume="0.25"></audio>
+      <audio id="sx28" class="clip" src="assets/sfx/pop.mp3" data-start="61.0" data-duration="0.5" data-track-index="83" data-volume="0.14"></audio>
+      <audio id="sx29" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="64.2" data-duration="1.0" data-track-index="84" data-volume="0.3"></audio>
+      <audio id="sx30" class="clip" src="assets/sfx/click.mp3" data-start="65.2" data-duration="0.4" data-track-index="86" data-volume="0.12"></audio>
+      <audio id="sx31" class="clip" src="assets/sfx/click.mp3" data-start="65.7" data-duration="0.4" data-track-index="88" data-volume="0.12"></audio>
+      <audio id="sx32" class="clip" src="assets/sfx/click.mp3" data-start="66.15" data-duration="0.4" data-track-index="90" data-volume="0.12"></audio>
+      <audio id="sx33" class="clip" src="assets/sfx/click.mp3" data-start="66.6" data-duration="0.4" data-track-index="92" data-volume="0.12"></audio>
+      <audio id="sx34" class="clip" src="assets/sfx/click.mp3" data-start="67.05" data-duration="0.4" data-track-index="94" data-volume="0.12"></audio>
+      <audio id="sx35" class="clip" src="assets/sfx/click.mp3" data-start="67.5" data-duration="0.4" data-track-index="96" data-volume="0.12"></audio>
+      <audio id="sx36" class="clip" src="assets/sfx/pop.mp3" data-start="65.8" data-duration="0.5" data-track-index="98" data-volume="0.14"></audio>
+      <audio id="sx37" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="68.12" data-duration="0.6" data-track-index="103" data-volume="0.25"></audio>
+      <audio id="sx38" class="clip" src="assets/sfx/pop.mp3" data-start="69.6" data-duration="0.5" data-track-index="104" data-volume="0.16"></audio>
+      <audio id="sx39" class="clip" src="assets/sfx/pop.mp3" data-start="72.1" data-duration="0.5" data-track-index="105" data-volume="0.16"></audio>
       <audio id="voA" class="clip" src="assets/voice/vo-chain.wav" data-start="0" data-duration="5.42" data-track-index="3" data-volume="1"></audio>
       <audio id="voB" class="clip" src="assets/voice/vo-chain.wav" data-start="8.95" data-media-start="5.6" data-duration="4.75" data-track-index="3" data-volume="1"></audio>
       <audio id="s0" class="clip" src="assets/sfx/pop.mp3" data-start="0.02" data-duration="0.5" data-track-index="4" data-volume="0.16"></audio>
@@ -101,13 +242,67 @@
       tl.fromTo("#roar", { x: 0, y: 0 }, { x: 0, y: 0, keyframes: { x: [0, 22, -18, 14, -10, 6, 0], y: [0, -12, 10, -8, 6, -3, 0] }, duration: 0.6, ease: "none" }, 5.8);
       // PC window: whips in, slow push
       tl.fromTo("#pcwin, #parkour", { x: 1920, rotation: 3 }, { x: 0, rotation: 0, duration: 0.42, ease: "expo.out" }, 8.72);
-      tl.fromTo("#pcwin, #parkour", { scale: 1.0 }, { scale: 1.06, duration: 5.08, ease: "none" }, 8.72);
+      tl.fromTo("#pcwin, #parkour", { scale: 1.0 }, { scale: 1.06, duration: 8.58, ease: "none" }, 8.72);
       tl.fromTo("#tt1", { opacity: 0, y: 260, scale: 0.7, rotation: -18 }, { opacity: 1, y: 0, scale: 1, rotation: -6, duration: 0.34, ease: "back.out(1.8)" }, 10.0);
       tl.fromTo("#tt2", { opacity: 0, y: 260, scale: 0.7, rotation: 9 }, { opacity: 1, y: 0, scale: 1, rotation: 3, duration: 0.34, ease: "back.out(1.8)" }, 10.8);
       tl.fromTo("#tt3", { opacity: 0, y: 260, scale: 0.7, rotation: -9 }, { opacity: 1, y: 0, scale: 1, rotation: -3, duration: 0.34, ease: "back.out(1.8)" }, 11.4);
       tl.fromTo("#tt4", { opacity: 0, y: 260, scale: 0.7, rotation: 18 }, { opacity: 1, y: 0, scale: 1, rotation: 6, duration: 0.34, ease: "back.out(1.8)" }, 12.2);
       tl.to("#pcwin, #parkour", { filter: "brightness(0.8) blur(3px)", duration: 0.4 }, 10.0);
       //tl.fromTo("#chip", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 10.6);
+      tl.to("#tt1, #tt2, #tt3, #tt4", { y: -1200, rotation: "+=12", duration: 0.35, ease: "power3.in", stagger: 0.04 }, 13.6);
+      tl.fromTo("#lk1", { opacity: 0, y: 60, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2.4)" }, 14.6);
+      tl.fromTo("#lk2", { opacity: 0, scale: 2.2, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "back.out(1.8)" }, 15.35);
+      tl.to("#pcwin, #parkour", { filter: "brightness(0.75) blur(5px)", duration: 0.3 }, 14.1);
+      tl.fromTo("#a1", { scale: 1.0 }, { scale: 1.06, duration: 1.1, ease: "none" }, 21.5);
+      tl.fromTo("#a2", { scale: 1.0 }, { scale: 1.06, duration: 1.1, ease: "none" }, 22.6);
+      tl.fromTo("#a3", { scale: 1.0 }, { scale: 1.06, duration: 1.2, ease: "none" }, 23.7);
+      tl.fromTo("#m0", { scale: 1.0 }, { scale: 1.1, duration: 0.85, ease: "none" }, 24.9);
+      tl.fromTo("#m1", { scale: 1.0 }, { scale: 1.1, duration: 0.85, ease: "none" }, 25.75);
+      tl.fromTo("#m2", { scale: 1.0 }, { scale: 1.1, duration: 0.75, ease: "none" }, 26.6);
+      tl.fromTo("#m3", { scale: 1.0 }, { scale: 1.1, duration: 0.75, ease: "none" }, 27.35);
+      tl.fromTo("#m4", { scale: 1.0 }, { scale: 1.1, duration: 0.65, ease: "none" }, 28.1);
+      tl.fromTo("#m5", { scale: 1.0 }, { scale: 1.1, duration: 0.6, ease: "none" }, 28.75);
+      tl.fromTo("#m6", { scale: 1.0 }, { scale: 1.1, duration: 1.05, ease: "none" }, 29.35);
+      tl.fromTo("#n24n", { opacity: 0, scale: 3, rotation: -8 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.3, ease: "back.out(1.6)" }, 27.4);
+      tl.fromTo("#n24t", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 29.1);
+      tl.fromTo("#fp", { scale: 1.0 }, { scale: 1.08, duration: 5.5, ease: "none" }, 30.4);
+      tl.fromTo("#c-shift-c", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 33.0);
+      tl.fromTo("#wrong", { scale: 1.0 }, { scale: 1.15, duration: 2.0, ease: "none" }, 35.9);
+      tl.fromTo("#wrong", { x: 0 }, { x: 0, keyframes: { x: [0, 16, -12, 8, -4, 0] }, duration: 0.4, ease: "none" }, 36.6);
+      tl.fromTo("#f2f-img", { opacity: 0, x: -200, rotation: -8 }, { opacity: 1, x: 0, rotation: -3, duration: 0.4, ease: "expo.out" }, 37.9);
+      tl.fromTo("#f2f-t", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 38.2);
+      tl.fromTo("#npc0", { scale: 1.0 }, { scale: 1.04, duration: 0.45, ease: "none" }, 40.6);
+      tl.fromTo("#npc1", { scale: 1.0 }, { scale: 1.04, duration: 0.45, ease: "none" }, 41.05);
+      tl.fromTo("#npc2", { scale: 1.0 }, { scale: 1.04, duration: 0.45, ease: "none" }, 41.5);
+      tl.fromTo("#npc3", { scale: 1.0 }, { scale: 1.04, duration: 0.45, ease: "none" }, 41.95);
+      tl.fromTo("#lineup", { scale: 1.0 }, { scale: 1.06, duration: 1.2, ease: "none" }, 42.4);
+      tl.fromTo("#before", { scale: 1.0 }, { scale: 1.06, duration: 1.5, ease: "none" }, 43.6);
+      tl.fromTo("#campnow", { scale: 1.0 }, { scale: 1.08, duration: 1.8, ease: "none" }, 45.1);
+      tl.fromTo("#ai1", { scale: 1.0 }, { scale: 1.06, duration: 3.8, ease: "none" }, 46.9);
+      tl.fromTo("#ai2", { scale: 1.0 }, { scale: 1.06, duration: 2.3, ease: "none" }, 50.7);
+      tl.fromTo("#ai3", { scale: 1.0 }, { scale: 1.06, duration: 1.8, ease: "none" }, 53.0);
+      tl.fromTo("#ai4", { scale: 1.0 }, { scale: 1.06, duration: 3.8, ease: "none" }, 54.8);
+      tl.fromTo("#ai5", { scale: 1.0 }, { scale: 1.06, duration: 2.0, ease: "none" }, 58.6);
+      tl.fromTo("#c-ai1-c", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 47.5);
+      tl.fromTo("#c-ai2-c", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 50.9);
+      tl.fromTo("#c-ai3-c", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 53.0);
+      tl.fromTo("#c-ai4-c", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 55.0);
+      tl.fromTo("#pc2-win, #pc2-v", { scale: 1.0 }, { scale: 1.06, duration: 4.6, ease: "none" }, 60.6);
+      tl.set("#pc2-win, #pc2-v", { filter: "brightness(0.8) blur(4px)" }, 60.6);
+      tl.fromTo("#calc", { opacity: 0, y: 300, rotation: 6 }, { opacity: 1, y: 0, rotation: -2, duration: 0.4, ease: "back.out(1.5)" }, 61.0);
+      tl.fromTo("#calq", { opacity: 0, scale: 3, rotation: -30 }, { opacity: 1, scale: 1, rotation: -12, duration: 0.25, ease: "back.out(2)" }, 64.2);
+      tl.fromTo("#rc0", { scale: 1.0 }, { scale: 1.08, duration: 0.5, ease: "none" }, 65.2);
+      tl.fromTo("#rc1", { scale: 1.0 }, { scale: 1.08, duration: 0.45, ease: "none" }, 65.7);
+      tl.fromTo("#rc2", { scale: 1.0 }, { scale: 1.08, duration: 0.45, ease: "none" }, 66.15);
+      tl.fromTo("#rc3", { scale: 1.0 }, { scale: 1.08, duration: 0.45, ease: "none" }, 66.6);
+      tl.fromTo("#rc4", { scale: 1.0 }, { scale: 1.08, duration: 0.45, ease: "none" }, 67.05);
+      tl.fromTo("#rc5", { scale: 1.0 }, { scale: 1.08, duration: 0.7, ease: "none" }, 67.5);
+      tl.fromTo("#c-dec-c", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 65.8);
+      tl.fromTo("#pc3-win, #pc3-v", { scale: 1.0 }, { scale: 1.06, duration: 6.0, ease: "none" }, 68.2);
+      tl.set("#pc3-win, #pc3-v", { filter: "brightness(0.8) blur(4px)" }, 68.2);
+      tl.fromTo("#cmtc", { opacity: 0, y: 200, rotation: -6 }, { opacity: 1, y: 0, rotation: -3, duration: 0.35, ease: "back.out(1.6)" }, 69.6);
+      tl.fromTo("#dscc", { opacity: 0, y: 200, rotation: 6 }, { opacity: 1, y: 0, rotation: 2, duration: 0.35, ease: "back.out(1.6)" }, 72.1);
+      tl.fromTo("#slot1, #slot2, #endt", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.1 }, 80.3);
       window.__timelines["main"] = tl;
     </script>
   </body>

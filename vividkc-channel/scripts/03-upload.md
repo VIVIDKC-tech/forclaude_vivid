@@ -1,52 +1,51 @@
-# #03 upload kit: The Last Shift, Devlog 2
+# #03 upload kit: The Last Shift, Devlog 2 (KC's VO, final edit 1:26)
 
-Status: DRAFT. Chapters use the times from KC's 2:00 cut (`03-script.md`). Re-check them against the final export
-(end card extended ~8 s, so the video runs ~2:08) before publishing.
+## Title
+1. **We're Making a Roblox Horror Game (The Monster Has 24 Animations)** ← pick this
+2. Me and My Friends Are Making a Roblox Horror Game
+3. Our Roblox Horror Monster Has 24 Animations
 
-## Title (pays in 6 s: the hook says "twenty-four animations" at 0:06)
-1. **Our Roblox Horror Monster Has 24 Animations** ← pick this
-2. I Gave Our Roblox Horror Monster 24 Animations
-3. We Taught Our Roblox Monster to Hunt (24 Animations)
-
-Run 1 vs 2 in Test & Compare.
+Run 1 vs 3 in Test & Compare.
 
 ## Thumbnail
-KC's face (or avatar) + The Watcher mid-crawl in the camp. Text: "24 ANIMATIONS". Roblox + the monster lead; no backstory.
+KC's face or avatar + the Watcher roaring in the camp (frame at 0:06 of the video). Text: "24 ANIMATIONS". Roblox and the monster lead.
 
 ## Description (paste as is)
 
-This is what hunts you in our Roblox horror game, and it just learned how to move. Twenty-four animations, half the map
-thrown away, and nine characters with real faces.
+Me and my friends are making a Roblox horror game, and this is everything we built in December: a monster with 24 animations, a whole camp, and the characters that live in it.
 
-The Last Shift: you're the new night worker at Pinewood Camp. Seven nights. Something is waiting in the woods.
-Goal: R$100,000 from one Roblox horror game.
+The Last Shift: you work the night shift at Pinewood Camp, and something goes terribly wrong. Something is waiting in the woods.
 
-🎮 Join the Discord to play it first (sneak peeks, updates, early playtesting): https://discord.gg/pMT4J8UBY
+🎮 Join the Discord (sneak peeks, updates, early playtesting): https://discord.gg/pMT4J8UBY
 🔗 All my links: https://linktr.ee/vivid_kc
+💬 Drop your suggestions in the comments, we read them.
 
-0:00 24 animations for our Roblox monster
-0:45 The Watcher in the actual game
-0:57 We threw away half the map
-1:20 The characters
-1:45 What you get: a flashlight and a paper map
-1:57 R$100,000 goal + join the Discord
+0:00 Me and my friends are making a Roblox horror game
+0:21 The monster: 24 animations
+0:37 Inspiration, characters and graphics
+0:47 Yes, we use AI
+1:00 When it comes out + December recap
+1:14 Join the Discord
 
 Credits
-Music: [TRACK, COMPOSER: public domain / licence + source link].
-Character, creature and key art are AI-generated from our own sketches. The map and animations are built by our team in Roblox Studio.
+Music: "In the Hall of the Mountain King", Edvard Grieg. Recording via Wikimedia Commons ([LICENCE + PERFORMER from the file page]).
+TikTok clips (short excerpts, used for commentary): @builtbyjay, @c8robux, @goal.time05, @ihatepillz.
+Fears to Fathom by Rayll (the inspiration for our characters' realistic look).
+We use AI as a dev tool: our character, creature and key art is AI-generated from our own sketches, and our dev uses AI-assisted code. The map, models and animations are built by our team in Roblox Studio.
 The Last Shift is an independent game by Apostates Studios, not affiliated with or endorsed by Roblox.
 
 #roblox #robloxhorror #gamedev
 
 ## Tags
-roblox horror, roblox horror game, roblox monster, roblox animations, making a roblox game, roblox game dev,
-roblox devlog, roblox studio, roblox studio animation, how to make money on roblox, robux, make robux,
-scary roblox games, horror game design, indie devlog, the last shift, apostates studios, vivid kc
+roblox horror, roblox horror game, making a roblox game, roblox game dev, roblox devlog, roblox studio, roblox monster,
+roblox animations, scary roblox games, horror game design, indie devlog, robux, make robux, the last shift,
+apostates studios, vivid kc
 
 ## Pinned comment
-"Which of the 24 animations scared you most? And what do you think the last two are for? 👀"
+"What should the monster do that would scare you the most? Best idea goes in the game 👀"
+
+## End screen (1:20–1:26)
+Put the Devlog 1 video in the dashed box and the Subscribe button in the circle.
 
 ## Before publish
-- Swap in the final chapter times from the export.
-- Fill the music credit (track, composer, licence, source).
-- Confirm the "It hunts by sound" caption is gone (spoiler).
+- Fill in the music credit (licence and performer from the Commons file page, same as #02).
