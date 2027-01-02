@@ -7,7 +7,7 @@ Status: BUILT = in the preview (`vk03/renders/open-preview.mp4`) · READY = foot
 |---|------|---------|------|--------|
 | 1 | 0:00–0:05 | "So, me and a couple of my friends decided to make a horror game." | Montserrat Bold kinetic type on the off-white set, each word lands on the VO. *Friends* is red italic, **Horror** is red and underlined, with a shake. | BUILT |
 | 2 | 0:05–0:09 | (no VO) | Hard cut to the Watcher in the camp, roar with a bass hit, white flash and shake. Ends on the THE LAST SHIFT title. | BUILT |
-| 3 | 0:09–0:13 | "I've seen a couple of TikTok scrolls of Roblox devs flexing…" | 2–3 **TikTok dev-flex clips** in phone cards, with the parkour running behind them. | TikToks NEED |
+| 3 | 0:09–0:13 | "I've seen a couple of TikTok scrolls of Roblox devs flexing…" | 4 TikTok phone cards slam in on the words (@builtbyjay "one roblox game away", @c8robux "500 ccu is all it takes", @goal.time05 "split the Claude subscription", @ihatepillz cash counter), over the blurred parkour. Strangers' faces skipped, watermarks kept as credit. | BUILT |
 | 4 | 0:14–0:21 | "We decided to lock in for 2027… a studio of our own… Apostates." | Apostates Studios logo sting, cut to about 3 s so it lands on "Apostates". | READY |
 | 5 | 0:22–0:27 | "This is Devlog 2… Devlog 1 linked in the bio." | **CUT (recommended).** This exact callback lost viewers on #02. Devlog 1 goes in an end screen instead. | Decide |
 | 6 | 0:28–0:31 | "So far, we've successfully animated the Monster Rig." | Animation cards from your unedited cut: IDLE → ALERT → ROAR. | READY |
@@ -25,3 +25,5 @@ Status: BUILT = in the preview (`vk03/renders/open-preview.mp4`) · READY = foot
 **Parkour rule:** the parkour clip (cropped to look like PC) is the filler background whenever there's nothing to showcase. It runs behind the cards and never replaces game footage.
 
 Length: about 1:27 (1:22 if #5 is cut). Music: Hall of the Mountain King bed, ducked about 16 dB under the VO.
+
+TikTok credits for the description: @builtbyjay · @c8robux · @goal.time05 · @ihatepillz (short clips used for commentary).
