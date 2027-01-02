@@ -1,11 +1,16 @@
 # #03 upload kit: The Last Shift, Devlog 2 (KC's VO, final edit 1:26)
 
-## Title
-1. **We're Making a Roblox Horror Game (The Monster Has 24 Animations)** ← pick this
+## Title ideas (pick 1, test against 3 in Test & Compare)
+1. We're Making a Roblox Horror Game (The Monster Has 24 Animations)
 2. Me and My Friends Are Making a Roblox Horror Game
 3. Our Roblox Horror Monster Has 24 Animations
-
-Run 1 vs 3 in Test & Compare.
+4. I Gave a Roblox Monster 24 Animations (Why Not?)
+5. 4 Friends Are Making a Roblox Horror Game
+6. We Have Until January to Finish This Roblox Horror Game
+7. Yes, We Use AI to Make Our Roblox Horror Game
+8. This Roblox Monster Hunts You on the Night Shift
+9. Making a Roblox Horror Game That's Actually Scary
+10. Our Roblox Horror Game Is One Month Old
 
 ## Thumbnail
 KC's face or avatar + the Watcher roaring in the camp (frame at 0:06 of the video). Text: "24 ANIMATIONS". Roblox and the monster lead.
@@ -19,6 +24,8 @@ The Last Shift: you work the night shift at Pinewood Camp, and something goes te
 🎮 Join the Discord (sneak peeks, updates, early playtesting): https://discord.gg/pMT4J8UBY
 🔗 All my links: https://linktr.ee/vivid_kc
 💬 Drop your suggestions in the comments, we read them.
+
+🎙️ Yes, my mic sounds like dog water. A proper mic setup is coming for Devlog 3, I promise.
 
 0:00 Me and my friends are making a Roblox horror game
 0:21 The monster: 24 animations
@@ -42,7 +49,8 @@ roblox animations, scary roblox games, horror game design, indie devlog, robux, 
 apostates studios, vivid kc
 
 ## Pinned comment
-"What should the monster do that would scare you the most? Best idea goes in the game 👀"
+"Yes, I know my mic is dog water 💀 fixing it for Devlog 3.
+Now tell me: what should the monster do that would ACTUALLY scare you? Best idea goes in the game 👀"
 
 ## End screen (1:20–1:26)
 Put the Devlog 1 video in the dashed box and the Subscribe button in the circle.
